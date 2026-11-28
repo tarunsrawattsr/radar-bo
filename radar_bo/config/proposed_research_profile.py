@@ -62,15 +62,23 @@ from radar_bo.config.scanning_config import (
 )
 
 #: Approval provenance, kept machine-readable and human-readable.
+#: (M8A-R1-P acceptance round: final_updated_paper.pdf is NOW available in the
+#: workspace and was directly verified — its 3.5 GHz FR1 cellular carrier
+#: SUPPORTS the approved frequency; see comm_scenario_rawat2026.* and
+#: LITERATURE_AND_SOURCE_REGISTER.md §1.6. The user approval remains the
+#: ACTIVE research provenance; the paper is supporting evidence, not the
+#: source of the approval.)
 _APPROVAL_NOTE: Final[str] = (
     "USER-APPROVED research assumption (M8A-R1-P instruction, 2026-11-26). "
     "Not reported in Lu et al. (ICC 2024, Table I symbols only); not derived "
-    "from any source. The operating frequency is additionally stated by the "
-    "user to be supported by the cellular scenario in final_updated_paper.pdf, "
-    "which is NOT available in the workspace (recorded unavailable; supporting "
-    "reference NOT directly verified — the approval itself is the basis). This "
-    "baseline is immutable: experimental variations must use "
-    "ProposedResearchProfile.experimental_variant and never inherit this record."
+    "from any source. The operating frequency is SUPPORTED by the cellular "
+    "scenario in final_updated_paper.pdf (Rawat & Bishoyi, accepted at IEEE "
+    "ANTS 2026; 5G NR FR1 carrier at 3.5 GHz, Section IV, verified directly in "
+    "the PDF, sha256=2999d6c9546ad2c234cc69776cb7329bedbfd7183fd67cb5410cb5a48dbcb1f9) — "
+    "the user approval remains the active research provenance, the paper is "
+    "supporting evidence. This baseline is immutable: experimental variations "
+    "must use ProposedResearchProfile.experimental_variant and never inherit "
+    "this record."
 )
 
 #: Provenance template for experimental variations (review §4, class 2): any
@@ -210,15 +218,38 @@ class ProposedResearchProfile(StrictModel):
                     "the user-approved baseline must carry the exact approval provenance strings."
                 )
         else:
-            if (
+            # M8A-R1-P acceptance round (§3): POSITIVE requirement — a modified
+            # configuration must carry the designated experimental-variation
+            # record in ALL provenance fields. This single positive check
+            # rejects empty strings, arbitrary strings, mixed classifications
+            # AND misleading approval claims; the explicit approval-claim scan
+            # below gives a precise error for that specific misuse.
+            approval_claim = (
                 self.carrier_frequency_provenance == _APPROVAL_NOTE
                 or self.rcs_bounds_provenance == _APPROVAL_NOTE
                 or self.system_temperature_provenance == _APPROVAL_NOTE
+                or "USER-APPROVED" in self.carrier_frequency_provenance
+                or "USER-APPROVED" in self.rcs_bounds_provenance
+                or "USER-APPROVED" in self.system_temperature_provenance
+            )
+            if approval_claim:
+                raise ValueError(
+                    "modified parameter values must NOT inherit or claim the user-approved "
+                    "classification (approval strings, strings claiming user approval, and "
+                    "mixed approved/experimental provenance are rejected): supply the "
+                    "designated experimental-variation provenance explicitly "
+                    "(or use ProposedResearchProfile.experimental_variant)."
+                )
+            if not (
+                self.carrier_frequency_provenance == _EXPERIMENTAL_VARIATION_NOTE
+                and self.rcs_bounds_provenance == _EXPERIMENTAL_VARIATION_NOTE
+                and self.system_temperature_provenance == _EXPERIMENTAL_VARIATION_NOTE
             ):
                 raise ValueError(
-                    "modified parameter values must NOT inherit the user-approved provenance: "
-                    "supply the experimental-variation provenance template explicitly "
-                    "(or use ProposedResearchProfile.experimental_variant)."
+                    "modified parameter values must carry the designated experimental-variation "
+                    "provenance record in ALL provenance fields (empty strings, arbitrary "
+                    "strings and mixed classifications are rejected): "
+                    "ProposedResearchProfile.experimental_variant(...) attaches it automatically."
                 )
         return self
 

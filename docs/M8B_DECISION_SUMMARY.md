@@ -1,0 +1,240 @@
+# M8B Decision Summary — all 15 decisions in dependency order
+
+_Generated for the M8A-R1-P acceptance round (2026-11-26) from
+`docs/M8B_DECISION_REGISTER.md` (the authoritative, fully-detailed register). This
+summary ADOPTS NOTHING: every decision still requires explicit user approval where
+marked. Understandable independently of the project conversation._
+
+**Provenance context (what is already approved/resolved):** the user approved the radar
+carrier frequency 3.5 GHz, the ordered RCS interval [0.004, 0.007] m² and the system
+noise temperature 273 K (`user_approved`); the wavelength is derived (c/f = 0.085654988
+m, SI-exact c); the exact constants c = 299,792,458 m/s and k_B = 1.380649e-23 J/K are
+canonical. Accepted ambiguity resolutions preserved (NOT reopenable): σ_w read as
+table variance 25 (m/s²)²; inverse-SNR measurement variance (Eq. (6) = division,
+visually verified); zero-vector initialization as diagnostic-only; discounted-cumulative
+budget default; Γ = S_max/S_0 uncapped; dwell set {0.1 … 1.0} s; β = 1e6 as the ICC
+reproduction value. The operational scalar RCS stays unresolved (partially resolved by
+the approved bounds); 15 register entries are unresolved (14 fully + 1 partial). The
+provenance register holds 105 entries; the canonical generator computes the counts.
+
+**Dependency order used below** (a decision appears after everything it depends on):
+DR-08 → DR-13 → DR-11 → DR-12 → DR-14 → DR-09 → DR-01 → DR-03 → DR-04 → DR-02 →
+DR-05 → DR-06 → DR-10 → DR-07 → DR-15.
+
+Legend for "M8B gate": **mandatory** = must be approved/resolved before the
+corresponding M8B work can start; **deferrable** = can be decided later without
+blocking the rest of M8B design, as long as the dependent scope is not exercised.
+
+---
+
+## DR-08 — Budget-constraint semantics (independent; foundational)
+
+- **Status:** RESOLVED-PRESERVED (both semantics implemented, never conflated).
+- **Approved assumptions:** none new; γ = 0.9 discounted default is the paper default.
+- **Evidence:** ICC Eq. (22) discounted form γ = 0.9 (PDF-verified); extended version retains the CMDP framing.
+- **Unresolved quantities:** none in the semantics itself.
+- **Alternatives:** (a) discounted_cumulative (current default); (b) hard_per_slot (stricter, locally decidable); (c) report both per comparison.
+- **Recommendation:** (c) for operational comparisons; (b) only labeled "proposed stricter profile".
+- **Dependencies:** none.
+- **Required validation:** V3 boundary cases per semantics (already specified).
+- **Approval required:** YES, for any switch of the operational default.
+- **M8B gate:** deferrable (approval only needed if the default is switched or (b) is used operationally).
+
+## DR-13 — Evaluation-budget policy (independent)
+
+- **Status:** UNRESOLVED by design (per-experiment setting).
+- **Approved assumptions:** none (deliberately per-experiment).
+- **Evidence:** papers use solver-specific budgets (DQN episodes; Benzaghta convergence ≤ 170 iterations, PDF-verified).
+- **Unresolved quantities:** the actual budget value(s) for any M8B experiment family.
+- **Alternatives:** (a) fixed pre-registered budgets (current); (b) compute-budget matching (rejected unless justified); (c) convergence-adaptive stopping with caps.
+- **Recommendation:** (a) for comparative archives; (c) allowed with `early_completion` metadata and descriptive-only statements.
+- **Dependencies:** none.
+- **Required validation:** attempted-vs-budget audit per run (automated since the M8A-R1 final pass).
+- **Approval required:** YES, per experiment family.
+- **M8B gate:** mandatory before the FIRST M8B experiment is designed (a budget must be pre-registered), deferrable afterwards.
+
+## DR-11 — Deterministic direct-search control for future comparisons (independent)
+
+- **Status:** PROPOSED (requirements recorded; nothing adopted).
+- **Approved assumptions:** none.
+- **Evidence:** none in the papers — our comparison methodology proposal.
+- **Unresolved quantities:** whether deterministic direct search enters M8B comparisons and with which settings.
+- **Alternatives:** (a) BO vs random search only; (b) add deterministic direct search as an additional arm; (c) defer.
+- **Recommendation:** (b) IF M8B includes algorithm-comparison claims; otherwise defer.
+- **Dependencies:** none.
+- **Required validation:** determinism and accounting audits (framework-level, exist).
+- **Approval required:** YES.
+- **M8B gate:** deferrable (needed only when comparison arms are fixed).
+
+## DR-12 — Shared-start random search as a standard comparator (independent; implemented)
+
+- **Status:** IMPLEMENTED (M8A-R1); its STANDARD USE in comparisons is the decision.
+- **Approved assumptions:** none beyond the implementation.
+- **Evidence:** none in the papers — our fairness methodology (authoritative shared design evaluated first, remaining budget uniform random).
+- **Unresolved quantities:** none technical; only the usage decision.
+- **Alternatives:** (a) plain RS only; (b) shared-start RS in every BO comparison; (c) report both side by side.
+- **Recommendation:** (c) — report both, labeled.
+- **Dependencies:** none (implemented; 12 regression tests).
+- **Required validation:** done.
+- **Approval required:** YES (for making it a standard arm).
+- **M8B gate:** deferrable (needed when comparison arms are fixed).
+
+## DR-14 — Dwell action set for synthetic scenarios (independent)
+
+- **Status:** RESOLVED-PRESERVED (paper-verified discrete set).
+- **Approved assumptions:** none (paper value preserved).
+- **Evidence:** ICC Sec. V-A.2 action set {0.1 … 1.0} s (PDF-verified, PDF p. 4 / printed p. 2788); extended version uses continuous τ ∈ [0, T₀] (DDPG).
+- **Unresolved quantities:** none for the discrete set; a continuous relaxation would be new.
+- **Alternatives:** (a) keep the ICC discrete set (current); (b) add a continuous relaxation under an extended-style labeled configuration.
+- **Recommendation:** (a); (b) only explicitly labeled.
+- **Dependencies:** none.
+- **Required validation:** feasibility/coverage tests exist for the discrete set.
+- **Approval required:** YES (for (b)).
+- **M8B gate:** deferrable.
+
+## DR-09 — Tracking-state extension (fixed-altitude / 3-D) (scope; independent)
+
+- **Status:** PROPOSED requirements recorded (assumptions §10); nothing implemented.
+- **Approved assumptions:** none.
+- **Evidence:** ICC model is explicitly planar (PDF-verified § II); the extended UCA model sweeps 360° azimuth — elevation unmeasured.
+- **Unresolved quantities:** whether any M8B scenario needs slant range/elevation; the extension's equations and validation battery.
+- **Alternatives:** (a) stay planar (current); (b) fixed-altitude extension (slant range + azimuth); (c) general 3-D (requires elevation measurement — observability constraint).
+- **Recommendation:** (b) ONLY if an M8B scenario is defined with non-trivial altitude geometry (e.g. corridor altitudes 150/120 m as in the corridor literature); otherwise (a).
+- **Dependencies:** none directly; interacts with DR-15 scenario choice.
+- **Required validation:** observability analysis + estimator battery re-run for the extension.
+- **Approval required:** YES.
+- **M8B gate:** deferrable (mandatory only if a 3-D-ish scenario is approved).
+
+## DR-01 — Reference SNR (SNR₀) (independent; fundamental missing parameter)
+
+- **Status:** UNRESOLVED (None).
+- **Approved assumptions:** none (SNR₀ was NOT among the approved parameters).
+- **Evidence:** required by ICC Eq. (5); absent from ICC (PDF-verified) AND from extended Table III (verified) — genuinely missing in both versions.
+- **Unresolved quantities:** `tracking.reference_snr` (linear SNR₀).
+- **Alternatives:** (a) leave unresolved (current; synthetic paths needing Eq. (5) supply explicitly synthetic SNR0); (b) derive from a link budget with Table I symbols — impossible without hardware values (DR-06); (c) approve a labeled synthetic scenario value.
+- **Recommendation:** (a) until a physical scenario exists; (c) only with an explicit label.
+- **Dependencies:** independent of DR-06.
+- **Required validation:** if (c): log-spaced sensitivity sweep before comparative use.
+- **Approval required:** YES (any numerical resolution).
+- **M8B gate:** conditionally mandatory — required before any M8B work that uses the absolute measurement-noise scale (Eqs. (5)/(6)/(8) chain); deferrable for purely relative/synthetic work.
+
+## DR-03 — Measurement-driven initialization velocity prior, mean (depends on DR-04)
+
+- **Status:** UNRESOLVED (None; code raises rather than inventing).
+- **Approved assumptions:** none.
+- **Evidence:** ICC initializes state to zero (diagnostic profile, PDF-verified); the extended version estimates initial velocity from the last two valid measurements (possibly non-consecutive) — PDF-verified.
+- **Unresolved quantities:** `tracking.measurement_driven_initial_velocity` [m/s].
+- **Alternatives:** (a) per-scenario synthetic prior (current operational path); (b) first-two-observations finite-difference estimator (the extended version's own method); (c) zero-velocity prior with large variance.
+- **Recommendation:** (b), mirroring the extended version's documented method.
+- **Dependencies:** DR-04 (variance consistency).
+- **Required validation:** initialization-transient sensitivity study; bias analysis under missed-detection patterns.
+- **Approval required:** YES.
+- **M8B gate:** conditionally mandatory — required for operational measurement-driven synthetic estimation; deferrable while the diagnostic paper-reference profile is used.
+
+## DR-04 — Initialization covariance P₀, operational profile (depends on DR-03)
+
+- **Status:** UNRESOLVED.
+- **Approved assumptions:** none.
+- **Evidence:** ICC uses identity P₀ (diagnostic, PDF-verified); extended version uses empirical diag([10000, 10000, 100, 100]) (extended Eq. (14)).
+- **Unresolved quantities:** `tracking.measurement_driven_initial_velocity_variance` (+ position-variance companion).
+- **Alternatives:** (a) per-scenario values (current); (b) adopt the extended diag([1e4, 1e4, 1e2, 1e2]) candidate; (c) tie to the first-observation covariance ratio (proposed); (d) identity (paper-reference diagnostic).
+- **Recommendation:** (c) for the operational profile (dimensionally self-consistent); (b) acceptable as a labeled reproduction-flavored alternative.
+- **Dependencies:** DR-03; β/cost-scale coupling only through estimator transients.
+- **Required validation:** V2 estimator-consistency battery (NEES) with the chosen P₀.
+- **Approval required:** YES.
+- **M8B gate:** conditionally mandatory (same scope as DR-03); deferrable otherwise.
+
+## DR-02 — Per-task utility weights w_n (depends on the scenario/asset definition)
+
+- **Status:** UNRESOLVED (None ⇒ uniform default, labeled proposed).
+- **Approved assumptions:** none (the uniform default is a labeled software default, not an approval).
+- **Evidence:** symbolic in the model; ICC TRAINING weights drawn from {1, 3, 5} (Sec. VI, PDF-verified); TESTING weights time-varying per Eqs. (31)–(32) (distance rule + approaching-target bonus, cap 10, from ESTIMATED quantities) — recorded as register facts, NOT adopted.
+- **Unresolved quantities:** `resource.task_utility_weights`.
+- **Alternatives:** (a) uniform default (current); (b) reproduce testing-weight rules Eqs. (31)–(32); (c) sample from {1,3,5} (training-style); (d) fixed scenario-specific priority vector.
+- **Recommendation:** (b) IF a reproduction-flavored milestone is approved; otherwise (a).
+- **Dependencies:** (b) needs the asset-location concept (scenario definition, DR-15).
+- **Required validation:** weight-sensitivity study; Eq. (31)–(32) hand-computed checks.
+- **Approval required:** YES.
+- **M8B gate:** conditionally mandatory — required before any weighted multi-target comparison; deferrable for equal-priority scenarios.
+
+## DR-05 — False-alarm probability P_f (candidate) (depends on DR-06)
+
+- **Status:** UNRESOLVED (detector model NOT implemented).
+- **Approved assumptions:** none.
+- **Evidence:** no value in the ICC paper; the extended version uses P_f = 1e-3 (candidate-only) — recorded as a CANDIDATE, never adopted.
+- **Unresolved quantities:** `scanning.false_alarm_probability`.
+- **Alternatives:** (a) keep unresolved (current); (b) adopt P_f = 1e-3 only when (and only when) the detector chain (DR-06) is approved.
+- **Recommendation:** (a) now; (b) bundled with DR-06 approval.
+- **Dependencies:** DR-06.
+- **Required validation:** detector-chain consistency tests (once implemented).
+- **Approval required:** YES.
+- **M8B gate:** deferrable until DR-06 is approved; then bundled.
+
+## DR-06 — Physical scanning chain activation (Eqs. (16)–(20) + Shnidman detector) — CORE BLOCKER
+
+- **Status:** UNRESOLVED; chain NOT implemented (synthetic provider only, labeled). PARTIALLY ADVANCED by the M8A-R1-P approvals.
+- **Approved assumptions (relevant subset):** carrier frequency 3.5 GHz, system temperature 273 K, RCS interval [0.004, 0.007] m² (user-approved); wavelength derived (c/f). These do NOT activate the chain.
+- **Evidence:** ICC Table I lists 10 symbols without values (PDF-verified); Eqs. (16)–(20) define the chain; Shnidman's equation [12] gives SNR_min for (P_d, P_f); Γ = S_max/S_0 (Eq. (21)). The five reference papers provide NO radar hardware values (the corridor papers are cellular; their parameters are stored separately under `comm_scenario.*` and never substituted).
+- **Unresolved quantities:** `scanning.peak_transmit_power` (P_t), `transmit_antenna_gain` (G_t), `receive_antenna_gain` (G_r), `loss_factor` (L), `beam_angular_spacing` (φ), `reference_area` (S₀), `detection_probability` (P_d), `false_alarm_probability` (P_f), `required_detection_snr` (SNR_min), plus the operational scalar RCS within the approved interval (value + distribution decision).
+- **Alternatives:** (a) keep synthetic provider (current); (b) implement the chain with author-sourced values where available (NONE in either paper version) plus approved scenario values; (c) implement parameterized with everything unresolved (fail-fast).
+- **Recommendation:** none — a scope decision, not a parameter choice.
+- **Dependencies:** DR-05; every remaining `scanning.*` resolution (list above).
+- **Required validation:** radar-range-equation unit checks vs hand-computed cases; Γ monotonicity in τ_s; separate synthetic/physical output labeling.
+- **Approval required:** YES (M8B gate).
+- **M8B gate:** **MANDATORY before any physical-model integration or application-specific optimization** (the core scientific-assumption gate); deferrable ONLY if M8B stays purely synthetic.
+
+## DR-10 — Scanning-metric definition for any future corridor-style problem (depends on DR-06)
+
+- **Status:** UNRESOLVED (ICC Γ semantics preserved; corridor-style alternatives recorded).
+- **Approved assumptions:** none.
+- **Evidence:** ICC Γ = S_max/S_0, uncapped, Eq. (21); the extended version REPLACES the metric with N_miss (undetected-target count) and U = −Σw c − β·N_miss (Eq. (19)) — a DIFFERENT metric, documented not reconciled.
+- **Unresolved quantities:** which metric any corridor-style M8B problem uses.
+- **Alternatives:** (a) keep Γ (current); (b) extended N_miss style; (c) corridor percentile-SINR metric (different units, needs its own machinery).
+- **Recommendation:** (a) for ICC-faithful work; (c) only for an explicitly approved corridor problem.
+- **Dependencies:** DR-06 for (b) physical meaning; DR-07 for any β coupling.
+- **Required validation:** metric-level property tests before use.
+- **Approval required:** YES.
+- **M8B gate:** deferrable unless a corridor-style problem is approved (then mandatory with DR-15).
+
+## DR-07 — β normalization plan (depends on DR-10, DR-06)
+
+- **Status:** RESOLVED-PRESERVED as the reproduction value; the normalization plan is PROPOSED (NOT implemented).
+- **Approved assumptions:** β = 1e6 is preserved as the ICC reproduction value (paper-reported; dimension weight·m² per unit Γ — NOT dimensionless).
+- **Evidence:** ICC β = 1e6 with Fig. 5 utility axis ×10⁶ (PDF-verified); extended β = 3e4 with N_miss — β is version- and metric-dependent.
+- **Unresolved quantities:** whether to normalize for any NEW scenario family; the reference scales (c_ref, Γ_ref) if so.
+- **Alternatives:** (a) literal β for reproduction only (current); (b) normalized form with explicit reference scales — NOTE (M8A-R1 final pass): normalization rescales TERMS, not the coefficient; the tracking term KEEPS its NEGATIVE sign under maximization; no automatic transferability claim; (c) per-scenario β re-tuning sweeps.
+- **Recommendation:** (a) strictly for ICC reproduction; (b) only as a reviewed proposal for new families; (c) honest per-scenario default. No favorable-optimizer-driven coefficient selection (prohibited).
+- **Dependencies:** DR-10 (metric definition), DR-06 (physical Γ semantics).
+- **Required validation:** ranking invariance under scale changes; β log-decade sensitivity.
+- **Approval required:** YES.
+- **M8B gate:** deferrable for ICC-reproduction scope; mandatory before any new scenario family adopts a different β/normalization.
+
+## DR-15 — Original proposed research scope (application to the physical radar corridor scenario) — THE GATE
+
+- **Status:** OUT OF SCOPE for M1–M8A by explicit gate decisions; ADVANCED IN EVIDENCE (five references reviewed and SHA-256-pinned; three radar parameters user-approved; corridor geometries recorded under `comm_scenario.*`) but UNCHANGED as a decision.
+- **Approved assumptions:** the three user-approved radar parameters + derived wavelength (above); NOTHING about the application scope itself is approved.
+- **Evidence:** the five available references describe cellular scenarios (Benzaghta GLOBECOM 2023 Table I; Karimi-Bidhendi ICC 2023 Table I printed p. 2665 and ICC 2025 Table I printed p. 4393; Rawat & Bishoyi ANTS 2026 Section IV PDF p. 5 — all PDF-verified; Lu et al. ICC 2024 remains the radar-model authority). The repository implements NO physical scenario; all executed experiments are synthetic with explicit no-radar-claims labels.
+- **Unresolved quantities:** the application decision itself; all DR-06 dependencies; the scenario definition (which corridor geometry, which objective).
+- **Alternatives:** (a) keep synthetic-only scope until every physical parameter is resolved (current default); (b) application experiment AFTER DR-06 approval AND user-supplied hardware values (never invented); (c) a narrow pilot reproducing a published cellular scenario configuration under an explicitly labeled configuration.
+- **Recommendation:** none beyond default (a) — depends on user-supplied parameter availability and research priorities.
+- **Dependencies:** DR-06, DR-10, all unresolved `scanning.*` parameters, and the M8B approval gate itself.
+- **Required validation:** for (b)/(c): the end-to-end validation plan (`docs/APPLICATION_VALIDATION_PLAN.md`) plus scenario-specific falsifiable checks; none executable until dependencies resolve.
+- **Approval required:** YES (explicit user approval; M9 checklist item).
+- **M8B gate:** **MANDATORY — this IS the M8B gate.** M8B does not start without explicit approval of the scientific assumptions and proposed model specifications (DR-01…DR-15).
+
+---
+
+## Cross-cutting honesty notes
+
+1. No decision above is resolved by the three user-approved parameters alone; DR-06
+   explicitly remains open with its remaining-dependency list.
+2. Literature equipment differences (46 vs 43 dBm; 8 vs 14 dBi; differing corridor
+   layouts) are ALTERNATIVE SYSTEM CONFIGURATIONS across the five references — never
+   merged, never silently selected, never substituted into the radar model.
+3. All communications-domain parameters live under `comm_scenario.*` (16 entries) and
+   are context only.
+4. The provenance register (105 entries, 15 unresolved) is computed by the canonical
+   generator; `docs/PARAMETER_RESOLUTION_REGISTER.md` is its regenerated companion.
+5. `final_updated_paper.pdf` is now available and verified (its DOI is pending —
+   recorded as a limitation); the historical unavailability statements are preserved
+   and clearly labeled.

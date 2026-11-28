@@ -176,19 +176,54 @@ below follows the ICC paper.
   `comm_scenario_k25.gue_density_mixture` — the malformed text extraction was NOT relied
   upon (M8A-R1-P final corrections §7).
 
-### 1.6 [FinalPaper] — user-designated supporting reference (UNAVAILABLE)
+### 1.6 [Rawat2026] — the repository owner's cellular UAV-corridor paper (M8A-R1-P acceptance round: NOW AVAILABLE and verified)
 
 - **Requested:** `final_updated_paper.pdf` (M8A-R1-P instruction: the operating frequency
   "is also supported by the cellular scenario in final_updated_paper.pdf").
-- **Status:** **UNAVAILABLE — NOT present in the workspace** (workspace inventory and a
-  full filesystem search at M8A-R1-P time found no such file; the user uploaded two other
-  corridor PDFs at commit `9eaf98a`, but not this one; re-checked at the M8A-R1-P FINAL
-  CORRECTIONS pass — still absent).
-- **Honest handling:** NO bibliographic details, NO parameters and NO citations are
-  recorded from it (never inferred, never fabricated). The user's statement that it
-  supports the approved 3.5 GHz frequency is preserved as an APPROVAL NOTE on
-  `scanning.carrier_frequency_hz` — the approval itself is the recorded basis, not a
-  verified source. Re-review will be performed when the document is provided.
+- **Status (HISTORICAL, labeled):** at the original M8A-R1-P implementation and the
+  M8A-R1-P final-corrections pass this file was UNAVAILABLE in the workspace and was
+  reported as such (nothing inferred, nothing fabricated). **M8A-R1-P ACCEPTANCE ROUND
+  (current): the file is NOW present** (uploaded at commit `4603d31`) and was inspected
+  directly; the limitation is CLOSED.
+- **Bibliographic (verified from the PDF directly):** Tarun Singh Rawat (Department of
+  Electrical Engineering, Indian Institute of Technology Jodhpur, Rajasthan, India;
+  m25cps010@iitj.ac.in) and Pradyumna Kumar Bishoyi (Department of Electronics
+  Engineering, Indian Institute of Technology Jodhpur, Rajasthan, India;
+  pradyumna@iitj.ac.in), *Coexistence-Aware Antenna Tilt and Resource Allocation for
+  Cellular-Connected UAV Corridors*.
+- **Publication status (footer-verified on every PDF page):** "This work has been
+  accepted for publication in the IEEE ANTS 2026 Conference WS-08"; preprint stamp
+  "arXiv:submit/8329051 [cs.NI], 4 Nov 2026". 6 PDF pages, no printed page numbers
+  (preprint layout). **DOI: not available** (conference publication pending) — reported
+  as a limitation, not invented.
+- **File + integrity:** `final_updated_paper.pdf`, SHA-256
+  `2999d6c9546ad2c234cc69776cb7329bedbfd7183fd67cb5410cb5a48dbcb1f9`; full text
+  re-extracted (`notes/paper_extracts/final_updated_paper_fulltext.txt`).
+- **3.5 GHz verification (the acceptance question):** CONFIRMED — "We consider 5G NR
+  FR1 carrier at 3.5 GHz with a channel bandwidth of 100 MHz and subcarrier spacing of
+  30 KHz" (Section IV, Performance Evaluation → Setup and Scenario, PDF p. 5; FR1 also
+  named in Section II-A, PDF p. 2). This SUPPORTS the user-approved radar carrier
+  frequency `scanning.carrier_frequency_hz` = 3.5 GHz; **the user approval remains the
+  ACTIVE research provenance** — the paper is supporting evidence, not the source of
+  the approval.
+- **Extracted parameters (communications domain; register `comm_scenario_rawat2026.*`):**
+  19-site deployment, ISD 500 m, three sectors per BS at 0°/120°/240° (Figure 2 caption +
+  § IV, PDF p. 5); BS antenna 14 dBi maximum gain, vertical HPBW 10° / horizontal 65°
+  (§ II-B, PDF p. 2 — consistent with Karimi-2023/2025, an alternative configuration to
+  Benzaghta's 8 dBi/46 dBm); BS transmit power 43 dBm distributed uniformly across PRBs
+  (§ IV, PDF p. 5); omnidirectional UE antennas (§ II-B); 50 GUEs per BS (Figure 2
+  caption); two UAV corridors at 150 m and 120 m altitude containing 5 and 10 UAVs
+  (Figure 2 caption); NLoS propagation for GUEs and pure LoS for UAV links with path
+  loss + lognormal shadowing (§ II-B, PDF p. 2); per-BS PRB budget N_b = 275 (100 MHz /
+  30 kHz SCS) (§ IV, PDF p. 5); GUE mean-delay bound D_cell = 50 ms via an M/G/1
+  queuing model; minimum UAV corridor rate 10 Mbps; claim priority 0.02; barrier
+  coefficient 10 (§ IV, PDF p. 5); PRB allocation by water-filling (feasible regime) or
+  the weighted Talmud (bankruptcy) rule under scarcity; antenna tilts adapted by
+  projected gradient ascent (abstract + §§ II–III). Tilt bounds [θ_min, θ_max] are
+  symbolic in the model (Eq. (15)) with no numeric values printed.
+- **Domain handling:** ALL parameters above are communications-domain context, stored
+  SEPARATELY under `comm_scenario_rawat2026.*`, never substituted into the radar model
+  (acceptance instruction §6); no corridor scenario or sensing capability is activated.
 
 ---
 

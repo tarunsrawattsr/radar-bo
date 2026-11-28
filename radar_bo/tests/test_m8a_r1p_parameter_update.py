@@ -50,6 +50,9 @@ _AVAILABLE_PDFS = {
         "93feb159308b4f3532e7caba512a36bdeb0fa5916debba1ec2390ebf3e7d0edd",
     "Learning-Based_Cognitive_Radar_Resource_Management_for_Scanning_and_Multi-Target_Tracking.pdf":
         "53115bd8ba64791bfacd29cc85c7db3935548278b3bc115c7d3b8f369df4cfcd",
+    # M8A-R1-P acceptance round: previously unavailable, now present and verified
+    "final_updated_paper.pdf":
+        "2999d6c9546ad2c234cc69776cb7329bedbfd7183fd67cb5410cb5a48dbcb1f9",
 }
 
 _EXPECTED_WAVELENGTH_M = SPEED_OF_LIGHT_M_S / 3.5e9  # 0.085654988 m
@@ -202,7 +205,7 @@ class TestProfileSeparation:
 
 class TestProvenanceRegister:
     def test_entry_counts_and_unresolved(self, register):
-        assert len(register.entries) == 103
+        assert len(register.entries) == 105
         unresolved = register.unresolved_names()
         assert len(unresolved) == 15
         # radar_cross_section is the ONLY partially resolved entry: bounds
@@ -246,7 +249,7 @@ class TestProvenanceRegister:
 
     def test_comm_scenario_entries_are_domain_separated(self, register):
         comm = [e.name for e in register.entries if e.name.startswith("comm_scenario")]
-        assert len(comm) >= 13
+        assert len(comm) >= 16
         for name in comm:
             e = register.get(name)
             joined = " ".join([json.dumps(e.value, default=str), e.rationale or "", *(e.notes or [])])
@@ -283,14 +286,33 @@ class TestProvenanceRegister:
         assert register.get("scanning.carrier_frequency_hz").value == 3.5e9
         assert register.get("comm_scenario.cellular_carrier_ghz").value == 2.0
 
-    def test_unavailable_document_recorded_explicitly(self, register):
+    def test_all_requested_documents_now_available(self, register):
+        """M8A-R1-P acceptance round: final_updated_paper.pdf is NOW present and
+        directly verified — the previous unavailability limitation is CLOSED
+        (the historical statement is preserved in the register, clearly labeled)."""
         e = register.get("experiment.m8a_r1p_reference_integration")
-        assert e.value["available_pdfs"] == 4.0
-        assert e.value["unavailable_pdfs"] == 1.0
+        assert e.value["available_pdfs"] == 5.0
+        assert e.value["unavailable_pdfs"] == 0.0
         blob = " ".join([e.rationale or "", *(e.notes or [])])
         assert "final_updated_paper.pdf" in blob
-        assert "NOT present in the workspace" in blob
-        assert "not as verified source evidence" in blob
+        assert "NOW present and directly verified" in blob
+        assert "HISTORICAL NOTE" in blob  # preserved, labeled
+        assert "Coexistence-Aware Antenna Tilt and Resource Allocation" in blob
+        assert "ANTS 2026" in blob
+        # the verified 3.5 GHz cellular carrier is recorded in its own entry
+        rawat = register.get("comm_scenario_rawat2026.cellular_scenario")
+        assert rawat.source == "paper_rawat_2026"
+        assert rawat.value["carrier_ghz_fr1"] == 3.5
+        assert rawat.value["channel_bandwidth_mhz"] == 100.0
+        assert rawat.value["corridor_1_altitude_m"] == 150.0
+        assert rawat.value["corridor_2_uavs"] == 10.0
+        joined = " ".join([json.dumps(rawat.value, default=str), rawat.rationale or "", *(rawat.notes or [])])
+        assert "NOT applicable to the radar model" in joined
+        # the approved frequency entry records the supporting evidence
+        freq = register.get("scanning.carrier_frequency_hz")
+        assert freq.source == "user_approved"  # approval remains active provenance
+        assert "NOW available" in (freq.rationale or "")
+        assert "supporting evidence" in (freq.rationale or "")
 
     def test_available_documents_pinned_by_sha256(self, register):
         e = register.get("experiment.m8a_r1p_reference_integration")
@@ -474,11 +496,11 @@ class TestApprovalProvenanceDiscipline:
             assert "USER-APPROVED" in getattr(p, field)
 
     def test_modified_values_cannot_inherit_approval_provenance(self):
-        with pytest.raises(ValueError, match="must NOT inherit the user-approved provenance"):
+        with pytest.raises(ValueError, match="must NOT inherit or claim the user-approved"):
             ProposedResearchProfile(system_temperature_k=290.0)  # default provenance strings
-        with pytest.raises(ValueError, match="must NOT inherit the user-approved provenance"):
+        with pytest.raises(ValueError, match="must NOT inherit or claim the user-approved"):
             ProposedResearchProfile(carrier_frequency_hz=4e9)
-        with pytest.raises(ValueError, match="must NOT inherit the user-approved provenance"):
+        with pytest.raises(ValueError, match="must NOT inherit or claim the user-approved"):
             ProposedResearchProfile(radar_cross_section_min_m2=0.003)
 
     def test_baseline_provenance_strings_are_immutable_on_baseline(self):
@@ -606,3 +628,142 @@ class TestNumericalValidationHardening:
         assert sc.radar_cross_section == 1.0
 
 
+
+
+class TestProvenanceClassificationEnforcement:
+    """M8A-R1-P acceptance round (§3-§4): the provenance validator POSITIVELY
+    requires the designated experimental-variation record for modified
+    configurations — the approved baseline is preserved, variations never
+    inherit or claim approval, and nothing is activated."""
+
+    _EXP_NOTE_SNIPPET = "EXPERIMENTAL PARAMETER VARIATION"
+    _ALL_PROVENANCE_FIELDS = (
+        "carrier_frequency_provenance", "rcs_bounds_provenance", "system_temperature_provenance",
+    )
+
+    def test_1_approved_baseline_remains_valid(self):
+        p = ProposedResearchProfile()
+        assert p.is_user_approved_baseline
+        assert p.carrier_frequency_hz == 3.5e9
+        assert p.radar_cross_section_min_m2 == 0.004
+        assert p.radar_cross_section_max_m2 == 0.007
+        assert p.system_temperature_k == 273.0
+        for f in self._ALL_PROVENANCE_FIELDS:
+            assert "USER-APPROVED" in getattr(p, f)
+
+    def test_2_modified_values_with_approval_provenance_rejected(self):
+        with pytest.raises(ValueError, match="must NOT inherit or claim the user-approved"):
+            ProposedResearchProfile(system_temperature_k=290.0)  # default (= approval) strings
+
+    def test_3_modified_values_with_empty_provenance_rejected(self):
+        with pytest.raises(ValueError, match="designated experimental-variation provenance record"):
+            ProposedResearchProfile(
+                system_temperature_k=290.0,
+                carrier_frequency_provenance="", rcs_bounds_provenance="",
+                system_temperature_provenance="",
+            )
+
+    def test_4_modified_values_with_arbitrary_provenance_rejected(self):
+        with pytest.raises(ValueError, match="designated experimental-variation provenance record"):
+            ProposedResearchProfile(
+                system_temperature_k=290.0,
+                carrier_frequency_provenance="my own note",
+                rcs_bounds_provenance="sensitivity study",
+                system_temperature_provenance="lab variant",
+            )
+
+    def test_5_misleading_approval_claims_rejected(self):
+        with pytest.raises(ValueError, match="must NOT inherit or claim the user-approved"):
+            ProposedResearchProfile(
+                system_temperature_k=290.0,
+                carrier_frequency_provenance="USER-APPROVED value from an email",
+                rcs_bounds_provenance=self._experimental_note(),
+                system_temperature_provenance=self._experimental_note(),
+            )
+        # the full approval note is also caught by the claim scan
+        from radar_bo.config.proposed_research_profile import _APPROVAL_NOTE
+
+        with pytest.raises(ValueError, match="must NOT inherit or claim the user-approved"):
+            ProposedResearchProfile(
+                system_temperature_k=290.0,
+                carrier_frequency_provenance=_APPROVAL_NOTE,
+                rcs_bounds_provenance=self._experimental_note(),
+                system_temperature_provenance=self._experimental_note(),
+            )
+
+    def test_6_mixed_provenance_classifications_rejected(self):
+        # experimental + approval strings mixed across fields
+        with pytest.raises(ValueError, match="must NOT inherit or claim the user-approved"):
+            ProposedResearchProfile(
+                system_temperature_k=290.0,
+                carrier_frequency_provenance=self._experimental_note(),
+                rcs_bounds_provenance="USER-APPROVED (mixed classification)",
+                system_temperature_provenance=self._experimental_note(),
+            )
+        # experimental + arbitrary mixed → fails the positive all-fields requirement
+        with pytest.raises(ValueError, match="designated experimental-variation provenance record"):
+            ProposedResearchProfile(
+                system_temperature_k=290.0,
+                carrier_frequency_provenance=self._experimental_note(),
+                rcs_bounds_provenance=self._experimental_note(),
+                system_temperature_provenance="arbitrary",
+            )
+
+    def test_7_designated_experimental_provenance_accepted(self):
+        note = self._experimental_note()
+        p = ProposedResearchProfile(
+            system_temperature_k=290.0,
+            carrier_frequency_provenance=note,
+            rcs_bounds_provenance=note,
+            system_temperature_provenance=note,
+        )
+        assert not p.is_user_approved_baseline
+        assert p.system_temperature_k == 290.0
+        for f in self._ALL_PROVENANCE_FIELDS:
+            assert getattr(p, f) == note
+            assert "NOT user-approved" in getattr(p, f)
+
+    def test_8_experimental_variant_constructor_remains_functional(self):
+        v = ProposedResearchProfile.experimental_variant(carrier_frequency_hz=3.6e9)
+        assert not v.is_user_approved_baseline
+        assert v.carrier_frequency_hz == 3.6e9
+        for f in self._ALL_PROVENANCE_FIELDS:
+            assert "EXPERIMENTAL PARAMETER VARIATION" in getattr(v, f)
+            assert "NOT user-approved" in getattr(v, f)
+        # the baseline constructor path is untouched
+        assert ProposedResearchProfile().is_user_approved_baseline
+
+    def test_9_invalid_provenance_rejected_during_deserialization(self):
+        v = ProposedResearchProfile.experimental_variant(system_temperature_k=290.0)
+        payload = json.loads(v.model_dump_json())
+        for label, val in (("arbitrary", "my note"), ("empty", ""),
+                           ("approval claim", "USER-APPROVED (fake)")):
+            tampered = dict(payload)
+            tampered["system_temperature_provenance"] = val
+            with pytest.raises(ValueError):
+                ProposedResearchProfile.model_validate(tampered)
+        # a valid variant payload deserializes unchanged
+        restored = ProposedResearchProfile.model_validate(json.loads(v.model_dump_json()))
+        assert restored == v
+        # a tampered BASELINE payload (value changed, approval strings kept) is rejected
+        base_payload = json.loads(ProposedResearchProfile().model_dump_json())
+        base_payload["system_temperature_k"] = 295.0
+        with pytest.raises(ValueError, match="must NOT inherit or claim the user-approved"):
+            ProposedResearchProfile.model_validate(base_payload)
+
+    def test_10_no_experimental_variation_activated(self):
+        import radar_bo.config.proposed_research_profile as prp
+
+        # the module exposes no pre-built variation instance
+        assert not any(
+            name.isupper() and "VARIANT" in name or name == "EXPERIMENTAL_PROFILE"
+            for name in dir(prp)
+        )
+        # the default profile is the exact approved baseline
+        assert ProposedResearchProfile().is_user_approved_baseline
+
+    @staticmethod
+    def _experimental_note() -> str:
+        from radar_bo.config.proposed_research_profile import _EXPERIMENTAL_VARIATION_NOTE
+
+        return _EXPERIMENTAL_VARIATION_NOTE

@@ -1,0 +1,81 @@
+{
+ "generated_at_utc": "2026-11-28T18:53:00+00:00",
+ "command": "/home/user/radar-bo/.venv/bin/python -m pytest -q --junitxml=results/m8a_r1p_acceptance_junit.xml",
+ "working_directory": "/home/user/radar-bo",
+ "source": {
+  "commit": "1972d08671cdbd057df242513b949de6f096219e",
+  "tree": "7300ba11de680529ed5696b91fd35007082d9da0",
+  "branch": "arena/7ed2bf69-radar-bo",
+  "dirty": false,
+  "dirty_paths": 0
+ },
+ "environment": {
+  "python_version": "3.11.2",
+  "python_implementation": "CPython",
+  "platform": "Linux-6.1.158+-x86_64-with-glibc2.36",
+  "dependency_versions": {
+   "torch": "2.15.0",
+   "botorch": "0.18.1",
+   "gpytorch": "1.15.2",
+   "numpy": "2.4.6",
+   "scipy": "1.17.1",
+   "pydantic": "2.14.4",
+   "linear-operator": "0.6.1",
+   "pytest": "9.2.0"
+  }
+ },
+ "exit_code": 0,
+ "wall_runtime_s": 776.3,
+ "summary_tail": "846 passed, 91 warnings in 775.51s (0:12:55)",
+ "totals": {
+  "tests": 846,
+  "passed": 846,
+  "failed": 0,
+  "errors": 0,
+  "skipped": 0
+ },
+ "warnings": {
+  "expected_library": {
+   "FutureWarning :: torch": {
+    "n_distinct_signature_lines": 1,
+    "example_message": "`torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.",
+    "sources": [
+     "_script.py"
+    ]
+   },
+   "InputDataWarning :: botorch": {
+    "n_distinct_signature_lines": 1,
+    "example_message": "Data (input features) is not contained to the unit cube. Please consider min-max scaling the input data.",
+    "sources": [
+     "assorted.py"
+    ]
+   },
+   "UserWarning :: scipy": {
+    "n_distinct_signature_lines": 1,
+    "example_message": "delta_grad == 0.0. Check if the approximated function is linear. If the function is linear better results can be obtained by defining the Hessian as zero instead of using quasi-Newton approximations.",
+    "sources": [
+     "_differentiable_functions.py"
+    ]
+   }
+  },
+  "actionable": {},
+  "pytest_reported_total": 91,
+  "per_test_file_occurrence_counts": {
+   "radar_bo/tests/test_accounting_identities.py": 1,
+   "radar_bo/tests/test_benchmark_registry.py": 9,
+   "radar_bo/tests/test_checkpointing.py": 12,
+   "radar_bo/tests/test_experiment_matrix.py": 6,
+   "radar_bo/tests/test_m7_integration.py": 13,
+   "radar_bo/tests/test_m8a_r1_corrections.py": 40,
+   "radar_bo/tests/test_reference_solvers_random_search.py": 1,
+   "radar_bo/tests/test_reporting_sensitivity_simulator.py": 6,
+   "radar_bo/tests/test_shared_initial_design.py": 2,
+   "radar_bo/tests/test_surrogate_acquisition.py": 1
+  },
+  "occurrence_accounting_note": "pytest collapses repeated occurrences of the same warning into '<test file>: N warnings' aggregation lines; per_test_file_occurrence_counts reconciles those occurrences per test file (they sum to pytest_reported_total), while the expected/actionable groups list the DISTINCT warning signatures (one line each) with origin and an example message. A signature line per group is printed once by pytest regardless of how many times that warning occurred, so group entries are signatures, not occurrences.",
+  "policy_note": "expected_library = informational deprecations/user warnings originating in the third-party stack (torch/gpytorch/scipy/botorch/pydantic); actionable = anything originating in radar_bo itself or any numerical warning class (RuntimeWarning/DeprecationWarning) regardless of origin. Nothing is suppressed; each group keeps an example message and its source files for audit."
+ },
+ "junit_xml": "results/m8a_r1p_acceptance_junit.xml",
+ "stdout_tail": "........................................................................ [  8%]\n........................................................................ [ 17%]\n........................................................................ [ 25%]\n........................................................................ [ 34%]\n........................................................................ [ 42%]\n........................................................................ [ 51%]\n........................................................................ [ 59%]\n........................................................................ [ 68%]\n........................................................................ [ 76%]\n........................................................................ [ 85%]\n........................................................................ [ 93%]\n......................................................                   [100%]\n=============================== warnings summary ===============================\nradar_bo/tests/test_accounting_identities.py::TestAccountingIdentities::test_joint_clean_run\n  /home/user/radar-bo/.venv/lib/python3.11/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.\n    warnings.warn(\n\nradar_bo/tests/test_benchmark_registry.py: 9 warnings\nradar_bo/tests/test_checkpointing.py: 12 warnings\nradar_bo/tests/test_experiment_matrix.py: 6 warnings\nradar_bo/tests/test_m7_integration.py: 13 warnings\nradar_bo/tests/test_m8a_r1_corrections.py: 40 warnings\nradar_bo/tests/test_reference_solvers_random_search.py: 1 warning\nradar_bo/tests/test_reporting_sensitivity_simulator.py: 6 warnings\nradar_bo/tests/test_shared_initial_design.py: 2 warnings\n  /home/user/radar-bo/.venv/lib/python3.11/site-packages/scipy/optimize/_differentiable_functions.py:737: UserWarning: delta_grad == 0.0. Check if the approximated function is linear. If the function is linear better results can be obtained by defining the Hessian as zero instead of using quasi-Newton approximations.\n    self.H.update(delta_x, delta_g)\n\nradar_bo/tests/test_surrogate_acquisition.py::TestSurrogateConfiguration::test_default_kernel_would_have_been_rbf\n  /home/user/radar-bo/.venv/lib/python3.11/site-packages/botorch/models/utils/assorted.py:276: InputDataWarning: Data (input features) is not contained to the unit cube. Please consider min-max scaling the input data.\n    check_min_max_scaling(\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n846 passed, 91 warnings in 775.51s (0:12:55)",
+ "stderr_tail": ""
+}

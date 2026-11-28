@@ -10,6 +10,9 @@ strictly separated:
   (UAV corridor analysis; communications domain).
 * ``paper_karimi_2025``  — values reported in Karimi-Bidhendi et al., ICC 2025
   (capacity/coverage optimization; communications domain).
+* ``paper_rawat_2026``   — values reported in Rawat & Bishoyi, IEEE ANTS 2026
+  (coexistence-aware tilt + PRB allocation; communications domain; the
+  repository owner's own paper — provenance kept distinct from user approvals).
 * ``standard_constant``  — physics constants with exact SI definitions.
 * ``proposed_assumption`` — our documented proposals (incl. ambiguity defaults).
 * ``experimental_setting`` — experimental settings with no paper basis.
@@ -46,6 +49,7 @@ ProvenanceSource = Literal[
     "paper_benzaghta_2023",
     "paper_karimi_2023",
     "paper_karimi_2025",
+    "paper_rawat_2026",
     "standard_constant",
     "proposed_assumption",
     "experimental_setting",
@@ -156,6 +160,16 @@ _KARIMI25 = (
     "S. Karimi-Bidhendi, G. Geraci, H. Jafarkhani, 'Capacity and Coverage Optimization of Cellular "
     "Network Deployments for UAV Corridors', IEEE ICC 2025 (SAC Aerial Communications Track), "
     "DOI 10.1109/ICC52391.2025.11161665, printed pp. 4389-4394"
+)
+_RAWAT26 = (
+    "T. S. Rawat, P. K. Bishoyi, 'Coexistence-Aware Antenna Tilt and Resource Allocation "
+    "for Cellular-Connected UAV Corridors', accepted for publication in the IEEE ANTS 2026 "
+    "Conference (WS-08); arXiv preprint arXiv:submit/8329051 [cs.NI], 4 Nov 2026; 6 PDF pages, "
+    "no printed page numbers (preprint layout); DOI not yet available (conference "
+    "publication pending)"
+)
+_RAWAT26_PDF = (
+    "final_updated_paper.pdf, sha256=2999d6c9546ad2c234cc69776cb7329bedbfd7183fd67cb5410cb5a48dbcb1f9"
 )
 _COMM_DOMAIN_NOTE = (
     "Communications-domain parameter: NOT applicable to the radar model and NEVER substituted "
@@ -304,14 +318,19 @@ def build_default_provenance(config: SimulationConfig | None = None) -> Provenan
         ]))
     reg.register(_entry(
         "scanning.carrier_frequency_hz", _freq, "Hz", "user_approved",
-        reference="User approval, M8A-R1-P instruction (2026-11-26); no paper source (Lu et al. Table I symbols only)",
+        reference=(
+            "User approval, M8A-R1-P instruction (2026-11-26); no paper source (Lu et al. Table I "
+            "symbols only). SUPPORTING EVIDENCE (M8A-R1-P acceptance round): final_updated_paper.pdf "
+            f"({_RAWAT26}) reports a 5G NR FR1 cellular carrier at 3.5 GHz (Section IV, PDF p. 5) — "
+            "verified directly in the PDF; the approval remains the active research provenance."
+        ),
         rationale=(
-            "USER-APPROVED radar carrier frequency f = 3.5 GHz (3.5e9 Hz). The user states the "
-            "operating frequency is also supported by the cellular scenario in "
-            "final_updated_paper.pdf — that document is NOT available in the workspace and was "
-            "NOT directly verified; the supporting reference is recorded unavailable and the "
-            "approval itself is the recorded basis. Positive-finite validation enforced in "
-            "ScanningConfig."
+            "USER-APPROVED radar carrier frequency f = 3.5 GHz (3.5e9 Hz). M8A-R1-P acceptance "
+            "round: final_updated_paper.pdf is NOW available in the workspace and was directly "
+            "verified — it reports a 3.5 GHz cellular operating frequency (supporting evidence; "
+            "the earlier unavailability limitation is closed). The user approval remains the "
+            "active research provenance; the paper is supporting evidence, not the source of the "
+            "approval. Positive-finite validation enforced in ScanningConfig."
         ),
         notes=[
             "The UAV-corridor cellular papers use a 2 GHz carrier (communications domain): a "
@@ -645,10 +664,71 @@ def build_default_provenance(config: SimulationConfig | None = None) -> Provenan
                "UMa-AV LoS / UMa NLoS at 2 GHz); fixed sites S = {1,8,10,12,14,16,18} with "
                "reference bearing 30 deg."]))
 
+    # ---- M8A-R1-P acceptance round: the repository owner's own paper ---------
+    # (final_updated_paper.pdf, now available and directly verified; §5-§6 of
+    # the acceptance instruction). Communications domain, stored SEPARATELY.
+    reg.register(_entry(
+        "comm_scenario_rawat2026.cellular_scenario",
+        {"carrier_ghz_fr1": 3.5, "channel_bandwidth_mhz": 100.0, "subcarrier_spacing_khz": 30.0,
+         "n_sites": 19.0, "sectors_per_bs": 3.0, "sector_azimuths_deg_1": 0.0,
+         "sector_azimuths_deg_2": 120.0, "sector_azimuths_deg_3": 240.0, "isd_m": 500.0,
+         "bs_antenna_max_gain_dbi": 14.0, "antenna_hpbw_vertical_deg": 10.0,
+         "antenna_hpbw_horizontal_deg": 65.0, "bs_tx_power_dbm": 43.0,
+         "gue_per_bs": 50.0,
+         "n_corridors": 2.0, "corridor_1_altitude_m": 150.0, "corridor_2_altitude_m": 120.0,
+         "corridor_1_uavs": 5.0, "corridor_2_uavs": 10.0},
+        "mixed", "paper_rawat_2026",
+        reference=(
+            f"{_RAWAT26}; Section II (system model, PDF pp. 2-3) and Section IV 'Setup and "
+            f"Scenario' + Figure 2 caption (PDF p. 5); file {_RAWAT26_PDF}"
+        ),
+        rationale=(
+            "Cellular scenario of the repository owner's own UAV-corridor paper, verified "
+            "directly in the PDF (M8A-R1-P acceptance round, §5): 5G NR FR1 carrier at 3.5 GHz, "
+            "100 MHz channel bandwidth, 30 kHz subcarrier spacing; 19-site deployment, ISD "
+            "500 m, three sectors per BS at 0/120/240 deg; BS antenna 14 dBi max gain with "
+            "10 deg (vertical) / 65 deg (horizontal) HPBW; BS transmit power 43 dBm distributed "
+            "uniformly across PRBs; omnidirectional UE antennas; 50 GUEs per BS; two UAV "
+            "corridors at 150 m and 120 m altitude with 5 and 10 UAVs; NLoS GUE / pure LoS UAV "
+            "propagation with path loss and lognormal shadowing."
+        ),
+        notes=[_COMM_DOMAIN_NOTE,
+               "The paper's 3.5 GHz FR1 cellular carrier SUPPORTS the user-approved radar "
+               "carrier frequency (scanning.carrier_frequency_hz); the approval remains the "
+               "active provenance — the paper is supporting evidence, not the source of the "
+               "approval, and nothing from it enters the radar model.",
+               "Equipment specifications overlap with Karimi-2023/2025 (14 dBi, 43 dBm, "
+               "10/65 deg HPBW, ISD 500 m) and differ from Benzaghta (46 dBm, 8 dBi) — "
+               "documented as ALTERNATIVE SYSTEM CONFIGURATIONS across the five references."]))
+    reg.register(_entry(
+        "comm_scenario_rawat2026.resource_allocation_settings",
+        {"prb_budget_per_bs": 275.0, "gue_delay_bound_ms": 50.0, "min_uav_rate_mbps": 10.0,
+         "priority_epsilon": 0.02, "barrier_coefficient": 10.0},
+        "mixed", "paper_rawat_2026",
+        reference=(
+            f"{_RAWAT26}; Section IV 'Setup and Scenario' (PDF p. 5) and Sections II-III "
+            f"(PDF pp. 2-4); file {_RAWAT26_PDF}"
+        ),
+        rationale=(
+            "Resource-allocation experimental settings of the paper: per-BS PRB budget "
+            "Nb = 275 (100 MHz / 30 kHz SCS); GUE mean-delay bound D_cell = 50 ms (M/G/1 "
+            "queuing model); minimum UAV corridor rate 10 Mbps; claim priority 0.02; barrier "
+            "coefficient 10; PRB allocation by water-filling when feasible and by the weighted "
+            "Talmud (bankruptcy) rule under scarcity; antenna tilts adapted by projected "
+            "gradient ascent."
+        ),
+        notes=[
+            "Allocation regimes: water-filling (feasible regime) / weighted Talmud rule (PRB "
+            "scarcity); queuing model: M/G/1 per-BS GUE aggregation.",
+            _COMM_DOMAIN_NOTE,
+               "These are the paper's OWN method settings (techno-economic PRB allocation); "
+               "they describe a DIFFERENT optimization problem from this repository's BO "
+               "framework and are recorded as literature context only."]))
+
     # ---- M8A-R1-P: reference-document integration record ----------------------
     reg.register(_entry(
         "experiment.m8a_r1p_reference_integration",
-        {"available_pdfs": 4.0, "unavailable_pdfs": 1.0, "comm_scenario_entries": 14.0},
+        {"available_pdfs": 5.0, "unavailable_pdfs": 0.0, "comm_scenario_entries": 16.0},
         "count", "proposed_assumption",
         reference="M8A-R1-P instruction (2026-11-26); workspace inventory + SHA-256 checksums",
         rationale=(
@@ -661,8 +741,15 @@ def build_default_provenance(config: SimulationConfig | None = None) -> Provenan
             "[3] Capacity_and_Coverage_Optimization_of_Cellular_Network_Deployments_for_UAV_Corridors.pdf sha256=93feb159308b4f3532e7caba512a36bdeb0fa5916debba1ec2390ebf3e7d0edd "
             "(Karimi-Bidhendi/Geraci/Jafarkhani, IEEE ICC 2025, DOI 10.1109/ICC52391.2025.11161665, 6 PDF pages = printed pp. 4389-4394, stamp 2026-06-01); "
             "[4] Learning-Based_Cognitive_Radar_Resource_Management_for_Scanning_and_Multi-Target_Tracking.pdf sha256=53115bd8ba64791bfacd29cc85c7db3935548278b3bc115c7d3b8f369df4cfcd "
-            "(Lu et al., IEEE ICC 2024, DOI 10.1109/ICC51166.2024.10622225, 6 PDF pages = printed pp. 2785-2790, stamp 2026-10-10). "
-            "UNAVAILABLE (requested but NOT present in the workspace): final_updated_paper.pdf — "
+            "(Lu et al., IEEE ICC 2024, DOI 10.1109/ICC51166.2024.10622225, 6 PDF pages = printed pp. 2785-2790, stamp 2026-10-10); "
+            "[5] final_updated_paper.pdf sha256=2999d6c9546ad2c234cc69776cb7329bedbfd7183fd67cb5410cb5a48dbcb1f9 "
+            "(M8A-R1-P ACCEPTANCE ROUND: previously unavailable, NOW present and directly verified — T. S. Rawat & P. K. Bishoyi, "
+            "'Coexistence-Aware Antenna Tilt and Resource Allocation for Cellular-Connected UAV Corridors', accepted for publication in the IEEE ANTS 2026 "
+            "Conference (WS-08); arXiv preprint arXiv:submit/8329051 [cs.NI], 4 Nov 2026; 6 PDF pages, no printed page numbers (preprint layout); DOI not yet "
+            "available (publication pending) — reported as a limitation, not invented). All FIVE requested documents are available; parameters extracted from [5] "
+            "are recorded under comm_scenario_rawat2026.* (communications domain; the 3.5 GHz FR1 cellular carrier SUPPORTS the user-approved radar frequency, "
+            "whose active provenance remains the user approval). "
+            "HISTORICAL NOTE (preserved, labeled): at the original M8A-R1-P implementation and the final-corrections pass this document was "
             "reported explicitly; its content could NOT be reviewed and NO parameter or citation "
             "from it is recorded (the user's statement that it supports the approved 3.5 GHz "
             "frequency is preserved as an approval note, not as verified source evidence)."
@@ -677,8 +764,11 @@ def build_default_provenance(config: SimulationConfig | None = None) -> Provenan
             "M8A-R1-P FINAL CORRECTIONS: differences in literature-reported equipment "
             "specifications are documented as ALTERNATIVE SYSTEM CONFIGURATIONS (not scientific "
             "contradictions); the Capacity2025 GUE Gaussian-mixture parameters were verified "
-            "VISUALLY (450-dpi render) before being recorded; final_updated_paper.pdf remains "
-            "UNAVAILABLE (explicit limitation preserved, nothing fabricated).",
+            "VISUALLY (450-dpi render) before being recorded.",
+            "M8A-R1-P ACCEPTANCE ROUND: final_updated_paper.pdf is NOW AVAILABLE and verified "
+            "(see rationale) — the earlier 'remains UNAVAILABLE' statement is superseded and "
+            "preserved above as a historical, clearly labeled record. Full-text extraction: "
+            "notes/paper_extracts/final_updated_paper_fulltext.txt.",
             "Conflicting cellular values (BS power 46 vs 43 dBm; antenna gain 8 vs 14 dBi) are "
             "PRESERVED with their sources; no selection was made.",
         ]))

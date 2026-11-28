@@ -10,9 +10,12 @@ are recorded with a NEW explicit provenance category (`user_approved`), the wave
 is resolved by DERIVATION from the approved frequency (never an independently editable
 input), and the approved values live in a SEPARATED proposed-research profile while the
 original paper-reference configuration stays fully unresolved. Four of the five
-requested reference documents are present, SHA-256-pinned and reviewed; the fifth
-(`final_updated_paper.pdf`) is UNAVAILABLE and is reported as such (nothing inferred
-from it). Communications-domain parameters from the corridor papers are stored
+requested reference documents were present at implementation time, SHA-256-pinned and
+reviewed; the fifth (`final_updated_paper.pdf`) was UNAVAILABLE at the time and was
+reported as such (nothing inferred from it). **M8A-R1-P acceptance-round update: that
+document is NOW available (commit `4603d31`) and was directly verified — see §16 and
+`LITERATURE_AND_SOURCE_REGISTER.md` §1.6 [Rawat2026]; all five requested documents are
+now available.** Communications-domain parameters from the corridor papers are stored
 SEPARATELY (`comm_scenario.*`) and are never substituted into the radar model.
 Conflicting literature values are preserved. The canonical provenance register grows
 to 102 entries (15 unresolved: 14 fully + 1 partially resolved by the approved RCS
@@ -149,16 +152,16 @@ the project venv/lock — extraction tooling only).
   its radar equations**; M8A-R1-P adds no new value from it (none was approved or
   discovered beyond the recorded facts).
 
-### Source 5 — `final_updated_paper.pdf` — **UNAVAILABLE**
+### Source 5 — `final_updated_paper.pdf` — **HISTORICAL: unavailable at implementation time; NOW AVAILABLE and VERIFIED (acceptance round)**
 
-- **Status:** NOT present in the workspace (workspace inventory + full filesystem
-  search at M8A-R1-P time; the user's upload commit `9eaf98a` added the two Karimi-
-  Bidhendi corridor PDFs but not this one).
-- **Honest handling:** reported explicitly as required by the instruction. NO
-  bibliographic details, NO parameters, NO citations from it are recorded (never
-  inferred, never fabricated). The user's statement that it supports the 3.5 GHz
-  frequency is preserved as an approval note on `scanning.carrier_frequency_hz`.
-  Re-review will be performed when the document is provided.
+- **Status at M8A-R1-P implementation (HISTORICAL, labeled):** NOT present in the
+  workspace (workspace inventory + full filesystem search; the user's upload commit
+  `9eaf98a` added the two Karimi-Bidhendi corridor PDFs but not this one). Honest
+  handling at the time: reported explicitly; NO bibliographic details, parameters or
+  citations were recorded (never inferred, never fabricated).
+- **M8A-R1-P ACCEPTANCE ROUND (current):** the file is NOW present (commit `4603d31`)
+  and was inspected directly — see §16 for the verification record and the extracted
+  parameters; the unavailability limitation is CLOSED.
 
 ## 4. Conflicting literature values (all preserved; none selected)
 
@@ -403,9 +406,11 @@ SHA-256 digests recorded in the register were re-verified in-test against file c
 
 ## 13. Limitations
 
-1. **`final_updated_paper.pdf` is UNAVAILABLE** — the frequency-supporting reference
-   could not be reviewed; the approval note records this explicitly. No parameter or
-   citation from it exists anywhere in the repository.
+1. **`final_updated_paper.pdf`** — UNAVAILABLE at implementation time (recorded
+   explicitly; no parameter or citation existed in the repository then). **M8A-R1-P
+   acceptance round: now available and directly verified (§16)**; the DOI is still
+   pending (IEEE ANTS 2026 publication forthcoming) — recorded as a limitation, not
+   invented.
 2. **GUE Gaussian-mixture extraction is lossy** for [Capacity2025] (minus signs
    collapsed by text extraction): component weights/structure recorded; exact means and
    covariances flagged for visual re-verification before any use.
@@ -466,7 +471,7 @@ TestNumericalValidationHardening):
 | 4 | Modified numerical values inherited the user-approved provenance strings | Approval-provenance validator: the exact baseline keeps the approval record; ANY modified value MUST carry the explicit experimental-variation provenance (auto-attached by `ProposedResearchProfile.experimental_variant(...)`, rejected otherwise); the model is FROZEN (no post-construction mutation); no variation is activated; newly approved configurations become a new baseline only via a reviewed code change of constants + approval strings together |
 | 5 | No scalar-vs-interval RCS consistency | Cross-field validator: a scalar RCS supplied with bounds must be finite, positive and INSIDE the interval (boundary values accepted); contradictory combinations rejected; default operational scalar stays unresolved; midpoint still never auto-selected; no distribution introduced |
 | 6 | Generic positive validator did not reject NaN/+inf; model-validator failures could leave a mutated configuration | Every physical field now rejects non-finite values explicitly (including loss-factor finiteness — NaN comparisons would silently pass a bare `< 1` check); derived wavelength finiteness guarded; ScanningConfig field assignment is now VALIDATED RECONSTRUCTION (dump → apply one change → validate complete candidate → atomic adopt), so failed cross-field assignments leave the configuration exactly unchanged (tested); unresolved None values preserved |
-| 7 | `final_updated_paper.pdf` unavailable; Capacity2025 GUE mixture documented from malformed text extraction; "conflict" wording | `final_updated_paper.pdf` remains UNAVAILABLE — the explicit limitation is preserved and nothing is fabricated (no title/authors/checksum/parameters recorded for it); the Capacity2025 Gaussian-mixture parameters were verified VISUALLY from a 450-dpi render (`notes/paper_extracts/capacity2025_table1_mixture_zoom.png`) and recorded exactly in the NEW register entry `comm_scenario_k25.gue_density_mixture` (π = 0.35/0.25/0.25/0.15; μ = [−375,−225]/[150,375]/[375,−375]/[−300,300] m; isotropic Σ = 5/4.2/3.2/3.8 ×10⁴ m²; weights sum to 1.0); equipment-specification differences across papers are now documented as ALTERNATIVE SYSTEM CONFIGURATIONS, not scientific contradictions |
+| 7 | `final_updated_paper.pdf` unavailable; Capacity2025 GUE mixture documented from malformed text extraction; "conflict" wording | AT THAT TIME `final_updated_paper.pdf` was UNAVAILABLE — the explicit limitation was preserved and nothing was fabricated (no title/authors/checksum/parameters were recorded for it; **superseded by the acceptance-round verification, §16**); the Capacity2025 Gaussian-mixture parameters were verified VISUALLY from a 450-dpi render (`notes/paper_extracts/capacity2025_table1_mixture_zoom.png`) and recorded exactly in the NEW register entry `comm_scenario_k25.gue_density_mixture` (π = 0.35/0.25/0.25/0.15; μ = [−375,−225]/[150,375]/[375,−375]/[−300,300] m; isotropic Σ = 5/4.2/3.2/3.8 ×10⁴ m²; weights sum to 1.0); equipment-specification differences across papers are now documented as ALTERNATIVE SYSTEM CONFIGURATIONS, not scientific contradictions |
 
 **Provenance register: 103 entries (was 102; +1 `comm_scenario_k25.gue_density_mixture`),
 15 unresolved** — counts computed programmatically at regeneration time by the canonical
@@ -479,3 +484,83 @@ scientific assumption adopted.
 across the four affected test files — all passing); then the complete suite
 (`research_results/m8a_r1p_final_test_report.json`); historical archive checksums
 re-verified (8/8). The report records the exact tested tree (see its `source` block).
+
+---
+
+## 16. M8A-R1-P ACCEPTANCE ROUND — remaining minor correction and reference integration
+
+Independent GitHub verification accepted the M8A-R1-P implementation (previously
+accepted commit `63969ad`); the user uploaded `final_updated_paper.pdf` (commit
+`4603d31`). This round performs ONLY the remaining minor provenance correction and the
+reference integration.
+
+### 16.1 Minor experimental-provenance correction (review item 3)
+
+`ProposedResearchProfile._provenance_matches_configuration_class` now POSITIVELY
+requires the designated `_EXPERIMENTAL_VARIATION_NOTE` record in ALL provenance fields
+for any modified numerical configuration (the previous version only rejected the
+approval strings). Smallest compatible correction — no new provenance infrastructure:
+
+- the exact approved baseline must carry the exact approval record (unchanged);
+- modified values with the approval strings, strings CLAIMING user approval
+  ("USER-APPROVED …"), empty strings, arbitrary strings and mixed
+  approved/experimental classifications are ALL rejected;
+- the existing `experimental_variant()` constructor is preserved and remains the
+  supported way to build variations; no variation is activated.
+
+### 16.2 Newly available reference verified (review item 5)
+
+`final_updated_paper.pdf` (SHA-256 `2999d6c9546ad2c234cc69776cb7329bedbfd7183fd67cb5410cb5a48dbcb1f9`,
+uploaded at commit `4603d31`) was inspected directly:
+
+- **Title:** *Coexistence-Aware Antenna Tilt and Resource Allocation for
+  Cellular-Connected UAV Corridors*.
+- **Authors:** Tarun Singh Rawat (Dept. of Electrical Engineering, IIT Jodhpur) and
+  Pradyumna Kumar Bishoyi (Dept. of Electronics Engineering, IIT Jodhpur).
+- **Publication status:** accepted for publication in the IEEE ANTS 2026 Conference
+  (WS-08) (footer-verified on every page); arXiv preprint arXiv:submit/8329051 [cs.NI],
+  4 Nov 2026; 6 PDF pages, no printed page numbers (preprint layout). **DOI: not yet
+  available (publication pending) — reported as a limitation, not invented.**
+- **3.5 GHz verification:** CONFIRMED — "5G NR FR1 carrier at 3.5 GHz with a channel
+  bandwidth of 100 MHz and subcarrier spacing of 30 KHz" (Section IV, PDF p. 5; FR1 in
+  Section II-A, PDF p. 2). This SUPPORTS the user-approved radar carrier frequency;
+  **the user approval remains the active research provenance** (review item 7).
+- **Extracted parameters (communications domain, register `comm_scenario_rawat2026.*`,
+  2 new entries — full details and exact locations in
+  `LITERATURE_AND_SOURCE_REGISTER.md` §1.6 [Rawat2026]):** carrier 3.5 GHz FR1, 100 MHz
+  bandwidth, 30 kHz SCS; 19 sites, ISD 500 m, 3 sectors/BS at 0°/120°/240°; BS antenna
+  14 dBi, HPBW 10°/65°; BS power 43 dBm across PRBs; omni UE antennas; 50 GUEs/BS; two
+  corridors at 150 m/120 m with 5/10 UAVs; NLoS-GUE/LoS-UAV propagation with lognormal
+  shadowing; N_b = 275 PRBs/BS; D_cell = 50 ms (M/G/1); R_min^u = 10 Mbps; priority
+  0.02; barrier coefficient 10; water-filling / weighted-Talmud PRB allocation;
+  projected-gradient tilt adaptation. Tilt bounds remain symbolic in the paper
+  (Eq. (15), no numeric values). All stored SEPARATELY from the radar configuration; no
+  corridor scenario or sensing capability is activated (review item 6); equipment
+  overlaps/differences across the FIVE references remain ALTERNATE SYSTEM
+  CONFIGURATIONS.
+- **All previously unavailable-source statements are corrected** (review item 8) in:
+  `radar_bo/config/proposed_research_profile.py` (approval note),
+  `radar_bo/config/provenance.py` (frequency rationale + integration record),
+  `provenance_register.json` (regenerated from code),
+  `docs/PARAMETER_RESOLUTION_REGISTER.md` (regenerated by the canonical generator),
+  this document (§16.2, limitation 1), and the regression tests
+  (`test_all_requested_documents_now_available`, five-PDF SHA-256 map). Historical
+  statements are preserved and clearly labeled as historical.
+
+### 16.3 Updated provenance counts (computed programmatically)
+
+`provenance_register.json` regenerated from `build_default_provenance()`:
+**105 entries (was 103; +2 `comm_scenario_rawat2026.*`), 15 unresolved** — counts
+computed programmatically at regeneration time; snapshot verified equal to the code
+register; `docs/PARAMETER_RESOLUTION_REGISTER.md` regenerated by the canonical
+generator (its header states the computed counts). Approved parameters unchanged
+(3.5e9 Hz, [0.004, 0.007] m², 273 K, exact c and k_B, derived wavelength); operational
+scalar RCS still unresolved; no RCS distribution; all unapproved physical parameters
+unresolved.
+
+### 16.4 Scientific decision summary
+
+`docs/M8B_DECISION_SUMMARY.md` created (review item 9): all 15 decisions in dependency
+order with status, approved assumptions, evidence, unresolved quantities, alternatives,
+recommendations, dependencies, required validation, approval requirements and
+M8B-blocking classification. Nothing adopted.

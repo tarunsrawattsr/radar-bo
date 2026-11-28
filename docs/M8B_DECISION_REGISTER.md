@@ -35,7 +35,16 @@ resolves through `ensure_resolved`), exact-constant enforcement (c and k_B canon
 overrides rejected), approval-provenance discipline (modified values never inherit the
 user-approval record), scalar-vs-interval RCS consistency, and non-finite/assignment
 validation. DR statuses are UNCHANGED by these corrections; DR-06 remains partially
-advanced and still blocking; no new decision, value or adoption._
+advanced and still blocking; no new decision, value or adoption.
+
+_M8A-R1-P ACCEPTANCE ROUND (2026-11-26): `final_updated_paper.pdf` became available
+(commit `4603d31`) and was directly verified — its 3.5 GHz FR1 cellular carrier
+SUPPORTS the user-approved radar frequency (approval remains the active provenance);
+two literature entries added under `comm_scenario_rawat2026.*` (communications domain,
+never substituted into the radar model). DR statuses are UNCHANGED. A consolidated
+summary of all 15 decisions in dependency order is available in
+`docs/M8B_DECISION_SUMMARY.md` (nothing adopted there either)._
+
 
 ---
 
