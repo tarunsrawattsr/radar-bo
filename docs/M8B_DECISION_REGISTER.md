@@ -27,7 +27,15 @@ detector triple, and the operational RCS value/distribution remain open); DR-15 
 ADVANCED in evidence (corridor papers reviewed, parameters recorded) but unchanged as a
 decision; DR-01–DR-05 and DR-07–DR-14 are UNCHANGED by these approvals. No decision is
 marked fully resolved by the approvals; no mathematical model is considered resolved
-because individual parameters were approved._
+because individual parameters were approved.
+
+_M8A-R1-P FINAL CORRECTIONS (2026-11-26, review of 02c002c): configuration-layer
+hardening only — effective-wavelength resolution (a frequency-derived wavelength now
+resolves through `ensure_resolved`), exact-constant enforcement (c and k_B canonical,
+overrides rejected), approval-provenance discipline (modified values never inherit the
+user-approval record), scalar-vs-interval RCS consistency, and non-finite/assignment
+validation. DR statuses are UNCHANGED by these corrections; DR-06 remains partially
+advanced and still blocking; no new decision, value or adoption._
 
 ---
 

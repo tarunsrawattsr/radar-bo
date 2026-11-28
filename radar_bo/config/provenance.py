@@ -494,16 +494,19 @@ def build_default_provenance(config: SimulationConfig | None = None) -> Provenan
         reference=f"{_BENZ}; Table I (PDF p. 2, printed p. 4553), 'BS max power 46 dBm [27]'",
         rationale="Cellular BS maximum transmit power in the Benzaghta scenario.",
         notes=[_COMM_DOMAIN_NOTE,
-               "CONFLICT PRESERVED: Karimi-Bidhendi et al. use 43 dBm in both their papers "
-               "(comm_scenario_k23.bs_tx_power_dbm, comm_scenario_k25.bs_tx_power_dbm). "
-               "No selection is made between the conflicting values."]))
+               "ALTERNATIVE SYSTEM CONFIGURATION (not a scientific contradiction): Karimi-Bidhendi "
+               "et al. specify 43 dBm in both their papers "
+               "(comm_scenario_k23.bs_tx_power_and_gain, comm_scenario_k25.bs_tx_power_and_gain); "
+               "the papers describe different deployment scenarios/equipment assumptions. All "
+               "alternatives are preserved with their sources; no selection is made."]))
     reg.register(_entry(
         "comm_scenario.bs_antenna_max_gain_dbi", 8.0, "dBi", "paper_benzaghta_2023",
         reference=f"{_BENZ}; Table I (PDF p. 2, printed p. 4553), 'max. gain: 8 dBi'",
         rationale="Cellular BS antenna maximum boresight gain in the Benzaghta scenario.",
         notes=[_COMM_DOMAIN_NOTE,
-               "CONFLICT PRESERVED: Karimi-Bidhendi et al. use A_max = 14 dBi in both their "
-               "papers. No selection is made between the conflicting values."]))
+               "ALTERNATIVE SYSTEM CONFIGURATION (not a scientific contradiction): Karimi-Bidhendi "
+               "et al. specify A_max = 14 dBi in both their papers. All alternatives are preserved "
+               "with their sources; no selection is made."]))
     reg.register(_entry(
         "comm_scenario.bs_hpbw_deg", {"vertical": 10.0, "horizontal": 65.0}, "deg",
         "paper_benzaghta_2023",
@@ -564,8 +567,9 @@ def build_default_provenance(config: SimulationConfig | None = None) -> Provenan
         rationale="Cellular BS transmit power (43 dBm) and maximum boresight antenna gain "
                   "(14 dBi) of the ICC 2023 UAV-corridor analysis case study.",
         notes=[_COMM_DOMAIN_NOTE,
-               "CONFLICT PRESERVED vs Benzaghta (46 dBm / 8 dBi): all alternatives are recorded "
-               "with their sources; no selection is made."]))
+               "ALTERNATIVE SYSTEM CONFIGURATION vs Benzaghta (46 dBm / 8 dBi): the papers "
+               "describe different deployment scenarios/equipment assumptions; all alternatives "
+               "are recorded with their sources; no selection is made."]))
     reg.register(_entry(
         "comm_scenario_k23.pathloss_model",
         {"a_q_uav_los_db": 34.02, "a_q_gue_db": 38.42, "b_q_uav": 22.0, "b_q_gue": 30.0},
@@ -599,6 +603,30 @@ def build_default_provenance(config: SimulationConfig | None = None) -> Provenan
                   "46 dBm / 8 dBi — all preserved).",
         notes=[_COMM_DOMAIN_NOTE]))
     reg.register(_entry(
+        "comm_scenario_k25.gue_density_mixture",
+        {"mixture_components": 4.0, "pi_1": 0.35, "mu_1_x_m": -375.0, "mu_1_y_m": -225.0, "Sigma_1_m2": 50000.0,
+         "pi_2": 0.25, "mu_2_x_m": 150.0, "mu_2_y_m": 375.0, "Sigma_2_m2": 42000.0,
+         "pi_3": 0.25, "mu_3_x_m": 375.0, "mu_3_y_m": -375.0, "Sigma_3_m2": 32000.0,
+         "pi_4": 0.15, "mu_4_x_m": -300.0, "mu_4_y_m": 300.0, "Sigma_4_m2": 38000.0,
+         "mixing_ratio_r_1": 0.5, "mixing_ratio_r_2": 1.0},
+        "mixed", "paper_karimi_2025",
+        reference=(f"{_KARIMI25}; Table I, lambda_G(q) row (PDF p. 5, printed p. 4393) — "
+                   "Gaussian mixture over Q_G: sum_i pi_i N(mu_i, Sigma_i)"),
+        rationale=(
+            "GUE spatial density of the ICC 2025 case study, VERIFIED VISUALLY from a 450-dpi "
+            "render of the printed table (evidence: notes/paper_extracts/capacity2025_table1_"
+            "mixture_zoom.png) — the earlier text extraction was malformed (minus signs "
+            "collapsed) and was NOT relied upon. Components: pi_1=0.35, mu_1=[-375,-225], "
+            "Sigma_1=5e4*I; pi_2=0.25, mu_2=[150,375], Sigma_2=4.2e4*I; pi_3=0.25, mu_3=[375,-375], "
+            "Sigma_3=3.2e4*I; pi_4=0.15, mu_4=[-300,300], Sigma_4=3.8e4*I (covariances isotropic, "
+            "units m^2). User density lambda(q) = r*lambda_G + (1-r)*lambda_U with r = 0.5 or 1. "
+            "Weights sum to 1.0 (checked)."
+        ),
+        notes=[_COMM_DOMAIN_NOTE,
+               "Exact mixture parameters were documented ONLY after visual verification of the "
+               "printed table (M8A-R1-P final corrections §7); the malformed text extraction is "
+               "preserved nowhere as evidence."]))
+    reg.register(_entry(
         "comm_scenario_k25.case_study_geometry",
         {"corridor_height_low_m": 105.0, "corridor_height_high_m": 120.0,
          "corridor_height_alt_low_m": 135.0, "corridor_height_alt_high_m": 150.0,
@@ -610,9 +638,9 @@ def build_default_provenance(config: SimulationConfig | None = None) -> Provenan
                    "[105,120] m for the other two); GUEs on [-750,750]^2 at 1.5 m"),
         rationale="Case-study geometry of the ICC 2025 deployment-optimization paper.",
         notes=[_COMM_DOMAIN_NOTE,
-               "GUE density is a 4-component GAUSSIAN mixture (weights 0.35/0.25/0.25/0.15); the "
-               "exact means/covariances are mangled by text extraction and flagged for visual "
-               "re-verification before any use.",
+               "GUE density is a 4-component GAUSSIAN mixture — exact parameters now VERIFIED "
+               "VISUALLY and recorded in comm_scenario_k25.gue_density_mixture (M8A-R1-P final "
+               "corrections).",
                "Pathloss parameters identical to Karimi-2023 (34.02/38.42 dB, exponents 2.2/3.0, "
                "UMa-AV LoS / UMa NLoS at 2 GHz); fixed sites S = {1,8,10,12,14,16,18} with "
                "reference bearing 30 deg."]))
@@ -620,7 +648,7 @@ def build_default_provenance(config: SimulationConfig | None = None) -> Provenan
     # ---- M8A-R1-P: reference-document integration record ----------------------
     reg.register(_entry(
         "experiment.m8a_r1p_reference_integration",
-        {"available_pdfs": 4.0, "unavailable_pdfs": 1.0, "comm_scenario_entries": 13.0},
+        {"available_pdfs": 4.0, "unavailable_pdfs": 1.0, "comm_scenario_entries": 14.0},
         "count", "proposed_assumption",
         reference="M8A-R1-P instruction (2026-11-26); workspace inventory + SHA-256 checksums",
         rationale=(
@@ -646,6 +674,11 @@ def build_default_provenance(config: SimulationConfig | None = None) -> Provenan
             "Communications-domain parameters are stored under comm_scenario.* and are NEVER "
             "substituted into the radar model (task section 6); the Lu et al. ICC 2024 paper "
             "remains authoritative for its radar equations.",
+            "M8A-R1-P FINAL CORRECTIONS: differences in literature-reported equipment "
+            "specifications are documented as ALTERNATIVE SYSTEM CONFIGURATIONS (not scientific "
+            "contradictions); the Capacity2025 GUE Gaussian-mixture parameters were verified "
+            "VISUALLY (450-dpi render) before being recorded; final_updated_paper.pdf remains "
+            "UNAVAILABLE (explicit limitation preserved, nothing fabricated).",
             "Conflicting cellular values (BS power 46 vs 43 dBm; antenna gain 8 vs 14 dBi) are "
             "PRESERVED with their sources; no selection was made.",
         ]))

@@ -77,7 +77,12 @@ _PROBABILITY_FIELDS: Final[tuple[str, ...]] = ("detection_probability", "false_a
 #: SI 2019 exact definition of the speed of light in vacuum (m/s). Like the
 #: Boltzmann constant below, this is a standard physical constant, not a fitted
 #: value; it is used ONLY to derive the wavelength from the carrier frequency.
+#: THIS MODULE IS THE CANONICAL SOURCE of both constants: the proposed-research
+#: profile imports them, so both models use identical values, and both models
+#: VALIDATE against them (an override attempt is rejected at construction AND
+#: during deserialization — frozen-field behavior alone is not relied upon).
 SPEED_OF_LIGHT_M_S: Final[float] = 299792458.0
+BOLTZMANN_CONSTANT_J_PER_K: Final[float] = 1.380649e-23
 
 
 class ScanningConfig(StrictModel):
@@ -92,10 +97,14 @@ class ScanningConfig(StrictModel):
     wavelength: float | None = Field(
         default=None,
         description=(
-            "Carrier wavelength [m]. M8A-R1-P: when ``carrier_frequency_hz`` is supplied, the "
-            "wavelength is DERIVED from it (``derived_wavelength_m`` = c/f) rather than stored "
-            "as an independently editable input; an independently supplied wavelength must be "
-            "consistent with the derived one."
+            "Carrier wavelength [m]. M8A-R1-P final corrections: the AUTHORITATIVE effective "
+            "wavelength is ``effective_wavelength_m`` — DERIVED from ``carrier_frequency_hz`` "
+            "(c/f) whenever a frequency is configured; this stored field then serves only as a "
+            "consistency-checked mirror (it must match c/f within 1e-6 relative tolerance or "
+            "the configuration is rejected) and is never an independently editable input. A "
+            "stored wavelength supplied WITHOUT a frequency is accepted as a legacy value for "
+            "reference configurations (and is then the effective wavelength). When neither a "
+            "frequency nor a wavelength is supplied, the wavelength stays unresolved."
         ),
     )
     carrier_frequency_hz: float | None = Field(
@@ -158,24 +167,72 @@ class ScanningConfig(StrictModel):
 
     # ---- Standard physical constant (SI 2019 exact, not a fitted value) -----
     boltzmann_constant: float = Field(
-        default=1.380649e-23,
+        default=BOLTZMANN_CONSTANT_J_PER_K,
         frozen=True,
         description="Boltzmann constant k in J/K; standard constant (SI 2019 exact definition).",
     )
+
+    # ---- Validated-reconstruction assignment (M8A-R1-P final corrections §6) --
+    def __setattr__(self, name: str, value):
+        """Assignment as VALIDATED RECONSTRUCTION for ScanningConfig fields.
+
+        Pydantic's ``validate_assignment`` can persist the assigned value even
+        when a MODEL validator subsequently rejects the configuration state
+        (field-level validators abort before persisting; model-level
+        validators run after the internal update). A failed cross-field
+        assignment must never leave the configuration in an invalid state, so
+        field assignment is performed as: dump the current configuration →
+        apply the single change → validate the COMPLETE candidate → atomically
+        adopt the validated state. Any validation failure propagates and the
+        original configuration is untouched. Frozen models (e.g. the
+        proposed-research profile) and non-field attributes delegate to the
+        pydantic machinery unchanged.
+        """
+        if (
+            type(self).model_config.get("validate_assignment")
+            and name in type(self).model_fields
+        ):
+            payload = self.model_dump()
+            payload[name] = value
+            candidate = type(self).model_validate(payload)
+            object.__setattr__(self, "__dict__", candidate.__dict__)
+            object.__setattr__(
+                self, "__pydantic_fields_set__",
+                set(candidate.__pydantic_fields_set__) | {name},
+            )
+            return
+        super().__setattr__(name, value)
 
     # ---- Validators ----------------------------------------------------------
     @field_validator(*_POSITIVE_FIELDS)
     @classmethod
     def _positive_when_supplied(cls, v: float | None, info) -> float | None:
-        if v is not None and v <= 0.0:
-            raise ValueError(f"{info.field_name} must be positive when supplied; got {v}.")
+        # M8A-R1-P final corrections (§6): NaN and +inf are NOT positive —
+        # every physical parameter must be explicitly finite when supplied.
+        if v is not None and not (math.isfinite(v) and v > 0.0):
+            raise ValueError(f"{info.field_name} must be a positive finite number; got {v!r}.")
         return v
 
     @field_validator("loss_factor")
     @classmethod
     def _loss_at_least_one(cls, v: float | None) -> float | None:
-        if v is not None and v < 1.0:
-            raise ValueError(f"loss_factor must be >= 1 (linear); got {v}.")
+        # NaN comparisons are False, so NaN would silently pass a bare "< 1"
+        # check — finiteness is enforced explicitly (§6).
+        if v is not None and not (math.isfinite(v) and v >= 1.0):
+            raise ValueError(f"loss_factor must be a finite number >= 1 (linear); got {v!r}.")
+        return v
+
+    @field_validator("boltzmann_constant")
+    @classmethod
+    def _exact_boltzmann_constant(cls, v: float) -> float:
+        # M8A-R1-P final corrections (§3): the frozen field alone does NOT
+        # reject an incorrect constructor value — the SI-exact constant is
+        # validated explicitly (construction AND deserialization).
+        if not (math.isfinite(v) and v == BOLTZMANN_CONSTANT_J_PER_K):
+            raise ValueError(
+                f"boltzmann_constant must be the SI-exact constant {BOLTZMANN_CONSTANT_J_PER_K!r} J/K; "
+                f"got {v!r}. Physical constants are canonical and cannot be overridden."
+            )
         return v
 
     @field_validator(*_PROBABILITY_FIELDS)
@@ -224,12 +281,23 @@ class ScanningConfig(StrictModel):
         return v
 
     @model_validator(mode="after")
-    def _wavelength_consistent_with_frequency(self) -> "ScanningConfig":
-        """M8A-R1-P: the wavelength must be DERIVED from the carrier frequency.
+    def _cross_field_consistency(self) -> "ScanningConfig":
+        """M8A-R1-P final corrections (§2, §5): cross-dependent fields are
+        validated TOGETHER, at construction AND on every assignment
+        (validate_assignment re-runs model validators, so a rejected assignment
+        leaves the configuration unchanged — pydantic keeps the previous value
+        when a validator raises).
 
-        When both are supplied, an independently stored wavelength is accepted
-        only if it agrees with the derived c/f value (relative tolerance 1e-6);
-        a contradicting wavelength is rejected instead of silently coexisting.
+        * wavelength vs carrier frequency: when both are supplied, an
+          independently stored wavelength is accepted only if it agrees with
+          the derived c/f value (relative tolerance 1e-6); a contradicting
+          wavelength is REJECTED — derived and stored representations can
+          never silently disagree. A wavelength supplied WITHOUT a frequency
+          is a legacy reference-configuration value (accepted, no derivation
+          to contradict).
+        * scalar RCS vs RCS interval: a supplied operational scalar must be
+          finite, positive and INSIDE the declared interval; contradictory
+          combinations are rejected.
         """
         if self.carrier_frequency_hz is not None and self.wavelength is not None:
             derived = SPEED_OF_LIGHT_M_S / self.carrier_frequency_hz
@@ -239,34 +307,92 @@ class ScanningConfig(StrictModel):
                     f"(c/f = {derived!r} m); independently supplied wavelength "
                     f"{self.wavelength!r} m is inconsistent."
                 )
+        if self.radar_cross_section is not None and self.radar_cross_section_bounds_m2 is not None:
+            sigma = self.radar_cross_section
+            if not (math.isfinite(sigma) and sigma > 0.0):
+                raise ValueError(
+                    f"radar_cross_section must be positive and finite when supplied together with "
+                    f"radar_cross_section_bounds_m2; got {sigma!r}."
+                )
+            lo, hi = self.radar_cross_section_bounds_m2
+            if not (lo <= sigma <= hi):
+                raise ValueError(
+                    f"contradictory RCS configuration: scalar radar_cross_section {sigma!r} m^2 lies "
+                    f"OUTSIDE the declared interval [{lo!r}, {hi!r}] m^2."
+                )
         return self
 
-    # ---- Derived quantities (not independently editable inputs) --------------
+    # Backwards-compatible validator name (M8A-R1-P first implementation).
+    _wavelength_consistent_with_frequency = _cross_field_consistency
+
+    # ---- Derived / effective quantities --------------------------------------
     @property
     def derived_wavelength_m(self) -> float | None:
-        """Wavelength derived from the approved carrier frequency: lambda = c/f.
+        """Wavelength DERIVED from a configured carrier frequency: lambda = c/f.
 
-        ``None`` when no carrier frequency is configured. This is the
-        operational wavelength accessor — the stored ``wavelength`` field is
-        only a consistency-checked mirror, never an independent input.
+        ``None`` when no carrier frequency is configured. The result is
+        guaranteed finite and positive (the frequency is validated finite and
+        positive; a defensive finiteness check guards the derived value, §6).
         """
         if self.carrier_frequency_hz is None:
             return None
-        return SPEED_OF_LIGHT_M_S / self.carrier_frequency_hz
+        derived = SPEED_OF_LIGHT_M_S / self.carrier_frequency_hz
+        if not (math.isfinite(derived) and derived > 0.0):  # defensive (§6)
+            raise ValueError(
+                f"derived wavelength is not a positive finite number for carrier frequency "
+                f"{self.carrier_frequency_hz!r} Hz."
+            )
+        return derived
+
+    @property
+    def effective_wavelength_m(self) -> float | None:
+        """THE single authoritative effective-wavelength accessor (M8A-R1-P
+        final corrections, §2).
+
+        Resolution order:
+        1. if a carrier frequency is configured, the wavelength is DERIVED
+           (c/f) — the authoritative value;
+        2. else, a stored legacy ``wavelength`` (accepted only for reference
+           configurations without a frequency) is the effective value;
+        3. else ``None`` — the wavelength is genuinely unresolved.
+
+        The parameter-resolution interface (``ensure_resolved``) recognizes
+        the wavelength as RESOLVED whenever this accessor returns a value, so
+        a configuration with a valid derived frequency resolves the wavelength
+        even though the stored attribute is ``None`` (the derived and stored
+        representations can never silently disagree — see the cross-field
+        consistency validator).
+        """
+        derived = self.derived_wavelength_m
+        if derived is not None:
+            return derived
+        wl = self.wavelength
+        if wl is None:
+            return None
+        if not (math.isfinite(wl) and wl > 0.0):  # defensive (§6)
+            raise ValueError(f"stored wavelength must be a positive finite number; got {wl!r}.")
+        return wl
 
     # ---- Resolution helpers ---------------------------------------------------
     def ensure_resolved(self, names: Iterable[str]) -> None:
-        """Fail clearly if any requested scanning parameter is still ``None``.
+        """Fail clearly if any requested scanning parameter is still unresolved.
 
         Experiments that need scanning physics must call this with the exact
         fields they use, so missing paper parameters surface as a single,
         unit-aware error instead of silent fabricated values.
+
+        M8A-R1-P final corrections (§2): the interface resolves the wavelength
+        through the authoritative ``effective_wavelength_m`` accessor — a
+        wavelength derived from a valid configured carrier frequency COUNTS as
+        resolved, a legacy stored wavelength counts as resolved, and neither
+        (no frequency, no stored wavelength) stays unresolved.
         """
         missing: dict[str, str] = {}
         for name in names:
             if name not in _UNITS:
                 raise AttributeError(f"Unknown ScanningConfig field: {name!r}. Resolvable fields: {RESOLVABLE_FIELDS}.")
-            if getattr(self, name) is None:
+            value = self.effective_wavelength_m if name == "wavelength" else getattr(self, name)
+            if value is None:
                 missing[f"scanning.{name}"] = _UNITS[name]
         if missing:
             raise UnresolvedParameterError(

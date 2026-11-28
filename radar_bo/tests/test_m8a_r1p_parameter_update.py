@@ -24,9 +24,11 @@ from __future__ import annotations
 
 import hashlib
 import json
+import math
 from pathlib import Path
 
 import pytest
+from pydantic import ValidationError
 
 from radar_bo.config import (
     ProposedResearchProfile,
@@ -200,7 +202,7 @@ class TestProfileSeparation:
 
 class TestProvenanceRegister:
     def test_entry_counts_and_unresolved(self, register):
-        assert len(register.entries) == 102
+        assert len(register.entries) == 103
         unresolved = register.unresolved_names()
         assert len(unresolved) == 15
         # radar_cross_section is the ONLY partially resolved entry: bounds
@@ -250,18 +252,22 @@ class TestProvenanceRegister:
             joined = " ".join([json.dumps(e.value, default=str), e.rationale or "", *(e.notes or [])])
             assert "NOT applicable to the radar model" in joined, f"{name} lacks the domain note"
 
-    def test_conflicting_cellular_values_preserved(self, register):
+    def test_alternative_system_configurations_preserved(self, register):
+        """Equipment-specification differences across papers are documented as
+        ALTERNATIVE SYSTEM CONFIGURATIONS (not scientific contradictions);
+        all alternatives preserved, none selected (review §7)."""
         benz = register.get("comm_scenario.bs_max_power_dbm")
         k23 = register.get("comm_scenario_k23.bs_tx_power_and_gain")
         k25 = register.get("comm_scenario_k25.bs_tx_power_and_gain")
         assert benz.value == 46.0
         assert k23.value["bs_tx_power_dbm"] == 43.0
         assert k25.value["bs_tx_power_dbm"] == 43.0
-        assert "CONFLICT PRESERVED" in " ".join(benz.notes or [])
+        assert "ALTERNATIVE SYSTEM CONFIGURATION" in " ".join(benz.notes or [])
+        assert "not a scientific contradiction" in " ".join(benz.notes or [])
         gain_b = register.get("comm_scenario.bs_antenna_max_gain_dbi")
         assert gain_b.value == 8.0
         assert k23.value["antenna_max_gain_dbi"] == 14.0
-        assert "CONFLICT PRESERVED" in " ".join(gain_b.notes or [])
+        assert "ALTERNATIVE SYSTEM CONFIGURATION" in " ".join(gain_b.notes or [])
 
     def test_cellular_values_never_enter_radar_fields(self, register):
         """No comm_scenario value is wired into any radar scanning entry."""
@@ -337,3 +343,266 @@ class TestCorridorScenarioEvidence:
         a = register.get("comm_scenario.bo_action_ranges").value
         assert a["tilt_min_deg"] == -90.0 and a["tilt_max_deg"] == 90.0
         assert a["power_min_dbm"] == 6.0 and a["power_max_dbm"] == 46.0
+
+
+# ---------------------------------------------------------------------------
+# M8A-R1-P FINAL TARGETED CORRECTIONS (independent review of 02c002c)
+# ---------------------------------------------------------------------------
+
+from radar_bo.config.scanning_config import BOLTZMANN_CONSTANT_J_PER_K
+
+
+class TestEffectiveWavelengthResolution:
+    """Review §2: one authoritative effective-wavelength accessor; the
+    parameter-resolution interface recognizes a wavelength derived from a
+    valid configured frequency; legacy reference configurations keep working;
+    contradictory inputs are rejected."""
+
+    def test_proposed_profile_resolves_wavelength_successfully(self):
+        sc = ProposedResearchProfile().to_scanning_config()
+        assert sc.wavelength is None  # derived, not stored
+        sc.ensure_resolved(["wavelength"])  # must NOT raise
+        assert sc.effective_wavelength_m == pytest.approx(_EXPECTED_WAVELENGTH_M, rel=1e-12)
+
+    def test_original_reference_profile_does_not_resolve_wavelength(self):
+        sc = ScanningConfig()
+        with pytest.raises(UnresolvedParameterError) as excinfo:
+            sc.ensure_resolved(["wavelength"])
+        assert "scanning.wavelength" in str(excinfo.value)
+        assert sc.effective_wavelength_m is None
+
+    def test_legacy_stored_wavelength_resolves_without_frequency(self):
+        sc = ScanningConfig(wavelength=0.03)
+        sc.ensure_resolved(["wavelength"])  # legacy value is the effective one
+        assert sc.effective_wavelength_m == pytest.approx(0.03)
+
+    def test_derived_takes_precedence_over_legacy_field(self):
+        sc = ProposedResearchProfile().to_scanning_config()
+        assert sc.wavelength is None
+        assert sc.effective_wavelength_m == sc.derived_wavelength_m
+        # a consistent stored mirror is accepted and identical to the derived value
+        sc2 = ScanningConfig(carrier_frequency_hz=3.5e9, wavelength=_EXPECTED_WAVELENGTH_M)
+        assert sc2.effective_wavelength_m == pytest.approx(_EXPECTED_WAVELENGTH_M, rel=1e-15)
+        assert sc2.effective_wavelength_m == pytest.approx(sc2.derived_wavelength_m, rel=1e-15)
+
+    def test_stored_and_derived_cannot_silently_disagree(self):
+        with pytest.raises(ValueError, match="derived from carrier_frequency_hz"):
+            ScanningConfig(carrier_frequency_hz=3.5e9, wavelength=0.03)
+
+    def test_failed_assignment_leaves_configuration_unchanged(self):
+        sc = ProposedResearchProfile().to_scanning_config()
+        before = sc.model_dump()
+        with pytest.raises(ValueError):
+            sc.wavelength = 0.03  # contradicts the derived c/f
+        assert sc.model_dump() == before  # pydantic keeps the previous value
+
+    def test_deserialization_rejects_contradictory_inputs(self):
+        payload = json.loads(ProposedResearchProfile().to_scanning_config().model_dump_json())
+        payload["wavelength"] = 0.03
+        with pytest.raises(ValueError, match="derived from carrier_frequency_hz"):
+            ScanningConfig.model_validate(payload)
+
+
+class TestExactPhysicalConstants:
+    """Review §3: one canonical source per constant; invalid overrides rejected
+    at construction AND deserialization; mutation prevented; both models use
+    identical values."""
+
+    _BAD_CONSTANTS = (0.0, -299792458.0, 3.0e8, 1.0, float("nan"), float("inf"))
+
+    def test_single_canonical_source(self):
+        from radar_bo.config import proposed_research_profile as prp
+
+        assert prp.SPEED_OF_LIGHT_M_S == 299792458.0
+        assert prp.BOLTZMANN_CONSTANT_J_PER_K == 1.380649e-23
+        assert prp.SPEED_OF_LIGHT_M_S is SPEED_OF_LIGHT_M_S
+        assert prp.BOLTZMANN_CONSTANT_J_PER_K is BOLTZMANN_CONSTANT_J_PER_K
+
+    @pytest.mark.parametrize("bad", _BAD_CONSTANTS)
+    def test_speed_of_light_override_rejected_at_construction(self, bad):
+        with pytest.raises(ValueError, match="SI-exact constant"):
+            ProposedResearchProfile(speed_of_light_m_s=bad)
+
+    @pytest.mark.parametrize("bad", _BAD_CONSTANTS)
+    def test_boltzmann_override_rejected_at_construction(self, bad):
+        with pytest.raises(ValueError, match="SI-exact constant"):
+            ProposedResearchProfile(boltzmann_constant_j_per_k=bad)
+
+    @pytest.mark.parametrize("bad", _BAD_CONSTANTS)
+    def test_scanning_boltzmann_override_rejected_at_construction(self, bad):
+        with pytest.raises(ValueError, match="SI-exact constant"):
+            ScanningConfig(boltzmann_constant=bad)
+
+    def test_constant_override_rejected_at_deserialization(self):
+        p = ProposedResearchProfile()
+        payload = json.loads(p.model_dump_json())
+        payload["speed_of_light_m_s"] = 3.0e8
+        payload["boltzmann_constant_j_per_k"] = 0.0
+        with pytest.raises(ValueError, match="SI-exact constant"):
+            ProposedResearchProfile.model_validate(payload)
+        spayload = json.loads(ScanningConfig().model_dump_json())
+        spayload["boltzmann_constant"] = 1e-23
+        with pytest.raises(ValueError, match="SI-exact constant"):
+            ScanningConfig.model_validate(spayload)
+
+    def test_post_construction_mutation_prevented(self):
+        p = ProposedResearchProfile()
+        with pytest.raises(ValidationError):
+            p.speed_of_light_m_s = 3.0e8
+        with pytest.raises(ValidationError):
+            p.boltzmann_constant_j_per_k = 2e-23
+        with pytest.raises(ValidationError):
+            p.carrier_frequency_hz = 4e9
+
+    def test_both_models_use_identical_constants(self):
+        p = ProposedResearchProfile()
+        assert p.speed_of_light_m_s == SPEED_OF_LIGHT_M_S == 299792458.0
+        assert p.boltzmann_constant_j_per_k == BOLTZMANN_CONSTANT_J_PER_K == 1.380649e-23
+        assert ScanningConfig().boltzmann_constant == p.boltzmann_constant_j_per_k
+
+
+class TestApprovalProvenanceDiscipline:
+    """Review §4: the approved baseline keeps its approval record; modified
+    values never inherit it; experimental variations carry an independent
+    provenance record and are not activated."""
+
+    def test_baseline_keeps_approval_provenance(self):
+        p = ProposedResearchProfile()
+        assert p.is_user_approved_baseline
+        for field in ("carrier_frequency_provenance", "rcs_bounds_provenance",
+                      "system_temperature_provenance"):
+            assert "USER-APPROVED" in getattr(p, field)
+
+    def test_modified_values_cannot_inherit_approval_provenance(self):
+        with pytest.raises(ValueError, match="must NOT inherit the user-approved provenance"):
+            ProposedResearchProfile(system_temperature_k=290.0)  # default provenance strings
+        with pytest.raises(ValueError, match="must NOT inherit the user-approved provenance"):
+            ProposedResearchProfile(carrier_frequency_hz=4e9)
+        with pytest.raises(ValueError, match="must NOT inherit the user-approved provenance"):
+            ProposedResearchProfile(radar_cross_section_min_m2=0.003)
+
+    def test_baseline_provenance_strings_are_immutable_on_baseline(self):
+        # an exact baseline with tampered provenance strings is rejected
+        with pytest.raises(ValueError, match="approval provenance strings"):
+            ProposedResearchProfile(
+                carrier_frequency_hz=3.5e9, radar_cross_section_min_m2=0.004,
+                radar_cross_section_max_m2=0.007, system_temperature_k=273.0,
+                carrier_frequency_provenance="local guess",
+            )
+
+    def test_experimental_variant_carries_independent_provenance(self):
+        v = ProposedResearchProfile.experimental_variant(system_temperature_k=290.0)
+        assert not v.is_user_approved_baseline
+        assert v.system_temperature_k == 290.0
+        for field in ("carrier_frequency_provenance", "rcs_bounds_provenance",
+                      "system_temperature_provenance"):
+            assert "EXPERIMENTAL PARAMETER VARIATION" in getattr(v, field)
+            assert "NOT user-approved" in getattr(v, field)
+
+    def test_experimental_variant_rejects_unknown_overrides(self):
+        with pytest.raises(ValueError, match="unknown experimental-variant overrides"):
+            ProposedResearchProfile.experimental_variant(wavelength=0.03)
+
+    def test_variations_not_activated(self):
+        # the module exposes no variation instance; the default profile is the baseline
+        import radar_bo.config.proposed_research_profile as prp
+
+        assert not hasattr(prp, "EXPERIMENTAL_PROFILE")
+        assert ProposedResearchProfile().is_user_approved_baseline
+
+
+class TestRcsScalarIntervalConsistency:
+    """Review §5: a scalar RCS supplied together with the interval must be
+    finite, positive and inside the interval; contradictory combinations are
+    rejected; the operational scalar stays unresolved by default."""
+
+    def test_scalar_inside_interval_accepted(self):
+        sc = ScanningConfig(radar_cross_section=0.005, radar_cross_section_bounds_m2=(0.004, 0.007))
+        assert sc.radar_cross_section == 0.005
+        sc.ensure_resolved(["radar_cross_section"])  # consistent configuration resolves it
+
+    def test_scalar_outside_interval_rejected(self):
+        for bad in (0.003, 0.008):
+            with pytest.raises(ValueError, match="OUTSIDE the declared interval"):
+                ScanningConfig(radar_cross_section=bad, radar_cross_section_bounds_m2=(0.004, 0.007))
+
+    def test_non_finite_or_non_positive_scalar_rejected_with_bounds(self):
+        for bad in (float("nan"), float("inf"), 0.0, -0.005):
+            with pytest.raises(ValueError):
+                ScanningConfig(radar_cross_section=bad, radar_cross_section_bounds_m2=(0.004, 0.007))
+
+    def test_boundary_values_inside_closed_interval_accepted(self):
+        ScanningConfig(radar_cross_section=0.004, radar_cross_section_bounds_m2=(0.004, 0.007))
+        ScanningConfig(radar_cross_section=0.007, radar_cross_section_bounds_m2=(0.004, 0.007))
+
+    def test_default_stays_unresolved_and_midpoint_not_selected(self):
+        sc = ProposedResearchProfile().to_scanning_config()
+        assert sc.radar_cross_section is None
+        with pytest.raises(UnresolvedParameterError):
+            sc.ensure_resolved(["radar_cross_section"])
+        assert ProposedResearchProfile().descriptive_rcs_midpoint_m2 == pytest.approx(0.0055)
+
+    def test_failed_scalar_assignment_leaves_state_unchanged(self):
+        sc = ScanningConfig(radar_cross_section_bounds_m2=(0.004, 0.007))
+        before = sc.model_dump()
+        with pytest.raises(ValueError):
+            sc.radar_cross_section = 0.01
+        assert sc.model_dump() == before
+
+
+class TestNumericalValidationHardening:
+    """Review §6: every physical numerical field rejects NaN and +inf; loss
+    factor finiteness; derived-value finiteness; failed cross-field assignment
+    leaves a valid configuration."""
+
+    _PHYSICAL_FIELDS = (
+        "peak_transmit_power", "transmit_antenna_gain", "receive_antenna_gain",
+        "wavelength", "carrier_frequency_hz", "radar_cross_section",
+        "system_temperature", "reference_area", "required_detection_snr",
+    )
+
+    @pytest.mark.parametrize("field", _PHYSICAL_FIELDS)
+    @pytest.mark.parametrize("bad", (float("nan"), float("inf")))
+    def test_non_finite_rejected_for_every_physical_field(self, field, bad):
+        with pytest.raises(ValueError):
+            ScanningConfig(**{field: bad})
+
+    @pytest.mark.parametrize("bad", (float("nan"), float("inf"), 0.5))
+    def test_loss_factor_rejects_non_finite_and_subunity(self, bad):
+        with pytest.raises(ValueError, match="loss_factor"):
+            ScanningConfig(loss_factor=bad)
+
+    def test_probability_fields_reject_non_finite(self):
+        for bad in (float("nan"), float("inf")):
+            with pytest.raises(ValueError):
+                ScanningConfig(detection_probability=bad)
+            with pytest.raises(ValueError):
+                ScanningConfig(false_alarm_probability=bad)
+
+    def test_derived_wavelength_finiteness_guarded(self):
+        # the frequency validator already guarantees finite positive input;
+        # the derived accessor stays defensive and always returns a finite value
+        sc = ScanningConfig(carrier_frequency_hz=3.5e9)
+        assert math.isfinite(sc.derived_wavelength_m)
+        assert sc.derived_wavelength_m > 0
+
+    def test_deserialization_rejects_non_finite(self):
+        payload = json.loads(ScanningConfig().model_dump_json())
+        payload["peak_transmit_power"] = float("inf")
+        with pytest.raises(ValueError):
+            ScanningConfig.model_validate(payload)
+
+    def test_failed_frequency_assignment_leaves_state_unchanged(self):
+        sc = ProposedResearchProfile().to_scanning_config()
+        before = sc.model_dump()
+        with pytest.raises(ValueError):
+            sc.carrier_frequency_hz = float("nan")
+        assert sc.model_dump() == before
+
+    def test_valid_legacy_configuration_unchanged(self):
+        # backward compatibility with valid legacy reference configurations
+        sc = ScanningConfig(wavelength=0.03, radar_cross_section=1.0)
+        assert sc.effective_wavelength_m == pytest.approx(0.03)
+        assert sc.radar_cross_section == 1.0
+
+

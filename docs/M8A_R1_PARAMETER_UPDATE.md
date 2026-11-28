@@ -448,3 +448,34 @@ SHA-256 digests recorded in the register were re-verified in-test against file c
 - **STOP:** M8A-R1-P ends here. M8B, physical model integration and application-specific
   optimization experiments remain gated on explicit user approval (DR-01…DR-15; DR-06
   still blocking). No further work was started.
+
+---
+
+## 15. M8A-R1-P FINAL TARGETED CORRECTIONS (independent review of commit `02c002c`)
+
+The independent GitHub review provisionally accepted the M8A-R1-P implementation and
+required targeted corrections. All findings are resolved as follows (regression tests
+in `radar_bo/tests/test_m8a_r1p_parameter_update.py`, classes TestEffectiveWavelengthResolution,
+TestExactPhysicalConstants, TestApprovalProvenanceDiscipline, TestRcsScalarIntervalConsistency,
+TestNumericalValidationHardening):
+
+| Review § | Finding | Resolution |
+|---|---|---|
+| 2 | `ensure_resolved` treated a frequency-derived wavelength as unresolved (stored attribute None) | `ScanningConfig.effective_wavelength_m` is now THE single authoritative accessor (derived c/f when a frequency is configured; stored legacy wavelength otherwise; None = unresolved); `ensure_resolved` resolves `wavelength` through it — the approved proposed profile resolves the wavelength, the original unresolved reference profile does not (tested); legacy stored wavelengths (without a frequency) keep working; derived and stored representations cannot silently disagree (consistency validator + validated-reconstruction assignment); documentation corrected (stored field = consistency-checked mirror, legacy-only without a frequency) |
+| 3 | The proposed profile permitted alternative physical-constant values | Constants are CANONICAL in `scanning_config.py` (`SPEED_OF_LIGHT_M_S` = 299792458 m/s, `BOLTZMANN_CONSTANT_J_PER_K` = 1.380649e-23 J/K) and imported by the profile — identical in both models; explicit validators reject ANY override (incorrect/zero/negative/NaN/inf) at construction AND deserialization; frozen models prevent post-construction mutation; frozen-field behavior alone is not relied on |
+| 4 | Modified numerical values inherited the user-approved provenance strings | Approval-provenance validator: the exact baseline keeps the approval record; ANY modified value MUST carry the explicit experimental-variation provenance (auto-attached by `ProposedResearchProfile.experimental_variant(...)`, rejected otherwise); the model is FROZEN (no post-construction mutation); no variation is activated; newly approved configurations become a new baseline only via a reviewed code change of constants + approval strings together |
+| 5 | No scalar-vs-interval RCS consistency | Cross-field validator: a scalar RCS supplied with bounds must be finite, positive and INSIDE the interval (boundary values accepted); contradictory combinations rejected; default operational scalar stays unresolved; midpoint still never auto-selected; no distribution introduced |
+| 6 | Generic positive validator did not reject NaN/+inf; model-validator failures could leave a mutated configuration | Every physical field now rejects non-finite values explicitly (including loss-factor finiteness — NaN comparisons would silently pass a bare `< 1` check); derived wavelength finiteness guarded; ScanningConfig field assignment is now VALIDATED RECONSTRUCTION (dump → apply one change → validate complete candidate → atomic adopt), so failed cross-field assignments leave the configuration exactly unchanged (tested); unresolved None values preserved |
+| 7 | `final_updated_paper.pdf` unavailable; Capacity2025 GUE mixture documented from malformed text extraction; "conflict" wording | `final_updated_paper.pdf` remains UNAVAILABLE — the explicit limitation is preserved and nothing is fabricated (no title/authors/checksum/parameters recorded for it); the Capacity2025 Gaussian-mixture parameters were verified VISUALLY from a 450-dpi render (`notes/paper_extracts/capacity2025_table1_mixture_zoom.png`) and recorded exactly in the NEW register entry `comm_scenario_k25.gue_density_mixture` (π = 0.35/0.25/0.25/0.15; μ = [−375,−225]/[150,375]/[375,−375]/[−300,300] m; isotropic Σ = 5/4.2/3.2/3.8 ×10⁴ m²; weights sum to 1.0); equipment-specification differences across papers are now documented as ALTERNATIVE SYSTEM CONFIGURATIONS, not scientific contradictions |
+
+**Provenance register: 103 entries (was 102; +1 `comm_scenario_k25.gue_density_mixture`),
+15 unresolved** — counts computed programmatically at regeneration time by the canonical
+generator (`python -m radar_bo.config.provenance`; the generated
+`docs/PARAMETER_RESOLUTION_REGISTER.md` header states the counts). All unapproved physical
+parameters remain unresolved; no M8B work, no new infrastructure milestone, no additional
+scientific assumption adopted.
+
+**Regression evidence (review §9):** focused configuration tests run FIRST (137 tests
+across the four affected test files — all passing); then the complete suite
+(`research_results/m8a_r1p_final_test_report.json`); historical archive checksums
+re-verified (8/8). The report records the exact tested tree (see its `source` block).

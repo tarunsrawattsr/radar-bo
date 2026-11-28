@@ -143,7 +143,9 @@ below follows the ICC paper.
   (19 sites, 57 BSs, ISD 500 m, BS height 25 m, 4 vertical corridors at 150/120/120/150 m
   over ±400 m, ground area ±750 m at 1.5 m) and 3GPP channel parameters (a_q = 34.02/38.42 dB,
   b_q = 22/30 at 2 GHz, UMa) MAY inform future scenario selection. BS power 43 dBm and
-  antenna gain 14 dBi CONFLICT with Benzaghta's 46 dBm / 8 dBi — all alternatives preserved
+  antenna gain 14 dBi differ from Benzaghta's 46 dBm / 8 dBi — documented as ALTERNATIVE
+  SYSTEM CONFIGURATIONS (the papers describe different deployment scenarios/equipment
+  assumptions, not a scientific contradiction); all alternatives preserved
   (`comm_scenario_k23.*`), never substituted into the radar model (task §6).
 
 ### 1.5 [Capacity2025] — UAV corridor deployment optimization (communications domain; M8A-R1-P review)
@@ -165,9 +167,14 @@ below follows the ICC paper.
   Gaussian mixture (weights 0.35/0.25/0.25/0.15; exact means/covariances flagged for
   visual re-verification before any use). Same conflicts preserved as [Corridors2023]
   (`comm_scenario_k25.*`).
-- **Honest limitation:** text extraction of the GUE-mixture covariance entries is lossy
-  (minus signs collapsed); the structural facts (component count, weights, area, height)
-  are recorded; exact mixture parameters must be re-read visually before ANY use.
+- **GUE Gaussian-mixture parameters (final corrections): VERIFIED VISUALLY** from a
+  450-dpi render of the printed Table I (`notes/paper_extracts/capacity2025_table1_mixture_zoom.png`;
+  printed p. 4393): 4 components — π₁ = 0.35, μ₁ = [−375, −225], Σ₁ = 5×10⁴·I;
+  π₂ = 0.25, μ₂ = [150, 375], Σ₂ = 4.2×10⁴·I; π₃ = 0.25, μ₃ = [375, −375], Σ₃ = 3.2×10⁴·I;
+  π₄ = 0.15, μ₄ = [−300, 300], Σ₄ = 3.8×10⁴·I (isotropic covariances, m²); weights sum to
+  1.0; λ(q) = r·λ_G + (1−r)·λ_U with r = 0.5 or 1. Recorded exactly in register entry
+  `comm_scenario_k25.gue_density_mixture` — the malformed text extraction was NOT relied
+  upon (M8A-R1-P final corrections §7).
 
 ### 1.6 [FinalPaper] — user-designated supporting reference (UNAVAILABLE)
 
@@ -175,7 +182,8 @@ below follows the ICC paper.
   "is also supported by the cellular scenario in final_updated_paper.pdf").
 - **Status:** **UNAVAILABLE — NOT present in the workspace** (workspace inventory and a
   full filesystem search at M8A-R1-P time found no such file; the user uploaded two other
-  corridor PDFs at commit `9eaf98a`, but not this one).
+  corridor PDFs at commit `9eaf98a`, but not this one; re-checked at the M8A-R1-P FINAL
+  CORRECTIONS pass — still absent).
 - **Honest handling:** NO bibliographic details, NO parameters and NO citations are
   recorded from it (never inferred, never fabricated). The user's statement that it
   supports the approved 3.5 GHz frequency is preserved as an APPROVAL NOTE on
