@@ -104,8 +104,8 @@ CLASSIFICATION: dict[str, tuple[str, str, str]] = {
         "per-task weights built from the approved SET + POLICY at scenario composition; uniform RETIRED as primary proposed configuration"),
     "resource.task_utility_weight_set": ("Paper-reported set, USER-APPROVED as baseline (M8B)", "combined utility (Eq. (23))",
         "non-uniform baseline weight set {1, 3, 5} (Lu et al. ICC 2024 training weights, Section VI)"),
-    "resource.task_utility_assignment_policy": ("USER-APPROVED methodology (M8B)", "weight assignment at scenario composition",
-        "seeded_random_draw_from_set (paper's own training methodology, fixed recorded seed); alternatives switchable, never silent"),
+    "resource.task_utility_assignment_policy": ("PROPOSED methodology (fulfils the M8B documented-policy requirement; pending explicit user confirmation)", "weight assignment at scenario composition",
+        "seeded_random_draw_from_set (paper's own training methodology, fixed recorded seed); OUR formalization — an agent-generated choice is not itself a user approval; alternatives switchable, never silent"),
     "scanning.synthetic_linear_scanning_model": ("Experimental setting", "scanning abstraction (synthetic provider)",
         "synthetic linear S_det(tau) — clearly labeled synthetic; NOT validated detection physics"),
     "objective.randomness_policy": ("Proposed research assumption", "objective evaluator determinism",
@@ -320,6 +320,26 @@ RESOLUTION_PATH: dict[str, dict] = {
 }
 
 
+#: Terminology (M8B verification audit): the STATUS column distinguishes the
+#: kind of resolution instead of a bare RESOLVED/UNRESOLVED flag.
+_STATUS_BY_SOURCE = {
+    "user_approved": "POPULATED — APPROVED ASSUMPTION (user)",
+    "supervisor_approved": "POPULATED — APPROVED ASSUMPTION (supervisor-directed)",
+    "paper_lu_2024": "POPULATED — PAPER-REPORTED / PAPER-SOURCED BASELINE",
+    "paper_benzaghta_2023": "POPULATED — PAPER-REPORTED",
+    "paper_karimi_2023": "POPULATED — PAPER-REPORTED (communications domain)",
+    "paper_karimi_2025": "POPULATED — PAPER-REPORTED (communications domain)",
+    "paper_rawat_2026": "POPULATED — PAPER-REPORTED (communications domain)",
+    "paper_lu_extended_2026": "POPULATED — LITERATURE-SUPPORTED CANDIDATE",
+    "paper_schope_2021": "POPULATED — LITERATURE-SUPPORTED CANDIDATE (synthetic normalization)",
+    "paper_hansen_coco_2016": "POPULATED — METHODOLOGY RESOLVED (protocol)",
+    "standard_constant": "POPULATED — PHYSICAL CONSTANT (SI exact)",
+    "derived_quantity": "POPULATED — DERIVED QUANTITY",
+    "proposed_assumption": "POPULATED — PROPOSED (methodological choice)",
+    "experimental_setting": "POPULATED — EXPERIMENTAL SETTING",
+}
+
+
 def render() -> str:
     reg = json.loads(Path("provenance_register.json").read_text(encoding="utf-8"))
     commit = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()[:12]
@@ -333,9 +353,23 @@ def render() -> str:
                  "No missing value has been replaced by an arbitrary constant; illustrative "
                  "synthetic values in code are always labeled synthetic._")
     lines.append("")
-    lines.append("## 1. Classification taxonomy (M8A item 5)")
+    lines.append("## 1. Classification and STATUS taxonomy (M8A item 5; terminology per the M8B verification audit, 2026-11-26)")
     lines.append("")
-    lines.append("| Class | Meaning |")
+    lines.append("The **Status** column distinguishes the KIND of resolution; it never equates a")
+    lines.append("populated value with scientific-model completeness, and NO entry is PHYSICALLY")
+    lines.append("VALIDATED (the physical radar model is not activated):")
+    lines.append("")
+    lines.append("| Status | Meaning |")
+    lines.append("|---|---|")
+    lines.append("| POPULATED — APPROVED ASSUMPTION (user / supervisor-directed) | Explicitly approved research assumption (instruction record cited per entry); NOT a paper value and NOT physically validated. |")
+    lines.append("| POPULATED — PAPER-REPORTED | Value reported in a verified primary source (or the paper-sourced baseline designated by an approval). |")
+    lines.append("| POPULATED — LITERATURE-SUPPORTED CANDIDATE | Selected from a cited paper whose PDF is NOT in the workspace (bibliographic identity verified only); explicitly not assumed to transfer or to be calibrated. |")
+    lines.append("| POPULATED — METHODOLOGY RESOLVED (protocol) | A methodology/protocol is resolved; the concrete value it produces is pending. |")
+    lines.append("| POPULATED — PHYSICAL CONSTANT / DERIVED | SI-exact constant or programmatic derivation from resolved quantities. |")
+    lines.append("| POPULATED — PROPOSED / EXPERIMENTAL SETTING | Our methodological choice or experiment-design value; requires review/approval for scientific use. |")
+    lines.append("| UNRESOLVED (None) | No approved/sourced value exists; preserved as None, never invented. |")
+    lines.append("")
+    lines.append("| Class | Meaning (classification column) |")
     lines.append("|---|---|")
     lines.append("| Paper-reported parameter | Value printed in a primary reference (table or prose); reproducible from the source. |")
     lines.append("| Missing paper parameter | Symbol REQUIRED by a paper equation but never assigned a value in the paper. |")
@@ -364,7 +398,14 @@ def render() -> str:
             value_str = "`" + json.dumps(value) + "`"
         else:
             value_str = "`" + str(value) + "`"
-        status = "RESOLVED" if value is not None else "UNRESOLVED (None)"
+        # Terminology (M8B verification audit, 2026-11-26): distinguish the KIND
+        # of resolution — populated-with-value is NOT equated with scientific
+        # completeness, and no entry is PHYSICALLY VALIDATED (the physical model
+        # is not activated).
+        if value is None:
+            status = "UNRESOLVED (None)"
+        else:
+            status = _STATUS_BY_SOURCE.get(e.get("source"), "POPULATED (see source column)")
         unit = e.get("unit") or "—"
         source = e["source"]
         meaning_esc = meaning.replace("|", "/")

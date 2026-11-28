@@ -1201,24 +1201,28 @@ def build_default_provenance(config: SimulationConfig | None = None) -> Provenan
             "baseline (the uniform default remains only a labeled software fallback).",
         ]))
     reg.register(_entry(
-        "resource.task_utility_assignment_policy", "seeded_random_draw_from_set", None, "user_approved",
+        "resource.task_utility_assignment_policy", "seeded_random_draw_from_set", None, "proposed_assumption",
         reference=(
             "M8B Final Parameter Resolution instruction (2026-11-26) §3: 'Document the "
             "weight-assignment methodology separately. Individual target priorities must have a "
             "justified assignment policy, and comparisons must use identical weights under "
             "identical scenario conditions. Do not invent operational target-priority rules "
-            "without supporting evidence.'"
+            "without supporting evidence.' — the instruction REQUIRES a documented, justified "
+            "policy; this specific policy is OUR formalization fulfilling that requirement "
+            "(audit reclassification 2026-11-26: an agent-generated methodological choice is "
+            "NOT itself a user approval)."
         ),
         rationale=(
-            "RESOLVED (M8B): the documented assignment policy is 'seeded_random_draw_from_set' "
-            "— each target's weight is drawn from the approved set with a FIXED scenario seed, "
+            "PROPOSED METHODOLOGICAL CHOICE (M8B round): 'seeded_random_draw_from_set' — each "
+            "target's weight is drawn from the approved set with a FIXED scenario seed, "
             "recorded in run metadata. Justification: this reproduces the paper's own TRAINING "
             "methodology ('weights ... are selected from the set {1, 3, 5}'), so no operational "
             "priority rule is invented; the fixed recorded seed makes comparisons reproducible "
             "and guarantees identical weights under identical scenario conditions. "
             "Alternatives implemented as switchable config options (never silently selected): "
             "'cycled_from_set' (deterministic w_n = set[(n-1) mod len(set)]) and "
-            "'scenario_explicit' (a scenario definition supplies the vector, recorded)."
+            "'scenario_explicit' (a scenario definition supplies the vector, recorded). "
+            "Pending explicit user confirmation of the specific policy."
         ),
         notes=[
             "No target-priority SEMANTICS are claimed: the weights are a synthetic baseline "
@@ -1684,10 +1688,13 @@ def build_default_provenance(config: SimulationConfig | None = None) -> Provenan
          "references_workspace_verified": 4.0,
          "references_identity_verified_web": 4.0,
          "detector_consistency_delta_db": 0.0231},
-        "counts", "user_approved",
+        "counts", "proposed_assumption",
         reference=(
             "M8B Final Parameter Resolution instruction (2026-11-26) — the configuration/"
-            "provenance-resolution round; STOP before application-specific implementation."
+            "provenance-resolution round; STOP before application-specific implementation. "
+            "DOCUMENTATION RECORD (audit reclassification 2026-11-26): this entry records the "
+            "round's outcome counts; its classification is 'proposed_assumption' (matching the "
+            "M8A-R1-P record precedent) — the record itself is not a user-approved parameter."
         ),
         rationale=(
             "M8B integration record. RESOLVED as user/supervisor-approved research assumptions "
