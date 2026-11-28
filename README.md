@@ -319,7 +319,7 @@ The lock was frozen from the working environment: numpy 2.4.6, pydantic 2.14.4, 
 ### Test execution
 
 ```bash
-.venv/bin/python -m pytest        # 769 passed (~13-19 min): M1-M7 + M8A shared-design suite + M8A-R1 correction suite (config, estimation, interfaces, generic BO engine, block architectures, experimental framework). Regression reports with full environment metadata: .venv/bin/python tools/generate_test_report.py --output research_results/<name>_test_report.json --junit results/<name>_junit.xml
+.venv/bin/python -m pytest        # 836 passed (~13-19 min): M1-M7 + M8A shared-design suite + M8A-R1 correction suite (config, estimation, interfaces, generic BO engine, block architectures, experimental framework). Regression reports with full environment metadata: .venv/bin/python tools/generate_test_report.py --output research_results/<name>_test_report.json --junit results/<name>_junit.xml
 ```
 
 ### Experiment execution
@@ -398,7 +398,7 @@ radar_bo/                  package root (editable install; suggested top-level d
 │                           integrity + checksums, sensitivity scenarios, report
 │                           + figure generation, simulator-interface adapter
 ├── numerics.py            shared validation helpers (shapes, finiteness, covariance, angles)
-└── tests/                 769 tests incl. layer-separation, ground-truth-leakage, shared-design, R1-correction and R1-P parameter guards
+└── tests/                 836 tests incl. layer-separation, ground-truth-leakage, shared-design, R1-correction and R1-P parameter guards
 
 docs/                      M8A review deliverables (7 documents; see "M8A scientific model review")
 provenance_register.json   authoritative parameter register snapshot (regenerable)
