@@ -44,7 +44,9 @@ below follows the ICC paper.
   supporting the accepted `table_variance` resolution, which is PRESERVED);
   r₀=3000 m; τ₀=1 s; T₀=2.5 s; β=1e6; Θ_max=1; γ=0.9; DQN: mini-batch 32, replay
   buffer 1e6, ε=0.1, λ₀=5000, α=15000. The dwell action set is defined in the text
-  (Section V-A.2): τ ∈ {0.1, 0.2, …, 1.0} s (ten levels).
+  (Section V, Subsection A, item 2) "Action", PDF p. 4 — re-verified directly in the
+  acceptance-errata round; note that "Section IV" locations in the corpus refer to
+  other papers' facts, not this one): τ ∈ {0.1, 0.2, …, 1.0} s (ten levels).
 - **Weights:** symbolic w_n in the model (Eq. (23)); TRAINING weights drawn from
   {1, 3, 5} (Section VI); TESTING weights time-varying per Eqs. (31)–(32)
   (min{10, 4+10000/d₀} distance rule with d₀ = min(dⁿ_r, dⁿ_a), then +5 if
@@ -213,10 +215,15 @@ below follows the ICC paper.
   Benzaghta's 8 dBi/46 dBm); BS transmit power 43 dBm distributed uniformly across PRBs
   (§ IV, PDF p. 5); omnidirectional UE antennas (§ II-B); 50 GUEs per BS (Figure 2
   caption); two UAV corridors at 150 m and 120 m altitude containing 5 and 10 UAVs
-  (Figure 2 caption); NLoS propagation for GUEs and pure LoS for UAV links with path
-  loss + lognormal shadowing (§ II-B, PDF p. 2); per-BS PRB budget N_b = 275 (100 MHz /
+  (Figure 2 caption); small-scale fading: Rayleigh for GUE links (h ~ CN(0, 1)) and
+  pure LoS propagation for UAV links (|h|² = 1); large-scale power gains incorporate
+  path loss + lognormal shadowing + antenna gain for GUE and UAV links alike
+  (§ II-B, PDF p. 2 — Rayleigh is a SMALL-SCALE fading model choice and does NOT
+  assert a universal GUE NLoS condition); per-BS PRB budget N_b = 275 (100 MHz /
   30 kHz SCS) (§ IV, PDF p. 5); GUE mean-delay bound D_cell = 50 ms via an M/G/1
-  queuing model; minimum UAV corridor rate 10 Mbps; claim priority 0.02; barrier
+  queuing model; minimum UAV corridor rate 10 Mbps; projected-gradient step size
+  η = 0.02 (the tilt-optimization step size — NOT a priority weight;
+  acceptance-errata correction); barrier
   coefficient 10 (§ IV, PDF p. 5); PRB allocation by water-filling (feasible regime) or
   the weighted Talmud (bankruptcy) rule under scarcity; antenna tilts adapted by
   projected gradient ascent (abstract + §§ II–III). Tilt bounds [θ_min, θ_max] are

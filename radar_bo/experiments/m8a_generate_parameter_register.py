@@ -414,7 +414,7 @@ def render() -> str:
     lines.append("| EKF initialization | zero vector | measurement-driven, empirical P_0 = diag([1e4, 1e4, 1e2, 1e2]) (Eq. (14)) |")
     lines.append("| SNR0 | absent | absent (Table III omits it) |")
     lines.append("| Solver | DQN (discrete actions) | DDPG (continuous actions) |")
-    lines.append("| Dwell actions | discrete {0.1, ..., 1.0} s (Sec. V-A.2) | continuous tau in [0, T_0] |")
+    lines.append("| Dwell actions | discrete {0.1, ..., 1.0} s (ICC Section V, Subsection A, item 2) 'Action', PDF p. 4) | continuous tau in [0, T_0] |")
     lines.append("| Dual-variable step size alpha | 15000 (Table II) | 5000 (Table III) |")
     lines.append("| Benchmarks | Equal Allocation + Random Allocation (Fig. 5) | EA + DA + OA |")
     lines.append("| Training weights | drawn from {1, 3, 5} (Sec. VI) | (case-based, Sec. VII) |")

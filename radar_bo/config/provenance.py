@@ -241,7 +241,9 @@ def build_default_provenance(config: SimulationConfig | None = None) -> Provenan
         notes=["Experiments requiring Eq. (5) with absolute SNRs must resolve this first."]))
     reg.register(_entry(
         "resource.dwell_time_action_set", r.dwell_time_action_set, "s", "paper_lu_2024",
-        reference=f"{_LU}; Section V-A.2 'Action' (M8A-R1: verified against the source PDF)",
+        reference=(f"{_LU}; Section V, Subsection A, item 2) 'Action' (PDF p. 4) — the ten-level "
+                "set quantizes tau in [0.1, 1]; M8A-R1 verified against the source PDF and "
+                "re-verified directly in the M8A-R1-P acceptance-errata round"),
         rationale="Dwell-time actions tau^n_t in {0.1, 0.2, ..., 1.0} s (ten levels, 0.1 s steps, "
                   "range [0.1, 1] quantized), as stated in the ICC paper's action definition. "
                   "M8A-R1 correction: an earlier M8A document wrongly attributed a "
@@ -689,8 +691,10 @@ def build_default_provenance(config: SimulationConfig | None = None) -> Provenan
             "500 m, three sectors per BS at 0/120/240 deg; BS antenna 14 dBi max gain with "
             "10 deg (vertical) / 65 deg (horizontal) HPBW; BS transmit power 43 dBm distributed "
             "uniformly across PRBs; omnidirectional UE antennas; 50 GUEs per BS; two UAV "
-            "corridors at 150 m and 120 m altitude with 5 and 10 UAVs; NLoS GUE / pure LoS UAV "
-            "propagation with path loss and lognormal shadowing."
+            "corridors at 150 m and 120 m altitude with 5 and 10 UAVs; small-scale fading: "
+            "Rayleigh for GUE links (h ~ CN(0, 1)) and pure LoS propagation for UAV links "
+            "(|h|^2 = 1); large-scale power gains incorporate path loss, lognormal shadowing, "
+            "and antenna gain (Section II, PDF p. 2)."
         ),
         notes=[_COMM_DOMAIN_NOTE,
                "The paper's 3.5 GHz FR1 cellular carrier SUPPORTS the user-approved radar "
@@ -703,7 +707,7 @@ def build_default_provenance(config: SimulationConfig | None = None) -> Provenan
     reg.register(_entry(
         "comm_scenario_rawat2026.resource_allocation_settings",
         {"prb_budget_per_bs": 275.0, "gue_delay_bound_ms": 50.0, "min_uav_rate_mbps": 10.0,
-         "priority_epsilon": 0.02, "barrier_coefficient": 10.0},
+         "step_size_eta": 0.02, "barrier_coefficient": 10.0},
         "mixed", "paper_rawat_2026",
         reference=(
             f"{_RAWAT26}; Section IV 'Setup and Scenario' (PDF p. 5) and Sections II-III "
@@ -712,8 +716,10 @@ def build_default_provenance(config: SimulationConfig | None = None) -> Provenan
         rationale=(
             "Resource-allocation experimental settings of the paper: per-BS PRB budget "
             "Nb = 275 (100 MHz / 30 kHz SCS); GUE mean-delay bound D_cell = 50 ms (M/G/1 "
-            "queuing model); minimum UAV corridor rate 10 Mbps; claim priority 0.02; barrier "
-            "coefficient 10; PRB allocation by water-filling when feasible and by the weighted "
+            "queuing model); minimum UAV corridor rate 10 Mbps; projected-gradient step size "
+            "eta = 0.02 (the step size of the tilt-optimization ascent, NOT a priority "
+            "weight — corrected in the acceptance-errata round); barrier coefficient 10; "
+            "PRB allocation by water-filling when feasible and by the weighted "
             "Talmud (bankruptcy) rule under scarcity; antenna tilts adapted by projected "
             "gradient ascent."
         ),
@@ -1157,8 +1163,10 @@ def build_default_provenance(config: SimulationConfig | None = None) -> Provenan
                "Finding: ICC Eq. (6) is PRINTED as sigma^2 = sigma^2_0 * SNR (multiplication) "
                "while the paper's own prose says variance DECREASES with dwell time and the "
                "extended version divides; the inverse_snr operational resolution is preserved.",
-               "Finding: the ICC dwell action set is {0.1..1.0} s (Section V-A.2); the M8A "
-               "documents that said otherwise were corrected (register value was always right)."]))
+               "Finding: the ICC dwell action set is {0.1..1.0} s (Section V, Subsection A, item 2) "
+               "'Action', PDF p. 4 — re-verified directly in the acceptance-errata round; "
+               "the M8A documents that said otherwise were corrected (register value was "
+               "always right)."]))
 
     # ---- M8A-R1 Phase A: the radar paper's weight definitions (recorded FACTS;
     # ---- NOT adopted as operational defaults — task_utility_weights stays None) --

@@ -352,7 +352,9 @@ summary of all 15 decisions in dependency order is available in
 ## DR-14 — Dwell action set for synthetic scenarios
 
 - **Parameter/assumption:** `resource.dwell_time_action_set` = {0.1 … 1.0} s
-  (ICC Sec. V-A.2, PDF-verified; register was always correct — the M8A DOCUMENTS
+  (Lu et al. ICC 2024, Section V, Subsection A, item 2) "Action", PDF p. 4 —
+  PDF-verified in M8A-R1 and re-verified by direct PDF inspection in the
+  M8A-R1-P acceptance-errata round; register was always correct — the M8A DOCUMENTS
   wrongly said "{0, 0.5, …, 25}" and were corrected in M8A-R1).
 - **Status:** RESOLVED-PRESERVED (paper-verified set).
 - **Source-paper evidence:** ICC action definition, ten levels in [0.1, 1] s;

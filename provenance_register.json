@@ -111,7 +111,7 @@
       ],
       "unit": "s",
       "source": "paper_lu_2024",
-      "reference": "Z. Lu et al., IEEE ICC 2024, DOI 10.1109/ICC51166.2024.10622225; Section V-A.2 'Action' (M8A-R1: verified against the source PDF)",
+      "reference": "Z. Lu et al., IEEE ICC 2024, DOI 10.1109/ICC51166.2024.10622225; Section V, Subsection A, item 2) 'Action' (PDF p. 4) — the ten-level set quantizes tau in [0.1, 1]; M8A-R1 verified against the source PDF and re-verified directly in the M8A-R1-P acceptance-errata round",
       "rationale": "Dwell-time actions tau^n_t in {0.1, 0.2, ..., 1.0} s (ten levels, 0.1 s steps, range [0.1, 1] quantized), as stated in the ICC paper's action definition. M8A-R1 correction: an earlier M8A document wrongly attributed a '{0, 0.5, ..., 25.0}' set to Table II; the register value was always {0.1..1.0} and the DOCUMENTS were corrected, not the register.",
       "sensitivity_range": null,
       "notes": []
@@ -745,7 +745,7 @@
       "unit": "mixed",
       "source": "paper_rawat_2026",
       "reference": "T. S. Rawat, P. K. Bishoyi, 'Coexistence-Aware Antenna Tilt and Resource Allocation for Cellular-Connected UAV Corridors', accepted for publication in the IEEE ANTS 2026 Conference (WS-08); arXiv preprint arXiv:submit/8329051 [cs.NI], 4 Nov 2026; 6 PDF pages, no printed page numbers (preprint layout); DOI not yet available (conference publication pending); Section II (system model, PDF pp. 2-3) and Section IV 'Setup and Scenario' + Figure 2 caption (PDF p. 5); file final_updated_paper.pdf, sha256=2999d6c9546ad2c234cc69776cb7329bedbfd7183fd67cb5410cb5a48dbcb1f9",
-      "rationale": "Cellular scenario of the repository owner's own UAV-corridor paper, verified directly in the PDF (M8A-R1-P acceptance round, §5): 5G NR FR1 carrier at 3.5 GHz, 100 MHz channel bandwidth, 30 kHz subcarrier spacing; 19-site deployment, ISD 500 m, three sectors per BS at 0/120/240 deg; BS antenna 14 dBi max gain with 10 deg (vertical) / 65 deg (horizontal) HPBW; BS transmit power 43 dBm distributed uniformly across PRBs; omnidirectional UE antennas; 50 GUEs per BS; two UAV corridors at 150 m and 120 m altitude with 5 and 10 UAVs; NLoS GUE / pure LoS UAV propagation with path loss and lognormal shadowing.",
+      "rationale": "Cellular scenario of the repository owner's own UAV-corridor paper, verified directly in the PDF (M8A-R1-P acceptance round, §5): 5G NR FR1 carrier at 3.5 GHz, 100 MHz channel bandwidth, 30 kHz subcarrier spacing; 19-site deployment, ISD 500 m, three sectors per BS at 0/120/240 deg; BS antenna 14 dBi max gain with 10 deg (vertical) / 65 deg (horizontal) HPBW; BS transmit power 43 dBm distributed uniformly across PRBs; omnidirectional UE antennas; 50 GUEs per BS; two UAV corridors at 150 m and 120 m altitude with 5 and 10 UAVs; small-scale fading: Rayleigh for GUE links (h ~ CN(0, 1)) and pure LoS propagation for UAV links (|h|^2 = 1); large-scale power gains incorporate path loss, lognormal shadowing, and antenna gain (Section II, PDF p. 2).",
       "sensitivity_range": null,
       "notes": [
         "Communications-domain parameter: NOT applicable to the radar model and NEVER substituted into it (M8A-R1-P task section 6). Deployment geometry and corridor dimensions may inform future scenario selection; cellular transmit power, antenna gain, bandwidth, receiver noise figure, SINR thresholds and PRB parameters must not be imported into the radar model. Any future use requires separate approval.",
@@ -759,13 +759,13 @@
         "prb_budget_per_bs": 275.0,
         "gue_delay_bound_ms": 50.0,
         "min_uav_rate_mbps": 10.0,
-        "priority_epsilon": 0.02,
+        "step_size_eta": 0.02,
         "barrier_coefficient": 10.0
       },
       "unit": "mixed",
       "source": "paper_rawat_2026",
       "reference": "T. S. Rawat, P. K. Bishoyi, 'Coexistence-Aware Antenna Tilt and Resource Allocation for Cellular-Connected UAV Corridors', accepted for publication in the IEEE ANTS 2026 Conference (WS-08); arXiv preprint arXiv:submit/8329051 [cs.NI], 4 Nov 2026; 6 PDF pages, no printed page numbers (preprint layout); DOI not yet available (conference publication pending); Section IV 'Setup and Scenario' (PDF p. 5) and Sections II-III (PDF pp. 2-4); file final_updated_paper.pdf, sha256=2999d6c9546ad2c234cc69776cb7329bedbfd7183fd67cb5410cb5a48dbcb1f9",
-      "rationale": "Resource-allocation experimental settings of the paper: per-BS PRB budget Nb = 275 (100 MHz / 30 kHz SCS); GUE mean-delay bound D_cell = 50 ms (M/G/1 queuing model); minimum UAV corridor rate 10 Mbps; claim priority 0.02; barrier coefficient 10; PRB allocation by water-filling when feasible and by the weighted Talmud (bankruptcy) rule under scarcity; antenna tilts adapted by projected gradient ascent.",
+      "rationale": "Resource-allocation experimental settings of the paper: per-BS PRB budget Nb = 275 (100 MHz / 30 kHz SCS); GUE mean-delay bound D_cell = 50 ms (M/G/1 queuing model); minimum UAV corridor rate 10 Mbps; projected-gradient step size eta = 0.02 (the step size of the tilt-optimization ascent, NOT a priority weight — corrected in the acceptance-errata round); barrier coefficient 10; PRB allocation by water-filling when feasible and by the weighted Talmud (bankruptcy) rule under scarcity; antenna tilts adapted by projected gradient ascent.",
       "sensitivity_range": null,
       "notes": [
         "Allocation regimes: water-filling (feasible regime) / weighted Talmud rule (PRB scarcity); queuing model: M/G/1 per-BS GUE aggregation.",
@@ -1377,7 +1377,7 @@
       "notes": [
         "Finding: the ICC paper's own Table II row reads 'sigma_w ((m/s^2)^2) 25' — the unit annotation supports the table_variance reading; the accepted resolution is preserved unchanged.",
         "Finding: ICC Eq. (6) is PRINTED as sigma^2 = sigma^2_0 * SNR (multiplication) while the paper's own prose says variance DECREASES with dwell time and the extended version divides; the inverse_snr operational resolution is preserved.",
-        "Finding: the ICC dwell action set is {0.1..1.0} s (Section V-A.2); the M8A documents that said otherwise were corrected (register value was always right)."
+        "Finding: the ICC dwell action set is {0.1..1.0} s (Section V, Subsection A, item 2) 'Action', PDF p. 4 — re-verified directly in the acceptance-errata round; the M8A documents that said otherwise were corrected (register value was always right)."
       ]
     },
     {

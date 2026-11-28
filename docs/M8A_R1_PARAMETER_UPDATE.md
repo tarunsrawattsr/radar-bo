@@ -530,9 +530,13 @@ uploaded at commit `4603d31`) was inspected directly:
   `LITERATURE_AND_SOURCE_REGISTER.md` §1.6 [Rawat2026]):** carrier 3.5 GHz FR1, 100 MHz
   bandwidth, 30 kHz SCS; 19 sites, ISD 500 m, 3 sectors/BS at 0°/120°/240°; BS antenna
   14 dBi, HPBW 10°/65°; BS power 43 dBm across PRBs; omni UE antennas; 50 GUEs/BS; two
-  corridors at 150 m/120 m with 5/10 UAVs; NLoS-GUE/LoS-UAV propagation with lognormal
-  shadowing; N_b = 275 PRBs/BS; D_cell = 50 ms (M/G/1); R_min^u = 10 Mbps; priority
-  0.02; barrier coefficient 10; water-filling / weighted-Talmud PRB allocation;
+  corridors at 150 m/120 m with 5/10 UAVs; small-scale fading: Rayleigh for GUE links,
+  pure LoS propagation for UAV links; large-scale power gains incorporate path loss,
+  lognormal shadowing, and antenna gain (§ II-B, PDF p. 2 — no universal GUE-NLoS
+  assumption is inferred from the Rayleigh fading model); N_b = 275 PRBs/BS; D_cell =
+  50 ms (M/G/1); R_min^u = 10 Mbps; projected-gradient step size η = 0.02 (the
+  tilt-optimization step size, NOT a priority weight — acceptance-errata correction);
+  barrier coefficient 10; water-filling / weighted-Talmud PRB allocation;
   projected-gradient tilt adaptation. Tilt bounds remain symbolic in the paper
   (Eq. (15), no numeric values). All stored SEPARATELY from the radar configuration; no
   corridor scenario or sensing capability is activated (review item 6); equipment
