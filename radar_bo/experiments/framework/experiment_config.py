@@ -140,6 +140,19 @@ class StatisticalAnalysisSettings(StrictModel):
         default="holm",
         description="Correction applied when a FAMILY of significance tests is presented (item 22); 'none' only for explicitly exploratory single tests.",
     )
+    audit_recompute_initial_objectives: bool = Field(
+        default=True,
+        description=(
+            "M8A-R1 final pass: whether shared-initialization verification recomputes the "
+            "authoritative design rows' objectives on fresh deterministic problems as an "
+            "AUDIT operation. Audit evaluations are counted separately "
+            "(shared_initialization_verification.audit_objective_evaluations) and NEVER enter "
+            "the GP dataset or any run's optimization budget. Set False to skip repeated audits "
+            "when the evidence has already been validated and the design fingerprints are "
+            "unchanged (verification then relies on stored values + fingerprints). Noisy "
+            "problems are never audited (stored objectives are stochastic samples)."
+        ),
+    )
 
 
 class CheckpointPolicy(StrictModel):
@@ -153,6 +166,17 @@ class CheckpointPolicy(StrictModel):
     reject_incompatible_records: Literal[True] = Field(
         default=True,
         description="Corrupted or incompatible records are explicitly rejected; never silently combined.",
+    )
+    retry_failed_runs: bool = Field(
+        default=True,
+        description=(
+            "M8A-R1 final pass: EXPLICIT, configurable failed-run retry policy. True (the "
+            "previous M7 behavior, now explicit): failed runs without records are retried on "
+            "resume, and failed RECORDS are archived (runs/<run_id>.failed_attempt_<n>.json, "
+            "never deleted) before the run re-executes. False: failed runs keep FAILED status "
+            "and their records are preserved untouched; failed records are NEVER adopted as "
+            "completed runs under either setting."
+        ),
     )
 
 
@@ -204,8 +228,15 @@ class ExperimentConfig(StrictModel):
         return self
 
     def fingerprint(self) -> str:
-        """Stable sha256 over the canonical JSON of the full configuration."""
-        return config_fingerprint(self.model_dump())
+        """Stable sha256 over the canonical JSON of the scientific configuration.
+
+        M8A-R1 final pass: the checkpoint POLICY (retry_failed_runs) is an
+        operational resume setting, not a scientific parameter — it is excluded
+        so that toggling the retry policy does not invalidate stored records
+        (records never depend on it)."""
+        payload = self.model_dump()
+        payload.pop("checkpoint", None)
+        return config_fingerprint(payload)
 
 
 def config_fingerprint(config_dict: dict) -> str:

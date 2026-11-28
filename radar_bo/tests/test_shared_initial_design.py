@@ -87,7 +87,7 @@ class TestEngineExplicitInitialDesign:
         assert first_initial_a == first_initial_b
 
     def test_count_mismatch_rejected(self):
-        with pytest.raises(ValueError, match="exactly num_initial_observations"):
+        with pytest.raises(ValueError, match="must provide exactly 3 rows"):
             BayesianOptimizer(
                 BenchmarkAQuadratic(),
                 OptimizationConfig(evaluation_budget=10, num_initial_observations=3,

@@ -93,6 +93,7 @@ from radar_bo.optimization.bo.blocks import (
     validate_blocks,
 )
 from radar_bo.optimization.bo.candidates import CandidateGenerator, CandidatePoolReport
+from radar_bo.optimization.bo.design_validation import validate_explicit_design_rows
 from radar_bo.optimization.bo.dataset import ObservationDataset
 from radar_bo.optimization.bo.problem import OptimizationProblem
 from radar_bo.optimization.bo.results import IterationDiagnostics, OptimizationResult
@@ -230,32 +231,19 @@ class BayesianOptimizer:
             maximize=problem.maximize,
         )
         allow_duplicates_in_dataset = problem.observation_noise_std is not None
-        # ---- M8A (item 3.3): validated immutable EXPLICIT shared initial design ----
+        # ---- M8A (item 3.3) / M8A-R1 final pass: validated immutable EXPLICIT ----
+        # ---- shared initial design (strict shared validator; BOTH boundaries) ----
         explicit_initial: tuple[tuple[float, ...], ...] | None = None
         if settings.initial_design_configs is not None:
-            raw = settings.initial_design_configs
-            if len(raw) != settings.num_initial_observations:
-                raise ValueError(
-                    f"initial_design_configs must contain exactly num_initial_observations "
-                    f"({settings.num_initial_observations}) rows; got {len(raw)}."
-                )
-            frozen_rows: list[tuple[float, ...]] = []
-            for i, row in enumerate(raw):
-                arr = np.asarray(row, dtype=np.float64).flatten()
-                if arr.shape[0] != problem.dimension:
-                    raise ValueError(
-                        f"initial_design_configs[{i}] has dimension {arr.shape[0]}; "
-                        f"problem dimension is {problem.dimension}."
-                    )
-                if not np.all(np.isfinite(arr)):
-                    raise ValueError(f"initial_design_configs[{i}] contains non-finite values.")
-                if not problem.is_feasible(arr):
-                    raise ValueError(
-                        f"initial_design_configs[{i}] is infeasible for the problem's constraints "
-                        "(explicit shared designs are validated, never repaired or skipped)."
-                    )
-                frozen_rows.append(tuple(float(v) for v in arr))
-            explicit_initial = tuple(frozen_rows)  # immutable snapshot of the shared design
+            # Strict validation on the ORIGINAL rows (nesting, length, finiteness,
+            # feasibility, duplicates) BEFORE any objective evaluation — invalid
+            # designs are rejected having consumed ZERO objective evaluations.
+            explicit_initial = validate_explicit_design_rows(
+                settings.initial_design_configs,
+                problem,
+                expected_size=settings.num_initial_observations,
+                label="initial_design_configs",
+            )
             design_generator = None
         else:
             design_generator = CandidateGenerator(

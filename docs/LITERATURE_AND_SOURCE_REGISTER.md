@@ -52,11 +52,24 @@ below follows the ICC paper.
   facts (`paper_lu_2024.training_weight_set`, `paper_lu_2024.testing_weight_rule`);
   NOT adopted as our operational default (`resource.task_utility_weights` stays None
   with the labeled uniform default).
-- **Internal inconsistency found (M8A-R1):** ICC Eq. (6) is PRINTED as
-  σ²_{·,t} = σ²_{·,0}·SNR_t (multiplication) while the paper's own prose states the
-  variance DECREASES with longer dwell time; the extended version prints the division
-  form. The accepted `inverse_snr` resolution (division) is preserved unchanged; the
-  printed-form discrepancy is documented, not silently reconciled.
+- **Eq. (6) printed form — RESOLVED by visual inspection (M8A-R1 final pass):**
+  an earlier M8A-R1 pass reported the ICC Eq. (6) as "printed as
+  σ²_{·,t} = σ²_{·,0}·SNR_t (multiplication), contradicting the paper's own
+  prose". **That claim was an artifact of text extraction, not a property of
+  the paper.** Visual inspection of the rendered ICC PDF (page 2, equation (6),
+  rendered at 300 dpi; evidence file `notes/paper_extracts/lu_icc_eq6_zoom.png`,
+  ICC PDF SHA-256 `53115bd8ba64791bfacd29cc85c7db3935548278b3bc115c7d3b8f369df4cfcd`)
+  shows Eq. (6) as a STACKED FRACTION: σ²_{·,t} = σ²_{·,0} / SNR_t — division,
+  with the subscript note "where · ∈ (r, θ)". PDF text linearization flattens
+  the stacked fraction onto one line, which is what the earlier extraction-based
+  reading misinterpreted as multiplication. The paper therefore has NO internal
+  inconsistency: the printed equation (division) agrees with its own prose
+  (variance decreases with longer dwell time) and with the extended version's
+  division form. The accepted `inverse_snr` resolution (division) is preserved
+  unchanged and is now consistent with ALL three sources (printed ICC equation,
+  ICC prose, extended version). Lesson recorded: extracted-text equation forms
+  are never authoritative; visual rendering of the exact printed page/equation
+  is the evidence standard.
 - **Reference list:** 14 entries (verified; item-7 review in §2 below).
 
 ### 1.2 [Benz2023] — BO methodology (kernel, acquisition, candidate pools)

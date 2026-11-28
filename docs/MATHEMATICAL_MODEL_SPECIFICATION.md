@@ -108,14 +108,18 @@ with dwell time `τ_t` [s], range `r_t` [m], reference dwell `τ_0` [s]
 ```
 
 This matches the paper's stated monotonicity ("the variance of the measurement noise
-decreases when a longer dwell time is allocated..."). **M8A-R1 source verification:** the
-ICC paper PRINTS Eq. (6) as `σ²_{·,t} = σ²_{·,0} · SNR_t` (multiplication), which
-CONTRADICTS its own prose (variance would increase with dwell time); the authors'
-extended journal version prints the division form `σ²_{·,0}/SNR_t`. The accepted
-`inverse_snr` operational resolution (division) is consistent with the prose and the
-extended version and is PRESERVED unchanged (not reopened); the printed-form
-discrepancy is documented rather than silently reconciled. Alternative semantics exist
-behind `tracking.measurement_variance_semantics`. `SNR0` being unresolved, any synthetic
+decreases when a longer dwell time is allocated..."). **M8A-R1 source verification,
+final-pass correction:** an earlier pass reported the ICC paper as PRINTING Eq. (6) as
+`σ²_{·,t} = σ²_{·,0} · SNR_t` (multiplication). Visual inspection of the rendered ICC
+PDF (page 2, Eq. (6), 300-dpi zoom; evidence `notes/paper_extracts/lu_icc_eq6_zoom.png`,
+ICC PDF SHA-256 `53115bd8ba64791bfacd29cc85c7db3935548278b3bc115c7d3b8f369df4cfcd`)
+shows Eq. (6) as a stacked fraction `σ²_{·,0} / SNR_t` — DIVISION, with "where
+· ∈ (r, θ)". The earlier multiplication reading was a text-extraction artifact
+(text linearization flattens stacked fractions); the paper has NO internal
+inconsistency. The accepted `inverse_snr` operational resolution (division) is
+PRESERVED unchanged and is consistent with the printed equation, the prose and the
+extended version. Alternative semantics remain available behind
+`tracking.measurement_variance_semantics`. `SNR0` being unresolved, any synthetic
 run that needs an absolute noise scale must supply an explicitly **[synthetic]**-labeled
 SNR0; nothing is invented in the model itself.
 

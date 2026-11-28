@@ -11,6 +11,13 @@ Statuses: `UNRESOLVED` (no value; stays None), `RESOLVED-PRESERVED` (accepted
 ambiguity resolution, listed for completeness — NOT reopenable without new evidence),
 `PROPOSED` (a documented proposal awaiting approval).
 
+_M8A-R1 final pass (2026-11-26): the register was reconciled with the cross-verification
+report's DR-01…DR-15 claim — the file ended at DR-14, so the missing outstanding decision
+was ADDED as DR-15 (original proposed research scope; nothing adopted). DR-07's
+normalization semantics were corrected (normalization rescales terms, not the coefficient;
+the tracking term keeps its negative sign under maximization; no automatic transferability
+claim; still NOT implemented). All entries still require explicit user approval._
+
 ---
 
 ## DR-01 — Reference SNR (SNR₀)
@@ -145,13 +152,25 @@ ambiguity resolution, listed for completeness — NOT reopenable without new evi
 - **Source-paper evidence:** ICC β = 1e6 with Fig. 5 utility axis ×10⁶ (PDF-verified);
   extended β = 3e4 with the N_miss metric — β is version- and metric-dependent.
 - **Alternatives:** (a) keep literal β for reproduction only (current); (b) normalized
-  utility (wᵀc)/c_ref + Γ/Γ_ref with explicit reference scales, making the coefficient
-  dimensionless and transferable; (c) per-scenario re-tuned β sweeps.
-- **Advantages/limitations:** (a) faithful, non-transferable; (b) transferable and
-  scale-robust, but introduces reference-scale choices (c_ref, Γ_ref) that are
-  themselves assumptions; (c) honest per-scenario calibration, expensive.
-- **Recommendation:** (b) for any NEW scenario family; (a) strictly for ICC
-  reproduction. No favorable-optimizer-driven coefficient selection (prohibited).
+  utility (wᵀc)/c_ref + Γ/Γ_ref with explicit reference scales — NOTE (M8A-R1 final
+  pass): normalization changes the SCALES of the two terms, NOT the tradeoff
+  coefficient itself; β does not automatically become dimensionless or transferable
+  by rescaling the terms, the tracking term KEEPS its NEGATIVE sign under
+  maximization (it is a cost; normalization must never flip it), and any
+  transferability claim for the resulting coefficient VALUE would still require
+  separate validation; (c) per-scenario re-tuned β sweeps.
+- **Advantages/limitations:** (a) faithful, non-transferable; (b) scale-robust form
+  with explicit reference-scale choices (c_ref, Γ_ref) that are themselves
+  assumptions — it does NOT by itself make β transferable, and the coefficient value
+  would still need re-validation per scenario family; (c) honest per-scenario
+  calibration, expensive.
+- **Recommendation:** (a) strictly for ICC reproduction; for any NEW scenario family,
+  the normalized FORM (b) may be considered only as a proposal — with explicit
+  reference scales, the tracking term kept negative under maximization, and no
+  automatic transferability claim; (c) remains the honest per-scenario default. No
+  favorable-optimizer-driven coefficient selection (prohibited). NOT implemented —
+  the normalization is a proposal only and must not be implemented without separate
+  review and approval (M8A-R1 final pass reaffirms this).
 - **Dependencies:** DR-10 (metric definition), DR-06 (physical Γ semantics).
 - **Required validation:** show ranking invariance under scale changes; β
   log-decade sensitivity reported.
@@ -307,3 +326,44 @@ ambiguity resolution, listed for completeness — NOT reopenable without new evi
 - **Required validation:** feasibility/coverage tests already exist for the discrete
   set.
 - **Approval required:** YES (for (b)).
+
+## DR-15 — Original proposed research scope (application to the physical radar corridor scenario)
+
+- **Parameter/assumption:** the ORIGINAL proposed research direction — applying the
+  validated framework to the physical radar power-allocation / UAV-corridor sensing
+  scenario (application-specific optimization, corridor sensing optimization,
+  large-scale application experiments).
+- **Status:** OUT OF SCOPE for M1–M8A by explicit gate decisions; recorded here as an
+  outstanding decision so the register represents ALL outstanding scientific
+  decisions (added in the M8A-R1 final pass; nothing adopted).
+- **Source-paper evidence:** the two source papers describe physical scenario setups
+  (ICC: radar sensing/tracking parameters, Table II; Benzaghta GLOBECOM: corridor
+  geometry, Table I — hex ISD 500 m, 4 corridors, 50 UAVs/corridor, 3 sectors/site,
+  46 dBm, PDF-verified). The repository currently implements NO physical scenario:
+  all executed experiments are synthetic benchmarks with explicit no-radar-claims
+  labels.
+- **Alternatives:** (a) keep the synthetic-only scope until every physical parameter
+  the scenario needs is resolved (current default — 12 `scanning.*` parameters and
+  `tracking.reference_snr` remain UNRESOLVED-by-design in the provenance register);
+  (b) application experiment AFTER (i) the physical scanning chain (DR-06) is
+  approved AND (ii) the missing physical values are SUPPLIED by the user (never
+  invented, never replaced by arbitrary constants, illustrative assumptions never
+  presented as standard values); (c) a narrow pilot reproducing a published scenario
+  configuration (e.g. Benzaghta Table I geometry with BO over tilts/powers) under an
+  explicitly labeled configuration.
+- **Advantages/limitations:** (a) honest to current evidence; no physical claims;
+  (b) fulfils the original research aim but requires hardware-level inputs the
+  repository cannot derive; (c) feasible with published parameters but is a
+  reproduction of ANOTHER paper's scenario, not the ICC tracking task, and must not
+  be presented as validation of the physical model.
+- **Recommendation:** none beyond the default (a) — the choice between (b) and (c)
+  depends on user-supplied parameter availability and research priorities; the
+  repository deliberately does not recommend an application timeline.
+- **Dependencies:** DR-06 (physical chain), DR-10 (corridor metric), all unresolved
+  `scanning.*` parameters, and the M8B approval gate itself (no M8B work starts
+  without explicit approval of the scientific assumptions and proposed model
+  specifications).
+- **Required validation:** for (b)/(c): end-to-end validation plan
+  (`docs/APPLICATION_VALIDATION_PLAN.md`) plus scenario-specific falsifiable checks;
+  none executable until the dependencies are resolved.
+- **Approval required:** YES (explicit user approval; M9 checklist item in README).

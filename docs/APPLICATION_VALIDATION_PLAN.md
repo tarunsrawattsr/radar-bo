@@ -65,10 +65,11 @@ Synthetic integration tests (deterministic, seeded):
 4. Both σ_w readings (`table_variance`/`equation_literal`) exercised end-to-end; the
    625-reading must show LARGER model spread (posterior covariance) — a falsifiable
    direction check on the MODEL INPUT, distinct from realized error (see assumptions
-   §8). M8A-R1: the noise-model direction check also distinguishes the accepted
-   inverse-SNR semantics (variance decreases with dwell) from the ICC paper's PRINTED
-   Eq. (6) multiplication form — the discrepancy is documented, the resolution
-   preserved.
+   §8). M8A-R1 final-pass correction: the earlier report of an ICC "printed Eq. (6)
+   multiplication form" was a text-extraction artifact — visual inspection of the
+   rendered page (300-dpi zoom) shows Eq. (6) as a stacked fraction (division); the
+   accepted inverse-SNR semantics agree with the printed equation, the prose and the
+   extended version.
 5. Joseph-form vs literal-form posterior covariance equality within float tolerance
    across a seeded scenario battery.
 

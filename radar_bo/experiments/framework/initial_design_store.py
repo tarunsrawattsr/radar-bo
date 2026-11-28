@@ -38,6 +38,7 @@ import numpy as np
 from radar_bo.experiments.framework.checkpointing import RecordRejected, atomic_write_json
 from radar_bo.optimization.bo.candidates import CandidateGenerator
 from radar_bo.optimization.bo.dataset import DUPLICATE_TOLERANCE
+from radar_bo.optimization.bo.design_validation import duplicate_row_issues, row_issues
 
 
 class DesignValidationError(RecordRejected):
@@ -70,42 +71,31 @@ def validate_design_rows(
 ) -> list[str]:
     """Detect malformed, incomplete, infeasible and duplicate designs.
 
+    M8A-R1 final pass: validation is performed on the ORIGINAL rows BEFORE any
+    flattening (via the shared strict validator in the optimization layer) —
+    incorrectly nested rows, wrong row lengths, non-numeric and non-finite
+    entries are all detected; duplicates are detected against earlier rows.
+
     Returns the list of issue strings (empty = valid). Raises nothing here;
     callers decide whether to raise :class:`DesignValidationError`.
     """
     issues: list[str] = []
-    if not isinstance(rows, list) or not rows:
+    if not isinstance(rows, (list, tuple)) or not rows:
         return [f"design is empty or not a list (got {type(rows).__name__})."]
     if len(rows) != expected_size:
         issues.append(f"incomplete design: {len(rows)} rows; expected {expected_size}.")
-    n_cols = None
     for i, row in enumerate(rows):
-        try:
-            arr = np.asarray(row, dtype=np.float64).flatten()
-        except (TypeError, ValueError) as exc:
-            issues.append(f"malformed row {i}: cannot convert to float64 ({exc}).")
-            continue
-        if arr.shape[0] != problem.dimension:
-            issues.append(
-                f"malformed row {i}: dimension {arr.shape[0]}; problem dimension is {problem.dimension}."
-            )
-            continue
-        if not np.all(np.isfinite(arr)):
-            issues.append(f"malformed row {i}: contains non-finite values.")
-            continue
-        if check_feasible and not problem.is_feasible(arr):
-            issues.append(f"infeasible row {i} (explicit shared designs are validated, never repaired).")
-        if n_cols is None:
-            n_cols = arr.shape[0]
-        # duplicate detection against EARLIER rows (tolerance = engine duplicate tolerance)
-        for j in range(i):
-            try:
-                prev = np.asarray(rows[j], dtype=np.float64).flatten()
-            except (TypeError, ValueError):
-                continue  # already reported as malformed
-            if prev.shape[0] == arr.shape[0] and float(np.max(np.abs(prev - arr))) <= DUPLICATE_TOLERANCE:
-                issues.append(f"duplicate rows {j} and {i} (max-abs diff <= {DUPLICATE_TOLERANCE}).")
-                break
+        issues.extend(row_issues(
+            row, problem.dimension, i,
+            label="design_row", problem=problem, check_feasible=check_feasible,
+        ))
+    # duplicate detection on the rows that are individually well-formed
+    well_formed: list[tuple[float, ...]] = []
+    for row in rows:
+        row_issue = row_issues(row, problem.dimension, 0, label="design_row", problem=None)
+        if not row_issue and len(row) == problem.dimension:
+            well_formed.append(tuple(float(v) for v in row))
+    issues.extend(duplicate_row_issues(well_formed, label="design"))
     return issues
 
 
@@ -118,8 +108,13 @@ class InitialDesignStore:
     def _path(self, group_key: tuple) -> Path:
         return self.dir / f"{design_id_for(group_key)}.json"
 
-    def load(self, group_key: tuple, problem, expected_size: int) -> tuple[list[list[float]], str]:
-        """Load a stored design; REJECT on any inconsistency (never regenerate)."""
+    def load(self, group_key: tuple, problem, expected_size: int, expected_metadata: dict | None = None) -> tuple[list[list[float]], str]:
+        """Load a stored design; REJECT on any inconsistency (never regenerate).
+
+        M8A-R1 final pass: when ``expected_metadata`` is provided, the stored
+        generation metadata is verified against the CURRENT comparison group and
+        configuration (mode, sampler, sharing policy, size, seed, problem id) —
+        a metadata mismatch is an explicit rejection."""
         path = self._path(group_key)
         if not path.exists():
             raise FileNotFoundError(f"No stored design for group {group_key} at {path}.")
@@ -147,6 +142,14 @@ class InitialDesignStore:
             raise DesignValidationError(
                 f"Stored design group_key {payload.get('group_key')} does not match requested {group_key}."
             )
+        if expected_metadata is not None:
+            stored_meta = payload.get("metadata") or {}
+            for mkey, mval in expected_metadata.items():
+                if stored_meta.get(mkey) != mval:
+                    raise DesignValidationError(
+                        f"Stored design metadata mismatch for group {group_key}: '{mkey}' is "
+                        f"{stored_meta.get(mkey)!r}; current configuration requires {mval!r}."
+                    )
         return [[float(v) for v in row] for row in rows], stored_fp
 
     def create(self, group_key: tuple, problem, size: int, seed: int, metadata: dict) -> tuple[list[list[float]], str]:
@@ -182,12 +185,14 @@ class InitialDesignStore:
         atomic_write_json(self._path(group_key), payload)
         return rows, fingerprint
 
-    def load_or_create(self, group_key: tuple, problem, size: int, seed: int, metadata: dict) -> tuple[list[list[float]], str, bool]:
+    def load_or_create(self, group_key: tuple, problem, size: int, seed: int, metadata: dict,
+                       expected_metadata: dict | None = None) -> tuple[list[list[float]], str, bool]:
         """Authoritative accessor: reload the persisted design if present
-        (validated against its stored SHA-256), otherwise create and persist it.
+        (validated against its stored SHA-256 and the current configuration
+        metadata), otherwise create and persist it.
         Returns (rows, fingerprint, created_now)."""
         try:
-            rows, fp = self.load(group_key, problem, size)
+            rows, fp = self.load(group_key, problem, size, expected_metadata=expected_metadata)
             return rows, fp, False
         except FileNotFoundError:
             rows, fp = self.create(group_key, problem, size, seed, metadata)

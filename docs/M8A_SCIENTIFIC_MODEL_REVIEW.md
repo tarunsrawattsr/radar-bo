@@ -75,9 +75,12 @@ retrospective verification.
 
 M7 profiling stands: candidate generation dominates wall time (75–80%), GP fit
 20–23%, acquisition <1%; the earlier "GP fitting dominates" claim remains RETRACTED;
-archived M5/M6 generator-timer nesting is documented (corrected derived alternative:
-constrained_mixed_8d alt-generation mean 184.12 s over 10 seeds, range 170.8–318.3,
-vs archived 251.5 mean of per-run maxima). No efficiency inference from
+archived M5/M6 generator-timer nesting is documented (final-pass precision: the
+archived 251.5 s is the MEAN of the nested candidate-generation runtime across the
+ten archived seeds — field `candidate_generation_runtime_mean_s` = 251.504, per-run
+values 170.8–318.3 s — NOT a mean of per-run maxima; the corrected derived
+alternative-generation mean excluding nested feasibility time (mean 67.4 s) is
+184.12 s over the same 10 seeds). No efficiency inference from
 acquisition-search dimensionality alone.
 
 ## 3. Provenance audit (items 5–6)

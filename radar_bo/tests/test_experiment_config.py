@@ -72,10 +72,17 @@ class TestFingerprint:
         changed_seed = make_config(seeds=[0, 2])
         changed_pool = make_config(candidate_pool=AcquisitionSettings(num_acquisition_candidates=250))
         changed_output = make_config(output_dir="results/other")
-        changed_checkpoint = make_config(checkpoint=CheckpointPolicy(enabled=False))
         changed_initial = make_config(initial_design=InitialDesignSettings(size=5))
-        for other in (changed_budget, changed_seed, changed_pool, changed_output, changed_checkpoint, changed_initial):
+        for other in (changed_budget, changed_seed, changed_pool, changed_output, changed_initial):
             assert base.fingerprint() != other.fingerprint()
+
+    def test_checkpoint_policy_excluded_from_fingerprint(self):
+        # M8A-R1 final pass: the checkpoint policy (retry_failed_runs) is an
+        # operational resume setting, not a scientific parameter — it must NOT
+        # change the configuration fingerprint, so toggling it never invalidates
+        # stored records.
+        changed_checkpoint = make_config(checkpoint=CheckpointPolicy(enabled=False))
+        assert make_config().fingerprint() == changed_checkpoint.fingerprint()
 
     def test_config_fingerprint_function_canonical_ordering(self):
         a = config_fingerprint({"x": 1, "y": [1, 2]})

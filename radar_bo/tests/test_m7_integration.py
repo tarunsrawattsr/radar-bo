@@ -171,19 +171,26 @@ class TestInterruptionAndResume:
                       "experiment_config_fingerprint": config2.fingerprint()}
             store.save_run_record(run_id, record)
             store.set_status(run_id, RunStatus.COMPLETED)
-        # NOTE: those 'completed' records lack the accounting fields, so the
-        # counting registry counts only the redone joint run.
+        # NOTE: those 'completed' records deliberately lack the identity and
+        # accounting fields, so under the consolidated record-validation
+        # boundary (M8A-R1 final pass) they are NOT verifiably completed: the
+        # resume runner re-executes them (rejected records archived), in
+        # addition to redoing the interrupted joint run.
 
         counting2 = CountingBenchmarkRegistry()
         resume_runner = ExperimentRunner(config2, counting2, algorithms)
         resume_summary = resume_runner.execute()
-        # exactly ONE interrupted joint run was redone: budget 7 evaluations
-        assert counting2.evaluate_calls == 7, (
-            f"resume must redo ONLY the interrupted run; got {counting2.evaluate_calls} calls"
+        # the interrupted joint run + the unverifiable RS stub record are
+        # redone: 2 runs x budget 7 evaluations (the reference is not counted)
+        assert counting2.evaluate_calls == 14, (
+            f"resume must redo ONLY the interrupted + unverifiable runs; got {counting2.evaluate_calls} calls"
         )
         store2 = CheckpointStore(str(fresh))
         statuses = {r["run_id"]: r["status"] for r in store2.specs()}
         assert all(s == "completed" for s in statuses.values())
+        # the rejected stub record was archived as evidence, never silently lost
+        archived = list((Path(fresh) / "runs").glob("*.rejected_attempt_1.json"))
+        assert len(archived) == 1, f"expected 1 archived rejected record; got {archived}"
 
     def test_resume_does_not_repeat_completed_runs(self, tmp_path):
         config = make_config(str(tmp_path / "experiment4"), seeds=[0])
@@ -199,6 +206,8 @@ class TestInterruptionAndResume:
         assert counting2.evaluate_calls == 0, "resume must not repeat completed runs"
 
     def test_corrupted_record_rejected_explicitly(self, tmp_path):
+        """A corrupted record is never adopted (M8A-R1 final pass): it is
+        archived as evidence and the run is re-executed to a VALID record."""
         config = make_config(str(tmp_path / "experiment5"), seeds=[0])
         runner = ExperimentRunner(config, BenchmarkRegistry(), AlgorithmRegistry())
         runner.execute()
@@ -209,10 +218,20 @@ class TestInterruptionAndResume:
         store.run_path(target).write_text("{corrupted", encoding="utf-8")
 
         runner2 = ExperimentRunner(config, BenchmarkRegistry(), AlgorithmRegistry())
-        with pytest.raises(RecordRejected, match="Corrupted JSON"):
-            runner2.execute()
+        runner2.execute()  # must NOT crash and must NOT adopt the corrupted record
+        store2 = CheckpointStore(config.output_dir)
+        statuses = {s["run_id"]: s["status"] for s in store2.specs()}
+        assert statuses[target] == "completed"
+        # corrupted record archived; the final record is a VALID complete record
+        archived = list((Path(config.output_dir) / "runs").glob(f"{target}.rejected_attempt_1.json"))
+        assert archived, "corrupted record must be preserved as rejection evidence"
+        record = store2.load_run_record(target, expected_fingerprint=config.fingerprint())
+        from radar_bo.experiments.framework.checkpointing import record_terminal_class
+        assert record_terminal_class(record) == "success"
 
     def test_incompatible_stored_record_rejected_on_resume(self, tmp_path):
+        """A record from a different experiment configuration is never adopted:
+        it is archived and the run re-executed under the current configuration."""
         config = make_config(str(tmp_path / "experiment6"), seeds=[0])
         runner = ExperimentRunner(config, BenchmarkRegistry(), AlgorithmRegistry())
         runner.execute()
@@ -225,8 +244,14 @@ class TestInterruptionAndResume:
         store.save_run_record(target, record)
 
         runner2 = ExperimentRunner(config, BenchmarkRegistry(), AlgorithmRegistry())
-        with pytest.raises(RecordRejected, match="different experiment configuration"):
-            runner2.execute()
+        runner2.execute()  # incompatible record: archived + re-executed, never adopted
+        store2 = CheckpointStore(config.output_dir)
+        statuses = {s["run_id"]: s["status"] for s in store2.specs()}
+        assert statuses[target] == "completed"
+        archived = list((Path(config.output_dir) / "runs").glob(f"{target}.rejected_attempt_1.json"))
+        assert archived, "incompatible record must be preserved as rejection evidence"
+        fresh = store2.load_run_record(target, expected_fingerprint=config.fingerprint())
+        assert fresh["experiment_config_fingerprint"] == config.fingerprint()
 
 
 class TestOmittedRunsReportedHonestly:
