@@ -118,3 +118,19 @@ experimental-provenance validator; all unresolved physical parameters; the histo
 research archives (8/8 checksums verified this round); the estimator and optimization
 implementation. STOP after these documentation corrections — M8B requires explicit
 authorization following the scientific decision review._
+
+## 8. Final acceptance and development freeze (2026-11-26)
+
+M8A-R1-P and this errata round were formally ACCEPTED by the independent review of
+`899f485dd4e175cbe5628f3392453a076cb0fa12` (deliverables acknowledged: corrected
+experimental-provenance validation; five-reference integration; corrected literature
+parameter attribution; updated decision dependencies; 105/15 provenance register;
+846 passing full-suite tests; 147 passing focused regression tests; preserved
+historical archives). Three remaining evidence limitations are recorded in
+`ASSUMPTIONS_AND_LIMITATIONS.md` §16 (unpushed tested commit `1972d08`; the reported
+Lu-2024 PDF checksum discrepancy — byte-level, not necessarily content-level; the
+grouped presentation order of the decision summary) with NO corrective work
+authorized. Development is FROZEN: no new milestone, no parameter changes, no new
+physical assumptions, no historical reruns, no M8B. The next stage is the user's
+review of `docs/M8B_DECISION_SUMMARY.md` and `docs/M8B_DECISION_REGISTER.md`; all
+further implementation work stops until explicit instructions are provided.

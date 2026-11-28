@@ -315,3 +315,45 @@ joint on coupled_8d (+22.30/+17.54; both 10/0/0); alternating = pairwise on
 separable_4d (+1.16); all statistically indistinguishable on constrained_mixed_8d.
 These results MOTIVATE the retained architectures; none justifies deleting an
 architecture or claiming operational superiority (synthetic results only, §6).
+
+## 16. M8A-R1-P final-acceptance evidence limitations (recorded 2026-11-26, freeze)
+
+_Recorded at the formal acceptance of M8A-R1-P and its documentation errata (review of
+commit `899f485dd4e175cbe5628f3392453a076cb0fa12`). Per the acceptance instruction, NO
+corrective work is initiated or authorized for these items; the development is FROZEN
+until the user's scientific-decision review determines the next scope._
+
+1. **Unpushed tested commit.** The acceptance-round full-suite evidence (846 passed /
+   0 failed, `research_results/m8a_r1p_acceptance_test_report.json`) was produced on
+   commit `1972d08671cdbd057df242513b949de6f096219e`, which was amended (the report
+   JSON added) into `2cad937` before pushing; `1972d08` itself was never pushed and
+   cannot be independently retrieved through the remote repository. Mitigating facts
+   (recorded, not corrective): `git diff --name-only 1972d08 2cad937` lists ONLY the
+   report file, so all executable source and test files are identical between the
+   tested and published commits, and `1972d08` remains retrievable in the local
+   object store.
+2. **Lu et al. ICC 2024 PDF checksum discrepancy (as reported by the acceptance
+   review).** The project copy of
+   `Learning-Based_Cognitive_Radar_Resource_Management_for_Scanning_and_Multi-Target_
+   Tracking.pdf` reportedly has a SHA-256 different from the repository-recorded
+   checksum (`53115bd8ba64791bfacd29cc85c7db3935548278b3bc115c7d3b8f369df4cfcd`).
+   This establishes a byte-level difference, not necessarily a scientific-content
+   difference. Factual note recorded without corrective work: the copy pinned in THIS
+   repository hashes exactly to the recorded value (asserted by the pinned-SHA test in
+   `test_m8a_r1p_parameter_update.py`, passing in the errata round), so the reported
+   discrepancy concerns a copy compared from outside this repository's pinned set;
+   all register facts from this paper were verified against the repository's own copy
+   by direct PDF inspection (M8A-R1, re-verified in the acceptance-errata round).
+3. **Grouped presentation order.** `docs/M8B_DECISION_SUMMARY.md` presents the fifteen
+   decisions as a PRESENTATION order with three joint decision groups
+   (DR-03 ↔ DR-04 initialization; DR-05 ↔ DR-06 detector/scanning;
+   DR-07 ↔ DR-10 normalization/metric) rather than a strict dependency ordering; the
+   remaining dependencies are one-directional or independent. This is documented
+   inside the summary itself and is preserved as-is (no reordering performed).
+
+**Freeze status (2026-11-26):** the accepted implementation and documentation are
+preserved unchanged; no further infrastructure milestone, parameter change, new
+physical assumption, automatic resolution of outstanding parameters, or historical
+experiment rerun is authorized. M8B has NOT been started. The next stage is the
+user's review of `docs/M8B_DECISION_SUMMARY.md` and `docs/M8B_DECISION_REGISTER.md`;
+all further implementation work STOPS until explicit instructions are provided.
