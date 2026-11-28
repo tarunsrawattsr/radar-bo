@@ -135,8 +135,13 @@ class TrackingConfig(StrictModel):
         default=None,
         gt=0.0,
         description=(
-            "SNR0 in Eq. (5): NOT reported anywhere in Lu et al. Preserved as "
-            "None with a provenance record; linear (not dB) when resolved."
+            "SNR0 in Eq. (5): NOT reported anywhere in Lu et al. The paper-reference "
+            "default stays None. M8B parameter resolution (2026-11-26): the "
+            "M8BParameterProfile resolves it as a literature-supported SYNTHETIC "
+            "NORMALIZATION value 1 (0 dB) with the Schöpe et al. (2021) precedent "
+            "cited by the instruction — it must NEVER be presented as a calibrated "
+            "physical reference SNR for this radar (which remains unresolved until "
+            "independently justified). Linear (not dB) when resolved."
         ),
     )
     reference_transmit_power: float | None = Field(
@@ -203,7 +208,12 @@ class TrackingConfig(StrictModel):
         description=(
             "PROPOSED assumption for measurement-driven initialization: prior mean "
             "of the velocity (m/s, m/s). None = unresolved; initialization then "
-            "raises an informative error instead of inventing a default."
+            "raises an informative error instead of inventing a default. M8B "
+            "parameter resolution (2026-11-26): SUPERSEDED by the approved "
+            "measurement-derived finite-difference methodology (extended Lu et al., "
+            "arXiv:2606.05526) — velocity is derived from valid observations without "
+            "ground-truth access, so no configured prior mean is required and this "
+            "field stays None by design (not a gap)."
         ),
     )
     measurement_driven_initial_velocity_variance: float | None = Field(
@@ -214,7 +224,13 @@ class TrackingConfig(StrictModel):
             "velocity variance per axis, (m/s)^2 (isotropic). Position uncertainty "
             "is derived from the first observation's covariance; velocity "
             "uncertainty comes from this field, keeping the two conceptually "
-            "separate. None = unresolved."
+            "separate. None = unresolved in the paper-reference configuration. M8B "
+            "parameter resolution (2026-11-26): the M8BParameterProfile supplies the "
+            "published candidate 100 (m/s)^2 per axis (extended Lu et al. candidate "
+            "covariance diag(10000, 10000, 100, 100), state ordering [x, y, vx, vy] "
+            "verified) — a literature-supported candidate whose transfer to our "
+            "scenario is NOT assumed (consistency evaluation recorded in the "
+            "provenance register)."
         ),
     )
     # ---- Covariance-update numerical option (Eq. (13) vs Joseph form) --------

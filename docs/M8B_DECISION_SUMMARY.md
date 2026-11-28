@@ -17,6 +17,24 @@ reproduction value. The operational scalar RCS stays unresolved (partially resol
 the approved bounds); 15 register entries are unresolved (14 fully + 1 partial). The
 provenance register holds 105 entries; the canonical generator computes the counts.
 
+**M8B RESOLUTION UPDATE (2026-11-26):** the "M8B — Final Parameter Resolution and
+Configuration Instructions" explicitly approved a comprehensive parameter set, which
+RESOLVES the following decisions at the configuration layer (status lines below are
+updated; full detail in `docs/M8B_DECISION_REGISTER.md` and the provenance register,
+113 entries / 5 value-None): **DR-01** (reference SNR = 1 (0 dB) as a literature-supported
+SYNTHETIC NORMALIZATION, Schöpe 2021 precedent — NOT calibrated physical); **DR-02**
+(non-uniform baseline {1, 3, 5} + documented seeded-draw policy); **DR-03**
+(measurement-derived finite-difference initialization methodology); **DR-04** (velocity
+variance 100 (m/s)^2 applied; published candidate covariance evaluated, NOT auto-adopted);
+**DR-05** (P_f = 1e-3 approved); **DR-06** (all hardware/detector PARAMETERS approved —
+46 dBm, 14 dBi Tx/Rx, 21 dB loss, electrical phase delay pi*sin(15 deg), S_0 = 0.1 km^2,
+scalar RCS 0.005 m^2, P_d = 0.9, P_f = 1e-3, SNR_min = 10.7 dB with Albersheim
+compatibility verified — angular beam spacing and beam duration tau_beam remain
+UNSUPPLIED, chain ACTIVATION still an M8B decision); **DR-13** (COCO-based
+evaluation-budget PROTOCOL resolved; value pending). DR-07/08/09/10/11/12/14/15
+UNCHANGED. No physical-model activation; parameter resolution does NOT establish
+physical-model validity.
+
 **Presentation order used below** (documents are ordered so each decision appears
 after the decisions it depends on; within a JOINT GROUP the order is arbitrary and
 carries no precedence):
@@ -69,7 +87,9 @@ blocking the rest of M8B design, as long as the dependent scope is not exercised
 
 ## DR-13 — Evaluation-budget policy (independent)
 
-- **Status:** UNRESOLVED by design (per-experiment setting).
+- **Status:** SELECTION PROTOCOL RESOLVED (M8B, COCO-based per Hansen et al.
+  arXiv:1603.08776); the concrete budget VALUE remains pending (per-experiment setting,
+  fixed via the pre-registered protocol BEFORE comparative experiments; never arbitrary).
 - **Approved assumptions:** none (deliberately per-experiment).
 - **Evidence:** papers use solver-specific budgets (DQN episodes; Benzaghta convergence ≤ 170 iterations, PDF-verified).
 - **Unresolved quantities:** the actual budget value(s) for any M8B experiment family.
@@ -78,7 +98,7 @@ blocking the rest of M8B design, as long as the dependent scope is not exercised
 - **Dependencies:** none.
 - **Required validation:** attempted-vs-budget audit per run (automated since the M8A-R1 final pass).
 - **Approval required:** YES, per experiment family.
-- **M8B gate:** mandatory before the FIRST M8B experiment is designed (a budget must be pre-registered), deferrable afterwards.
+- **M8B gate:** the PROTOCOL is satisfied (resolved + documented); executing it to fix the budget remains required before the FIRST comparative experiment is designed.
 
 ## DR-11 — Deterministic direct-search control for future comparisons (independent)
 
@@ -134,7 +154,10 @@ blocking the rest of M8B design, as long as the dependent scope is not exercised
 
 ## DR-01 — Reference SNR (SNR₀) (independent; fundamental missing parameter)
 
-- **Status:** UNRESOLVED (None).
+- **Status:** RESOLVED (M8B) as a literature-supported SYNTHETIC NORMALIZATION value:
+  SNR₀ = 1 (0 dB), Schöpe et al. (2021) precedent — explicitly NOT a calibrated
+  physical reference SNR; the physical SNR₀ remains unresolved until independently
+  justified.
 - **Approved assumptions:** none (SNR₀ was NOT among the approved parameters).
 - **Evidence:** required by ICC Eq. (5); absent from ICC (PDF-verified) AND from extended Table III (verified) — genuinely missing in both versions.
 - **Unresolved quantities:** `tracking.reference_snr` (linear SNR₀).
@@ -143,11 +166,14 @@ blocking the rest of M8B design, as long as the dependent scope is not exercised
 - **Dependencies:** independent of DR-06.
 - **Required validation:** if (c): log-spaced sensitivity sweep before comparative use.
 - **Approval required:** YES (any numerical resolution).
-- **M8B gate:** conditionally mandatory — required before any M8B work that uses the absolute measurement-noise scale (Eqs. (5)/(6)/(8) chain); deferrable for purely relative/synthetic work.
+- **M8B gate:** SATISFIED for synthetic-normalization use (labeled SNR₀ = 1); the
+  CALIBRATED physical value remains an open scientific item.
 
 ## DR-03 — Measurement-driven initialization velocity prior, mean (depends on DR-04)
 
-- **Status:** UNRESOLVED (None; code raises rather than inventing).
+- **Status:** RESOLVED (M8B): methodology (b) approved — measurement-driven
+  initialization via the extended-Lu finite-difference estimator over valid
+  observations, no ground-truth access; no configured prior mean is required anymore.
 - **Approved assumptions:** none.
 - **Evidence:** ICC initializes state to zero (diagnostic profile, PDF-verified); the extended version estimates initial velocity from the last two valid measurements (possibly non-consecutive) — PDF-verified.
 - **Unresolved quantities:** `tracking.measurement_driven_initial_velocity` [m/s].
@@ -156,24 +182,28 @@ blocking the rest of M8B design, as long as the dependent scope is not exercised
 - **Dependencies:** JOINT GROUP with DR-04 — the mean prior and its variance must be chosen consistently (initialization assumptions).
 - **Required validation:** initialization-transient sensitivity study; bias analysis under missed-detection patterns.
 - **Approval required:** YES.
-- **M8B gate:** conditionally mandatory — required for operational measurement-driven synthetic estimation; deferrable while the diagnostic paper-reference profile is used.
+- **M8B gate:** SATISFIED at the methodology level (approved + recorded); estimator-path wiring is part of M8B proper.
 
 ## DR-04 — Initialization covariance P₀, operational profile (depends on DR-03)
 
-- **Status:** UNRESOLVED.
-- **Approved assumptions:** none.
-- **Evidence:** ICC uses identity P₀ (diagnostic, PDF-verified); extended version uses empirical diag([10000, 10000, 100, 100]) (extended Eq. (14)).
+- **Status:** RESOLVED (M8B) as a LITERATURE-SUPPORTED CANDIDATE: velocity variance
+  100 (m/s)² per axis applied (published candidate diag([10000, 10000, 100, 100]), state
+  ordering [x, y, vx, vy] verified); the published POSITION block evaluated, NOT
+  auto-adopted; transfer NOT assumed; NEES validation required before comparative use.
 - **Unresolved quantities:** `tracking.measurement_driven_initial_velocity_variance` (+ position-variance companion).
 - **Alternatives:** (a) per-scenario values (current); (b) adopt the extended diag([1e4, 1e4, 1e2, 1e2]) candidate; (c) tie to the first-observation covariance ratio (proposed); (d) identity (paper-reference diagnostic).
 - **Recommendation:** (c) for the operational profile (dimensionally self-consistent); (b) acceptable as a labeled reproduction-flavored alternative.
 - **Dependencies:** JOINT GROUP with DR-03 (same initialization-assumption decision); β/cost-scale coupling only through estimator transients.
 - **Required validation:** V2 estimator-consistency battery (NEES) with the chosen P₀.
 - **Approval required:** YES.
-- **M8B gate:** conditionally mandatory (same scope as DR-03); deferrable otherwise.
+- **M8B gate:** SATISFIED as a candidate (approved + consistency-evaluated); the NEES battery remains required before comparative use.
 
 ## DR-02 — Per-task utility weights w_n (depends on the scenario/asset definition)
 
-- **Status:** UNRESOLVED (None ⇒ uniform default, labeled proposed).
+- **Status:** RESOLVED (M8B): non-uniform approved; baseline = the Lu training weight set
+  {1, 3, 5} with the documented `seeded_random_draw_from_set` policy (identical weights
+  under identical comparison conditions; no invented priority semantics); the uniform
+  default is RETIRED as the primary proposed configuration.
 - **Approved assumptions:** none (the uniform default is a labeled software default, not an approval).
 - **Evidence:** symbolic in the model; ICC TRAINING weights drawn from {1, 3, 5} (Sec. VI, PDF-verified); TESTING weights time-varying per Eqs. (31)–(32) (distance rule + approaching-target bonus, cap 10, from ESTIMATED quantities) — recorded as register facts, NOT adopted.
 - **Unresolved quantities:** `resource.task_utility_weights`.
@@ -186,7 +216,10 @@ blocking the rest of M8B design, as long as the dependent scope is not exercised
 
 ## DR-05 — False-alarm probability P_f (candidate) (depends on DR-06)
 
-- **Status:** UNRESOLVED (detector model NOT implemented).
+- **Status:** RESOLVED (M8B): P_f = 1e-3 approved (the extended-version candidate became
+  an approved selection); the detector MODEL remains NOT implemented (activation = M8B
+  decision); the approved (P_d, P_f, SNR_min) triple is statistically compatible
+  (Albersheim N=1 nonfluctuating: 10.723 dB vs approved 10.7 dB).
 - **Approved assumptions:** none.
 - **Evidence:** no value in the ICC paper; the extended version uses P_f = 1e-3 (candidate-only) — recorded as a CANDIDATE, never adopted.
 - **Unresolved quantities:** `scanning.false_alarm_probability`.
@@ -199,10 +232,15 @@ blocking the rest of M8B design, as long as the dependent scope is not exercised
 
 ## DR-06 — Physical scanning chain activation (Eqs. (16)–(20) + Shnidman detector) — CORE BLOCKER
 
-- **Status:** UNRESOLVED; chain NOT implemented (synthetic provider only, labeled). PARTIALLY ADVANCED by the M8A-R1-P approvals.
+- **Status:** PARAMETERS RESOLVED (M8B); chain ACTIVATION still NOT implemented (synthetic
+  provider only, labeled). Approved: peak power 46 dBm (programmatic W), Tx/Rx gains
+  14 dBi (supervisor-directed), loss 21 dB, electrical phase delay pi*sin(15 deg) stored
+  separately, S₀ = 0.1 km² (horizontal area), scalar RCS 0.005 m² (inside preserved
+  bounds), P_d = 0.9, P_f = 1e-3, SNR_min = 10.7 dB. STILL UNSUPPLIED: the ANGULAR beam
+  spacing [deg] and the beam duration τ_beam (Eqs. (16)/(19)/(20) stay blocked).
 - **Approved assumptions (relevant subset):** carrier frequency 3.5 GHz, system temperature 273 K, RCS interval [0.004, 0.007] m² (user-approved); wavelength derived (c/f). These do NOT activate the chain.
 - **Evidence:** ICC Table I lists 10 symbols without values (PDF-verified); Eqs. (16)–(20) define the chain; Shnidman's equation [12] gives SNR_min for (P_d, P_f); Γ = S_max/S_0 (Eq. (21)). The five reference papers provide NO radar hardware values (the corridor papers are cellular; their parameters are stored separately under `comm_scenario.*` and never substituted).
-- **Unresolved quantities:** `scanning.peak_transmit_power` (P_t), `transmit_antenna_gain` (G_t), `receive_antenna_gain` (G_r), `loss_factor` (L), `beam_angular_spacing` (φ), `reference_area` (S₀), `detection_probability` (P_d), `false_alarm_probability` (P_f), `required_detection_snr` (SNR_min), plus the operational scalar RCS within the approved interval (value + distribution decision).
+- **Unresolved quantities:** `scanning.beam_angular_spacing` (φ_deg — the ANGULAR spacing; the approved π·sin(15°) is the ELECTRICAL steering phase, stored separately) and `scanning.beam_duration_s` (τ_beam). The operational scalar RCS is RESOLVED (0.005 m², no distribution).
 - **Alternatives:** (a) keep synthetic provider (current); (b) implement the chain with author-sourced values where available (NONE in either paper version) plus approved scenario values; (c) implement parameterized with everything unresolved (fail-fast).
 - **Recommendation:** none — a scope decision, not a parameter choice.
 - **Dependencies:** JOINT GROUP with DR-05 (detector and scanning assumptions); every remaining `scanning.*` resolution (list above).

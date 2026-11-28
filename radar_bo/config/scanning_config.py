@@ -23,9 +23,26 @@ calculation:
   is descriptive only, and no RCS distribution is assumed;
 * ``system_temperature`` = 273 K (user-approved).
 
+M8B parameter resolution (2026-11-26, user/supervisor instruction) layered on top,
+STILL configuration-layer only (no physics activated):
+
+* the hardware/detector parameters are RESOLVED as explicitly selected research
+  assumptions — peak transmit power 46 dBm, equal transmit/receive gains 14 dBi,
+  system loss 21 dB, reference scanning area 0.1 km^2 (horizontal geographical
+  area), scalar RCS 0.005 m^2 (inside the approved bounds), Pd = 0.9, Pf = 1e-3,
+  required detection SNR 10.7 dB — with ALL unit conversions performed
+  programmatically in ``radar_bo/config/m8b_parameter_profile.py`` (never
+  hard-coded rounded values);
+* the ELECTRICAL phase delay pi*sin(15 deg) is stored in
+  ``electrical_phase_delay_rad``, SEPARATE from the (still unsupplied) angular
+  ``beam_angular_spacing`` — see the field descriptions;
+* ``beam_angular_spacing`` and ``beam_duration_s`` remain ``None``: genuinely
+  unsupplied model parameters (never invented).
+
 See ``radar_bo/config/proposed_research_profile.py`` for the separated
-proposed-research profile that carries these approved values, and the
-provenance register for their ``user_approved`` provenance records.
+M8A-R1-P proposed-research profile that carries the earlier approved values, and
+``radar_bo/config/m8b_parameter_profile.py`` for the M8B resolved-parameter
+profile; the provenance register records the provenance of every field.
 """
 
 from __future__ import annotations
@@ -51,6 +68,8 @@ _UNITS: Final[dict[str, str]] = {
     "loss_factor": "linear loss (>= 1, not dB)",
     "system_temperature": "K (paper symbol Ts)",
     "beam_angular_spacing": "deg (phi in Eq. (16): tau_s = (360 deg / phi) * tau_beam)",
+    "electrical_phase_delay_rad": "rad (ELECTRICAL steering phase pi*sin(theta); DISTINCT from beam_angular_spacing)",
+    "beam_duration_s": "s (tau_beam in Eqs. (16), (19), (20): duration of each scanning beam)",
     "reference_area": "m^2 (paper symbol S0 in Eq. (21))",
     "detection_probability": "probability in (0, 1) (paper symbol Pd)",
     "false_alarm_probability": "probability in (0, 1) (paper symbol Pf)",
@@ -62,6 +81,8 @@ RESOLVABLE_FIELDS: Final[tuple[str, ...]] = tuple(_UNITS)
 
 _POSITIVE_FIELDS: Final[tuple[str, ...]] = (
     "peak_transmit_power",
+    "electrical_phase_delay_rad",
+    "beam_duration_s",
     "transmit_antenna_gain",
     "receive_antenna_gain",
     "wavelength",
@@ -146,10 +167,40 @@ class ScanningConfig(StrictModel):
     beam_angular_spacing: float | None = Field(
         default=None,
         description=(
-            "phi in Eq. (16). The paper calls it the 'phase delay between adjacent "
-            "radar beams'; it is treated here as the angular spacing in degrees "
-            "(so the number of beams is 360/phi). Flagged in the provenance "
-            "register as an interpretational assumption."
+            "phi in Eq. (16): tau_s = (360 deg / phi) * tau_beam. INTERPRETATION RESOLVED "
+            "(M8B parameter resolution, 2026-11-26): for Eq. (16) to yield a TIME, phi must "
+            "be an ANGULAR quantity (degrees), while the paper calls it the 'phase delay "
+            "between adjacent radar beams'. The user/supervisor-approved value pi*sin(15 deg) "
+            "in radians is an ELECTRICAL steering phase (array-theory progressive phase for a "
+            "half-wavelength-spaced array steering to 15 deg) and is stored SEPARATELY in "
+            "``electrical_phase_delay_rad`` — it must NEVER be inserted into this "
+            "degrees-denominated field (a cross-field guard rejects the exact misuse). The "
+            "angular beam spacing itself remains UNSUPPLIED (None): the number of beams "
+            "(360/phi) and Eq. (16) stay blocked until it is separately justified."
+        ),
+    )
+    electrical_phase_delay_rad: float | None = Field(
+        default=None,
+        description=(
+            "ELECTRICAL phase delay between adjacent array elements [rad] (M8B parameter "
+            "resolution, 2026-11-26): approved as phi = pi*sin(15 deg) and computed "
+            "PROGRAMMATICALLY (never a hard-coded rounded value). Array-theory grounding: "
+            "the progressive steering phase of a uniformly spaced array is "
+            "Delta_psi = (2*pi*d/lambda)*sin(theta); for the standard half-wavelength "
+            "spacing d = lambda/2 this reduces to Delta_psi = pi*sin(theta), so the approved "
+            "value corresponds to a 15 deg steering direction (arcsin(phi/pi) = 15 deg "
+            "exactly) — consistent with the UCA beam steering of Lu et al. Section III-A. "
+            "Stored SEPARATELY from ``beam_angular_spacing`` (degrees): the two are DISTINCT "
+            "quantities related through the antenna model, not interchangeable."
+        ),
+    )
+    beam_duration_s: float | None = Field(
+        default=None,
+        description=(
+            "tau_beam in Eq. (16): the time duration of each scanning beam [s] (Lu et al. "
+            "Table I lists the symbol without a value). Required by the scanning-time "
+            "Eq. (16) and as the integration factor Pt*tau_beam in Eqs. (19)-(20). "
+            "UNSUPPLIED — preserved as None, never invented."
         ),
     )
     reference_area: float | None = Field(default=None, description="S0 in Eq. (21), nonzero reference area.")
@@ -307,6 +358,18 @@ class ScanningConfig(StrictModel):
                     f"(c/f = {derived!r} m); independently supplied wavelength "
                     f"{self.wavelength!r} m is inconsistent."
                 )
+        if (
+            self.beam_angular_spacing is not None
+            and self.electrical_phase_delay_rad is not None
+            and self.beam_angular_spacing == self.electrical_phase_delay_rad
+        ):
+            raise ValueError(
+                "misuse rejected: the ELECTRICAL phase delay (rad) was stored in "
+                "beam_angular_spacing, which denotes the ANGULAR beam spacing in "
+                "DEGREES (Eq. (16) requires an angular quantity). Store the electrical "
+                "steering phase in electrical_phase_delay_rad; the two are distinct "
+                "quantities related through the antenna model, not interchangeable."
+            )
         if self.radar_cross_section is not None and self.radar_cross_section_bounds_m2 is not None:
             sigma = self.radar_cross_section
             if not (math.isfinite(sigma) and sigma > 0.0):

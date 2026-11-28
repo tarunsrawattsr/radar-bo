@@ -85,14 +85,16 @@
     },
     {
       "name": "tracking.reference_snr",
-      "value": null,
+      "value": 1.0,
       "unit": "linear SNR",
-      "source": "paper_lu_2024",
-      "reference": "Z. Lu et al., IEEE ICC 2024, DOI 10.1109/ICC51166.2024.10622225; Eq. (5)",
-      "rationale": "UNRESOLVED: SNR0 is required by the SNR model Eq. (5) but is not reported anywhere in the paper. Preserved as None; never invented.",
+      "source": "paper_schope_2021",
+      "reference": "Precedent source: M. Schöpe, H. Driessen, A. Yarovoy, 'A Constrained POMDP Formulation and Algorithmic Solution for Radar Resource Management in Multi-Target Tracking', ISIF Journal of Advances in Information Fusion, vol. 16, no. 1, pp. 31-47, June 2021 — bibliographic identity web-verified (2026-11-26); the PDF is NOT in the workspace. — cited by the M8B Final Parameter Resolution instruction (2026-11-26) as the precedent for reference SNR = 1. Eq. (5) context: Z. Lu et al., IEEE ICC 2024, DOI 10.1109/ICC51166.2024.10622225. The value is a literature-supported SYNTHETIC NORMALIZATION value, NOT a calibrated physical reference SNR for this radar.",
+      "rationale": "RESOLVED (M8B) as a SYNTHETIC NORMALIZATION candidate: SNR0 = 1 (0 dB), linear. The instruction designates the Schöpe et al. (2021) constrained-POMDP radar resource-management paper as the precedent for reference SNR = 1 and requires it to be used ONLY as a literature-supported synthetic normalization value — it must never be represented as a calibrated physical reference SNR for our radar. The PHYSICAL reference SNR remains unresolved until independently justified. The paper-reference TrackingConfig default stays None; the M8BParameterProfile applies 1.0.",
       "sensitivity_range": null,
       "notes": [
-        "Experiments requiring Eq. (5) with absolute SNRs must resolve this first."
+        "MANDATORY LABELING: any output using this value must label it as the synthetic normalization SNR0 = 1 (0 dB), never as the paper's or the radar's calibrated reference SNR.",
+        "Eq. (5)/Eq. (6) chains using SNR0 therefore produce SYNTHETIC-normalized measurement variances; absolute-noise claims remain blocked.",
+        "The Schöpe PDF is NOT in the workspace: the precedent is recorded from the instruction's citation with web-verified bibliographic identity; direct verification of the paper is pending (recorded limitation)."
       ]
     },
     {
@@ -153,128 +155,153 @@
       "notes": []
     },
     {
-      "name": "scanning.peak_transmit_power",
-      "value": null,
-      "unit": "W (peak pulse power)",
-      "source": "paper_lu_2024",
-      "reference": "Z. Lu et al., IEEE ICC 2024, DOI 10.1109/ICC51166.2024.10622225; Eqs. (16)-(21), Table I (symbols only, no values)",
-      "rationale": "Unspecified by the paper.",
-      "sensitivity_range": null,
-      "notes": [
-        "Unspecified in the paper; preserved as None, never invented (README non-negotiables)."
-      ]
-    },
-    {
-      "name": "scanning.transmit_antenna_gain",
-      "value": null,
-      "unit": "linear (dimensionless)",
-      "source": "paper_lu_2024",
-      "reference": "Z. Lu et al., IEEE ICC 2024, DOI 10.1109/ICC51166.2024.10622225; Eqs. (16)-(21), Table I (symbols only, no values)",
-      "rationale": "Unspecified by the paper.",
-      "sensitivity_range": null,
-      "notes": [
-        "Unspecified in the paper; preserved as None, never invented (README non-negotiables)."
-      ]
-    },
-    {
-      "name": "scanning.receive_antenna_gain",
-      "value": null,
-      "unit": "linear (dimensionless)",
-      "source": "paper_lu_2024",
-      "reference": "Z. Lu et al., IEEE ICC 2024, DOI 10.1109/ICC51166.2024.10622225; Eqs. (16)-(21), Table I (symbols only, no values)",
-      "rationale": "Unspecified by the paper.",
-      "sensitivity_range": null,
-      "notes": [
-        "Unspecified in the paper; preserved as None, never invented (README non-negotiables)."
-      ]
-    },
-    {
-      "name": "scanning.loss_factor",
-      "value": null,
-      "unit": "linear, >= 1",
-      "source": "paper_lu_2024",
-      "reference": "Z. Lu et al., IEEE ICC 2024, DOI 10.1109/ICC51166.2024.10622225; Eqs. (16)-(21), Table I (symbols only, no values)",
-      "rationale": "Unspecified by the paper.",
-      "sensitivity_range": null,
-      "notes": [
-        "Unspecified in the paper; preserved as None, never invented (README non-negotiables)."
-      ]
-    },
-    {
       "name": "scanning.beam_angular_spacing",
       "value": null,
       "unit": "deg",
       "source": "paper_lu_2024",
       "reference": "Z. Lu et al., IEEE ICC 2024, DOI 10.1109/ICC51166.2024.10622225; Eqs. (16)-(21), Table I (symbols only, no values)",
-      "rationale": "Unspecified by the paper.",
+      "rationale": "RESOLVED INTERPRETATION (M8B, 2026-11-26): the paper calls phi the 'phase delay between adjacent radar beams' but Eq. (16) (tau_s = 360 deg/phi * tau_beam) requires an ANGULAR quantity; the approved pi*sin(15 deg) value is an ELECTRICAL steering phase stored SEPARATELY in scanning.electrical_phase_delay_rad. The angular beam spacing itself is UNSUPPLIED and stays None (never invented).",
       "sensitivity_range": null,
       "notes": [
-        "Unspecified in the paper; preserved as None, never invented (README non-negotiables).",
-        "phi in Eq. (16) is called 'phase delay between adjacent beams'; interpreted as angular spacing in degrees (number of beams = 360/phi). Interpretational assumption, flagged."
+        "Unspecified in the paper; preserved as None, never invented (README non-negotiables)."
       ]
     },
     {
-      "name": "scanning.reference_area",
+      "name": "scanning.beam_duration_s",
       "value": null,
-      "unit": "m^2",
+      "unit": "s",
       "source": "paper_lu_2024",
       "reference": "Z. Lu et al., IEEE ICC 2024, DOI 10.1109/ICC51166.2024.10622225; Eqs. (16)-(21), Table I (symbols only, no values)",
-      "rationale": "Unspecified by the paper.",
+      "rationale": "tau_beam in Eq. (16) ('the time duration of each beam') and the integration factor Pt*tau_beam in Eqs. (19)-(20). Table I lists the symbol without a value; UNSUPPLIED.",
       "sensitivity_range": null,
       "notes": [
-        "Unspecified in the paper; preserved as None, never invented (README non-negotiables).",
-        "S0 in Eq. (21); must be nonzero."
-      ]
-    },
-    {
-      "name": "scanning.detection_probability",
-      "value": null,
-      "unit": "probability",
-      "source": "paper_lu_2024",
-      "reference": "Z. Lu et al., IEEE ICC 2024, DOI 10.1109/ICC51166.2024.10622225; Eqs. (16)-(21), Table I (symbols only, no values)",
-      "rationale": "Unspecified by the paper.",
-      "sensitivity_range": null,
-      "notes": [
-        "Unspecified in the paper; preserved as None, never invented (README non-negotiables).",
-        "Pd, Shnidman-equation input of Eq. (21)."
-      ]
-    },
-    {
-      "name": "scanning.false_alarm_probability",
-      "value": null,
-      "unit": "probability",
-      "source": "paper_lu_2024",
-      "reference": "Z. Lu et al., IEEE ICC 2024, DOI 10.1109/ICC51166.2024.10622225; Eqs. (16)-(21), Table I (symbols only, no values)",
-      "rationale": "Unspecified by the paper.",
-      "sensitivity_range": null,
-      "notes": [
-        "Unspecified in the paper; preserved as None, never invented (README non-negotiables).",
-        "Pf, Shnidman-equation input of Eq. (21)."
-      ]
-    },
-    {
-      "name": "scanning.required_detection_snr",
-      "value": null,
-      "unit": "linear SNR",
-      "source": "paper_lu_2024",
-      "reference": "Z. Lu et al., IEEE ICC 2024, DOI 10.1109/ICC51166.2024.10622225; Eqs. (16)-(21), Table I (symbols only, no values)",
-      "rationale": "Unspecified by the paper.",
-      "sensitivity_range": null,
-      "notes": [
-        "Unspecified in the paper; preserved as None, never invented (README non-negotiables).",
-        "Required detection SNR; the paper cites Shnidman's equation without all implementation settings (pulse count, integration mode)."
+        "Unspecified in the paper; preserved as None, never invented (README non-negotiables)."
       ]
     },
     {
       "name": "scanning.radar_cross_section",
-      "value": null,
+      "value": 0.005,
       "unit": "m^2",
-      "source": "paper_lu_2024",
-      "reference": "Z. Lu et al., IEEE ICC 2024, DOI 10.1109/ICC51166.2024.10622225; Eqs. (16)-(21), Table I (symbols only, no values)",
-      "rationale": "PARTIALLY RESOLVED (M8A-R1-P, 2026-11-26): the paper reports the symbol sigma with no value; the user approved the ORDERED INTERVAL [0.004, 0.007] m^2 (scanning.radar_cross_section_bounds_m2) but NOT an operational point value. The interval midpoint (0.0055 m^2) is recorded for descriptive purposes only and is NOT adopted here; no RCS distribution (uniform/Gaussian/other) is assumed without separate approval.",
+      "source": "user_approved",
+      "reference": "User approval, M8B Final Parameter Resolution instruction (2026-11-26): scalar sigma = 0.005 m^2; no paper value (Lu et al. Table I lists the symbol sigma only, described as the target's NONFLUCTUATING radar cross section).",
+      "rationale": "RESOLVED (M8B): the OPERATIONAL scalar RCS is approved as 0.005 m^2, INSIDE the user-approved ordered interval [0.004, 0.007] m^2 (scanning.radar_cross_section_bounds_m2), which is PRESERVED alongside. Recorded honestly: the selected scalar is NOT the interval midpoint (0.0055 m^2) — the approval selected 0.005 and that selection rules. NO RCS probability distribution (uniform/Gaussian/other) is assumed (never supplied, never invented). History: the ordered interval was approved first (M8A-R1-P, 2026-11-26) with the operational value unresolved; the M8B instruction approved the scalar.",
       "sensitivity_range": null,
       "notes": [
-        "The operational value stays None until separately approved (e.g. a specific representative RCS within the approved interval); physical radar calculations requiring it keep failing clearly."
+        "Table I describes sigma as the NONFLUCTUATING RCS — the nonfluctuating (Swerling-0-type) assumption is PAPER-grounded; this matters for the detector-consistency evaluation (see scanning.required_detection_snr).",
+        "Physical radar calculations remain INACTIVE (configuration layer only)."
+      ]
+    },
+    {
+      "name": "scanning.peak_transmit_power",
+      "value": 39.81071705534969,
+      "unit": "W (peak pulse power)",
+      "source": "user_approved",
+      "reference": "User/supervisor approval, M8B Final Parameter Resolution instruction (2026-11-26): PEAK transmission power selected as 46 dBm (implementation value 10**(46/10)/1000 W computed programmatically). No radar-paper value (Lu et al. Table I symbols only). Literature CONTEXT: M. Benzaghta et al., IEEE GLOBECOM 2023, DOI 10.1109/GLOBECOM54140.2023.10437768, Table I (printed p. 4553) reports a 46 dBm BS transmit-power bound (communications equipment, verified in the workspace PDF) — adopted as a research assumption, NOT validated radar hardware.",
+      "rationale": "RESOLVED (M8B): peak transmit power 46 dBm -> 39.81071705534969 W (programmatic). A POWER parameter — explicitly distinct from antenna gain (instruction §1). Peak pulse power enters the echo-power Eqs. (17)/(19)/(20) as the factor Pt*tau_beam (tau_beam itself remains unsupplied).",
+      "sensitivity_range": null,
+      "notes": [
+        "Peak pulse power and average transmitted power are distinct quantities (ResourceConfig note preserved); no average-power field is set.",
+        "Physical radar calculations remain INACTIVE (configuration layer only)."
+      ]
+    },
+    {
+      "name": "scanning.transmit_antenna_gain",
+      "value": 25.118864315095795,
+      "unit": "linear (dimensionless)",
+      "source": "supervisor_approved",
+      "reference": "Supervisor-directed research assumption (M8B instruction, 2026-11-26): 14 dBi -> linear 10**(14/10) = 25.118864315095795 (programmatic). Literature CONTEXT: S. Karimi-Bidhendi, G. Geraci, H. Jafarkhani, 'Analysis of UAV Corridors in Cellular Networks', IEEE ICC 2023 (SAC Aerial Communications Track), DOI 10.1109/ICC45041.2023.10279606, printed pp. 2662-2667 Section IV-A ('14 dBi, 43 dBm forall i', PDF p. 4 / printed p. 2665) and S. Karimi-Bidhendi, G. Geraci, H. Jafarkhani, 'Capacity and Coverage Optimization of Cellular Network Deployments for UAV Corridors', IEEE ICC 2025 (SAC Aerial Communications Track), DOI 10.1109/ICC52391.2025.11161665, printed pp. 4389-4394 ('antenna gain of Amax = 14 dBi', PDF-verified) report the same maximum BS antenna gain for CELLULAR equipment — adopted for the radar as an explicitly supervisor-directed research assumption, NOT an independently validated radar hardware specification (instruction §5, Reference 4).",
+      "rationale": "RESOLVED (M8B): transmit antenna gain 14 dBi -> 25.118864315095795 linear (programmatic). Equal Tx/Rx gains are supervisor-directed research assumptions (monostatic radar, Lu et al. Eq. (20) Rt = Rr).",
+      "sensitivity_range": null,
+      "notes": [
+        "The five corridor papers' equipment differences remain ALTERNATIVE SYSTEM CONFIGURATIONS (Benzaghta 8 dBi vs Karimi/Rawat 14 dBi); the supervisor selection picks one configuration for the research radar and replaces nothing silently in the literature record.",
+        "Physical radar calculations remain INACTIVE (configuration layer only)."
+      ]
+    },
+    {
+      "name": "scanning.receive_antenna_gain",
+      "value": 25.118864315095795,
+      "unit": "linear (dimensionless)",
+      "source": "supervisor_approved",
+      "reference": "Supervisor-directed research assumption (M8B instruction, 2026-11-26): 14 dBi -> linear 10**(14/10) = 25.118864315095795 (programmatic); same literature context as scanning.transmit_antenna_gain (Karimi-Bidhendi ICC 2023/2025 report 14 dBi maximum BS antenna gain).",
+      "rationale": "RESOLVED (M8B): receive antenna gain 14 dBi -> 25.118864315095795 linear (programmatic). Monostatic radar: Gr = Gt = 14 dBi as supervisor-directed research assumptions, not validated radar hardware.",
+      "sensitivity_range": null,
+      "notes": [
+        "Physical radar calculations remain INACTIVE (configuration layer only)."
+      ]
+    },
+    {
+      "name": "scanning.loss_factor",
+      "value": 125.89254117941675,
+      "unit": "linear, >= 1",
+      "source": "user_approved",
+      "reference": "User/supervisor approval, M8B instruction (2026-11-26): system loss factor L selected as 21 dB -> linear 10**(21/10) = 125.89254117941675 (programmatic). No radar-paper value (Lu et al. Table I lists L without a value).",
+      "rationale": "RESOLVED (M8B): system loss factor 21 dB -> 125.89254117941675 linear (>= 1, validated). Enters the echo-power Eqs. (17)/(19)/(20) denominator. The dB value is the SELECTED parameter; the linear value is the implementation value (programmatic conversion).",
+      "sensitivity_range": null,
+      "notes": [
+        "Physical radar calculations remain INACTIVE (configuration layer only)."
+      ]
+    },
+    {
+      "name": "scanning.electrical_phase_delay_rad",
+      "value": 0.8131040107032045,
+      "unit": "rad",
+      "source": "user_approved",
+      "reference": "User/supervisor approval, M8B instruction (2026-11-26): phase delay phi = pi*sin(15 deg), computed PROGRAMMATICALLY as math.pi*math.sin(math.radians(15.0)) = 0.8131040107032045 rad (the instruction's quoted 0.813104 matches at 7-digit rounding). Antenna-model grounding: the progressive steering phase of a uniformly spaced array is Delta_psi = (2*pi*d/lambda)*sin(theta); for the standard half-wavelength spacing d = lambda/2, Delta_psi = pi*sin(theta) — so the approved value corresponds to a 15 deg steering direction (arcsin(phi/pi) = 15 deg exactly), consistent with the UCA beam steering of Z. Lu et al., IEEE ICC 2024, DOI 10.1109/ICC51166.2024.10622225 Section III-A. Stored SEPARATELY from the angular beam spacing (ScanningConfig cross-field guard rejects the misuse).",
+      "rationale": "RESOLVED (M8B): the ELECTRICAL phase delay is pi*sin(15 deg) rad, computed programmatically (never a hard-coded rounded value). DISTINCTION RESOLVED (instruction §6.4): Eq. (16) (tau_s = 360 deg/phi * tau_beam) is dimensionally an ANGULAR-spacing formula, while pi*sin(15 deg) is an ELECTRICAL steering phase — the two are related through the antenna model (a steering phase selects a beam DIRECTION; the beam SPACING is the angular separation between successive beams during the 360 deg sweep) and are NOT interchangeable. The angular beam spacing itself remains UNSUPPLIED (see scanning.beam_angular_spacing).",
+      "sensitivity_range": null,
+      "notes": [
+        "Stored in ScanningConfig.electrical_phase_delay_rad (new field); beam_angular_spacing stays None — the phase-delay value is never inserted into the degrees-denominated field (guarded + tested).",
+        "Physical radar calculations remain INACTIVE (configuration layer only)."
+      ]
+    },
+    {
+      "name": "scanning.reference_area",
+      "value": 100000.0,
+      "unit": "m^2",
+      "source": "user_approved",
+      "reference": "User/supervisor approval, M8B instruction (2026-11-26): reference scanning area S0 selected as 0.1 km^2 -> 100000 m^2 (programmatic km^2->m^2). No radar-paper value (Lu et al. Table I lists S0 without a value).",
+      "rationale": "RESOLVED (M8B): S0 = 0.1 km^2 = 100000 m^2, treated as a HORIZONTAL GEOGRAPHICAL reference area, NOT a search solid angle (instruction §1). Consistent with the paper's Eq. (21) semantics: Gamma = S_max/S_0 with S_max = pi*R^2 (theoretical maximum detectable AREA from Eq. (20)), so Gamma approx 1 means the intended region is coverable with the required detection reliability.",
+      "sensitivity_range": null,
+      "notes": [
+        "Physical radar calculations remain INACTIVE (configuration layer only)."
+      ]
+    },
+    {
+      "name": "scanning.detection_probability",
+      "value": 0.9,
+      "unit": "probability",
+      "source": "user_approved",
+      "reference": "User/supervisor approval, M8B instruction (2026-11-26): Pd = 0.9. No radar-paper value (Lu et al. Eq. (21) requires Pd/Pf without fixing them).",
+      "rationale": "RESOLVED (M8B): detection probability Pd = 0.9 — Shnidman/Albersheim input of Eq. (21). Statistical compatibility with the approved Pf and SNR_min verified (see scanning.required_detection_snr).",
+      "sensitivity_range": null,
+      "notes": [
+        "Physical radar calculations remain INACTIVE (configuration layer only)."
+      ]
+    },
+    {
+      "name": "scanning.false_alarm_probability",
+      "value": 0.001,
+      "unit": "probability",
+      "source": "user_approved",
+      "reference": "User/supervisor approval, M8B instruction (2026-11-26): Pf = 1e-3. No radar-paper value; NOTE: the extended Lu et al. version used Pf = 1e-3 as a CANDIDATE value (recorded in earlier milestones) — the M8B approval now SELECTS it.",
+      "rationale": "RESOLVED (M8B): false-alarm probability Pf = 0.001. This also resolves the formerly-candidate extended-version value (decision DR-05): the candidate became an approved selection. Compatibility with Pd and SNR_min verified (see scanning.required_detection_snr).",
+      "sensitivity_range": null,
+      "notes": [
+        "Physical radar calculations remain INACTIVE (configuration layer only)."
+      ]
+    },
+    {
+      "name": "scanning.required_detection_snr",
+      "value": 11.748975549395292,
+      "unit": "linear SNR",
+      "source": "user_approved",
+      "reference": "User/supervisor approval, M8B instruction (2026-11-26): minimum detection SNR selected as 10.7 dB -> linear 10**(10.7/10) = 11.748975549395292 (programmatic). Detector-model reference: D. Shnidman, 'Determination of required SNR values [radar detection]', IEEE Transactions on Aerospace and Electronic Systems, vol. 38, no. 3, pp. 1059-1064, 2002 — cited as reference [12] by Lu et al. (ICC 2024); the PDF is NOT in the workspace. (cited as [12] by Z. Lu et al., IEEE ICC 2024, DOI 10.1109/ICC51166.2024.10622225, Eq. (21)). Consistency verification (2026-11-26, this resolution): Albersheim's equation (closed-form approximation for a LINEAR detector and a NONFLUCTUATING target in iid Gaussian noise, valid for noncoherent integration of N samples; A = ln(0.62/Pf), B = ln(Pd/(1-Pd)), SNR_dB = -5*log10(N) + (6.2 + 4.54/sqrt(N+0.44)) * log10(A + 0.12*A*B + 1.7*B)) gives 10.723 dB for N = 1 — the approved 10.7 dB agrees within +0.023 dB (inside the approximation's stated accuracy).",
+      "rationale": "RESOLVED (M8B): required detection SNR 10.7 dB -> 11.748975549395292 linear (programmatic). STATISTICAL COMPATIBILITY VERIFIED: (Pd=0.9, Pf=1e-3) requires 10.723 dB for single-sample (N=1) noncoherent detection of a NONFLUCTUATING target — the approved 10.7 dB is compatible (+0.023 dB). The nonfluctuating assumption is PAPER-grounded (Table I: sigma is the target's nonfluctuating RCS). For N > 1 noncoherently integrated samples the requirement DROPS (N=2: 8.276 dB; N=4: 5.963 dB), so the approved value corresponds to N=1 — the paper specifies NO integration setting, and N=1 is the recorded interpretation (no invented integration count).",
+      "sensitivity_range": null,
+      "notes": [
+        "Detector-consistency ASSUMPTIONS recorded: linear detector, nonfluctuating target, N=1, iid Gaussian noise. A fluctuating-target (Swerling) model or N>1 integration would change the required SNR — if M8B adopts either, this entry must be re-evaluated (Shnidman's equation covers the fluctuating cases).",
+        "The consistency check ASSESSES the approved triple; it does not replace the approval as provenance, and parameter resolution does NOT establish physical-model validity (instruction §8).",
+        "Physical radar calculations remain INACTIVE (configuration layer only)."
       ]
     },
     {
@@ -302,7 +329,7 @@
       "rationale": "USER-APPROVED ordered radar cross-section interval [sigma_min, sigma_max] = [0.004, 0.007] m^2. Strictly ordered, positive, finite (validated in ScanningConfig.radar_cross_section_bounds_m2).",
       "sensitivity_range": null,
       "notes": [
-        "The operational single-value RCS (scanning.radar_cross_section) stays UNRESOLVED: the interval midpoint 0.0055 m^2 is recorded for DESCRIPTIVE purposes only and is NOT adopted as the operational value.",
+        "M8B update (2026-11-26): the OPERATIONAL scalar RCS is NOW RESOLVED (scanning.radar_cross_section = 0.005 m^2, user-approved) INSIDE these preserved bounds. Note recorded honestly: the selected scalar is NOT the interval midpoint (0.0055 m^2) — the approval selected 0.005.",
         "No RCS distribution (uniform/Gaussian/other) is assumed without separate approval."
       ]
     },
@@ -368,20 +395,25 @@
       "value": null,
       "unit": "(m/s, m/s)",
       "source": "proposed_assumption",
-      "reference": "M3 review instruction 9 (no paper value)",
-      "rationale": "Velocity prior MEAN for measurement-driven initialization. Unresolved by default (None): initialization raises an informative error rather than inventing a default. Synthetic experiments supply values labeled as synthetic settings.",
+      "reference": "M3 review instruction 9 (no paper value); superseded by the M8B methodology resolution",
+      "rationale": "RESOLVED-BY-METHODOLOGY (M8B, 2026-11-26): the user approved the extended-Lu measurement-driven initialization (velocity derived from valid observations WITHOUT ground-truth access; see tracking.initialization_methodology), so no configured prior MEAN is required and this field stays None BY DESIGN — not a gap. Under the superseded M3-era path (a configured prior mean) synthetic experiments would have supplied labeled synthetic values.",
       "sensitivity_range": null,
-      "notes": []
+      "notes": [
+        "Value stays None intentionally: the approved methodology derives velocity from observations; a configured prior mean is no longer part of the operational path."
+      ]
     },
     {
       "name": "tracking.measurement_driven_initial_velocity_variance",
-      "value": null,
+      "value": 100.0,
       "unit": "(m/s)^2",
-      "source": "proposed_assumption",
-      "reference": "M3 review instruction 9 (no paper value)",
-      "rationale": "Velocity prior VARIANCE per axis (isotropic) for measurement-driven initialization; kept conceptually separate from the position uncertainty, which is derived from the first observation's covariance. Unresolved by default (None).",
+      "source": "paper_lu_extended_2026",
+      "reference": "Z. Lu, M. C. Gursoy, C. K. Mohan, P. K. Varshney, 'Constrained Deep Reinforcement Learning for Cognitive Radar Resource Management', arXiv:2606.05526 (June 2026) — the extended version of the ICC 2024 paper; bibliographic identity verified via the web (2026-11-26); the PDF is NOT in the workspace (facts recorded here were PDF-verified in earlier milestones against the extended version, and the arXiv identity is recorded as user-supplied and web-confirmed). — the published candidate initial covariance P0 = diag(10000, 10000, 100, 100) (velocity block 100 (m/s)^2 per axis; recorded facts of the extended version verified in earlier milestones; bibliographic identity web-verified 2026-11-26). Selected by the M8B instruction as a literature-supported candidate.",
+      "rationale": "RESOLVED (M8B) as a LITERATURE-SUPPORTED CANDIDATE: velocity variance per axis = 100 (m/s)^2 (isotropic), from the published candidate initial covariance. The instruction explicitly requires NOT assuming the published empirical covariance transfers to our scenario — the consistency evaluation is recorded in tracking.measurement_driven_initial_covariance_candidate, and the operational policy's POSITION uncertainty remains derived from the first observation's covariance (conceptually separate, unchanged).",
       "sensitivity_range": null,
-      "notes": []
+      "notes": [
+        "State ordering verified: the repository's planar CV state is [x, y, vx, vy] (TrackingConfig.state_dimension description and radar/environment target-state implementation) — matching the published candidate's ordering assumption.",
+        "The paper-reference TrackingConfig default stays None; the M8BParameterProfile applies 100.0."
+      ]
     },
     {
       "name": "tracking.covariance_update_method",
@@ -393,6 +425,36 @@
       "sensitivity_range": null,
       "notes": [
         "Posterior covariances are symmetrized against floating-point drift; covariance eigenvalues are never clipped to conceal defects."
+      ]
+    },
+    {
+      "name": "tracking.initialization_methodology",
+      "value": "measurement_derived_finite_difference",
+      "unit": null,
+      "source": "user_approved",
+      "reference": "Z. Lu, M. C. Gursoy, C. K. Mohan, P. K. Varshney, 'Constrained Deep Reinforcement Learning for Cognitive Radar Resource Management', arXiv:2606.05526 (June 2026) — the extended version of the ICC 2024 paper; bibliographic identity verified via the web (2026-11-26); the PDF is NOT in the workspace (facts recorded here were PDF-verified in earlier milestones against the extended version, and the arXiv identity is recorded as user-supplied and web-confirmed). — the extended paper's documented initialization methodology (facts of the extended version verified in earlier milestones: initial velocity estimated from the last two valid measurements, which may be non-consecutive); selected by the M8B Final Parameter Resolution instruction (2026-11-26).",
+      "rationale": "RESOLVED (M8B): measurement-driven initialization follows the extended Lu et al. methodology — target position and velocity are initialized from VALID OBSERVATIONS without accessing simulated ground truth (the truth-inaccessibility guarantee of the existing measurement-driven policy is preserved: the initializer's signature has no truth input). Position from the first observation (existing operational policy); velocity via the finite-difference estimator over the last two valid observations. This resolves the former DR-03 decision (the paper-aligned, measurement-driven option was selected).",
+      "sensitivity_range": null,
+      "notes": [
+        "State ordering verified before implementation (instruction §2): the repository's planar CV state is [x, y, vx, vy] (TrackingConfig.state_dimension and the radar/environment target-state implementation) — matching the published candidate-covariance ordering.",
+        "Wiring the estimator path for the finite-difference policy is part of M8B proper; this entry records the APPROVED METHODOLOGY (configuration layer).",
+        "Initialization consistency validation (velocity variance vs finite-difference propagation of the observation noise) is recorded in tracking.measurement_driven_initial_covariance_candidate."
+      ]
+    },
+    {
+      "name": "tracking.measurement_driven_initial_covariance_candidate",
+      "value": {
+        "position_variance_m2_per_axis": 10000.0,
+        "velocity_variance_m2s_per_axis": 100.0
+      },
+      "unit": "mixed",
+      "source": "paper_lu_extended_2026",
+      "reference": "Z. Lu, M. C. Gursoy, C. K. Mohan, P. K. Varshney, 'Constrained Deep Reinforcement Learning for Cognitive Radar Resource Management', arXiv:2606.05526 (June 2026) — the extended version of the ICC 2024 paper; bibliographic identity verified via the web (2026-11-26); the PDF is NOT in the workspace (facts recorded here were PDF-verified in earlier milestones against the extended version, and the arXiv identity is recorded as user-supplied and web-confirmed). — the published candidate initial covariance P0 = diag(10000, 10000, 100, 100) for state ordering [x, y, vx, vy]. Selected by the M8B instruction as a candidate to EVALUATE, explicitly NOT auto-adopted.",
+      "rationale": "CANDIDATE (M8B): the published empirical initial covariance, recorded for evaluation. The instruction requires verifying initialization consistency (including the relationship between measurement-derived velocity and its covariance) and NOT assuming the published empirical covariance transfers to our scenario. Consistency evaluation (2026-11-26, this resolution): a finite-difference velocity estimate v = (p2 - p1)/Delta_t from two position measurements with per-axis variance sigma_p^2 has variance 2*sigma_p^2/Delta_t^2 per axis — with the PUBLISHED position variance (1e4 m^2) this matches the published velocity variance (100 (m/s)^2) only for Delta_t = sqrt(2*1e4/100) = 14.14 s, which is of the order of the 2.5 s revisit interval only within a factor of ~6 — i.e. the published pair is CONSISTENT AS AN EMPIRICAL CHOICE for their scenario's geometry and noise levels but NOT derivable as an identity; transfer to our scenario is therefore NOT assumed (as instructed). The operational policy keeps POSITION uncertainty derived from the first observation's covariance (self-consistent by construction), with the velocity variance supplied separately (100 (m/s)^2 candidate).",
+      "sensitivity_range": null,
+      "notes": [
+        "The velocity-variance field (100 (m/s)^2) IS applied by the M8BParameterProfile (literature-supported candidate); the POSITION block of the published candidate is NOT applied (the operational policy derives position uncertainty from the observation) — recorded honestly as an evaluated-but-not-transferred candidate.",
+        "Validation required before comparative use (decision DR-04, preserved): estimator-consistency battery (NEES) under the chosen initialization."
       ]
     },
     {
@@ -830,14 +892,45 @@
       ]
     },
     {
+      "name": "resource.task_utility_weight_set",
+      "value": [
+        1.0,
+        3.0,
+        5.0
+      ],
+      "unit": "dimensionless",
+      "source": "paper_lu_2024",
+      "reference": "Z. Lu et al., IEEE ICC 2024, DOI 10.1109/ICC51166.2024.10622225; Section VI (Numerical Results) — the TRAINING weight set ('the weights w^n_t assigned for tracking the targets are selected from the set {1, 3, 5}'; PDF-verified in M8A-R1). Selected by the M8B instruction (2026-11-26) as the literature-supported synthetic baseline.",
+      "rationale": "RESOLVED (M8B): non-uniform target weights approved; the baseline SET is the paper's own training weight set {1, 3, 5}. UNIFORM weights are RETIRED as the primary proposed configuration. Individual target priorities carry NO invented operational priority semantics (instruction §3); the paper's TESTING weight rules (Eqs. (31)-(32)) remain recorded facts, NOT adopted (they belong to the paper's test conditions).",
+      "sensitivity_range": null,
+      "notes": [
+        "Per-task concrete lists are built from this set under the documented assignment policy (resource.task_utility_assignment_policy) at scenario composition; comparisons must use identical weights under identical scenario conditions (instruction §3), and the concrete assignment must be recorded in run metadata.",
+        "This resolves the former DR-02 decision as a literature-supported synthetic baseline (the uniform default remains only a labeled software fallback)."
+      ]
+    },
+    {
+      "name": "resource.task_utility_assignment_policy",
+      "value": "seeded_random_draw_from_set",
+      "unit": null,
+      "source": "user_approved",
+      "reference": "M8B Final Parameter Resolution instruction (2026-11-26) §3: 'Document the weight-assignment methodology separately. Individual target priorities must have a justified assignment policy, and comparisons must use identical weights under identical scenario conditions. Do not invent operational target-priority rules without supporting evidence.'",
+      "rationale": "RESOLVED (M8B): the documented assignment policy is 'seeded_random_draw_from_set' — each target's weight is drawn from the approved set with a FIXED scenario seed, recorded in run metadata. Justification: this reproduces the paper's own TRAINING methodology ('weights ... are selected from the set {1, 3, 5}'), so no operational priority rule is invented; the fixed recorded seed makes comparisons reproducible and guarantees identical weights under identical scenario conditions. Alternatives implemented as switchable config options (never silently selected): 'cycled_from_set' (deterministic w_n = set[(n-1) mod len(set)]) and 'scenario_explicit' (a scenario definition supplies the vector, recorded).",
+      "sensitivity_range": null,
+      "notes": [
+        "No target-priority SEMANTICS are claimed: the weights are a synthetic baseline for the weighted tracking aggregate, not operational priorities."
+      ]
+    },
+    {
       "name": "resource.task_utility_weights",
       "value": null,
       "unit": "dimensionless",
       "source": "proposed_assumption",
       "reference": "Z. Lu et al., IEEE ICC 2024, DOI 10.1109/ICC51166.2024.10622225; Eq. (23) weights w_n",
-      "rationale": "Per-task weights of the weighted tracking aggregate. None (default) means UNIFORM weights - a proposed software default, NOT a paper value. When supplied, weights must be finite, non-negative and match the task count.",
+      "rationale": "Per-task weights of the weighted tracking aggregate. RESOLVED AS POLICY (M8B): the non-uniform baseline is resource.task_utility_weight_set = {1, 3, 5} applied through resource.task_utility_assignment_policy; this per-task field stays None until a scenario fixes the task count N and the composition builds the concrete assignment (recorded per run). The former uniform default (None = uniform) is RETIRED as the primary proposed configuration; it remains only a labeled software fallback. When supplied, weights must be finite, non-negative and match the task count.",
       "sensitivity_range": null,
-      "notes": []
+      "notes": [
+        "Value None by DESIGN (scenario-dependent composition), not an open scientific decision: the SET and the POLICY are resolved (M8B)."
+      ]
     },
     {
       "name": "scanning.synthetic_linear_scanning_model",
@@ -1178,9 +1271,23 @@
       "unit": "count",
       "source": "experimental_setting",
       "reference": null,
-      "rationale": "UNRESOLVED by design: no paper default; each experiment must set it explicitly (OptimizationConfig.ensure_ready fails clearly otherwise).",
+      "rationale": "UNRESOLVED by design (M8B, 2026-11-26): the evaluation budget must be determined through the pre-registered benchmarking protocol (experiment.evaluation_budget_protocol, following Hansen et al. COCO) and fixed BEFORE comparative experiments, with equivalent budgets across compared algorithms. NOT arbitrarily finalized (the instruction explicitly forbids fixing it at 100 evaluations without experimental justification). OptimizationConfig.ensure_ready fails clearly otherwise; per-experiment settings are recorded in the experiment archives (e.g. the M5 setting 100 = a benchmark-specific setting, not a general default).",
       "sensitivity_range": null,
-      "notes": []
+      "notes": [
+        "Value None by design pending the protocol execution in an authorized experiment milestone; the SELECTION PROTOCOL is resolved (M8B)."
+      ]
+    },
+    {
+      "name": "experiment.evaluation_budget_protocol",
+      "value": "dimension-dependent preliminary benchmarking per the COCO experimental procedure: (1) for each benchmark family and dimension, run preliminary benchmarking across candidate budgets; (2) fix the budget where the quality-vs-budget progression stabilizes for the family, BEFORE any comparative experiment; (3) pre-register the fixed budget and the justification in the experiment archive; (4) use EQUIVALENT evaluation budgets for all compared algorithms on the same problem; (5) report budgets explicitly with every result.",
+      "unit": null,
+      "source": "paper_hansen_coco_2016",
+      "reference": "N. Hansen, A. Auger, R. Ros, O. Mersmann, T. Tušar, D. Brockhoff, 'COCO: a platform for comparing continuous optimizers in a black-box setting', arXiv:1603.08776; Optimization Methods and Software 36(1):114-144 — bibliographic identity web-verified (2026-11-26); the PDF is NOT in the workspace. The user instruction calls the methodology 'COCO: The Experimental Procedure' — the experimental procedure is the benchmarking methodology defined by this paper. — selected by the M8B instruction (2026-11-26) as the methodology for justifying optimization evaluation budgets (instruction §4).",
+      "rationale": "RESOLVED (M8B): the reproducible evaluation-budget selection protocol is established per the COCO experimental procedure. Any final budget must be justified experimentally under this protocol and fixed before comparative experiments; the protocol execution itself is part of a future authorized experiment milestone (not this configuration-resolution round).",
+      "sensitivity_range": null,
+      "notes": [
+        "This establishes the PROTOCOL (decision DR-13's methodology dimension); the concrete budget value stays unresolved (optimization.evaluation_budget)."
+      ]
     },
     {
       "name": "environment.num_targets",
@@ -1421,6 +1528,27 @@
       "sensitivity_range": null,
       "notes": [
         "Historical optimization trajectories and archives are unaffected."
+      ]
+    },
+    {
+      "name": "experiment.m8b_parameter_resolution",
+      "value": {
+        "register_entries_total": 113.0,
+        "scanning_resolved": 11.0,
+        "tracking_resolved": 2.0,
+        "resource_resolved": 2.0,
+        "references_workspace_verified": 4.0,
+        "references_identity_verified_web": 4.0,
+        "detector_consistency_delta_db": 0.0231
+      },
+      "unit": "counts",
+      "source": "user_approved",
+      "reference": "M8B Final Parameter Resolution instruction (2026-11-26) — the configuration/provenance-resolution round; STOP before application-specific implementation.",
+      "rationale": "M8B integration record. RESOLVED as user/supervisor-approved research assumptions (scanning): peak transmit power 46 dBm -> W, Tx/Rx gains 14 dBi -> linear, system loss 21 dB -> linear, electrical phase delay pi*sin(15 deg) -> rad, reference scanning area 0.1 km^2 -> m^2, scalar RCS 0.005 m^2 (bounds preserved), Pd = 0.9, Pf = 1e-3, required detection SNR 10.7 dB -> linear (plus the previously approved carrier frequency 3.5 GHz, RCS bounds [0.004, 0.007] m^2 and T_sys = 273 K). RESOLVED as literature-supported candidates (tracking): reference SNR0 = 1 (0 dB, Schöpe 2021 precedent — synthetic normalization, NOT calibrated); velocity variance 100 (m/s)^2/axis (extended Lu candidate); initialization methodology = measurement-derived finite difference (no ground truth). RESOLVED (resource): non-uniform weight baseline {1, 3, 5} + documented assignment policy (seeded_random_draw_from_set). RESOLVED (methodology): COCO-based evaluation-budget protocol (value stays pending). Unit conversions are PROGRAMMATIC (never hard-coded rounded decimals); the electrical phase delay is stored SEPARATELY from the angular beam spacing. STILL UNSUPPLIED (never invented): scanning.beam_angular_spacing (deg), scanning.beam_duration_s (tau_beam); optimization.evaluation_budget pending the protocol. Detector consistency verified: Albersheim N=1 nonfluctuating gives 10.723 dB vs approved 10.7 dB (+0.023 dB). NO physical-model activation; parameter resolution does NOT establish physical-model validity (instruction §8).",
+      "sensitivity_range": null,
+      "notes": [
+        "References verified IN the workspace (direct PDF inspection): Lu ICC 2024, Karimi ICC 2023 (14 dBi Section IV-A), Karimi ICC 2025 (14 dBi), Benzaghta GLOBECOM 2023 (46 dBm Table I). Identity-verified via the web (PDFs NOT in the workspace — recorded limitation): extended Lu arXiv:2606.05526, Schöpe 2021, Shnidman 2002, Hansen COCO arXiv:1603.08776.",
+        "The M8A-R1-P proposed-research profile and the paper-reference configurations are preserved unchanged; the M8BParameterProfile (new module) applies the M8B resolutions."
       ]
     }
   ]

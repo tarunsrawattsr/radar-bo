@@ -98,11 +98,67 @@ class ResourceConfig(StrictModel):
             "PROPOSED per-task weights w_n of the Eq. (23) weighted tracking aggregate "
             "(M4). None means UNIFORM weights (a proposed software default, not a paper "
             "value); when supplied, weights must be finite, non-negative and match the "
-            "task count (validated where the objective evaluator is composed)."
+            "task count (validated where the objective evaluator is composed). M8B "
+            "parameter resolution (2026-11-26): UNIFORM weights are RETIRED as the "
+            "primary proposed configuration — the approved non-uniform baseline is the "
+            "``task_utility_weight_set`` applied through the documented assignment "
+            "policy; a concrete per-task list is built at scenario composition and "
+            "recorded per run."
+        ),
+    )
+    # ---- M8B parameter resolution: approved non-uniform weight baseline -------
+    task_utility_weight_set: list[float] | None = Field(
+        default=None,
+        description=(
+            "M8B parameter resolution (2026-11-26): the approved literature-supported "
+            "synthetic baseline weight set — the original Lu et al. ICC 2024 TRAINING "
+            "weights {1, 3, 5} (Section VI, PDF-verified). Individual target priorities "
+            "have NO invented operational priority semantics; identical weights must be "
+            "used under identical scenario conditions in any comparison. None = not "
+            "supplied (paper-reference configuration)."
+        ),
+    )
+    task_utility_assignment_policy: Literal[
+        # Reproduces the paper's training methodology: weights are selected from
+        # the approved set per target with a FIXED scenario seed, recorded in run
+        # metadata so comparisons use identical weights under identical conditions.
+        "seeded_random_draw_from_set",
+        # Deterministic transparent alternative: w_n = set[(n-1) mod len(set)].
+        "cycled_from_set",
+        # A scenario definition supplies the explicit per-task vector (recorded).
+        "scenario_explicit",
+    ] | None = Field(
+        default=None,
+        description=(
+            "M8B parameter resolution: the documented policy that builds per-task "
+            "weights from ``task_utility_weight_set``. 'seeded_random_draw_from_set' "
+            "reproduces the paper's own training methodology (weights 'selected from "
+            "the set {1, 3, 5}') with a fixed, recorded scenario seed for "
+            "reproducibility. Requires the set to be supplied. No operational "
+            "target-priority rule is invented."
         ),
     )
 
     # ---- Validators ----------------------------------------------------------
+    @field_validator("task_utility_weight_set")
+    @classmethod
+    def _validate_weight_set(cls, v: list[float] | None) -> list[float] | None:
+        if v is None:
+            return v
+        if not v:
+            raise ValueError("task_utility_weight_set must be non-empty when supplied.")
+        if any(w < 0.0 for w in v):
+            raise ValueError(f"task_utility_weight_set entries must be non-negative; got {v!r}.")
+        return v
+
+    @model_validator(mode="after")
+    def _weight_policy_requires_set(self) -> "ResourceConfig":
+        if self.task_utility_assignment_policy is not None and self.task_utility_weight_set is None:
+            raise ValueError(
+                "task_utility_assignment_policy requires task_utility_weight_set to be supplied."
+            )
+        return self
+
     @field_validator("dwell_time_action_set")
     @classmethod
     def _validate_action_set(cls, v: list[float]) -> list[float]:

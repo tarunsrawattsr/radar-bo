@@ -377,3 +377,65 @@ ISBNs, page ranges and the IEEE Xplore download stamps. arXiv extended versions 
 fetched 2026-11-26 for version-difference analysis. Anything not verifiable this way
 (the full texts of the cited references) is marked **unavailable** rather than
 estimated.
+
+## 5. M8B parameter-resolution references (2026-11-26 instruction)
+
+The M8B instruction designates six reference groups for the finalized parameters.
+Their verification status is recorded honestly — direct PDF inspection where the PDF
+is in the workspace, web-verified bibliographic identity where it is not (recorded as
+a limitation, never inferred or fabricated):
+
+1. **[Lu2024-ICC]** — Z. Lu et al., "Learning-Based Cognitive Radar Resource Management
+   for Scanning and Multi-Target Tracking", IEEE ICC 2024, DOI
+   10.1109/ICC51166.2024.10622225 — IN THE WORKSPACE, SHA-256-pinned
+   (`53115bd8…df4cfcd`), PDF-verified in M8A-R1 (re-verified during the
+   acceptance-errata round). Source of the tracking parameters, resource-allocation
+   parameters, dwell-time action set and training weight set {1, 3, 5}
+   (Section VI, PDF-verified). M8B additions grounded here: P_d/P_f/SNR_min are
+   Shnidman-equation inputs of Eq. (21); τ_beam and the angular beam spacing remain
+   Table I/Eq. (16) symbols WITHOUT values; S_max = πR² (Eq. (20)–(21) area semantics).
+2. **[Lu2026-EXT]** — Z. Lu, M. C. Gursoy, C. K. Mohan, P. K. Varshney, "Constrained
+   Deep Reinforcement Learning for Cognitive Radar Resource Management",
+   arXiv:2606.05526 (June 2026) — the extended version. **PDF NOT in the workspace**;
+   bibliographic identity web-verified (2026-11-26). Source of the
+   measurement-driven initialization methodology and the candidate empirical initial
+   covariance diag(10000, 10000, 100, 100) (facts of the extended version were
+   PDF-verified in earlier milestones; identity now confirmed).
+3. **[Schöpe2021]** — M. Schöpe, H. Driessen, A. Yarovoy, "A Constrained POMDP
+   Formulation and Algorithmic Solution for Radar Resource Management in Multi-Target
+   Tracking", ISIF Journal of Advances in Information Fusion, vol. 16, no. 1,
+   pp. 31–47, June 2021 — **PDF NOT in the workspace**; bibliographic identity
+   web-verified (2026-11-26, TU Delft publication records). Precedent for the
+   reference SNR = 1 (0 dB) synthetic normalization; used ONLY as such (never as a
+   calibrated physical reference SNR).
+4. **[Karimi2023] + [Karimi2025]** — S. Karimi-Bidhendi, G. Geraci, H. Jafarkhani,
+   "Analysis of UAV Corridors in Cellular Networks", IEEE ICC 2023, DOI
+   10.1109/ICC45041.2023.10279606 (printed pp. 2662–2667) and "Capacity and Coverage
+   Optimization of Cellular Network Deployments for UAV Corridors", IEEE ICC 2025,
+   DOI 10.1109/ICC52391.2025.11161665 (printed pp. 4389–4394) — IN THE WORKSPACE,
+   SHA-256-pinned, PDF-verified. Both report the maximum BS antenna gain of 14 dBi
+   (ICC-2023 § IV-A "14 dBi, 43 dBm ∀i", PDF p. 4; ICC-2025 "antenna gain of
+   Amax = 14 dBi"). Literature CONTEXT for the supervisor-directed equal 14 dBi
+   radar Tx/Rx gains — adopted as research assumptions, NOT validated radar hardware.
+5. **[Shnidman2002]** — D. Shnidman, "Determination of required SNR values [radar
+   detection]", IEEE Transactions on Aerospace and Electronic Systems, vol. 38,
+   no. 3, pp. 1059–1064, 2002 — as cited as reference [12] by [Lu2024-ICC]
+   (verified in the workspace PDF's reference list). **PDF NOT in the workspace.**
+   Detector-model consistency reference: Albersheim's closed-form approximation
+   (linear detector, nonfluctuating target) gives 10.723 dB for (P_d = 0.9,
+   P_f = 1e-3, N = 1) — the approved SNR_min = 10.7 dB is compatible (+0.023 dB).
+6. **[HansenCOCO]** — N. Hansen, A. Auger, R. Ros, O. Mersmann, T. Tušar,
+   D. Brockhoff, "COCO: a platform for comparing continuous optimizers in a
+   black-box setting", arXiv:1603.08776; Optimization Methods and Software
+   36(1):114–144 — **PDF NOT in the workspace**; bibliographic identity
+   web-verified (2026-11-26). NOTE: the instruction calls it "COCO: The
+   Experimental Procedure" — that is the name of the benchmarking METHODOLOGY
+   defined by this paper, not the paper title (recorded as a bibliographic
+   clarification). Source of the evaluation-budget selection protocol.
+
+**46 dBm context:** the approved radar peak transmit power matches the Benzaghta
+GLOBECOM 2023 BS transmit-power bound (46 dBm, Table I, printed p. 4553 — IN THE
+WORKSPACE, SHA-256-pinned, PDF-verified). As with the gains, this is a
+communications-equipment figure adopted as a supervisor-directed research assumption
+for the radar — the papers' equipment differences remain ALTERNATIVE SYSTEM
+CONFIGURATIONS and nothing was substituted automatically.

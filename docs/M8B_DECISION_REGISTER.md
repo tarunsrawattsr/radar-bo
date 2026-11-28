@@ -45,13 +45,38 @@ never substituted into the radar model). DR statuses are UNCHANGED. A consolidat
 summary of all 15 decisions in dependency order is available in
 `docs/M8B_DECISION_SUMMARY.md` (nothing adopted there either)._
 
+_M8B PARAMETER RESOLUTION (2026-11-26): the user's "M8B — Final Parameter Resolution
+and Configuration Instructions" explicitly approved a comprehensive parameter set
+(user/supervisor approvals recorded in the register). DR-01 is RESOLVED as a
+literature-supported SYNTHETIC NORMALIZATION (reference SNR = 1 (0 dB), Schöpe 2021
+precedent — explicitly NOT a calibrated physical reference SNR). DR-02 is RESOLVED as
+the non-uniform baseline weight set {1, 3, 5} (Lu training weights) with a documented
+assignment policy; uniform weights retired as the primary proposed configuration.
+DR-03 is RESOLVED as the approved measurement-derived finite-difference methodology
+(extended Lu et al., arXiv:2606.05526). DR-04 is RESOLVED as a literature-supported
+candidate (velocity variance 100 (m/s)^2/axis applied; the published candidate
+covariance diag(10000, 10000, 100, 100) evaluated and NOT auto-adopted; transfer not
+assumed). DR-05 is RESOLVED (P_f = 1e-3 approved). DR-06's PARAMETERS are RESOLVED
+(peak power 46 dBm, gains 14 dBi, loss 21 dB, electrical phase delay pi*sin(15 deg)
+stored separately, S_0 = 0.1 km^2, scalar RCS 0.005 m^2 with preserved bounds,
+P_d = 0.9, P_f = 1e-3, SNR_min = 10.7 dB; detector compatibility verified via
+Albersheim: 10.723 dB for N=1 nonfluctuating, +0.023 dB) — the ANGULAR beam spacing
+and the beam duration tau_beam remain UNSUPPLIED, and CHAIN ACTIVATION remains the
+M8B decision. DR-13's SELECTION PROTOCOL is resolved (COCO-based, Hansen et al.
+arXiv:1603.08776); the budget VALUE stays pending. DR-07/08/09/10/11/12/14/15 are
+UNCHANGED. All unit conversions are programmatic; no physical-model activation;
+parameter resolution does NOT establish physical-model validity._
+
 
 ---
 
 ## DR-01 — Reference SNR (SNR₀)
 
 - **Parameter/assumption:** `tracking.reference_snr` — reference linear SNR in Eq. (5).
-- **Status:** UNRESOLVED (None in the register).
+- **Status:** RESOLVED (M8B, 2026-11-26) as a literature-supported SYNTHETIC
+  NORMALIZATION value: SNR0 = 1 (0 dB), Schöpe et al. (2021) precedent — the physical
+  reference SNR remains unresolved until independently justified (register:
+  `tracking.reference_snr`, source `paper_schope_2021`).
 - **Source-paper evidence:** required by ICC Eq. (5) and used by the extended version;
   absent from ICC (verified against the PDF, M8A-R1) AND from extended Table III
   (verified 2026-11-26). Genuinely missing in both versions.
@@ -72,7 +97,11 @@ summary of all 15 decisions in dependency order is available in
 ## DR-02 — Per-task utility weights w_n
 
 - **Parameter/assumption:** `resource.task_utility_weights` (Eq. (23) aggregate).
-- **Status:** UNRESOLVED (None ⇒ uniform default, labeled proposed).
+- **Status:** RESOLVED (M8B, 2026-11-26): non-uniform approved; baseline set = the Lu
+  training weights {1, 3, 5} with the documented `seeded_random_draw_from_set` policy
+  (identical weights under identical comparison conditions; no invented priority
+  semantics); uniform weights RETIRED as the primary proposed configuration
+  (register: `resource.task_utility_weight_set` + `..._assignment_policy`).
 - **Source-paper evidence:** symbolic in the model; TRAINING weights drawn from
   {1, 3, 5} (ICC Sec. VI, PDF-verified); TESTING weights time-varying per Eqs. (31)–(32)
   (distance-to-radar/asset rule + approaching-target bonus, cap 10, from ESTIMATED
@@ -96,7 +125,10 @@ summary of all 15 decisions in dependency order is available in
 ## DR-03 — Measurement-driven initialization velocity prior (mean)
 
 - **Parameter/assumption:** `tracking.measurement_driven_initial_velocity`.
-- **Status:** UNRESOLVED (None; code raises rather than inventing).
+- **Status:** RESOLVED (M8B, 2026-11-26): methodology (b) approved — measurement-driven
+  initialization via the extended-Lu finite-difference estimator over valid observations,
+  no ground-truth access (register: `tracking.initialization_methodology`); no configured
+  prior mean is required anymore.
 - **Source-paper evidence:** ICC inits state to zero (diagnostic profile); extended
   version estimates initial velocity from the last two valid measurements (may be
   non-consecutive, e.g. VVXV patterns) — PDF-verified both.
@@ -116,7 +148,13 @@ summary of all 15 decisions in dependency order is available in
 
 - **Parameter/assumption:** `tracking.measurement_driven_initial_velocity_variance`
   (+ position-variance companion).
-- **Status:** UNRESOLVED.
+- **Status:** RESOLVED (M8B, 2026-11-26) as a LITERATURE-SUPPORTED CANDIDATE: velocity
+  variance 100 (m/s)^2 per axis applied (published candidate diag(10000, 10000, 100, 100),
+  state ordering [x, y, vx, vy] verified); the published POSITION block is evaluated,
+  NOT auto-adopted (position uncertainty remains observation-derived); transfer to our
+  scenario NOT assumed; NEES validation required before comparative use
+  (register: `tracking.measurement_driven_initial_velocity_variance` +
+  `..._covariance_candidate`).
 - **Source-paper evidence:** ICC uses identity P₀ (paper-reference profile,
   PDF-verified); extended version uses empirical diag([10000, 10000, 100, 100])
   (extended Eq. (14), "initialized empirically").
@@ -136,7 +174,10 @@ summary of all 15 decisions in dependency order is available in
 ## DR-05 — False-alarm probability P_f (candidate)
 
 - **Parameter/assumption:** `scanning.false_alarm_probability`.
-- **Status:** UNRESOLVED (detector model NOT implemented).
+- **Status:** RESOLVED (M8B, 2026-11-26): P_f = 1e-3 approved (the extended-version
+  candidate became an approved selection); the detector model itself remains NOT
+  implemented (activation = M8B decision) — the approved (P_d, P_f, SNR_min) triple is
+  statistically compatible (Albersheim N=1 nonfluctuating: 10.723 dB vs 10.7 dB).
 - **Source-paper evidence:** no value in the ICC paper; extended version uses
   P_f = 1e-3 in ITS simulations (Sec. III-D, PDF-verified 2026-11-26) with
   uniformly-distributed false-alarm measurements.
@@ -153,7 +194,13 @@ summary of all 15 decisions in dependency order is available in
 ## DR-06 — Physical scanning chain activation (Eqs. (16)–(20) + Shnidman detector)
 
 - **Parameter/assumption:** the `scanning.*` parameters + detector model.
-- **Status:** UNRESOLVED; chain NOT implemented (synthetic provider only, labeled).
+- **Status:** PARAMETERS RESOLVED (M8B, 2026-11-26); chain ACTIVATION still NOT
+  implemented (synthetic provider only, labeled). Approved: peak power 46 dBm (-> W
+  programmatic), Tx/Rx gains 14 dBi, loss 21 dB, electrical phase delay pi*sin(15 deg)
+  (stored SEPARATELY from the angular beam spacing), S_0 = 0.1 km^2 (horizontal area),
+  scalar RCS 0.005 m^2 (inside the preserved bounds), P_d = 0.9, P_f = 1e-3,
+  SNR_min = 10.7 dB. STILL UNSUPPLIED: the ANGULAR beam spacing [deg] and the beam
+  duration tau_beam (Eqs. (16)/(19)/(20) stay blocked).
   **M8A-R1-P update (2026-11-26): PARTIALLY ADVANCED, still blocking** — three parameters
   are now resolved by explicit user approval (`scanning.carrier_frequency_hz` = 3.5 GHz;
   `scanning.system_temperature` = 273 K; `scanning.radar_cross_section_bounds_m2` =
@@ -330,9 +377,12 @@ summary of all 15 decisions in dependency order is available in
 
 - **Parameter/assumption:** `optimization.evaluation_budget` (unresolved by design;
   per-experiment setting).
-- **Status:** UNRESOLVED by design; M8A-R1 fixed the framework so legitimate early
-  stopping (patience/runtime/iteration caps) is classified COMPLETED-early, not
-  failed.
+- **Status:** SELECTION PROTOCOL RESOLVED (M8B, 2026-11-26, COCO-based per Hansen et al.
+  arXiv:1603.08776 — dimension-dependent preliminary benchmarking, budget fixed BEFORE
+  comparative experiments, equivalent budgets across algorithms, never arbitrary);
+  the concrete budget VALUE remains pending (per-experiment setting). M8A-R1 fixed the
+  framework so legitimate early stopping (patience/runtime/iteration caps) is
+  classified COMPLETED-early, not failed.
 - **Source-paper evidence:** papers use solver-specific budgets (DQN episodes /
   BO iterations ≤ 170 for Benzaghta convergence, PDF-verified).
 - **Alternatives:** (a) fixed per-experiment budgets, pre-registered (current);

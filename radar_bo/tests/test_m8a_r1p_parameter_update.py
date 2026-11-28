@@ -205,22 +205,27 @@ class TestProfileSeparation:
 
 class TestProvenanceRegister:
     def test_entry_counts_and_unresolved(self, register):
-        assert len(register.entries) == 105
+        # M8B parameter resolution (2026-11-26): 113 entries; the M8A-R1-P-era
+        # unresolved hardware/detector/initialization/weights parameters were
+        # RESOLVED as approved research assumptions or literature-supported
+        # candidates; 5 entries remain value-None (2 genuinely unsupplied
+        # scanning quantities, 2 resolved-by-policy/methodology by-design Nones,
+        # 1 pending the pre-registered budget protocol).
+        assert len(register.entries) == 113
         unresolved = register.unresolved_names()
-        assert len(unresolved) == 15
-        # radar_cross_section is the ONLY partially resolved entry: bounds
-        # approved, operational value not selected
+        assert len(unresolved) == 5
+        assert set(unresolved) == {
+            "scanning.beam_angular_spacing", "scanning.beam_duration_s",
+            "tracking.measurement_driven_initial_velocity",
+            "resource.task_utility_weights", "optimization.evaluation_budget",
+        }
+        # M8A-R1-P history: the RCS entry was partially resolved then; M8B
+        # resolved the operational scalar (bounds preserved alongside).
         rcs = register.get("scanning.radar_cross_section")
-        assert rcs.value is None and "PARTIALLY RESOLVED" in (rcs.rationale or "")
-        # detector assumptions, hardware, reference SNR, initialization and
-        # resource conventions remain unresolved — never defaulted
-        for name in ("tracking.reference_snr", "scanning.peak_transmit_power",
-                     "scanning.transmit_antenna_gain", "scanning.receive_antenna_gain",
-                     "scanning.loss_factor", "scanning.beam_angular_spacing",
-                     "scanning.reference_area", "scanning.detection_probability",
-                     "scanning.false_alarm_probability", "scanning.required_detection_snr",
+        assert rcs.value == 0.005 and "RESOLVED (M8B)" in (rcs.rationale or "")
+        # the genuinely unsupplied quantities stay None — never invented
+        for name in ("scanning.beam_angular_spacing", "scanning.beam_duration_s",
                      "tracking.measurement_driven_initial_velocity",
-                     "tracking.measurement_driven_initial_velocity_variance",
                      "resource.task_utility_weights", "optimization.evaluation_budget"):
             assert register.get(name).value is None
 

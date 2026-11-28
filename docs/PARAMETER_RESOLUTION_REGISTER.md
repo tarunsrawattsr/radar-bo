@@ -1,6 +1,6 @@
 # Parameter Resolution Register (M8A)
 
-_Generated from `provenance_register.json` at commit `2cad937827cd` (105 entries; 15 unresolved). This register is the single source of truth for parameter provenance; the JSON register is authoritative and this document is its review companion. No missing value has been replaced by an arbitrary constant; illustrative synthetic values in code are always labeled synthetic._
+_Generated from `provenance_register.json` at commit `17896953617a` (113 entries; 5 unresolved). This register is the single source of truth for parameter provenance; the JSON register is authoritative and this document is its review companion. No missing value has been replaced by an arbitrary constant; illustrative synthetic values in code are always labeled synthetic._
 
 ## 1. Classification taxonomy (M8A item 5)
 
@@ -27,21 +27,23 @@ Columns: entry (dotted config path), symbol/meaning, unit, source class, current
 | `tracking.reference_distance` | r_0: reference range [m] | m | paper_lu_2024 | `3000.0` | RESOLVED | SNR model (Eq. (5)) | Paper-reported parameter |
 | `tracking.reference_dwell_time` | tau_0: reference dwell time [s] | s | paper_lu_2024 | `1.0` | RESOLVED | SNR model (Eq. (5)) | Paper-reported parameter |
 | `tracking.revisit_interval` | T0: revisit interval [s] | s | paper_lu_2024 | `2.5` | RESOLVED | motion model (Eqs. (2)-(3)), budget normalization (Eq. (22)) | Paper-reported parameter |
-| `tracking.reference_snr` | SNR0: reference linear SNR — required by Eq. (5), never reported in the paper | linear SNR | paper_lu_2024 | `None` | UNRESOLVED (None) | SNR model (Eq. (5)) | Missing paper parameter |
+| `tracking.reference_snr` | SNR0 = 1 (0 dB) — SYNTHETIC NORMALIZATION value, never a calibrated physical reference SNR | linear SNR | paper_schope_2021 | `1.0` | RESOLVED | SNR model (Eq. (5)) | RESOLVED (M8B): literature-supported synthetic normalization candidate (Schöpe 2021 precedent) |
 | `resource.dwell_time_action_set` | discrete dwell-time action set [s] (Table II) | s | paper_lu_2024 | `[0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0]` | RESOLVED | allocation representation, constraints, BO decision variables | Paper-reported parameter |
 | `resource.normalized_time_budget_threshold` | Theta_max = 1 (normalized by T0) | dimensionless | paper_lu_2024 | `1.0` | RESOLVED | budget constraints (Eq. (22)) | Paper-reported parameter |
 | `resource.tracking_scanning_tradeoff` | beta = 1e6 trade-off coefficient | (m^2 * weight) per unit Gamma | paper_lu_2024 | `1000000.0` | RESOLVED | combined utility (Eq. (23)) | Paper-reported parameter |
 | `resource.discount_factor` | gamma discount factor | dimensionless | paper_lu_2024 | `0.9` | RESOLVED | discounted cumulative budget (Eq. (22)) | Paper-reported parameter |
-| `scanning.peak_transmit_power` | P_t: peak transmit power [W]; hardware/scenario specification required | W (peak pulse power) | paper_lu_2024 | `None` | UNRESOLVED (None) | radar range equation (Eqs. (16)-(20), NOT implemented) | Hardware-dependent parameter |
-| `scanning.transmit_antenna_gain` | G_t: transmit antenna gain (linear) | linear (dimensionless) | paper_lu_2024 | `None` | UNRESOLVED (None) | radar range equation (Eqs. (16)-(20), NOT implemented) | Hardware-dependent parameter |
-| `scanning.receive_antenna_gain` | G_r: receive antenna gain (linear) | linear (dimensionless) | paper_lu_2024 | `None` | UNRESOLVED (None) | radar range equation (Eqs. (16)-(20), NOT implemented) | Hardware-dependent parameter |
-| `scanning.loss_factor` | L: system loss factor (linear, >= 1) | linear, >= 1 | paper_lu_2024 | `None` | UNRESOLVED (None) | radar range equation (Eqs. (16)-(20), NOT implemented) | Hardware-dependent parameter |
-| `scanning.beam_angular_spacing` | angular spacing between beams [deg] (scan plan) | deg | paper_lu_2024 | `None` | UNRESOLVED (None) | detectable-area geometry (Eq. (16)-(21) chain, NOT implemented) | Scenario-dependent parameter |
-| `scanning.reference_area` | S_0: reference area [m^2] (scenario definition) | m^2 | paper_lu_2024 | `None` | UNRESOLVED (None) | scanning metric normalization (Eq. (21)) | Scenario-dependent parameter |
-| `scanning.detection_probability` | P_d: design detection probability | probability | paper_lu_2024 | `None` | UNRESOLVED (None) | detector model (NOT implemented) | Missing paper parameter |
-| `scanning.false_alarm_probability` | P_fa: design false-alarm probability | probability | paper_lu_2024 | `None` | UNRESOLVED (None) | detector model (NOT implemented) | Missing paper parameter |
-| `scanning.required_detection_snr` | SNR_min: minimum detectable SNR (linear) | linear SNR | paper_lu_2024 | `None` | UNRESOLVED (None) | detector model (NOT implemented) | Missing paper parameter |
-| `scanning.radar_cross_section` | sigma_RCS: operational point value [m^2] stays unresolved; approved interval bounds recorded separately | m^2 | paper_lu_2024 | `None` | UNRESOLVED (None) | radar range equation (Eqs. (16)-(20), NOT implemented) | Scenario-dependent parameter — PARTIALLY RESOLVED (M8A-R1-P) |
+| `scanning.beam_angular_spacing` | angular spacing between beams [deg]; the approved pi*sin(15 deg) is an ELECTRICAL phase (rad) stored separately — never inserted here | deg | paper_lu_2024 | `None` | UNRESOLVED (None) | scanning time Eq. (16) — blocked | UNSUPPLIED model parameter (interpretation RESOLVED, M8B) |
+| `scanning.beam_duration_s` | tau_beam: duration of each scanning beam [s] — Table I symbol only; UNSUPPLIED | s | paper_lu_2024 | `None` | UNRESOLVED (None) | scanning time Eq. (16); integration factor Pt*tau_beam in Eqs. (19)-(20) | Missing paper parameter |
+| `scanning.radar_cross_section` | sigma_RCS = 0.005 m^2 operational scalar (approved), INSIDE the preserved bounds [0.004, 0.007]; NOT the midpoint (0.0055); no distribution | m^2 | user_approved | `0.005` | RESOLVED | radar range equation (Eqs. (16)-(20), NOT implemented) | USER-APPROVED research assumption (M8B) |
+| `scanning.peak_transmit_power` | P_t = 46 dBm -> W (programmatic); PEAK power, distinct from gain; Benzaghta 46 dBm as literature context only | W (peak pulse power) | user_approved | `39.81071705534969` | RESOLVED | radar range equation (Eqs. (16)-(20), NOT implemented) | USER/SUPERVISOR-APPROVED research assumption (M8B) |
+| `scanning.transmit_antenna_gain` | G_t = 14 dBi -> linear (programmatic); Karimi ICC-2023/2025 14 dBi as literature context; NOT validated radar hardware | linear (dimensionless) | supervisor_approved | `25.118864315095795` | RESOLVED | radar range equation (Eqs. (16)-(20), NOT implemented) | SUPERVISOR-DIRECTED research assumption (M8B) |
+| `scanning.receive_antenna_gain` | G_r = 14 dBi -> linear (programmatic); equal Tx/Rx (monostatic) as supervisor-directed assumption | linear (dimensionless) | supervisor_approved | `25.118864315095795` | RESOLVED | radar range equation (Eqs. (16)-(20), NOT implemented) | SUPERVISOR-DIRECTED research assumption (M8B) |
+| `scanning.loss_factor` | L = 21 dB -> linear 125.8925412 (programmatic) | linear, >= 1 | user_approved | `125.89254117941675` | RESOLVED | radar range equation (Eqs. (16)-(20), NOT implemented) | USER/SUPERVISOR-APPROVED research assumption (M8B) |
+| `scanning.electrical_phase_delay_rad` | phi = pi*sin(15 deg) = 0.8131040107 rad ELECTRICAL steering phase (programmatic); stored separately from beam_angular_spacing | rad | user_approved | `0.8131040107032045` | RESOLVED | UCA beam steering (Section III-A); DISTINCT from Eq. (16) angular spacing | USER/SUPERVISOR-APPROVED research assumption (M8B) |
+| `scanning.reference_area` | S_0 = 0.1 km^2 -> 100000 m^2 (programmatic); HORIZONTAL GEOGRAPHICAL area, not solid angle | m^2 | user_approved | `100000.0` | RESOLVED | scanning metric normalization (Eq. (21)) | USER/SUPERVISOR-APPROVED research assumption (M8B) |
+| `scanning.detection_probability` | P_d = 0.9; compatibility with Pf/SNR_min verified via Albersheim | probability | user_approved | `0.9` | RESOLVED | detector model (NOT implemented) | USER-APPROVED research assumption (M8B) |
+| `scanning.false_alarm_probability` | P_f = 1e-3 (the extended-version CANDIDATE now approved); compatibility verified | probability | user_approved | `0.001` | RESOLVED | detector model (NOT implemented) | USER-APPROVED research assumption (M8B) |
+| `scanning.required_detection_snr` | SNR_min = 10.7 dB -> 11.7489755 linear (programmatic); Albersheim N=1 nonfluctuating gives 10.723 dB (+0.023) — COMPATIBLE | linear SNR | user_approved | `11.748975549395292` | RESOLVED | detector model (NOT implemented) | USER-APPROVED research assumption (M8B) |
 | `scanning.carrier_frequency_hz` | f = 3.5 GHz radar carrier frequency; wavelength is derived from it | Hz | user_approved | `3500000000.0` | RESOLVED | radar range equation (Eqs. (16)-(20), NOT implemented) | USER-APPROVED research assumption (M8A-R1-P) |
 | `scanning.radar_cross_section_bounds_m2` | approved ordered RCS interval [0.004, 0.007] m^2; midpoint descriptive only, no distribution assumed | m^2 | user_approved | `[0.004, 0.007]` | RESOLVED | radar range equation (Eqs. (16)-(20), NOT implemented) | USER-APPROVED research assumption (M8A-R1-P) |
 | `scanning.system_temperature` | T_sys = 273 K system noise temperature (user-approved; paper symbol only) | K | user_approved | `273.0` | RESOLVED | radar range equation (Eqs. (16)-(20), NOT implemented) | USER-APPROVED research assumption (M8A-R1-P) |
@@ -49,9 +51,11 @@ Columns: entry (dotted config path), symbol/meaning, unit, source class, current
 | `scanning.boltzmann_constant` | k_B = 1.380649e-23 J/K (SI 2019 exact) | J/K | standard_constant | `1.380649e-23` | RESOLVED | noise power (Eqs. (16)-(20) chain, NOT implemented) | Universal physical constant |
 | `scanning.speed_of_light_m_s` | (see entry rationale) | m/s | standard_constant | `299792458.0` | RESOLVED | (see entry rationale) | Proposed research assumption |
 | `tracking.initialization_policy` | zero-vector initialization (diagnostic) vs measurement-driven (operational synthetic) | — | paper_lu_2024 | `paper_zero_identity` | RESOLVED | estimator initialization | Paper-reported parameter |
-| `tracking.measurement_driven_initial_velocity` | velocity prior mean for measurement-driven initialization [m/s] — no paper value; per-scenario | (m/s, m/s) | proposed_assumption | `None` | UNRESOLVED (None) | estimator initialization (operational synthetic) | Scenario-dependent parameter |
-| `tracking.measurement_driven_initial_velocity_variance` | velocity prior variance per axis [(m/s)^2] — no paper value; per-scenario | (m/s)^2 | proposed_assumption | `None` | UNRESOLVED (None) | estimator initialization (operational synthetic) | Scenario-dependent parameter |
+| `tracking.measurement_driven_initial_velocity` | velocity prior mean SUPERSEDED by the approved measurement-derived finite-difference methodology (no prior mean needed) | (m/s, m/s) | proposed_assumption | `None` | UNRESOLVED (None) | estimator initialization | RESOLVED-BY-METHODOLOGY (M8B) — value None by design |
+| `tracking.measurement_driven_initial_velocity_variance` | velocity variance 100 (m/s)^2 per axis — extended-Lu published candidate; transfer NOT assumed | (m/s)^2 | paper_lu_extended_2026 | `100.0` | RESOLVED | estimator initialization | LITERATURE-SUPPORTED CANDIDATE (M8B) |
 | `tracking.covariance_update_method` | 'paper_equation_13' literal vs 'joseph' form (numerical-stability alternative; equivalence tested) | — | proposed_assumption | `paper_equation_13` | RESOLVED | EKF update (Eq. (13)) | Proposed research assumption |
+| `tracking.initialization_methodology` | measurement_derived_finite_difference — velocity from valid observations, no ground-truth access (extended Lu, arXiv:2606.05526) | — | user_approved | `measurement_derived_finite_difference` | RESOLVED | estimator initialization | USER-APPROVED methodology (M8B) |
+| `tracking.measurement_driven_initial_covariance_candidate` | published candidate P0 = diag(10000, 10000, 100, 100), state ordering [x, y, vx, vy] verified; position block stays observation-derived | mixed | paper_lu_extended_2026 | `{"position_variance_m2_per_axis": 10000.0, "velocity_variance_m2s_per_axis": 100.0}` | RESOLVED | estimator initialization | LITERATURE-SUPPORTED CANDIDATE (M8B) — evaluated, NOT auto-adopted |
 | `tracking.measurement_variance_semantics` | 'inverse_snr' (paper) vs alternatives; inverse-SNR is operational | — | paper_lu_2024 | `sigma^2_{r|theta,t} = sigma^2_{r|theta,0} / SNR_t (reference variance divided by linear SNR)` | RESOLVED | measurement-noise model (Eqs. (5)/(6)/(8)) | Proposed research assumption |
 | `optimization.kernel` | Matern-5/2 (Benzaghta et al.) | — | paper_benzaghta_2023 | `matern_5_2` | RESOLVED | BO surrogate | Paper-reported parameter |
 | `optimization.acquisition_xi` | xi = 0.01 (Benzaghta); no effect with installed LogEI API — preserved in register only | dimensionless | paper_benzaghta_2023 | `0.01` | RESOLVED | BO acquisition (provenance only) | Paper-reported parameter |
@@ -78,7 +82,9 @@ Columns: entry (dotted config path), symbol/meaning, unit, source class, current
 | `scanning.area_ratio_metric` | Gamma = S_max / S_0, uncapped | — | paper_lu_2024 | `Gamma = S_max / S_0 (uncapped)` | RESOLVED | scanning metric (Eq. (21)) | Paper-reported parameter |
 | `resource.remaining_scanning_time_convention` | tau_s = T0 * max(0, 1 - sum(tau)/T0) | s | paper_lu_2024 | `tau_s = T0 * max(0, 1 - sum(tau)/T0)` | RESOLVED | time accounting (Eq. (24)) | Paper-reported parameter |
 | `objective.eq23_aggregation` | U_t = -sum_n w_n c^n_t + beta * Gamma | — | paper_lu_2024 | `U = -sum_n w_n c^n_t + beta * Gamma(tau_s)` | RESOLVED | combined utility (Eq. (23)) | Paper-reported parameter |
-| `resource.task_utility_weights` | w_n per-task weights; None = uniform (proposed software default, NOT a paper value) | dimensionless | proposed_assumption | `None` | UNRESOLVED (None) | combined utility (Eq. (23)) | Proposed research assumption |
+| `resource.task_utility_weight_set` | non-uniform baseline weight set {1, 3, 5} (Lu et al. ICC 2024 training weights, Section VI) | dimensionless | paper_lu_2024 | `[1.0, 3.0, 5.0]` | RESOLVED | combined utility (Eq. (23)) | Paper-reported set, USER-APPROVED as baseline (M8B) |
+| `resource.task_utility_assignment_policy` | seeded_random_draw_from_set (paper's own training methodology, fixed recorded seed); alternatives switchable, never silent | — | user_approved | `seeded_random_draw_from_set` | RESOLVED | weight assignment at scenario composition | USER-APPROVED methodology (M8B) |
+| `resource.task_utility_weights` | per-task weights built from the approved SET + POLICY at scenario composition; uniform RETIRED as primary proposed configuration | dimensionless | proposed_assumption | `None` | UNRESOLVED (None) | combined utility (Eq. (23)) | RESOLVED AS POLICY (M8B) — value None by design (scenario composition) |
 | `scanning.synthetic_linear_scanning_model` | synthetic linear S_det(tau) — clearly labeled synthetic; NOT validated detection physics | m^2/s, m^2 | experimental_setting | `{"area_rate_m2_per_s": 2000.0, "reference_area_m2": 4000.0}` | RESOLVED | scanning abstraction (synthetic provider) | Experimental setting |
 | `objective.randomness_policy` | deterministic candidate evaluation; no hidden RNG | — | proposed_assumption | `common_random_numbers` | RESOLVED | objective evaluator determinism | Proposed research assumption |
 | `allocation.discrete_membership_policy` | dwell indices must map into the discrete action set | — | proposed_assumption | `exact_match_no_snapping` | RESOLVED | allocation validation | Proposed research assumption |
@@ -108,7 +114,8 @@ Columns: entry (dotted config path), symbol/meaning, unit, source class, current
 | `bo.highdim_benchmarks.origin` | self-defined separable/coupled/constrained-mixed/stagnation families | — | proposed_assumption | `synthetic_self_defined_4_8_16` | RESOLVED | M6 benchmarks 4/8/16-D | Proposed research assumption |
 | `experiment.m6_block_architecture_budget` | budget 100 total, initial 30, pool 500, seeds 0-9 | count | experimental_setting | `{"evaluation_budget": 100.0, "initial_design": 30.0}` | RESOLVED | M6 experiment | Experimental setting |
 | `optimization.num_initial_observations` | 30 (inherited M5/M6; not proven optimal) | count | experimental_setting | `30` | RESOLVED | BO initial design size | Experimental setting |
-| `optimization.evaluation_budget` | UNRESOLVED by design: each experiment sets it explicitly (no paper default) | count | experimental_setting | `None` | UNRESOLVED (None) | BO budget | Experimental setting |
+| `optimization.evaluation_budget` | pending the pre-registered COCO-based benchmarking protocol; NOT arbitrarily fixed (never 100 without justification) | count | experimental_setting | `None` | UNRESOLVED (None) | BO budget | UNRESOLVED by design — PROTOCOL RESOLVED (M8B) |
+| `experiment.evaluation_budget_protocol` | dimension-dependent preliminary benchmarking; budget fixed BEFORE comparative experiments; equivalent budgets across algorithms | — | paper_hansen_coco_2016 | `dimension-dependent preliminary benchmarking per the COCO experimental procedure: (1) for each benchmark family and dimension, run preliminary benchmarking across candidate budgets; (2) fix the budget where the quality-vs-budget progression stabilizes for the family, BEFORE any comparative experiment; (3) pre-register the fixed budget and the justification in the experiment archive; (4) use EQUIVALENT evaluation budgets for all compared algorithms on the same problem; (5) report budgets explicitly with every result.` | RESOLVED | evaluation-budget selection | USER-APPROVED methodology (M8B; Hansen et al. COCO) |
 | `environment.num_targets` | number of synthetic targets | count | experimental_setting | `1` | RESOLVED | synthetic scenario | Experimental setting |
 | `environment.random_seed` | scenario RNG seed | — | experimental_setting | `0` | RESOLVED | reproducibility | Experimental setting |
 | `experiment.repetitions` | seeds 0-9 replicates | count | experimental_setting | `5` | RESOLVED | experiment design | Experimental setting |
@@ -126,72 +133,13 @@ Columns: entry (dotted config path), symbol/meaning, unit, source class, current
 | `paper_lu_2024.training_weight_set` | training weights drawn from {1, 3, 5}; recorded fact, NOT adopted as our default | dimensionless | paper_lu_2024 | `[1.0, 3.0, 5.0]` | RESOLVED | CDRL training (not reproduced here) | Paper-reported parameter |
 | `paper_lu_2024.testing_weight_rule` | time-varying test weights via Eqs. (31)-(32) from ESTIMATED distances/velocities, cap 10 | definition | paper_lu_2024 | `Eq. (31): w_n = min{10, 4 + 10000/d0} if d0 <= 10000 else 1, with d0 = min(d_n_r, d_n_a) (estimated distances to radar and to asset); Eq. (32): w_n = min{10, w_n + 5} if A_n < 0 else w_n, with A_n = x_n . xdot_n (position dot velocity; A_n < 0 = target approaching the radar). Weights are TIME-VARYING during tests, computed from ESTIMATED positions/velocities, capped at 10.` | RESOLVED | CDRL testing (not reproduced here) | Paper-reported parameter |
 | `experiment.m8a_shared_initial_design_interface` | validated immutable initial_design_configs + framework explicit_shared mode (backward compatible) | policy | proposed_assumption | `{"engine_parameter": 1.0, "framework_mode": 1.0}` | RESOLVED | engine + framework | Proposed research assumption |
+| `experiment.m8b_parameter_resolution` | (see entry rationale) | counts | user_approved | `{"register_entries_total": 113.0, "scanning_resolved": 11.0, "tracking_resolved": 2.0, "resource_resolved": 2.0, "references_workspace_verified": 4.0, "references_identity_verified_web": 4.0, "detector_consistency_delta_db": 0.0231}` | RESOLVED | (see entry rationale) | Proposed research assumption |
 
 ## 3. Unresolved parameters — resolution-path analysis (M8A item 6)
 
-### `tracking.reference_snr`
-
-- **Meaning/unit:** SNR0: reference linear SNR — required by Eq. (5), never reported in the paper [linear SNR]
-- **Paper reference:** Z. Lu et al., IEEE ICC 2024, DOI 10.1109/ICC51166.2024.10622225; Eq. (5)
-- **Universal value exists:** No — platform/radar/waveform specific.
-- **Hardware dependent:** Yes (emitter and receiver chain).
-- **Paper provides sufficient information:** No — the paper uses SNR0 but reports no value (verified during M2/M3 extraction for the ICC paper; re-verified 2026-11-26 against the authors' extended journal version arXiv 2606.05526, whose Table III also omits SNR0).
-- **Derivable from known quantities:** Not from other paper quantities; SNR0 anchors the absolute noise scale.
-- **Additional reference / calibration required:** Yes — either the paper's own experimental setup section (re-verify from source PDF) or a calibrated scenario definition.
-- **Sensitivity analysis appropriate:** Yes — SNR0 linearly scales all measurement variances (inverse-SNR), directly affecting tracking cost magnitude; a log-spaced sweep is appropriate once resolved.
-- **Needed for:** BASELINE REPRODUCTION of the paper's tracking-noise scale (the operational synthetic path can substitute an explicitly synthetic SNR0, clearly labeled).
-
-### `scanning.peak_transmit_power`
-
-- **Meaning/unit:** P_t: peak transmit power [W]; hardware/scenario specification required [W (peak pulse power)]
-- **Paper reference:** Z. Lu et al., IEEE ICC 2024, DOI 10.1109/ICC51166.2024.10622225; Eqs. (16)-(21), Table I (symbols only, no values)
-- **Universal value exists:** No.
-- **Hardware dependent:** Yes — transmitter specification.
-- **Paper provides sufficient information:** No — Table I lists the symbol without a value (verified during M2 extraction).
-- **Derivable from known quantities:** No.
-- **Additional reference / calibration required:** Yes — radar hardware datasheet or scenario specification.
-- **Sensitivity analysis appropriate:** Yes — enters the radar range equation linearly (in power terms); however the ENTIRE physical chain Eqs. (16)-(20) is NOT implemented, so sensitivity analysis is deferred until activation is approved.
-- **Needed for:** FUTURE EXTENSION ONLY (physical scanning model).
-
-### `scanning.transmit_antenna_gain`
-
-- **Meaning/unit:** G_t: transmit antenna gain (linear) [linear (dimensionless)]
-- **Paper reference:** Z. Lu et al., IEEE ICC 2024, DOI 10.1109/ICC51166.2024.10622225; Eqs. (16)-(21), Table I (symbols only, no values)
-- **Universal value exists:** see below
-- **Hardware dependent:** see below
-- **Paper provides sufficient information:** No (see below)
-- **Derivable from known quantities:** No
-- **Additional reference / calibration required:** see below
-- **Sensitivity analysis appropriate:** Yes — after resolution
-- **Needed for:** FUTURE EXTENSION ONLY.
-
-### `scanning.receive_antenna_gain`
-
-- **Meaning/unit:** G_r: receive antenna gain (linear) [linear (dimensionless)]
-- **Paper reference:** Z. Lu et al., IEEE ICC 2024, DOI 10.1109/ICC51166.2024.10622225; Eqs. (16)-(21), Table I (symbols only, no values)
-- **Universal value exists:** see below
-- **Hardware dependent:** see below
-- **Paper provides sufficient information:** No (see below)
-- **Derivable from known quantities:** No
-- **Additional reference / calibration required:** see below
-- **Sensitivity analysis appropriate:** Yes — after resolution
-- **Needed for:** FUTURE EXTENSION ONLY.
-
-### `scanning.loss_factor`
-
-- **Meaning/unit:** L: system loss factor (linear, >= 1) [linear, >= 1]
-- **Paper reference:** Z. Lu et al., IEEE ICC 2024, DOI 10.1109/ICC51166.2024.10622225; Eqs. (16)-(21), Table I (symbols only, no values)
-- **Universal value exists:** see below
-- **Hardware dependent:** see below
-- **Paper provides sufficient information:** No (see below)
-- **Derivable from known quantities:** No
-- **Additional reference / calibration required:** see below
-- **Sensitivity analysis appropriate:** Yes — after resolution
-- **Needed for:** FUTURE EXTENSION ONLY.
-
 ### `scanning.beam_angular_spacing`
 
-- **Meaning/unit:** angular spacing between beams [deg] (scan plan) [deg]
+- **Meaning/unit:** angular spacing between beams [deg]; the approved pi*sin(15 deg) is an ELECTRICAL phase (rad) stored separately — never inserted here [deg]
 - **Paper reference:** Z. Lu et al., IEEE ICC 2024, DOI 10.1109/ICC51166.2024.10622225; Eqs. (16)-(21), Table I (symbols only, no values)
 - **Universal value exists:** see below
 - **Hardware dependent:** see below
@@ -199,115 +147,55 @@ Columns: entry (dotted config path), symbol/meaning, unit, source class, current
 - **Derivable from known quantities:** No
 - **Additional reference / calibration required:** see below
 - **Sensitivity analysis appropriate:** Yes — after resolution
-- **Needed for:** FUTURE EXTENSION ONLY.
+- **Needed for:** Eq. (16) scanning-time chain (with tau_beam) — still blocked.
 
-### `scanning.reference_area`
+### `scanning.beam_duration_s`
 
-- **Meaning/unit:** S_0: reference area [m^2] (scenario definition) [m^2]
+- **Meaning/unit:** tau_beam: duration of each scanning beam [s] — Table I symbol only; UNSUPPLIED [s]
 - **Paper reference:** Z. Lu et al., IEEE ICC 2024, DOI 10.1109/ICC51166.2024.10622225; Eqs. (16)-(21), Table I (symbols only, no values)
-- **Universal value exists:** see below
-- **Hardware dependent:** see below
-- **Paper provides sufficient information:** No (see below)
-- **Derivable from known quantities:** No
-- **Additional reference / calibration required:** see below
-- **Sensitivity analysis appropriate:** Yes — after resolution
-- **Needed for:** PHYSICAL SCANNING METRIC (the synthetic provider does not use S_0).
-
-### `scanning.detection_probability`
-
-- **Meaning/unit:** P_d: design detection probability [probability]
-- **Paper reference:** Z. Lu et al., IEEE ICC 2024, DOI 10.1109/ICC51166.2024.10622225; Eqs. (16)-(21), Table I (symbols only, no values)
-- **Universal value exists:** see below
-- **Hardware dependent:** see below
-- **Paper provides sufficient information:** No (see below)
-- **Derivable from known quantities:** No
-- **Additional reference / calibration required:** see below
-- **Sensitivity analysis appropriate:** Yes — after resolution
-- **Needed for:** FUTURE EXTENSION ONLY.
-
-### `scanning.false_alarm_probability`
-
-- **Meaning/unit:** P_fa: design false-alarm probability [probability]
-- **Paper reference:** Z. Lu et al., IEEE ICC 2024, DOI 10.1109/ICC51166.2024.10622225; Eqs. (16)-(21), Table I (symbols only, no values)
-- **Universal value exists:** see below
-- **Hardware dependent:** see below
-- **Paper provides sufficient information:** No (see below)
-- **Derivable from known quantities:** No
-- **Additional reference / calibration required:** see below
-- **Sensitivity analysis appropriate:** Yes — after resolution
-- **Needed for:** FUTURE EXTENSION ONLY.
-
-### `scanning.required_detection_snr`
-
-- **Meaning/unit:** SNR_min: minimum detectable SNR (linear) [linear SNR]
-- **Paper reference:** Z. Lu et al., IEEE ICC 2024, DOI 10.1109/ICC51166.2024.10622225; Eqs. (16)-(21), Table I (symbols only, no values)
-- **Universal value exists:** see below
-- **Hardware dependent:** see below
-- **Paper provides sufficient information:** No (see below)
-- **Derivable from known quantities:** No
-- **Additional reference / calibration required:** see below
-- **Sensitivity analysis appropriate:** Yes — after resolution
-- **Needed for:** FUTURE EXTENSION ONLY.
-
-### `scanning.radar_cross_section`
-
-- **Meaning/unit:** sigma_RCS: operational point value [m^2] stays unresolved; approved interval bounds recorded separately [m^2]
-- **Paper reference:** Z. Lu et al., IEEE ICC 2024, DOI 10.1109/ICC51166.2024.10622225; Eqs. (16)-(21), Table I (symbols only, no values)
-- **Universal value exists:** see below
-- **Hardware dependent:** see below
-- **Paper provides sufficient information:** No (see below)
-- **Derivable from known quantities:** No
-- **Additional reference / calibration required:** see below
-- **Sensitivity analysis appropriate:** Yes — after resolution
-- **Needed for:** FUTURE EXTENSION ONLY.
+- **Universal value exists:** No.
+- **Hardware dependent:** Yes — waveform/pulse design.
+- **Paper provides sufficient information:** No — Table I symbol only.
+- **Derivable from known quantities:** No.
+- **Additional reference / calibration required:** Yes — radar waveform/timing design or scenario definition.
+- **Sensitivity analysis appropriate:** Yes — tau_beam scales the echo SNR linearly (Eq. (19)).
+- **Needed for:** Eq. (16) scanning time and the Eqs. (17)/(19)/(20) echo-power chain — still blocked.
 
 ### `tracking.measurement_driven_initial_velocity`
 
-- **Meaning/unit:** velocity prior mean for measurement-driven initialization [m/s] — no paper value; per-scenario [(m/s, m/s)]
-- **Paper reference:** M3 review instruction 9 (no paper value)
+- **Meaning/unit:** velocity prior mean SUPERSEDED by the approved measurement-derived finite-difference methodology (no prior mean needed) [(m/s, m/s)]
+- **Paper reference:** M3 review instruction 9 (no paper value); superseded by the M8B methodology resolution
 - **Universal value exists:** No.
 - **Hardware dependent:** No — scenario dependent.
 - **Paper provides sufficient information:** No — the paper's zero-vector initialization is retained as the diagnostic configuration only (M3 decision); no operational prior is given.
-- **Derivable from known quantities:** Partially — could be estimated from the first two observations in a fully measurement-driven design; that variant is a PROPOSED future change requiring approval.
-- **Additional reference / calibration required:** No external reference required; a per-scenario value (clearly labeled synthetic) is acceptable.
-- **Sensitivity analysis appropriate:** Yes — initialization bias affects transient tracking cost; recommend a small initialization-sensitivity study before any paper-style experiment.
-- **Needed for:** OPERATIONAL SYNTHETIC ESTIMATION (currently supplied per-scenario with explicit synthetic labels; unresolved in the register by design).
-
-### `tracking.measurement_driven_initial_velocity_variance`
-
-- **Meaning/unit:** velocity prior variance per axis [(m/s)^2] — no paper value; per-scenario [(m/s)^2]
-- **Paper reference:** M3 review instruction 9 (no paper value)
-- **Universal value exists:** No.
-- **Hardware dependent:** No — scenario/estimator-tuning dependent.
-- **Paper provides sufficient information:** No value in the ICC paper (zero-vector init only, retained as diagnostic). CANDIDATE VALUE from the authors' extended journal version (arXiv 2606.05526, Eq. (14)): P_0 = diag([10000, 10000, 100, 100]) — position variance 1e4 m^2, velocity variance 1e2 m^2/s^2 per axis, described by the authors as 'initialized empirically'. NOT adopted; adoption requires separate review + approval.
-- **Derivable from known quantities:** Partially — could be tied to the first-observation covariance ratio (proposed; requires approval).
-- **Additional reference / calibration required:** No; per-scenario with sensitivity study.
-- **Sensitivity analysis appropriate:** Yes — controls estimator transient; include with the initialization study.
-- **Needed for:** OPERATIONAL SYNTHETIC ESTIMATION.
+- **Derivable from known quantities:** RESOLVED (M8B): the finite-difference estimator over valid observations IS the approved methodology (tracking.initialization_methodology) — no prior mean is needed and this field stays None BY DESIGN.
+- **Additional reference / calibration required:** No external reference required.
+- **Sensitivity analysis appropriate:** Yes — initialization bias affects transient tracking cost; a small initialization-sensitivity study remains advisable before any paper-style experiment.
+- **Needed for:** Nothing further — superseded by the approved methodology (not a gap).
 
 ### `resource.task_utility_weights`
 
-- **Meaning/unit:** w_n per-task weights; None = uniform (proposed software default, NOT a paper value) [dimensionless]
+- **Meaning/unit:** per-task weights built from the approved SET + POLICY at scenario composition; uniform RETIRED as primary proposed configuration [dimensionless]
 - **Paper reference:** Z. Lu et al., IEEE ICC 2024, DOI 10.1109/ICC51166.2024.10622225; Eq. (23) weights w_n
 - **Universal value exists:** No.
 - **Hardware dependent:** No — research-preference/scenario dependent.
-- **Paper provides sufficient information:** No — the paper reports the weights symbolically; per-task values were not preserved in our extractions (verified M2).
-- **Derivable from known quantities:** No.
-- **Additional reference / calibration required:** Yes — re-verify from the source PDF (possibly a table exists) or define a research scenario (e.g. uniform) with explicit labeling.
-- **Sensitivity analysis appropriate:** Yes — weights change the relative importance of tasks in the utility; a weight-sensitivity design is part of the M8A normalization plan.
-- **Needed for:** BASELINE REPRODUCTION IF the paper's values exist; uniform default is a PROPOSED software default for synthetic work.
+- **Paper provides sufficient information:** RESOLVED (M8B): the paper's TRAINING weight set {1, 3, 5} (Section VI) is the approved baseline (resource.task_utility_weight_set); the per-task LIST stays None by design — it is built at scenario composition from the approved set + assignment policy.
+- **Derivable from known quantities:** No (per-task values are scenario-composition products).
+- **Additional reference / calibration required:** No — the assignment policy is documented (resource.task_utility_assignment_policy: seeded_random_draw_from_set, paper's own training methodology with a fixed recorded seed).
+- **Sensitivity analysis appropriate:** Yes — weights change the relative importance of tasks in the utility; a weight-sensitivity design remains advisable.
+- **Needed for:** Concrete per-task lists at scenario composition; identical weights under identical comparison conditions (recorded per run).
 
 ### `optimization.evaluation_budget`
 
-- **Meaning/unit:** UNRESOLVED by design: each experiment sets it explicitly (no paper default) [count]
+- **Meaning/unit:** pending the pre-registered COCO-based benchmarking protocol; NOT arbitrarily fixed (never 100 without justification) [count]
 - **Paper reference:** none
 - **Universal value exists:** No — experiment-design choice.
 - **Hardware dependent:** Only via compute budget (wall-clock), not physically.
-- **Paper provides sufficient information:** N/A — Benzaghta's settings were adopted for the synthetic studies (100/30/500); no application budget exists yet.
-- **Derivable from known quantities:** No.
-- **Additional reference / calibration required:** No — must be set explicitly per experiment by design (UnresolvedParameterError if absent).
+- **Paper provides sufficient information:** N/A — Benzaghta's settings were adopted for the synthetic studies (100/30/500, recorded as benchmark-specific); no application budget exists yet.
+- **Derivable from known quantities:** No — but the SELECTION PROTOCOL is now resolved (M8B): experiment.evaluation_budget_protocol, following the COCO experimental procedure (Hansen et al., arXiv:1603.08776) — dimension-dependent preliminary benchmarking, budget fixed BEFORE comparative experiments, equivalent budgets across algorithms.
+- **Additional reference / calibration required:** No — set explicitly per experiment by design (UnresolvedParameterError if absent); the final value comes from the pre-registered protocol in an authorized experiment milestone.
 - **Sensitivity analysis appropriate:** Yes — the M7 sensitivity infrastructure supports budget scenarios; a budget-sensitivity study is planned before any application claim.
-- **Needed for:** EVERY EXPERIMENT (explicit by design).
+- **Needed for:** EVERY EXPERIMENT (explicit by design; NOT arbitrarily fixed at 100).
 
 ## 4. Baseline reproduction vs future extensions (M8A item 5)
 
