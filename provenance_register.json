@@ -1,1052 +1,1338 @@
 {
- "entries": [
-  {
-   "name": "tracking.reference_range_variance",
-   "value": 100.0,
-   "unit": "m^2",
-   "source": "paper_lu_2024",
-   "reference": "Z. Lu et al., IEEE ICC 2024, DOI 10.1109/ICC51166.2024.10622225; Table II, p. 2789",
-   "rationale": "Variance of range measurement at reference SNR (Eq. (6) mapping).",
-   "sensitivity_range": [
-    10.0,
-    1000.0
-   ],
-   "notes": [
-    "Already a variance; never squared again."
-   ]
-  },
-  {
-   "name": "tracking.reference_angle_variance",
-   "value": 0.0004,
-   "unit": "rad^2",
-   "source": "paper_lu_2024",
-   "reference": "Z. Lu et al., IEEE ICC 2024, DOI 10.1109/ICC51166.2024.10622225; Table II, p. 2789",
-   "rationale": "Variance of azimuth measurement at reference SNR (Eq. (6) mapping); radians.",
-   "sensitivity_range": [
-    1e-05,
-    0.01
-   ],
-   "notes": []
-  },
-  {
-   "name": "tracking.maneuverability_noise",
-   "value": 25.0,
-   "unit": "(m/s^2)^2",
-   "source": "paper_lu_2024",
-   "reference": "Z. Lu et al., IEEE ICC 2024, DOI 10.1109/ICC51166.2024.10622225; Table II, p. 2789; Eq. (3)",
-   "rationale": "TERMINOLOGY (M4 review): the interpretations are distinguished by the process-noise covariance MULTIPLIER. 'table_variance' -> multiplier 25 (sigma_w = 25 read as the acceleration-noise variance per Table II units and prose); 'equation_literal' -> multiplier 625 (= 25 squared, Eq. (3) as printed). The multiplier is applied to the structured Eq. (3) matrix directly; no further squaring occurs. M8A-R1 (source-PDF verification): the ICC Table II row reads literally 'sigma_w ((m/s^2)^2) 25' — the paper's own unit annotation declares the tabulated quantity a VARIANCE (units (m/s^2)^2), which supports the table_variance reading; the accepted resolution and both implementations are PRESERVED unchanged.",
-   "sensitivity_range": [
-    5.0,
-    625.0
-   ],
-   "notes": [
-    "Switchable: tracking.maneuverability_noise_interpretation in {'table_variance', 'equation_literal'}; both implemented, default documented, sensitivity to be tested (README section 4.1).",
-    "M3 review decision: 'table_variance' accepted as the default based on Table II units and prose; the default is NOT an author-confirmed correction of the paper."
-   ]
-  },
-  {
-   "name": "tracking.reference_distance",
-   "value": 3000.0,
-   "unit": "m",
-   "source": "paper_lu_2024",
-   "reference": "Z. Lu et al., IEEE ICC 2024, DOI 10.1109/ICC51166.2024.10622225; Table II, p. 2789; Eq. (5)",
-   "rationale": "Reference range r0 in the SNR model.",
-   "sensitivity_range": [
-    1000.0,
-    10000.0
-   ],
-   "notes": []
-  },
-  {
-   "name": "tracking.reference_dwell_time",
-   "value": 1.0,
-   "unit": "s",
-   "source": "paper_lu_2024",
-   "reference": "Z. Lu et al., IEEE ICC 2024, DOI 10.1109/ICC51166.2024.10622225; Table II, p. 2789; Eq. (5)",
-   "rationale": "Reference dwell time tau0 in the SNR model.",
-   "sensitivity_range": [
-    0.1,
-    1.0
-   ],
-   "notes": []
-  },
-  {
-   "name": "tracking.revisit_interval",
-   "value": 2.5,
-   "unit": "s",
-   "source": "paper_lu_2024",
-   "reference": "Z. Lu et al., IEEE ICC 2024, DOI 10.1109/ICC51166.2024.10622225; Table II, p. 2789",
-   "rationale": "Revisit interval T0; single authoritative source is TrackingConfig (README 4.6).",
-   "sensitivity_range": [
-    0.5,
-    5.0
-   ],
-   "notes": []
-  },
-  {
-   "name": "tracking.reference_snr",
-   "value": null,
-   "unit": "linear SNR",
-   "source": "paper_lu_2024",
-   "reference": "Z. Lu et al., IEEE ICC 2024, DOI 10.1109/ICC51166.2024.10622225; Eq. (5)",
-   "rationale": "UNRESOLVED: SNR0 is required by the SNR model Eq. (5) but is not reported anywhere in the paper. Preserved as None; never invented.",
-   "sensitivity_range": null,
-   "notes": [
-    "Experiments requiring Eq. (5) with absolute SNRs must resolve this first."
-   ]
-  },
-  {
-   "name": "resource.dwell_time_action_set",
-   "value": [
-    0.1,
-    0.2,
-    0.3,
-    0.4,
-    0.5,
-    0.6,
-    0.7,
-    0.8,
-    0.9,
-    1.0
-   ],
-   "unit": "s",
-   "source": "paper_lu_2024",
-   "reference": "Z. Lu et al., IEEE ICC 2024, DOI 10.1109/ICC51166.2024.10622225; Section V-A.2 'Action' (M8A-R1: verified against the source PDF)",
-   "rationale": "Dwell-time actions tau^n_t in {0.1, 0.2, ..., 1.0} s (ten levels, 0.1 s steps, range [0.1, 1] quantized), as stated in the ICC paper's action definition. M8A-R1 correction: an earlier M8A document wrongly attributed a '{0, 0.5, ..., 25.0}' set to Table II; the register value was always {0.1..1.0} and the DOCUMENTS were corrected, not the register.",
-   "sensitivity_range": null,
-   "notes": []
-  },
-  {
-   "name": "resource.normalized_time_budget_threshold",
-   "value": 1.0,
-   "unit": "dimensionless",
-   "source": "paper_lu_2024",
-   "reference": "Z. Lu et al., IEEE ICC 2024, DOI 10.1109/ICC51166.2024.10622225; Eq. (22)",
-   "rationale": "Theta_max = 1, normalized time-budget threshold.",
-   "sensitivity_range": null,
-   "notes": []
-  },
-  {
-   "name": "resource.tracking_scanning_tradeoff",
-   "value": 1000000.0,
-   "unit": "(m^2 * weight) per unit Gamma",
-   "source": "paper_lu_2024",
-   "reference": "Z. Lu et al., IEEE ICC 2024, DOI 10.1109/ICC51166.2024.10622225; Eq. (23); M8A-R1: dimensional interpretation verified against Eq. (21) and the Table II value",
-   "rationale": "beta = 1e6 weights scanning reward against tracking cost. Reproduction only; recalibrate if metric definitions change.",
-   "sensitivity_range": null,
-   "notes": [
-    "M8A-R1 dimensional correction: Gamma = S_max/S_0 (Eq. (21)) is DIMENSIONLESS (m^2/m^2), so the scanning term beta*Gamma carries whatever dimension beta has. For the Eq. (23) sum to be coherent, beta must carry the tracking-term dimension (weight x m^2) per unit Gamma — beta is NOT dimensionless. Its magnitude is scale-relative: with tracking costs O(10-100) m^2 near r_0, beta=1e6 makes the scanning term dominate by ~4 orders of magnitude at Gamma=O(1) (consistent with the paper's Fig. 5 utility axis being scaled by 1e6). Any change of cost scale, metric, or Theta_max changes the effective trade-off; beta=1e6 must not be carried into new configurations as a default.",
-    "Units of the two weighted terms are not matched by construction in the paper."
-   ]
-  },
-  {
-   "name": "resource.discount_factor",
-   "value": 0.9,
-   "unit": "dimensionless",
-   "source": "paper_lu_2024",
-   "reference": "Z. Lu et al., IEEE ICC 2024, DOI 10.1109/ICC51166.2024.10622225; Eq. (22)",
-   "rationale": "gamma = 0.9 in the discounted cumulative budget.",
-   "sensitivity_range": [
-    0.5,
-    0.99
-   ],
-   "notes": []
-  },
-  {
-   "name": "scanning.peak_transmit_power",
-   "value": null,
-   "unit": "W (peak pulse power)",
-   "source": "paper_lu_2024",
-   "reference": "Z. Lu et al., IEEE ICC 2024, DOI 10.1109/ICC51166.2024.10622225; Eqs. (16)-(21), Table I (symbols only, no values)",
-   "rationale": "Unspecified by the paper.",
-   "sensitivity_range": null,
-   "notes": [
-    "Unspecified in the paper; preserved as None, never invented (README non-negotiables)."
-   ]
-  },
-  {
-   "name": "scanning.transmit_antenna_gain",
-   "value": null,
-   "unit": "linear (dimensionless)",
-   "source": "paper_lu_2024",
-   "reference": "Z. Lu et al., IEEE ICC 2024, DOI 10.1109/ICC51166.2024.10622225; Eqs. (16)-(21), Table I (symbols only, no values)",
-   "rationale": "Unspecified by the paper.",
-   "sensitivity_range": null,
-   "notes": [
-    "Unspecified in the paper; preserved as None, never invented (README non-negotiables)."
-   ]
-  },
-  {
-   "name": "scanning.receive_antenna_gain",
-   "value": null,
-   "unit": "linear (dimensionless)",
-   "source": "paper_lu_2024",
-   "reference": "Z. Lu et al., IEEE ICC 2024, DOI 10.1109/ICC51166.2024.10622225; Eqs. (16)-(21), Table I (symbols only, no values)",
-   "rationale": "Unspecified by the paper.",
-   "sensitivity_range": null,
-   "notes": [
-    "Unspecified in the paper; preserved as None, never invented (README non-negotiables)."
-   ]
-  },
-  {
-   "name": "scanning.wavelength",
-   "value": null,
-   "unit": "m",
-   "source": "paper_lu_2024",
-   "reference": "Z. Lu et al., IEEE ICC 2024, DOI 10.1109/ICC51166.2024.10622225; Eqs. (16)-(21), Table I (symbols only, no values)",
-   "rationale": "Unspecified by the paper.",
-   "sensitivity_range": null,
-   "notes": [
-    "Unspecified in the paper; preserved as None, never invented (README non-negotiables)."
-   ]
-  },
-  {
-   "name": "scanning.radar_cross_section",
-   "value": null,
-   "unit": "m^2",
-   "source": "paper_lu_2024",
-   "reference": "Z. Lu et al., IEEE ICC 2024, DOI 10.1109/ICC51166.2024.10622225; Eqs. (16)-(21), Table I (symbols only, no values)",
-   "rationale": "Unspecified by the paper.",
-   "sensitivity_range": null,
-   "notes": [
-    "Unspecified in the paper; preserved as None, never invented (README non-negotiables)."
-   ]
-  },
-  {
-   "name": "scanning.loss_factor",
-   "value": null,
-   "unit": "linear, >= 1",
-   "source": "paper_lu_2024",
-   "reference": "Z. Lu et al., IEEE ICC 2024, DOI 10.1109/ICC51166.2024.10622225; Eqs. (16)-(21), Table I (symbols only, no values)",
-   "rationale": "Unspecified by the paper.",
-   "sensitivity_range": null,
-   "notes": [
-    "Unspecified in the paper; preserved as None, never invented (README non-negotiables)."
-   ]
-  },
-  {
-   "name": "scanning.system_temperature",
-   "value": null,
-   "unit": "K",
-   "source": "paper_lu_2024",
-   "reference": "Z. Lu et al., IEEE ICC 2024, DOI 10.1109/ICC51166.2024.10622225; Eqs. (16)-(21), Table I (symbols only, no values)",
-   "rationale": "Unspecified by the paper.",
-   "sensitivity_range": null,
-   "notes": [
-    "Unspecified in the paper; preserved as None, never invented (README non-negotiables)."
-   ]
-  },
-  {
-   "name": "scanning.beam_angular_spacing",
-   "value": null,
-   "unit": "deg",
-   "source": "paper_lu_2024",
-   "reference": "Z. Lu et al., IEEE ICC 2024, DOI 10.1109/ICC51166.2024.10622225; Eqs. (16)-(21), Table I (symbols only, no values)",
-   "rationale": "Unspecified by the paper.",
-   "sensitivity_range": null,
-   "notes": [
-    "Unspecified in the paper; preserved as None, never invented (README non-negotiables).",
-    "phi in Eq. (16) is called 'phase delay between adjacent beams'; interpreted as angular spacing in degrees (number of beams = 360/phi). Interpretational assumption, flagged."
-   ]
-  },
-  {
-   "name": "scanning.reference_area",
-   "value": null,
-   "unit": "m^2",
-   "source": "paper_lu_2024",
-   "reference": "Z. Lu et al., IEEE ICC 2024, DOI 10.1109/ICC51166.2024.10622225; Eqs. (16)-(21), Table I (symbols only, no values)",
-   "rationale": "Unspecified by the paper.",
-   "sensitivity_range": null,
-   "notes": [
-    "Unspecified in the paper; preserved as None, never invented (README non-negotiables).",
-    "S0 in Eq. (21); must be nonzero."
-   ]
-  },
-  {
-   "name": "scanning.detection_probability",
-   "value": null,
-   "unit": "probability",
-   "source": "paper_lu_2024",
-   "reference": "Z. Lu et al., IEEE ICC 2024, DOI 10.1109/ICC51166.2024.10622225; Eqs. (16)-(21), Table I (symbols only, no values)",
-   "rationale": "Unspecified by the paper.",
-   "sensitivity_range": null,
-   "notes": [
-    "Unspecified in the paper; preserved as None, never invented (README non-negotiables).",
-    "Pd, Shnidman-equation input of Eq. (21)."
-   ]
-  },
-  {
-   "name": "scanning.false_alarm_probability",
-   "value": null,
-   "unit": "probability",
-   "source": "paper_lu_2024",
-   "reference": "Z. Lu et al., IEEE ICC 2024, DOI 10.1109/ICC51166.2024.10622225; Eqs. (16)-(21), Table I (symbols only, no values)",
-   "rationale": "Unspecified by the paper.",
-   "sensitivity_range": null,
-   "notes": [
-    "Unspecified in the paper; preserved as None, never invented (README non-negotiables).",
-    "Pf, Shnidman-equation input of Eq. (21)."
-   ]
-  },
-  {
-   "name": "scanning.required_detection_snr",
-   "value": null,
-   "unit": "linear SNR",
-   "source": "paper_lu_2024",
-   "reference": "Z. Lu et al., IEEE ICC 2024, DOI 10.1109/ICC51166.2024.10622225; Eqs. (16)-(21), Table I (symbols only, no values)",
-   "rationale": "Unspecified by the paper.",
-   "sensitivity_range": null,
-   "notes": [
-    "Unspecified in the paper; preserved as None, never invented (README non-negotiables).",
-    "Required detection SNR; the paper cites Shnidman's equation without all implementation settings (pulse count, integration mode)."
-   ]
-  },
-  {
-   "name": "scanning.boltzmann_constant",
-   "value": 1.380649e-23,
-   "unit": "J/K",
-   "source": "standard_constant",
-   "reference": "SI 2019 exact definition",
-   "rationale": "Boltzmann constant k = 1.380649e-23 J/K; a standard physical constant, not a fitted parameter.",
-   "sensitivity_range": null,
-   "notes": []
-  },
-  {
-   "name": "tracking.initialization_policy",
-   "value": "paper_zero_identity",
-   "unit": null,
-   "source": "paper_lu_2024",
-   "reference": "Z. Lu et al., IEEE ICC 2024, DOI 10.1109/ICC51166.2024.10622225; p. 2786 (x0 = 0 vector, P0 = I_4)",
-   "rationale": "DEGENERATE GEOMETRY: the paper initializes the estimate at the origin, where the range/azimuth measurement is singular (atan2(0, 0) undefined; measurement Jacobian degenerate). 'paper_zero_identity' reproduces the paper and is retained as a documented DIAGNOSTIC mode; it must never silently produce NaN/inf or an artificial Jacobian (an update at the origin raises MeasurementGeometryError).",
-   "sensitivity_range": null,
-   "notes": [
-    "M3 review (instruction 3.3): the OPERATIONAL estimator uses the 'measurement_driven' policy, initializing from the first supplied observation plus explicitly configured velocity prior assumptions; the true state is never accessible to initialization.",
-    "No numerical initial-covariance values are attributed to the paper beyond x0 = 0, P0 = I_4."
-   ]
-  },
-  {
-   "name": "tracking.measurement_driven_initial_velocity",
-   "value": null,
-   "unit": "(m/s, m/s)",
-   "source": "proposed_assumption",
-   "reference": "M3 review instruction 9 (no paper value)",
-   "rationale": "Velocity prior MEAN for measurement-driven initialization. Unresolved by default (None): initialization raises an informative error rather than inventing a default. Synthetic experiments supply values labeled as synthetic settings.",
-   "sensitivity_range": null,
-   "notes": []
-  },
-  {
-   "name": "tracking.measurement_driven_initial_velocity_variance",
-   "value": null,
-   "unit": "(m/s)^2",
-   "source": "proposed_assumption",
-   "reference": "M3 review instruction 9 (no paper value)",
-   "rationale": "Velocity prior VARIANCE per axis (isotropic) for measurement-driven initialization; kept conceptually separate from the position uncertainty, which is derived from the first observation's covariance. Unresolved by default (None).",
-   "sensitivity_range": null,
-   "notes": []
-  },
-  {
-   "name": "tracking.covariance_update_method",
-   "value": "paper_equation_13",
-   "unit": null,
-   "source": "proposed_assumption",
-   "reference": "Z. Lu et al., IEEE ICC 2024, DOI 10.1109/ICC51166.2024.10622225; Eq. (13)",
-   "rationale": "NUMERICAL STABILITY option: default 'paper_equation_13' applies Eq. (13) as printed, P_{t|t} = (I - K_t H_t) P_{t|t-1}. 'joseph' uses the form-preserving PSD update P = (I-KH) P (I-KH)^T + K R K^T, mathematically equivalent for the exact Kalman gain; equivalence is tested under valid numerical conditions.",
-   "sensitivity_range": null,
-   "notes": [
-    "Posterior covariances are symmetrized against floating-point drift; covariance eigenvalues are never clipped to conceal defects."
-   ]
-  },
-  {
-   "name": "tracking.measurement_variance_semantics",
-   "value": "sigma^2_{r|theta,t} = sigma^2_{r|theta,0} / SNR_t (reference variance divided by linear SNR)",
-   "unit": null,
-   "source": "paper_lu_2024",
-   "reference": "Z. Lu et al., IEEE ICC 2024, DOI 10.1109/ICC51166.2024.10622225; Eq. (6) and surrounding prose, p. 2787",
-   "rationale": "Owner-reviewed reading of Eq. (6). Evidence: (a) the paper prose directly below Eq. (6) states the variance DECREASES with longer dwell time or closer target 'according to equations (5) and (6)'; (b) SNR grows with dwell time and proximity per Eq. (5); (c) standard radar behaviour. Only the inverse reading satisfies all three.",
-   "sensitivity_range": null,
-   "notes": [
-    "EXTRACTION HISTORY (settled): an early plain-text PDF extraction juxtaposed sigma^2_{.,0} and SNR_t on one line, producing a transient multiplication reading that contradicted the same paper's prose. Re-inspection with layout-aware extraction and the M3/M4 reviews identified this as a PDF-EXTRACTION ARTIFACT, not an unresolved mathematical ambiguity; the division semantics is the accepted paper reading and inverse-SNR scaling is NOT classified as a proposed deviation.",
-    "Implemented in radar_bo/radar/measurement_noise.py; requires the unresolved SNR0 (see tracking.reference_snr)."
-   ]
-  },
-  {
-   "name": "optimization.kernel",
-   "value": "matern_5_2",
-   "unit": null,
-   "source": "paper_benzaghta_2023",
-   "reference": "M. Benzaghta et al., IEEE GLOBECOM 2023, DOI 10.1109/GLOBECOM54140.2023.10437768",
-   "rationale": "Matern-5/2 kernel; our harness is a methodological adaptation, not an exact reproduction of that paper's algorithm (README research foundations).",
-   "sensitivity_range": null,
-   "notes": []
-  },
-  {
-   "name": "optimization.acquisition_xi",
-   "value": 0.01,
-   "unit": "dimensionless",
-   "source": "paper_benzaghta_2023",
-   "reference": "M. Benzaghta et al., IEEE GLOBECOM 2023, DOI 10.1109/GLOBECOM54140.2023.10437768",
-   "rationale": "Expected-improvement exploration parameter xi = 0.01 reported by Benzaghta et al. NOT carried as a configuration field: the installed BoTorch LogExpectedImprovement (verified at runtime) accepts NO exploration-offset parameter, so the M5 engine uses conventional LogEI without xi. This entry preserves the paper value in the provenance record only (methodological adaptation); no no-effect configuration parameter is retained.",
-   "sensitivity_range": [
-    0.0,
-    0.1
-   ],
-   "notes": []
-  },
-  {
-   "name": "optimization.num_acquisition_candidates",
-   "value": 500,
-   "unit": "count",
-   "source": "paper_benzaghta_2023",
-   "reference": "M. Benzaghta et al., IEEE GLOBECOM 2023, DOI 10.1109/GLOBECOM54140.2023.10437768",
-   "rationale": "Acquisition candidate pool Nc = 500 per iteration.",
-   "sensitivity_range": null,
-   "notes": []
-  },
-  {
-   "name": "optimization.search_mode",
-   "value": "joint",
-   "unit": null,
-   "source": "proposed_assumption",
-   "reference": "M. Benzaghta et al., IEEE GLOBECOM 2023, DOI 10.1109/GLOBECOM54140.2023.10437768",
-   "rationale": "'joint' is the default harness mode. Benzaghta et al. update one BS at a time (block-wise); 'alternating' mirrors that scheme and 'coordinate' is experimental.",
-   "sensitivity_range": null,
-   "notes": [
-    "Adaptation, not reproduction: the paper's block-wise scheme is per-BS in their problem, not a generic harness mode."
-   ]
-  },
-  {
-   "name": "scanning.area_ratio_metric",
-   "value": "Gamma = S_max / S_0 (uncapped)",
-   "unit": null,
-   "source": "paper_lu_2024",
-   "reference": "Z. Lu et al., IEEE ICC 2024, DOI 10.1109/ICC51166.2024.10622225; Eq. (21)",
-   "rationale": "Eq. (21) implemented as a pure metric accepting a modeled detectable area and a strictly positive reference area; the ratio is NOT capped at one. Physical scanning calculations (Eqs. (16)-(20)) are NOT implemented: their parameters are unspecified (Table I).",
-   "sensitivity_range": null,
-   "notes": [
-    "The paper's S0 remains unresolved (scanning.reference_area); the metric raises a parameter-resolution error rather than substituting a default."
-   ]
-  },
-  {
-   "name": "resource.remaining_scanning_time_convention",
-   "value": "tau_s = T0 * max(0, 1 - sum(tau)/T0)",
-   "unit": "s",
-   "source": "paper_lu_2024",
-   "reference": "Z. Lu et al., IEEE ICC 2024, DOI 10.1109/ICC51166.2024.10622225; Eq. (24)",
-   "rationale": "Paper's own nonnegative remaining-time convention implemented verbatim in the resource accountant. The RAW time deficit is recorded alongside so an over-budget allocation is never silently made valid by the clipping; feasibility is judged separately by the constraint manager.",
-   "sensitivity_range": null,
-   "notes": [
-    "M4: an allocation violating the proposed hard per-slot budget is reported infeasible; the Eq. (24) clipping does not rescue it."
-   ]
-  },
-  {
-   "name": "objective.eq23_aggregation",
-   "value": "U = -sum_n w_n c^n_t + beta * Gamma(tau_s)",
-   "unit": null,
-   "source": "paper_lu_2024",
-   "reference": "Z. Lu et al., IEEE ICC 2024, DOI 10.1109/ICC51166.2024.10622225; Eq. (23)",
-   "rationale": "Aggregation structure implemented by the objective evaluator over explicit component interfaces (tracking-cost provider, scanning-performance model). No GP training, acquisition optimization or BO candidate generation inside the evaluator.",
-   "sensitivity_range": null,
-   "notes": [
-    "Single-slot objective; the paper's long-term discounted CMDP objective remains a recorded deviation (README section 14)."
-   ]
-  },
-  {
-   "name": "resource.task_utility_weights",
-   "value": null,
-   "unit": "dimensionless",
-   "source": "proposed_assumption",
-   "reference": "Z. Lu et al., IEEE ICC 2024, DOI 10.1109/ICC51166.2024.10622225; Eq. (23) weights w_n",
-   "rationale": "Per-task weights of the weighted tracking aggregate. None (default) means UNIFORM weights - a proposed software default, NOT a paper value. When supplied, weights must be finite, non-negative and match the task count.",
-   "sensitivity_range": null,
-   "notes": []
-  },
-  {
-   "name": "scanning.synthetic_linear_scanning_model",
-   "value": {
-    "area_rate_m2_per_s": 2000.0,
-    "reference_area_m2": 4000.0
-   },
-   "unit": "m^2/s, m^2",
-   "source": "experimental_setting",
-   "reference": null,
-   "rationale": "SYNTHETIC scanning response S_det(tau_s) = k_synth * tau_s with gamma = S_det / S0_synth, for software integration tests ONLY. Constants are synthetic testing values, not radar physics; outputs must never be presented as validated coverage, detectable range or detection probability.",
-   "sensitivity_range": null,
-   "notes": [
-    "Deterministic; documented numerical domain tau_s >= 0 finite; invalid inputs rejected."
-   ]
-  },
-  {
-   "name": "objective.randomness_policy",
-   "value": "common_random_numbers",
-   "unit": null,
-   "source": "proposed_assumption",
-   "reference": null,
-   "rationale": "Candidate evaluations rebuild the NumPy generator from the snapshot's CAPTURED state, so all candidates see identical random realizations and evaluation order cannot change outcomes. An independent-realizations policy would draw fresh entropy per evaluation; CRN is the documented M4 default and is recorded in every evaluation result.",
-   "sensitivity_range": null,
-   "notes": []
-  },
-  {
-   "name": "allocation.discrete_membership_policy",
-   "value": "exact_match_no_snapping",
-   "unit": null,
-   "source": "proposed_assumption",
-   "reference": null,
-   "rationale": "Flat-vector dwell values must match the configured action set EXACTLY (tolerance 1e-12); near-members are rejected with the nearest member reported for diagnosis. No snapping, rounding, clipping or repair (M4 instruction 9).",
-   "sensitivity_range": null,
-   "notes": []
-  },
-  {
-   "name": "objective.snapshot_truth_exclusion",
-   "value": "frozen_snapshot_is_estimator_facing",
-   "unit": null,
-   "source": "proposed_assumption",
-   "reference": null,
-   "rationale": "The frozen snapshot carries posterior means/covariances, time, task ids and the captured generator state; TRUE simulated states are deliberately NOT copied into snapshots, so candidate-evaluation components cannot receive ground truth through the snapshot interface. Truth stays in the authoritative SimulationState.",
-   "sensitivity_range": null,
-   "notes": [
-    "Snapshot integrity is content-hashed (sha256) and re-verified after every evaluation."
-   ]
-  },
-  {
-   "name": "objective.tracking_provider_m4_scope",
-   "value": "snapshot_diagnostic_eq14 (allocation-independent)",
-   "unit": null,
-   "source": "proposed_assumption",
-   "reference": null,
-   "rationale": "M4 tracking-cost retrieval uses the paper's Eq. (14) on the snapshot's CURRENT posteriors - allocation-independent by design. A candidate's effect on FUTURE tracking requires simulation advancement (M5+); a synthetic allocation-dependent provider exists for aggregation testing only (clearly labeled synthetic).",
-   "sensitivity_range": null,
-   "notes": []
-  },
-  {
-   "name": "bo.problem_interface.scope",
-   "value": "application_free",
-   "unit": null,
-   "source": "proposed_assumption",
-   "reference": null,
-   "rationale": "The generic problem interface (dimension, variable names/types/bounds, discrete values, instantaneous feasibility, scalar objective, direction, noise declaration, evaluation ids) imports NOTHING from the radar/environment/simulation layers (enforced by test_layer_separation). Evaluation ids have the format '{problem_id}_eval_{counter:05d}_{uuid8}'.",
-   "sensitivity_range": null,
-   "notes": []
-  },
-  {
-   "name": "bo.benchmarks.a_b_c.origin",
-   "value": "synthetic_self_defined_for_verification",
-   "unit": null,
-   "source": "proposed_assumption",
-   "reference": null,
-   "rationale": "Benchmarks A/B/C are synthetic problems defined in M5 to VERIFY the generic BO engine (analytic/enumeration-checkable optima). They are NOT taken from Benzaghta et al. or Lu et al.; the M4 diagnostic tracking provider is NOT used as a BO benchmark (M5 instruction 5).",
-   "sensitivity_range": null,
-   "notes": []
-  },
-  {
-   "name": "bo.benchmark_a.reference",
-   "value": {
-    "f_star": 10.0,
-    "u_star": 3.5,
-    "v_star": 7.2
-   },
-   "unit": "dimensionless",
-   "source": "proposed_assumption",
-   "reference": null,
-   "rationale": "Synthetic continuous quadratic benchmark A: f(u,v) = 10 - (u-3.5)^2 - (v-7.2)^2 on [-10,10]^2, maximize. Analytic exact reference derived independently (vertex of the concave quadratic); verified by tests with math.isclose.",
-   "sensitivity_range": null,
-   "notes": [
-    "verification_method = analytic_exact; used as the BO gap reference in the M5 validation experiment."
-   ]
-  },
-  {
-   "name": "bo.benchmark_b.reference",
-   "value": {
-    "f_star": 11.0,
-    "d_star": 2.0,
-    "x_star": 2.0
-   },
-   "unit": "dimensionless",
-   "source": "proposed_assumption",
-   "reference": null,
-   "rationale": "Synthetic constrained mixed-variable benchmark B: discrete d in {0.5,1.0,1.5,2.0}, continuous x in [0,10], constraint x + 3d <= 8, objective f = 4d + x^2/4 (maximize). Enumeration over the 4 discrete values with the analytic clamped inner optimum (x* = min(10, 8 - 3d)) gives per-d optima 3.0/6.0/9.0/11.0; f* = 11.0 at (d=2.0, x=2.0).",
-   "sensitivity_range": null,
-   "notes": [
-    "verification_method = enumeration_exact (per-d values independently derived)."
-   ]
-  },
-  {
-   "name": "bo.benchmark_c.reference",
-   "value": "numerical_approximate (computed by the reference solver at run time)",
-   "unit": null,
-   "source": "proposed_assumption",
-   "reference": null,
-   "rationale": "Synthetic multimodal benchmark C on [-2.5,2.5]^2 (sum of Gaussian bumps). NO analytic optimum is claimed: the reference is computed numerically (differential evolution plus a dense grid scan) by an independent solver and recorded with the result; it may be exceeded by BO because it is approximate.",
-   "sensitivity_range": null,
-   "notes": [
-    "verification_method = numerical_approximate; the reference VALUE is never assumed, only computed and recorded."
-   ]
-  },
-  {
-   "name": "bo.duplicate_tolerance",
-   "value": 1e-09,
-   "unit": "dimensionless",
-   "source": "proposed_assumption",
-   "reference": null,
-   "rationale": "Exact-match tolerance for duplicate-configuration detection (dataset insert and pool generation). Deterministic problems never re-evaluate a known configuration; noisy problems may repeat deliberately (allow_duplicates). Duplicates are never silently merged.",
-   "sensitivity_range": null,
-   "notes": []
-  },
-  {
-   "name": "bo.feasibility_tolerance",
-   "value": 1e-09,
-   "unit": "dimensionless",
-   "source": "proposed_assumption",
-   "reference": null,
-   "rationale": "Numerical tolerance of the instantaneous constraint check in the generic problem interface. Synthetic problems define their OWN explicit constraints (M4 review 3.1: per-action feasibility is distinct from discounted-budget feasibility).",
-   "sensitivity_range": null,
-   "notes": []
-  },
-  {
-   "name": "bo.consecutive_failure_cap",
-   "value": 3.0,
-   "unit": "count",
-   "source": "proposed_assumption",
-   "reference": null,
-   "rationale": "Maximum consecutive objective/GP-fitting failures before the loop stops (prevents unlimited failure loops; failures consume budget by documented policy).",
-   "sensitivity_range": null,
-   "notes": []
-  },
-  {
-   "name": "bo.initial_design_sampling",
-   "value": "seeded_uniform_feasible_random",
-   "unit": null,
-   "source": "experimental_setting",
-   "reference": null,
-   "rationale": "The initial design is seeded uniform random sampling over the feasible region (provisional size 30, README BOConfig experimental). Deliberately NOT Latin hypercube or Sobol (explicit M5 instruction: initial design is random sampling, distinct from the acquisition search).",
-   "sensitivity_range": null,
-   "notes": []
-  },
-  {
-   "name": "bo.refit_policy",
-   "value": "fresh_refit_per_observation",
-   "unit": null,
-   "source": "experimental_setting",
-   "reference": null,
-   "rationale": "M5 initial GP-fitting policy: a fresh fit_gpytorch_mll refit after each successful new observation (no warm-start; warm-starting would be a different, explicitly identified and tested strategy).",
-   "sensitivity_range": null,
-   "notes": []
-  },
-  {
-   "name": "bo.selection_policy",
-   "value": "argmax_finite_log_ei_first_index_tiebreak",
-   "unit": null,
-   "source": "proposed_assumption",
-   "reference": null,
-   "rationale": "Candidates are scored as a batch of single candidates (k, 1, d) against the installed single-candidate LogExpectedImprovement (q=1 verified at runtime); selection is argmax over FINITE log-domain scores with deterministic first-index tie-breaking; non-finite scores are masked and reported, never repaired.",
-   "sensitivity_range": null,
-   "notes": []
-  },
-  {
-   "name": "bo.failures_policy",
-   "value": "consume_budget_log_separately",
-   "unit": null,
-   "source": "proposed_assumption",
-   "reference": null,
-   "rationale": "Failed objective-evaluation attempts consume the evaluation budget (real evaluation cost), are recorded as explicit failure records with preserved tracebacks, and NEVER enter the training dataset (M4 review 3.2 semantics).",
-   "sensitivity_range": null,
-   "notes": []
-  },
-  {
-   "name": "bo.incumbent_policy",
-   "value": "best_observed_never_predicted",
-   "unit": null,
-   "source": "proposed_assumption",
-   "reference": null,
-   "rationale": "The incumbent is the best successfully OBSERVED feasible configuration (exact vector preserved); it is NEVER replaced by an unevaluated GP prediction. Termination is never described as proof of global convergence.",
-   "sensitivity_range": null,
-   "notes": []
-  },
-  {
-   "name": "experiment.m5_synthetic_validation_budget",
-   "value": {
-    "evaluation_budget": 100.0,
-    "initial_design": 30.0
-   },
-   "unit": "count",
-   "source": "experimental_setting",
-   "reference": null,
-   "rationale": "Provisional synthetic budgets for the M5 generic-validation experiment only (benchmarks A/B/C x seeds 0-9 x BO vs random search). Not paper-derived; the general evaluation_budget remains UNRESOLVED and is set per experiment.",
-   "sensitivity_range": [
-    30.0,
-    300.0
-   ],
-   "notes": []
-  },
-  {
-   "name": "bo.blocks.representation",
-   "value": "variable_blocks_index_based",
-   "unit": null,
-   "source": "proposed_assumption",
-   "reference": null,
-   "rationale": "A block names an ordered subset of decision-variable indices; block metadata (ids, active/fixed indices) is recorded as evaluation metadata, NEVER as GP input features. Blocks must not overlap; uncovered variables stay fixed at the current configuration and are reported. Full coverage is validated only when required.",
-   "sensitivity_range": null,
-   "notes": []
-  },
-  {
-   "name": "bo.scheduling.strategy",
-   "value": "deterministic_cyclic",
-   "unit": null,
-   "source": "proposed_assumption",
-   "reference": null,
-   "rationale": "Blocks are visited in given order, repeating; one complete cycle = every block visited or skipped once. Joint = one full-dimension block (M5 baseline); alternating = two user-defined blocks; pair-wise ('coordinate') = at least two two-variable blocks (two two-variable blocks match both readings; the declared search_mode resolves the ambiguity).",
-   "sensitivity_range": null,
-   "notes": []
-  },
-  {
-   "name": "bo.current_config_vs_incumbent",
-   "value": "two_distinct_objects",
-   "unit": null,
-   "source": "proposed_assumption",
-   "reference": null,
-   "rationale": "The CURRENT CONFIGURATION is the feasible complete vector around which block candidates are built; the GLOBAL INCUMBENT is the best successfully evaluated feasible configuration of the whole run. Both always refer to actual stored observations; neither is ever replaced by an unevaluated GP prediction; they are maintained independently and may differ.",
-   "sensitivity_range": null,
-   "notes": []
-  },
-  {
-   "name": "bo.acceptance_policy",
-   "value": "improvement_only_current_config",
-   "unit": null,
-   "source": "proposed_assumption",
-   "reference": null,
-   "rationale": "PROPOSED implementation choice: the current configuration is updated only when a verified evaluation improves its value by more than the configured tolerance improvement_tolerance (default 0). Exploratory evaluations that do not improve remain in the shared dataset. Non-improving-acceptance policies are separate experiments, not mixed with the primary comparison.",
-   "sensitivity_range": null,
-   "notes": []
-  },
-  {
-   "name": "bo.evaluations_per_block_visit",
-   "value": 1.0,
-   "unit": "count",
-   "source": "experimental_setting",
-   "reference": null,
-   "rationale": "Primary M6 strategy: ONE acquisition-selected evaluation per block visit (which is NOT an exact block maximization). Configurable for later experiments; all evaluations share the global budget.",
-   "sensitivity_range": [
-    1.0,
-    5.0
-   ],
-   "notes": []
-  },
-  {
-   "name": "bo.full_gp_dimension_vs_block_dimension",
-   "value": "gp_trains_full_d",
-   "unit": null,
-   "source": "proposed_assumption",
-   "reference": null,
-   "rationale": "ONE shared GP trains on ALL successful COMPLETE configurations (M x d, full dimension) regardless of active block size; only the acquisition-SEARCH dimension shrinks per block. Reducing the block dimension does not reduce GP training cost. Separate per-block GPs would be a distinct, unapproved method.",
-   "sensitivity_range": null,
-   "notes": []
-  },
-  {
-   "name": "bo.benchmark_stagnation_lp.reference",
-   "value": {
-    "f_star": 9.6,
-    "a_star": 1.6,
-    "b_star": 0.0
-   },
-   "unit": "dimensionless",
-   "source": "proposed_assumption",
-   "reference": null,
-   "rationale": "Synthetic block-stagnation LP (dim 4): max 3a1 + b1 + 3a2 + b2 s.t. a1+b1+a2+b2 <= 3.2, all in [0, 1.6]. Analytic exact LP optimum 9.6 at (1.6, 0, 1.6, 0) via the fractional-knapsack greedy argument. From budget-tight configurations the alternating a/b grouping provably cannot improve while the joint optimum exists (demonstrated in tests).",
-   "sensitivity_range": null,
-   "notes": []
-  },
-  {
-   "name": "bo.highdim_benchmarks.origin",
-   "value": "synthetic_self_defined_4_8_16",
-   "unit": null,
-   "source": "proposed_assumption",
-   "reference": null,
-   "rationale": "M6 synthetic benchmarks in dimensions 4/8/16: separable quadratic (analytic exact f* = 10d), coupled quadratic via fixed PD mixing matrix (analytic exact f* = 20), constrained mixed 2-discrete + continuous with shared budget (numerical_approximate reference via enumeration + KKT multiplier bisection), and the block-stagnation LP (analytic exact). All parameters synthetic; none from the reference papers.",
-   "sensitivity_range": null,
-   "notes": []
-  },
-  {
-   "name": "experiment.m6_block_architecture_budget",
-   "value": {
-    "evaluation_budget": 100.0,
-    "initial_design": 30.0
-   },
-   "unit": "count",
-   "source": "experimental_setting",
-   "reference": null,
-   "rationale": "Primary M6 comparison settings inherited from M5: budget 100 total ATTEMPTED objective evaluations (NOT per block), initial design 30, pool 500 per search, seeds 0-9. The budget is shared across architectures for fairness.",
-   "sensitivity_range": [
-    30.0,
-    300.0
-   ],
-   "notes": []
-  },
-  {
-   "name": "optimization.num_initial_observations",
-   "value": 30,
-   "unit": "count",
-   "source": "experimental_setting",
-   "reference": null,
-   "rationale": "Initial space-filling design size; no paper default (README BOConfig proposes 30).",
-   "sensitivity_range": [
-    10.0,
-    60.0
-   ],
-   "notes": []
-  },
-  {
-   "name": "optimization.evaluation_budget",
-   "value": null,
-   "unit": "count",
-   "source": "experimental_setting",
-   "reference": null,
-   "rationale": "UNRESOLVED by design: no paper default; each experiment must set it explicitly (OptimizationConfig.ensure_ready fails clearly otherwise).",
-   "sensitivity_range": null,
-   "notes": []
-  },
-  {
-   "name": "environment.num_targets",
-   "value": 1,
-   "unit": "count",
-   "source": "experimental_setting",
-   "reference": null,
-   "rationale": "Fixed-population synthetic scenario (README 4.4); paper's population is not specified for reproduction.",
-   "sensitivity_range": null,
-   "notes": []
-  },
-  {
-   "name": "environment.random_seed",
-   "value": 0,
-   "unit": null,
-   "source": "experimental_setting",
-   "reference": null,
-   "rationale": "Master seed for reproducibility; per-repetition seeds derived deterministically.",
-   "sensitivity_range": null,
-   "notes": []
-  },
-  {
-   "name": "experiment.repetitions",
-   "value": 5,
-   "unit": "count",
-   "source": "experimental_setting",
-   "reference": null,
-   "rationale": "Independent repetitions for statistical reporting; no paper default.",
-   "sensitivity_range": null,
-   "notes": []
-  },
-  {
-   "name": "resource.time_budget_semantics",
-   "value": "discounted_cumulative",
-   "unit": null,
-   "source": "proposed_assumption",
-   "reference": "Z. Lu et al., IEEE ICC 2024, DOI 10.1109/ICC51166.2024.10622225; Eq. (22)",
-   "rationale": "Default reproduces the paper's discounted cumulative budget. The proposed 'hard_per_slot' alternative is STRICTER (per-slot bound vs discounted cumulative bound); recorded as a deviation whenever used.",
-   "sensitivity_range": null,
-   "notes": [
-    "M3 review (instruction 3.4): 'hard_per_slot' is reserved for the proposed BO configuration profile (M4+); no resource allocation or budget optimization is implemented in M3."
-   ]
-  },
-  {
-   "name": "experiment.m7_runner_architecture",
-   "value": {
-    "checkpoint_per_run_files": 1.0,
-    "atomic_write": 1.0,
-    "resume_compatibility_checks": 7.0
-   },
-   "unit": "policy",
-   "source": "proposed_assumption",
-   "reference": null,
-   "rationale": "M7 experiment runner: per-run atomic JSON records (tmp + os.replace), manifest with explicit statuses (pending/running/completed/failed/skipped + reasons), resume compatibility verified against configuration fingerprint, benchmark/algorithm versions, dependency versions, seeds and run ids; corrupted/incompatible records are REJECTED, never silently combined.",
-   "sensitivity_range": null,
-   "notes": [
-    "Layer separation: the experiment layer never carries radar configuration."
-   ]
-  },
-  {
-   "name": "experiment.m7_shared_initialization_policy",
-   "value": {
-    "policy": 1.0
-   },
-   "unit": "policy",
-   "source": "proposed_assumption",
-   "reference": null,
-   "rationale": "Fairness (item 10): all methods for one (benchmark, seed) run with the same seed through the same deterministic sampler; the runner then VERIFIES identical initial configurations AND identical observed values directly from the stored records (seeds alone are never trusted). Random search has no initial-design phase by construction and is excluded from the comparison, reported explicitly.",
-   "sensitivity_range": null,
-   "notes": [
-    "Deviation documented: initial designs are NOT injected into the engine; the engine's seeded sampler IS the shared design, verified post hoc from records."
-   ]
-  },
-  {
-   "name": "experiment.m7_statistical_conventions",
-   "value": {
-    "bootstrap_replications": 10000.0,
-    "bootstrap_seed": 2026.0,
-    "paired_tie_tolerance": 1e-09,
-    "confidence_level": 0.95
-   },
-   "unit": "setting",
-   "source": "proposed_assumption",
-   "reference": null,
-   "rationale": "M7 statistics: paired comparisons preserve seed-level pairing; ties use the engine duplicate tolerance 1e-9; bootstrap resamples COMPLETE seed-level pairs with a documented seed (2026) and B=10000; Wilcoxon two-sided signed-rank on non-zero differences, Holm-corrected when presented as a family; p-values complement effect sizes and CIs and never imply practical significance alone.",
-   "sensitivity_range": null,
-   "notes": [
-    "Descriptive over 10 seeds; a narrow interval is NOT evidence of universal superiority."
-   ]
-  },
-  {
-   "name": "experiment.m7_threshold_definitions",
-   "value": {
-    "gap_closure_fractions": 0.9
-   },
-   "unit": "fraction",
-   "source": "proposed_assumption",
-   "reference": null,
-   "rationale": "M7 threshold metrics: fractions of the INITIAL REFERENCE GAP (0.5/0.9/0.99 by default), frozen before new comparative experiments; unreached thresholds are reported explicitly (never interpolated); the initial-design-already-meets case is flagged. Distinct from the M6 threshold convention (fraction of f*).",
-   "sensitivity_range": [
-    0.5,
-    0.99
-   ],
-   "notes": []
-  },
-  {
-   "name": "experiment.m7_runtime_accounting",
-   "value": {
-    "stage_timers": 5.0,
-    "unattributed_reported": 1.0
-   },
-   "unit": "policy",
-   "source": "proposed_assumption",
-   "reference": null,
-   "rationale": "M7 runtime decomposition: five disjoint stage timers (GP fit, candidate generation, feasibility validation, acquisition scoring, objective evaluation) plus explicit unattributed overhead = wall - sum(components). FINDING: the archived M6 generation timer INCLUDED nested feasibility validation; the boundary is fixed for M7+ records (disjoint), historical values are preserved unchanged and corrected only in derived artifacts. The decomposition is never claimed to sum exactly to wall time.",
-   "sensitivity_range": null,
-   "notes": [
-    "Serialization, tensor conversion, dataset insertion, incumbent tracking and GP training-tensor preparation are NOT separately timed."
-   ]
-  },
-  {
-   "name": "experiment.m7_candidate_profiling_baseline",
-   "value": {
-    "algorithm_baseline": 1.0
-   },
-   "unit": "policy",
-   "source": "proposed_assumption",
-   "reference": null,
-   "rationale": "M6 candidate-generation algorithm is preserved UNCHANGED as the versioned baseline; profiling distinguishes PROVEN finite-space exhaustion (all-discrete blocks with enumerable combinations) from sampling failure (continuous spaces: an empty pool does not prove an empty feasible set). Any future faster generator must be a new explicitly versioned implementation.",
-   "sensitivity_range": null,
-   "notes": [
-    "M6 measured (mean across 10 seeds, constrained_mixed_8d): alternating generation 251.5 s incl. nested feasibility 67.4 s (corrected derived value 184.1 s); joint 77.4 s; pairwise 103.9 s."
-   ]
-  },
-  {
-   "name": "experiment.m7_validation_matrix",
-   "value": {
-    "benchmarks": 2.0,
-    "seeds": 3.0,
-    "evaluation_budget": 40.0,
-    "initial_design": 10.0
-   },
-   "unit": "count",
-   "source": "experimental_setting",
-   "reference": null,
-   "rationale": "M7 limited validation matrix (item 26): benchmark_a (2-D) + constrained_mixed_8d, methods RS/joint/alternating/pairwise/reference, seeds 0-2, budget 40 total (initial 10). Purpose: validate the INFRASTRUCTURE (runner, checkpoint/resume, metrics, reporting), NOT algorithm superiority. The 230 archived M6 runs are NOT repeated.",
-   "sensitivity_range": null,
-   "notes": [
-    "Manifest records 2 incompatible combinations as skipped with reasons (benchmark_a defines no recommended block groupings)."
-   ]
-  },
-  {
-   "name": "experiment.m7_milestone_reconciliation",
-   "value": {
-    "instruction_stream_milestones": 9.0,
-    "original_roadmap_milestones": 8.0
-   },
-   "unit": "count",
-   "source": "proposed_assumption",
-   "reference": null,
-   "rationale": "Milestone numbering reconciliation: the original README roadmap has EIGHT milestones (M1 repo/env, M2 config/provenance, M3 estimation, M4 interfaces, M5 generic BO, M6 verification of BO components, M7 architectures validation, M8 runner package + analysis, M9 final docs in the instruction stream). The instruction stream's M7 (experimental framework) maps onto the README roadmap's M8 'runner package' plus parts of M7 'analysis extensions'; the instruction stream carries one additional milestone (M9 final documentation) beyond the roadmap's eight. Every deviation is documented in the README.",
-   "sensitivity_range": null,
-   "notes": [
-    "No milestone renumbering was applied to existing artifacts; existing archives keep their original M5/M6 labels."
-   ]
-  },
-  {
-   "name": "experiment.m8a_run_count_reconciliation",
-   "value": {
-    "archived_full_matrix_records": 220.0,
-    "pilot_records": 32.0
-   },
-   "unit": "count",
-   "source": "proposed_assumption",
-   "reference": null,
-   "rationale": "M8A item 3.2 reconciliation: the durable M6 full-matrix archive contains exactly 220 records (160 primary = 4 benchmarks x 4 methods x 10 seeds + 60 dimension-study = 2 x 3 x 10) and the pilot archive 32 records. The '230 runs' figure quoted in the M6/M7 narrative summaries was an ARITHMETIC/REPORTING ERROR (correct count 220); the archives themselves were always internally consistent and were validated as such by the M7 independent checks. No records are missing or invented.",
-   "sensitivity_range": null,
-   "notes": [
-    "Corrected via documentation only; historical archive values untouched."
-   ]
-  },
-  {
-   "name": "experiment.m8a_r1_source_verification",
-   "value": {
-    "pdfs_reextracted": 2,
-    "icc_pages": 6,
-    "globecom_pages": 6
-   },
-   "unit": "count",
-   "source": "proposed_assumption",
-   "reference": null,
-   "rationale": "M8A-R1 Phase A: both original research PDFs (uploaded to the repository root at commit 321e167 and tracked since) were re-extracted to notes/paper_extracts/ (pypdf 7.2.0 installed to a scratch directory OUTSIDE the project venv and lock; documented requirement: no PDF tool existed in the environment) and verified line-by-line: equations (1)-(32), Table I (10 symbols, no values), Table II (14 values), the reference list (14 entries), author names, venue, pages and DOIs. Footer-verified DOIs: 10.1109/ICC51166.2024.10622225 (ICC 2024) and 10.1109/GLOBECOM54140.2023.10437768 (GLOBECOM 2023, pp. 4552-4557). IEEE Xplore download stamps in the PDF footers: IIT Jodhpur, 2026-10-10 (ICC) and 2026-05-26 (GLOBECOM). All M8A documents were corrected accordingly; no numerical assumptions were introduced. M8A-R1 FINAL PASS: both file editions are now pinned by SHA-256 and every source-verification fact is associated with its exact PDF page and printed page/equation location (value.file_editions, value.key_fact_locations_*); the extended version remains a SECONDARY medium (arXiv HTML, no repository PDF), and primary-vs-extended-vs-proposed distinctions are preserved.",
-   "sensitivity_range": null,
-   "notes": [
-    "File editions pinned by SHA-256 (M8A-R1 final pass, section 8.5): [Lu2024] PRIMARY ICC 2024 edition 'Learning-Based_Cognitive_Radar_Resource_Management_for_Scanning_and_Multi-Target_Tracking.pdf' sha256=53115bd8ba64791bfacd29cc85c7db3935548278b3bc115c7d3b8f369df4cfcd (6 PDF pages = printed pp. 2785-2790, DOI footer 10.1109/ICC51166.2024.10622225, download stamp IIT Jodhpur 2026-10-10); [Benz2023] PRIMARY GLOBECOM 2023 edition 'Designing_Cellular_Networks_for_UAV_Corridors_via_Bayesian_Optimization.pdf' sha256=12d157f3828f2d4a85394a3ae3a8da219e76fa2f0787e4cabcacb7c306283843 (6 PDF pages = printed pp. 4552-4557, DOI footer 10.1109/GLOBECOM54140.2023.10437768, download stamp IIT Jodhpur 2026-05-26).",
-    "Exact printed page/equation locations, ICC [Lu2024]: Eq. (5) SNR model - PDF p. 2 (printed p. 2786), Section II-B; Eq. (6) measurement variance - PDF p. 2 (printed p. 2786), stacked fraction sigma^2_{.,0}/SNR_t (division; 'where . in (r, theta)'), visual evidence notes/paper_extracts/lu_icc_eq6_zoom.png rendered at 300 dpi from this edition; EKF Eqs. (9)-(13) - PDF pp. 2-3 (printed pp. 2786-2787); tracking cost Eqs. (14)-(15) - PDF p. 3 (printed p. 2787); Action set {0.1..1.0} s (Section V-A.2) - PDF p. 4 (printed p. 2788); Table II (sigma_w=25 (m/s^2)^2, sigma^2_{r,0}=100 m^2, sigma^2_{theta,0}=4e-4 rad^2, Tradeoff coefficient beta=1e6, tau_0=1 s, T_0=2.5 s) and training weights {1,3,5} - PDF p. 5 (printed p. 2789); testing weight rule Eqs. (31)-(32) and Fig. 5 utility axis x10^6 - PDF p. 6 (printed p. 2790).",
-    "Exact printed page locations, GLOBECOM [Benz2023]: Matern-5/2 kernel, MAP hyperparameter fit, BoTorch [31]/PyTorch stack - PDF pp. 4553-4554 (Sections II-III); EI xi=0.01 and Nc=500 candidates (10 batches x 50) - PDF Section III (printed p. 4554); Eq. (2) mean-SINR utility and Table I corridor/sector/antenna parameters - PDF pp. 4553-4555; initial tilt/power ranges and theta_0=0 deg / p_0=46 dBm defaults - PDF Section IV-A (printed p. 4555).",
-    "Extended version remains SECONDARY evidence, distinct from the two PRIMARY repository editions: consulted as arXiv HTML 2606.05526 only (NO repository PDF; no DOI recorded for the extended version - marked unavailable, never inferred). Primary-vs-extended-vs-proposed distinctions preserved throughout the register and documents.",
-    "Finding: the ICC paper's own Table II row reads 'sigma_w ((m/s^2)^2) 25' (PDF p. 5 / printed p. 2789) - the unit annotation supports the table_variance reading; the accepted resolution is preserved unchanged.",
-    "Finding (CORRECTED in the final pass): the earlier report that ICC Eq. (6) is 'printed as multiplication' was a TEXT-EXTRACTION ARTIFACT. Visual inspection of the rendered PDF (PDF p. 2 / printed p. 2786, 300-dpi zoom) shows Eq. (6) as a stacked fraction sigma^2_{.,0}/SNR_t = DIVISION ('where . in (r, theta)'). The paper has NO internal inconsistency; the inverse_snr operational resolution agrees with the printed equation, the prose and the extended version.",
-    "Finding: the ICC dwell action set is {0.1..1.0} s (Section V-A.2, PDF p. 4 / printed p. 2788); the M8A documents that said otherwise were corrected (register value was always right)."
-   ]
-  },
-  {
-   "name": "paper_lu_2024.training_weight_set",
-   "value": [
-    1.0,
-    3.0,
-    5.0
-   ],
-   "unit": "dimensionless",
-   "source": "paper_lu_2024",
-   "reference": "Z. Lu et al., IEEE ICC 2024, DOI 10.1109/ICC51166.2024.10622225; Section VI (Numerical Results), M8A-R1 verified against the source PDF",
-   "rationale": "TRAINING weights: 'During the training, the weights w^n_t assigned for tracking the targets are selected from the set {1, 3, 5}, and DQN is trained using targets with different trajectories and weights.' Recorded as a paper fact for reproduction purposes; this repository's operational default remains the labeled uniform default (resource.task_utility_weights = None) — NOT changed by this record.",
-   "sensitivity_range": null,
-   "notes": [
-    "Adopting {1,3,5} (or any sampled rule) as an operational default would be a proposed numerical selection requiring separate review + approval."
-   ]
-  },
-  {
-   "name": "paper_lu_2024.testing_weight_rule",
-   "value": "Eq. (31): w_n = min{10, 4 + 10000/d0} if d0 <= 10000 else 1, with d0 = min(d_n_r, d_n_a) (estimated distances to radar and to asset); Eq. (32): w_n = min{10, w_n + 5} if A_n < 0 else w_n, with A_n = x_n . xdot_n (position dot velocity; A_n < 0 = target approaching the radar). Weights are TIME-VARYING during tests, computed from ESTIMATED positions/velocities, capped at 10.",
-   "unit": "definition",
-   "source": "paper_lu_2024",
-   "reference": "Z. Lu et al., IEEE ICC 2024, DOI 10.1109/ICC51166.2024.10622225; Section VI, Eqs. (31)-(32), M8A-R1 verified against the source PDF",
-   "rationale": "TESTING weights: the ICC paper defines time-varying test weights from estimated distances (radar/asset) and the approaching-target velocity rule. Recorded as a paper fact; the definition uses ESTIMATED quantities (compatible with our truth-inaccessibility guarantee). Not adopted as an operational default.",
-   "sensitivity_range": null,
-   "notes": [
-    "Both definitions use estimated (not true) quantities, so a faithful reproduction would compute weights inside the estimator-facing snapshot layer."
-   ]
-  },
-  {
-   "name": "experiment.m8a_shared_initial_design_interface",
-   "value": {
-    "engine_parameter": 1.0,
-    "framework_mode": 1.0
-   },
-   "unit": "policy",
-   "source": "proposed_assumption",
-   "reference": null,
-   "rationale": "M8A item 3.3: BayesianOptimizer accepts initial_design_configs (validated immutable explicit shared design: exact count, dimension, finiteness and feasibility enforced fail-fast; input never mutated; pool report records the explicit mode with zero sampling cost). The experiment framework gains initial_design.mode='explicit_shared': one deterministic design per (benchmark, dimension, seed) is generated from the registry sampler and passed UNCHANGED to every applicable method, guaranteeing identical initial configurations AND observed values by construction (still verified from stored records). Default None preserves M5/M6 seeded behavior bit-for-bit (frozen-trajectory regression test passes unchanged).",
-   "sensitivity_range": null,
-   "notes": [
-    "Historical optimization trajectories and archives are unaffected."
-   ]
-  }
- ]
+  "entries": [
+    {
+      "name": "tracking.reference_range_variance",
+      "value": 100.0,
+      "unit": "m^2",
+      "source": "paper_lu_2024",
+      "reference": "Z. Lu et al., IEEE ICC 2024, DOI 10.1109/ICC51166.2024.10622225; Table II, p. 2789",
+      "rationale": "Variance of range measurement at reference SNR (Eq. (6) mapping).",
+      "sensitivity_range": [
+        10.0,
+        1000.0
+      ],
+      "notes": [
+        "Already a variance; never squared again."
+      ]
+    },
+    {
+      "name": "tracking.reference_angle_variance",
+      "value": 0.0004,
+      "unit": "rad^2",
+      "source": "paper_lu_2024",
+      "reference": "Z. Lu et al., IEEE ICC 2024, DOI 10.1109/ICC51166.2024.10622225; Table II, p. 2789",
+      "rationale": "Variance of azimuth measurement at reference SNR (Eq. (6) mapping); radians.",
+      "sensitivity_range": [
+        0.00001,
+        0.01
+      ],
+      "notes": []
+    },
+    {
+      "name": "tracking.maneuverability_noise",
+      "value": 25.0,
+      "unit": "(m/s^2)^2",
+      "source": "paper_lu_2024",
+      "reference": "Z. Lu et al., IEEE ICC 2024, DOI 10.1109/ICC51166.2024.10622225; Table II, p. 2789; Eq. (3)",
+      "rationale": "TERMINOLOGY (M4 review): the interpretations are distinguished by the process-noise covariance MULTIPLIER. 'table_variance' -> multiplier 25 (sigma_w = 25 read as the acceleration-noise variance per Table II units and prose); 'equation_literal' -> multiplier 625 (= 25 squared, Eq. (3) as printed). The multiplier is applied to the structured Eq. (3) matrix directly; no further squaring occurs. M8A-R1 (source-PDF verification): the ICC Table II row reads literally 'sigma_w ((m/s^2)^2) 25' — the paper's own unit annotation declares the tabulated quantity a VARIANCE (units (m/s^2)^2), which supports the table_variance reading; the accepted resolution and both implementations are PRESERVED unchanged.",
+      "sensitivity_range": [
+        5.0,
+        625.0
+      ],
+      "notes": [
+        "Switchable: tracking.maneuverability_noise_interpretation in {'table_variance', 'equation_literal'}; both implemented, default documented, sensitivity to be tested (README section 4.1).",
+        "M3 review decision: 'table_variance' accepted as the default based on Table II units and prose; the default is NOT an author-confirmed correction of the paper."
+      ]
+    },
+    {
+      "name": "tracking.reference_distance",
+      "value": 3000.0,
+      "unit": "m",
+      "source": "paper_lu_2024",
+      "reference": "Z. Lu et al., IEEE ICC 2024, DOI 10.1109/ICC51166.2024.10622225; Table II, p. 2789; Eq. (5)",
+      "rationale": "Reference range r0 in the SNR model.",
+      "sensitivity_range": [
+        1000.0,
+        10000.0
+      ],
+      "notes": []
+    },
+    {
+      "name": "tracking.reference_dwell_time",
+      "value": 1.0,
+      "unit": "s",
+      "source": "paper_lu_2024",
+      "reference": "Z. Lu et al., IEEE ICC 2024, DOI 10.1109/ICC51166.2024.10622225; Table II, p. 2789; Eq. (5)",
+      "rationale": "Reference dwell time tau0 in the SNR model.",
+      "sensitivity_range": [
+        0.1,
+        1.0
+      ],
+      "notes": []
+    },
+    {
+      "name": "tracking.revisit_interval",
+      "value": 2.5,
+      "unit": "s",
+      "source": "paper_lu_2024",
+      "reference": "Z. Lu et al., IEEE ICC 2024, DOI 10.1109/ICC51166.2024.10622225; Table II, p. 2789",
+      "rationale": "Revisit interval T0; single authoritative source is TrackingConfig (README 4.6).",
+      "sensitivity_range": [
+        0.5,
+        5.0
+      ],
+      "notes": []
+    },
+    {
+      "name": "tracking.reference_snr",
+      "value": null,
+      "unit": "linear SNR",
+      "source": "paper_lu_2024",
+      "reference": "Z. Lu et al., IEEE ICC 2024, DOI 10.1109/ICC51166.2024.10622225; Eq. (5)",
+      "rationale": "UNRESOLVED: SNR0 is required by the SNR model Eq. (5) but is not reported anywhere in the paper. Preserved as None; never invented.",
+      "sensitivity_range": null,
+      "notes": [
+        "Experiments requiring Eq. (5) with absolute SNRs must resolve this first."
+      ]
+    },
+    {
+      "name": "resource.dwell_time_action_set",
+      "value": [
+        0.1,
+        0.2,
+        0.3,
+        0.4,
+        0.5,
+        0.6,
+        0.7,
+        0.8,
+        0.9,
+        1.0
+      ],
+      "unit": "s",
+      "source": "paper_lu_2024",
+      "reference": "Z. Lu et al., IEEE ICC 2024, DOI 10.1109/ICC51166.2024.10622225; Section V-A.2 'Action' (M8A-R1: verified against the source PDF)",
+      "rationale": "Dwell-time actions tau^n_t in {0.1, 0.2, ..., 1.0} s (ten levels, 0.1 s steps, range [0.1, 1] quantized), as stated in the ICC paper's action definition. M8A-R1 correction: an earlier M8A document wrongly attributed a '{0, 0.5, ..., 25.0}' set to Table II; the register value was always {0.1..1.0} and the DOCUMENTS were corrected, not the register.",
+      "sensitivity_range": null,
+      "notes": []
+    },
+    {
+      "name": "resource.normalized_time_budget_threshold",
+      "value": 1.0,
+      "unit": "dimensionless",
+      "source": "paper_lu_2024",
+      "reference": "Z. Lu et al., IEEE ICC 2024, DOI 10.1109/ICC51166.2024.10622225; Eq. (22)",
+      "rationale": "Theta_max = 1, normalized time-budget threshold.",
+      "sensitivity_range": null,
+      "notes": []
+    },
+    {
+      "name": "resource.tracking_scanning_tradeoff",
+      "value": 1000000.0,
+      "unit": "(m^2 * weight) per unit Gamma",
+      "source": "paper_lu_2024",
+      "reference": "Z. Lu et al., IEEE ICC 2024, DOI 10.1109/ICC51166.2024.10622225; Eq. (23); M8A-R1: dimensional interpretation verified against Eq. (21) and the Table II value",
+      "rationale": "beta = 1e6 weights scanning reward against tracking cost. Reproduction only; recalibrate if metric definitions change.",
+      "sensitivity_range": null,
+      "notes": [
+        "M8A-R1 dimensional correction: Gamma = S_max/S_0 (Eq. (21)) is DIMENSIONLESS (m^2/m^2), so the scanning term beta*Gamma carries whatever dimension beta has. For the Eq. (23) sum to be coherent, beta must carry the tracking-term dimension (weight x m^2) per unit Gamma — beta is NOT dimensionless. Its magnitude is scale-relative: with tracking costs O(10-100) m^2 near r_0, beta=1e6 makes the scanning term dominate by ~4 orders of magnitude at Gamma=O(1) (consistent with the paper's Fig. 5 utility axis being scaled by 1e6). Any change of cost scale, metric, or Theta_max changes the effective trade-off; beta=1e6 must not be carried into new configurations as a default.",
+        "Units of the two weighted terms are not matched by construction in the paper."
+      ]
+    },
+    {
+      "name": "resource.discount_factor",
+      "value": 0.9,
+      "unit": "dimensionless",
+      "source": "paper_lu_2024",
+      "reference": "Z. Lu et al., IEEE ICC 2024, DOI 10.1109/ICC51166.2024.10622225; Eq. (22)",
+      "rationale": "gamma = 0.9 in the discounted cumulative budget.",
+      "sensitivity_range": [
+        0.5,
+        0.99
+      ],
+      "notes": []
+    },
+    {
+      "name": "scanning.peak_transmit_power",
+      "value": null,
+      "unit": "W (peak pulse power)",
+      "source": "paper_lu_2024",
+      "reference": "Z. Lu et al., IEEE ICC 2024, DOI 10.1109/ICC51166.2024.10622225; Eqs. (16)-(21), Table I (symbols only, no values)",
+      "rationale": "Unspecified by the paper.",
+      "sensitivity_range": null,
+      "notes": [
+        "Unspecified in the paper; preserved as None, never invented (README non-negotiables)."
+      ]
+    },
+    {
+      "name": "scanning.transmit_antenna_gain",
+      "value": null,
+      "unit": "linear (dimensionless)",
+      "source": "paper_lu_2024",
+      "reference": "Z. Lu et al., IEEE ICC 2024, DOI 10.1109/ICC51166.2024.10622225; Eqs. (16)-(21), Table I (symbols only, no values)",
+      "rationale": "Unspecified by the paper.",
+      "sensitivity_range": null,
+      "notes": [
+        "Unspecified in the paper; preserved as None, never invented (README non-negotiables)."
+      ]
+    },
+    {
+      "name": "scanning.receive_antenna_gain",
+      "value": null,
+      "unit": "linear (dimensionless)",
+      "source": "paper_lu_2024",
+      "reference": "Z. Lu et al., IEEE ICC 2024, DOI 10.1109/ICC51166.2024.10622225; Eqs. (16)-(21), Table I (symbols only, no values)",
+      "rationale": "Unspecified by the paper.",
+      "sensitivity_range": null,
+      "notes": [
+        "Unspecified in the paper; preserved as None, never invented (README non-negotiables)."
+      ]
+    },
+    {
+      "name": "scanning.loss_factor",
+      "value": null,
+      "unit": "linear, >= 1",
+      "source": "paper_lu_2024",
+      "reference": "Z. Lu et al., IEEE ICC 2024, DOI 10.1109/ICC51166.2024.10622225; Eqs. (16)-(21), Table I (symbols only, no values)",
+      "rationale": "Unspecified by the paper.",
+      "sensitivity_range": null,
+      "notes": [
+        "Unspecified in the paper; preserved as None, never invented (README non-negotiables)."
+      ]
+    },
+    {
+      "name": "scanning.beam_angular_spacing",
+      "value": null,
+      "unit": "deg",
+      "source": "paper_lu_2024",
+      "reference": "Z. Lu et al., IEEE ICC 2024, DOI 10.1109/ICC51166.2024.10622225; Eqs. (16)-(21), Table I (symbols only, no values)",
+      "rationale": "Unspecified by the paper.",
+      "sensitivity_range": null,
+      "notes": [
+        "Unspecified in the paper; preserved as None, never invented (README non-negotiables).",
+        "phi in Eq. (16) is called 'phase delay between adjacent beams'; interpreted as angular spacing in degrees (number of beams = 360/phi). Interpretational assumption, flagged."
+      ]
+    },
+    {
+      "name": "scanning.reference_area",
+      "value": null,
+      "unit": "m^2",
+      "source": "paper_lu_2024",
+      "reference": "Z. Lu et al., IEEE ICC 2024, DOI 10.1109/ICC51166.2024.10622225; Eqs. (16)-(21), Table I (symbols only, no values)",
+      "rationale": "Unspecified by the paper.",
+      "sensitivity_range": null,
+      "notes": [
+        "Unspecified in the paper; preserved as None, never invented (README non-negotiables).",
+        "S0 in Eq. (21); must be nonzero."
+      ]
+    },
+    {
+      "name": "scanning.detection_probability",
+      "value": null,
+      "unit": "probability",
+      "source": "paper_lu_2024",
+      "reference": "Z. Lu et al., IEEE ICC 2024, DOI 10.1109/ICC51166.2024.10622225; Eqs. (16)-(21), Table I (symbols only, no values)",
+      "rationale": "Unspecified by the paper.",
+      "sensitivity_range": null,
+      "notes": [
+        "Unspecified in the paper; preserved as None, never invented (README non-negotiables).",
+        "Pd, Shnidman-equation input of Eq. (21)."
+      ]
+    },
+    {
+      "name": "scanning.false_alarm_probability",
+      "value": null,
+      "unit": "probability",
+      "source": "paper_lu_2024",
+      "reference": "Z. Lu et al., IEEE ICC 2024, DOI 10.1109/ICC51166.2024.10622225; Eqs. (16)-(21), Table I (symbols only, no values)",
+      "rationale": "Unspecified by the paper.",
+      "sensitivity_range": null,
+      "notes": [
+        "Unspecified in the paper; preserved as None, never invented (README non-negotiables).",
+        "Pf, Shnidman-equation input of Eq. (21)."
+      ]
+    },
+    {
+      "name": "scanning.required_detection_snr",
+      "value": null,
+      "unit": "linear SNR",
+      "source": "paper_lu_2024",
+      "reference": "Z. Lu et al., IEEE ICC 2024, DOI 10.1109/ICC51166.2024.10622225; Eqs. (16)-(21), Table I (symbols only, no values)",
+      "rationale": "Unspecified by the paper.",
+      "sensitivity_range": null,
+      "notes": [
+        "Unspecified in the paper; preserved as None, never invented (README non-negotiables).",
+        "Required detection SNR; the paper cites Shnidman's equation without all implementation settings (pulse count, integration mode)."
+      ]
+    },
+    {
+      "name": "scanning.radar_cross_section",
+      "value": null,
+      "unit": "m^2",
+      "source": "paper_lu_2024",
+      "reference": "Z. Lu et al., IEEE ICC 2024, DOI 10.1109/ICC51166.2024.10622225; Eqs. (16)-(21), Table I (symbols only, no values)",
+      "rationale": "PARTIALLY RESOLVED (M8A-R1-P, 2026-11-26): the paper reports the symbol sigma with no value; the user approved the ORDERED INTERVAL [0.004, 0.007] m^2 (scanning.radar_cross_section_bounds_m2) but NOT an operational point value. The interval midpoint (0.0055 m^2) is recorded for descriptive purposes only and is NOT adopted here; no RCS distribution (uniform/Gaussian/other) is assumed without separate approval.",
+      "sensitivity_range": null,
+      "notes": [
+        "The operational value stays None until separately approved (e.g. a specific representative RCS within the approved interval); physical radar calculations requiring it keep failing clearly."
+      ]
+    },
+    {
+      "name": "scanning.carrier_frequency_hz",
+      "value": 3500000000.0,
+      "unit": "Hz",
+      "source": "user_approved",
+      "reference": "User approval, M8A-R1-P instruction (2026-11-26); no paper source (Lu et al. Table I symbols only)",
+      "rationale": "USER-APPROVED radar carrier frequency f = 3.5 GHz (3.5e9 Hz). The user states the operating frequency is also supported by the cellular scenario in final_updated_paper.pdf — that document is NOT available in the workspace and was NOT directly verified; the supporting reference is recorded unavailable and the approval itself is the recorded basis. Positive-finite validation enforced in ScanningConfig.",
+      "sensitivity_range": null,
+      "notes": [
+        "The UAV-corridor cellular papers use a 2 GHz carrier (communications domain): a DIFFERENT band for a different domain — neither evidence against nor a substitute for the approved radar frequency.",
+        "Configuration: ScanningConfig.carrier_frequency_hz; wavelength is DERIVED from it (ScanningConfig.derived_wavelength_m = c/f), never an independently editable input."
+      ]
+    },
+    {
+      "name": "scanning.radar_cross_section_bounds_m2",
+      "value": [
+        0.004,
+        0.007
+      ],
+      "unit": "m^2",
+      "source": "user_approved",
+      "reference": "User approval, M8A-R1-P instruction (2026-11-26); no paper source (Lu et al. Table I symbols only)",
+      "rationale": "USER-APPROVED ordered radar cross-section interval [sigma_min, sigma_max] = [0.004, 0.007] m^2. Strictly ordered, positive, finite (validated in ScanningConfig.radar_cross_section_bounds_m2).",
+      "sensitivity_range": null,
+      "notes": [
+        "The operational single-value RCS (scanning.radar_cross_section) stays UNRESOLVED: the interval midpoint 0.0055 m^2 is recorded for DESCRIPTIVE purposes only and is NOT adopted as the operational value.",
+        "No RCS distribution (uniform/Gaussian/other) is assumed without separate approval."
+      ]
+    },
+    {
+      "name": "scanning.system_temperature",
+      "value": 273.0,
+      "unit": "K",
+      "source": "user_approved",
+      "reference": "User approval, M8A-R1-P instruction (2026-11-26); paper symbol Ts (Z. Lu et al., IEEE ICC 2024, DOI 10.1109/ICC51166.2024.10622225; Eqs. (16)-(21), Table I — symbol only, no value)",
+      "rationale": "USER-APPROVED system noise temperature T_sys = 273 K (positive, finite; validated in ScanningConfig). The paper reports the symbol Ts with no value; the approval supplies the research value and is recorded as such.",
+      "sensitivity_range": null,
+      "notes": [
+        "Boltzmann constant k_B is an SI-exact standard constant (see scanning.boltzmann_constant); the product k_B*T_sys (~3.77e-21 W/Hz) is trivially derivable when a noise-power model is ever approved — no radar equation is activated by this approval."
+      ]
+    },
+    {
+      "name": "scanning.wavelength",
+      "value": 0.085654988,
+      "unit": "m",
+      "source": "derived_quantity",
+      "reference": "Derived: lambda = c/f with c = 299,792,458 m/s (SI 2019 exact) and f = 3.5 GHz (user-approved, M8A-R1-P). Paper symbol lambda (Z. Lu et al., IEEE ICC 2024, DOI 10.1109/ICC51166.2024.10622225; Eqs. (16)-(21), Table I — symbol only, no value)",
+      "rationale": "DERIVED, not independently editable: the wavelength is computed from the user-approved carrier frequency and the SI-exact speed of light (ScanningConfig.derived_wavelength_m = c/f = 0.085654988 m at 3.5 GHz). An independently stored wavelength is accepted only when consistent with c/f (relative tolerance 1e-6) and rejected otherwise.",
+      "sensitivity_range": null,
+      "notes": [
+        "M8A-R1-P change: previously unresolved (paper symbol only); now resolved by derivation from the approved frequency. Not a hardware measurement."
+      ]
+    },
+    {
+      "name": "scanning.boltzmann_constant",
+      "value": 1.380649e-23,
+      "unit": "J/K",
+      "source": "standard_constant",
+      "reference": "SI 2019 exact definition",
+      "rationale": "Boltzmann constant k = 1.380649e-23 J/K; a standard physical constant, not a fitted parameter.",
+      "sensitivity_range": null,
+      "notes": []
+    },
+    {
+      "name": "scanning.speed_of_light_m_s",
+      "value": 299792458.0,
+      "unit": "m/s",
+      "source": "standard_constant",
+      "reference": "SI 2019 exact definition",
+      "rationale": "Speed of light in vacuum c = 299,792,458 m/s; a standard physical constant (SI 2019 exact), used ONLY to derive the wavelength from the approved carrier frequency.",
+      "sensitivity_range": null,
+      "notes": []
+    },
+    {
+      "name": "tracking.initialization_policy",
+      "value": "paper_zero_identity",
+      "unit": null,
+      "source": "paper_lu_2024",
+      "reference": "Z. Lu et al., IEEE ICC 2024, DOI 10.1109/ICC51166.2024.10622225; p. 2786 (x0 = 0 vector, P0 = I_4)",
+      "rationale": "DEGENERATE GEOMETRY: the paper initializes the estimate at the origin, where the range/azimuth measurement is singular (atan2(0, 0) undefined; measurement Jacobian degenerate). 'paper_zero_identity' reproduces the paper and is retained as a documented DIAGNOSTIC mode; it must never silently produce NaN/inf or an artificial Jacobian (an update at the origin raises MeasurementGeometryError).",
+      "sensitivity_range": null,
+      "notes": [
+        "M3 review (instruction 3.3): the OPERATIONAL estimator uses the 'measurement_driven' policy, initializing from the first supplied observation plus explicitly configured velocity prior assumptions; the true state is never accessible to initialization.",
+        "No numerical initial-covariance values are attributed to the paper beyond x0 = 0, P0 = I_4."
+      ]
+    },
+    {
+      "name": "tracking.measurement_driven_initial_velocity",
+      "value": null,
+      "unit": "(m/s, m/s)",
+      "source": "proposed_assumption",
+      "reference": "M3 review instruction 9 (no paper value)",
+      "rationale": "Velocity prior MEAN for measurement-driven initialization. Unresolved by default (None): initialization raises an informative error rather than inventing a default. Synthetic experiments supply values labeled as synthetic settings.",
+      "sensitivity_range": null,
+      "notes": []
+    },
+    {
+      "name": "tracking.measurement_driven_initial_velocity_variance",
+      "value": null,
+      "unit": "(m/s)^2",
+      "source": "proposed_assumption",
+      "reference": "M3 review instruction 9 (no paper value)",
+      "rationale": "Velocity prior VARIANCE per axis (isotropic) for measurement-driven initialization; kept conceptually separate from the position uncertainty, which is derived from the first observation's covariance. Unresolved by default (None).",
+      "sensitivity_range": null,
+      "notes": []
+    },
+    {
+      "name": "tracking.covariance_update_method",
+      "value": "paper_equation_13",
+      "unit": null,
+      "source": "proposed_assumption",
+      "reference": "Z. Lu et al., IEEE ICC 2024, DOI 10.1109/ICC51166.2024.10622225; Eq. (13)",
+      "rationale": "NUMERICAL STABILITY option: default 'paper_equation_13' applies Eq. (13) as printed, P_{t|t} = (I - K_t H_t) P_{t|t-1}. 'joseph' uses the form-preserving PSD update P = (I-KH) P (I-KH)^T + K R K^T, mathematically equivalent for the exact Kalman gain; equivalence is tested under valid numerical conditions.",
+      "sensitivity_range": null,
+      "notes": [
+        "Posterior covariances are symmetrized against floating-point drift; covariance eigenvalues are never clipped to conceal defects."
+      ]
+    },
+    {
+      "name": "tracking.measurement_variance_semantics",
+      "value": "sigma^2_{r|theta,t} = sigma^2_{r|theta,0} / SNR_t (reference variance divided by linear SNR)",
+      "unit": null,
+      "source": "paper_lu_2024",
+      "reference": "Z. Lu et al., IEEE ICC 2024, DOI 10.1109/ICC51166.2024.10622225; Eq. (6) and surrounding prose, p. 2787",
+      "rationale": "Owner-reviewed reading of Eq. (6). Evidence: (a) the paper prose directly below Eq. (6) states the variance DECREASES with longer dwell time or closer target 'according to equations (5) and (6)'; (b) SNR grows with dwell time and proximity per Eq. (5); (c) standard radar behaviour. Only the inverse reading satisfies all three.",
+      "sensitivity_range": null,
+      "notes": [
+        "EXTRACTION HISTORY (settled): an early plain-text PDF extraction juxtaposed sigma^2_{.,0} and SNR_t on one line, producing a transient multiplication reading that contradicted the same paper's prose. Re-inspection with layout-aware extraction and the M3/M4 reviews identified this as a PDF-EXTRACTION ARTIFACT, not an unresolved mathematical ambiguity; the division semantics is the accepted paper reading and inverse-SNR scaling is NOT classified as a proposed deviation.",
+        "Implemented in radar_bo/radar/measurement_noise.py; requires the unresolved SNR0 (see tracking.reference_snr)."
+      ]
+    },
+    {
+      "name": "optimization.kernel",
+      "value": "matern_5_2",
+      "unit": null,
+      "source": "paper_benzaghta_2023",
+      "reference": "M. Benzaghta et al., IEEE GLOBECOM 2023, DOI 10.1109/GLOBECOM54140.2023.10437768",
+      "rationale": "Matern-5/2 kernel; our harness is a methodological adaptation, not an exact reproduction of that paper's algorithm (README research foundations).",
+      "sensitivity_range": null,
+      "notes": []
+    },
+    {
+      "name": "optimization.acquisition_xi",
+      "value": 0.01,
+      "unit": "dimensionless",
+      "source": "paper_benzaghta_2023",
+      "reference": "M. Benzaghta et al., IEEE GLOBECOM 2023, DOI 10.1109/GLOBECOM54140.2023.10437768",
+      "rationale": "Expected-improvement exploration parameter xi = 0.01 reported by Benzaghta et al. NOT carried as a configuration field: the installed BoTorch LogExpectedImprovement (verified at runtime) accepts NO exploration-offset parameter, so the M5 engine uses conventional LogEI without xi. This entry preserves the paper value in the provenance record only (methodological adaptation); no no-effect configuration parameter is retained.",
+      "sensitivity_range": [
+        0.0,
+        0.1
+      ],
+      "notes": []
+    },
+    {
+      "name": "optimization.num_acquisition_candidates",
+      "value": 500,
+      "unit": "count",
+      "source": "paper_benzaghta_2023",
+      "reference": "M. Benzaghta et al., IEEE GLOBECOM 2023, DOI 10.1109/GLOBECOM54140.2023.10437768",
+      "rationale": "Acquisition candidate pool Nc = 500 per iteration.",
+      "sensitivity_range": null,
+      "notes": []
+    },
+    {
+      "name": "optimization.search_mode",
+      "value": "joint",
+      "unit": null,
+      "source": "proposed_assumption",
+      "reference": "M. Benzaghta et al., IEEE GLOBECOM 2023, DOI 10.1109/GLOBECOM54140.2023.10437768",
+      "rationale": "'joint' is the default harness mode. Benzaghta et al. update one BS at a time (block-wise); 'alternating' mirrors that scheme and 'coordinate' is experimental.",
+      "sensitivity_range": null,
+      "notes": [
+        "Adaptation, not reproduction: the paper's block-wise scheme is per-BS in their problem, not a generic harness mode."
+      ]
+    },
+    {
+      "name": "comm_scenario.cellular_carrier_ghz",
+      "value": 2.0,
+      "unit": "GHz",
+      "source": "paper_benzaghta_2023",
+      "reference": "M. Benzaghta et al., IEEE GLOBECOM 2023, DOI 10.1109/GLOBECOM54140.2023.10437768; Table I (PDF p. 2, printed p. 4553), '10 MHz in the 2 GHz band'",
+      "rationale": "Cellular carrier frequency of the Benzaghta UAV-corridor BO scenario.",
+      "sensitivity_range": null,
+      "notes": [
+        "Communications-domain parameter: NOT applicable to the radar model and NEVER substituted into it (M8A-R1-P task section 6). Deployment geometry and corridor dimensions may inform future scenario selection; cellular transmit power, antenna gain, bandwidth, receiver noise figure, SINR thresholds and PRB parameters must not be imported into the radar model. Any future use requires separate approval.",
+        "DIFFERENT domain and band from the user-approved 3.5 GHz radar carrier frequency (scanning.carrier_frequency_hz): neither evidence against nor a substitute."
+      ]
+    },
+    {
+      "name": "comm_scenario.cellular_bandwidth_mhz",
+      "value": 10.0,
+      "unit": "MHz",
+      "source": "paper_benzaghta_2023",
+      "reference": "M. Benzaghta et al., IEEE GLOBECOM 2023, DOI 10.1109/GLOBECOM54140.2023.10437768; Table I (PDF p. 2, printed p. 4553)",
+      "rationale": "Cellular operating bandwidth of the Benzaghta scenario.",
+      "sensitivity_range": null,
+      "notes": [
+        "Communications-domain parameter: NOT applicable to the radar model and NEVER substituted into it (M8A-R1-P task section 6). Deployment geometry and corridor dimensions may inform future scenario selection; cellular transmit power, antenna gain, bandwidth, receiver noise figure, SINR thresholds and PRB parameters must not be imported into the radar model. Any future use requires separate approval."
+      ]
+    },
+    {
+      "name": "comm_scenario.bs_max_power_dbm",
+      "value": 46.0,
+      "unit": "dBm",
+      "source": "paper_benzaghta_2023",
+      "reference": "M. Benzaghta et al., IEEE GLOBECOM 2023, DOI 10.1109/GLOBECOM54140.2023.10437768; Table I (PDF p. 2, printed p. 4553), 'BS max power 46 dBm [27]'",
+      "rationale": "Cellular BS maximum transmit power in the Benzaghta scenario.",
+      "sensitivity_range": null,
+      "notes": [
+        "Communications-domain parameter: NOT applicable to the radar model and NEVER substituted into it (M8A-R1-P task section 6). Deployment geometry and corridor dimensions may inform future scenario selection; cellular transmit power, antenna gain, bandwidth, receiver noise figure, SINR thresholds and PRB parameters must not be imported into the radar model. Any future use requires separate approval.",
+        "CONFLICT PRESERVED: Karimi-Bidhendi et al. use 43 dBm in both their papers (comm_scenario_k23.bs_tx_power_dbm, comm_scenario_k25.bs_tx_power_dbm). No selection is made between the conflicting values."
+      ]
+    },
+    {
+      "name": "comm_scenario.bs_antenna_max_gain_dbi",
+      "value": 8.0,
+      "unit": "dBi",
+      "source": "paper_benzaghta_2023",
+      "reference": "M. Benzaghta et al., IEEE GLOBECOM 2023, DOI 10.1109/GLOBECOM54140.2023.10437768; Table I (PDF p. 2, printed p. 4553), 'max. gain: 8 dBi'",
+      "rationale": "Cellular BS antenna maximum boresight gain in the Benzaghta scenario.",
+      "sensitivity_range": null,
+      "notes": [
+        "Communications-domain parameter: NOT applicable to the radar model and NEVER substituted into it (M8A-R1-P task section 6). Deployment geometry and corridor dimensions may inform future scenario selection; cellular transmit power, antenna gain, bandwidth, receiver noise figure, SINR thresholds and PRB parameters must not be imported into the radar model. Any future use requires separate approval.",
+        "CONFLICT PRESERVED: Karimi-Bidhendi et al. use A_max = 14 dBi in both their papers. No selection is made between the conflicting values."
+      ]
+    },
+    {
+      "name": "comm_scenario.bs_hpbw_deg",
+      "value": {
+        "vertical": 10.0,
+        "horizontal": 65.0
+      },
+      "unit": "deg",
+      "source": "paper_benzaghta_2023",
+      "reference": "M. Benzaghta et al., IEEE GLOBECOM 2023, DOI 10.1109/GLOBECOM54140.2023.10437768; Table I (PDF p. 2, printed p. 4553), 'Vert./Horiz. HPBW: 10 deg / 65 deg'",
+      "rationale": "Cellular BS antenna half-power beamwidths (consistent across all three available UAV-corridor papers).",
+      "sensitivity_range": null,
+      "notes": [
+        "Communications-domain parameter: NOT applicable to the radar model and NEVER substituted into it (M8A-R1-P task section 6). Deployment geometry and corridor dimensions may inform future scenario selection; cellular transmit power, antenna gain, bandwidth, receiver noise figure, SINR thresholds and PRB parameters must not be imported into the radar model. Any future use requires separate approval."
+      ]
+    },
+    {
+      "name": "comm_scenario.deployment_geometry",
+      "value": {
+        "isd_m": 500.0,
+        "bs_height_m": 25.0,
+        "sectors_per_site": 3.0,
+        "n_sites": 19.0,
+        "n_bss": 57.0
+      },
+      "unit": "mixed",
+      "source": "paper_benzaghta_2023",
+      "reference": "M. Benzaghta et al., IEEE GLOBECOM 2023, DOI 10.1109/GLOBECOM54140.2023.10437768; Table I (PDF p. 2, printed p. 4553) — hexagonal grid ISD 500 m, three sectors per site, BS at 25 m, wrap-around; consistent with S. Karimi-Bidhendi, G. Geraci, H. Jafarkhani, 'Analysis of UAV Corridors in Cellular Networks', IEEE ICC 2023 (SAC Aerial Communications Track), DOI 10.1109/ICC45041.2023.10279606, printed pp. 2662-2667 Table I (printed p. 2665) and S. Karimi-Bidhendi, G. Geraci, H. Jafarkhani, 'Capacity and Coverage Optimization of Cellular Network Deployments for UAV Corridors', IEEE ICC 2025 (SAC Aerial Communications Track), DOI 10.1109/ICC52391.2025.11161665, printed pp. 4389-4394 Table I (printed p. 4393)",
+      "rationale": "Cellular deployment geometry shared by the available UAV-corridor papers (19 sites, 57 BSs). May inform future scenario selection.",
+      "sensitivity_range": null,
+      "notes": [
+        "Communications-domain parameter: NOT applicable to the radar model and NEVER substituted into it (M8A-R1-P task section 6). Deployment geometry and corridor dimensions may inform future scenario selection; cellular transmit power, antenna gain, bandwidth, receiver noise figure, SINR thresholds and PRB parameters must not be imported into the radar model. Any future use requires separate approval."
+      ]
+    },
+    {
+      "name": "comm_scenario.user_distribution",
+      "value": {
+        "gue_per_sector": 15.0,
+        "gue_height_m": 1.5,
+        "uav_per_corridor": 50.0,
+        "n_corridors": 4.0,
+        "corridor_heights_m_1": 150.0,
+        "corridor_heights_m_2": 120.0,
+        "corridor_heights_m_3": 120.0,
+        "corridor_heights_m_4": 150.0
+      },
+      "unit": "mixed",
+      "source": "paper_benzaghta_2023",
+      "reference": "M. Benzaghta et al., IEEE GLOBECOM 2023, DOI 10.1109/GLOBECOM54140.2023.10437768; Table I (PDF p. 2, printed p. 4553)",
+      "rationale": "GUE distribution (15 per sector at 1.5 m) and UAV distribution (uniform in four aerial corridors at heights 150/120/120/150 m, 50 UAVs per corridor).",
+      "sensitivity_range": null,
+      "notes": [
+        "Communications-domain parameter: NOT applicable to the radar model and NEVER substituted into it (M8A-R1-P task section 6). Deployment geometry and corridor dimensions may inform future scenario selection; cellular transmit power, antenna gain, bandwidth, receiver noise figure, SINR thresholds and PRB parameters must not be imported into the radar model. Any future use requires separate approval.",
+        "Corridor heights are CONSISTENT with Karimi-Bidhendi 2023 Table I; corridor x-extents DIFFER between the papers (Benzaghta strips at +/-610-650 m within +/-780 m; Karimi-2023 strips at +/-80-120 m and +/-280-320 m within +/-400 m; Karimi-2025 strips at +/-730-770 m within +/-1000 m) — preserved as distinct per-paper scenario definitions, never merged."
+      ]
+    },
+    {
+      "name": "comm_scenario.channel_and_association",
+      "value": {
+        "thermal_noise_density_dbm_per_hz": -174.0,
+        "noise_figure_db": 9.0,
+        "ue_antenna_gain_dbi": 0.0
+      },
+      "unit": "mixed",
+      "source": "paper_benzaghta_2023",
+      "reference": "M. Benzaghta et al., IEEE GLOBECOM 2023, DOI 10.1109/GLOBECOM54140.2023.10437768; Table I (PDF p. 2, printed p. 4553) — RSS-based association, omni 0 dBi user antenna, Urban Macro large-scale fading, Rayleigh (GUEs) / pure LoS (UAVs), -174 dBm/Hz + 9 dB NF",
+      "rationale": "Cellular channel model, association rule and receiver noise parameters.",
+      "sensitivity_range": null,
+      "notes": [
+        "Communications-domain parameter: NOT applicable to the radar model and NEVER substituted into it (M8A-R1-P task section 6). Deployment geometry and corridor dimensions may inform future scenario selection; cellular transmit power, antenna gain, bandwidth, receiver noise figure, SINR thresholds and PRB parameters must not be imported into the radar model. Any future use requires separate approval.",
+        "Noise figure/density are CELLULAR receiver parameters — must not be substituted into the radar noise model (radar uses k_B * T_sys with the user-approved 273 K)."
+      ]
+    },
+    {
+      "name": "comm_scenario.bo_action_ranges",
+      "value": {
+        "tilt_min_deg": -90.0,
+        "tilt_max_deg": 90.0,
+        "power_min_dbm": 6.0,
+        "power_max_dbm": 46.0,
+        "initial_tilt_deg": 0.0,
+        "initial_power_dbm": 46.0
+      },
+      "unit": "mixed",
+      "source": "paper_benzaghta_2023",
+      "reference": "M. Benzaghta et al., IEEE GLOBECOM 2023, DOI 10.1109/GLOBECOM54140.2023.10437768; Section III-B (PDF p. 3, printed p. 4554)",
+      "rationale": "BO decision-variable ranges of the Benzaghta scenario: tilts drawn in [-90, 90] deg and powers in [6, 46] dBm for the initial dataset; prior mean theta_0 = 0 deg, p_0 = 46 dBm.",
+      "sensitivity_range": null,
+      "notes": [
+        "Communications-domain parameter: NOT applicable to the radar model and NEVER substituted into it (M8A-R1-P task section 6). Deployment geometry and corridor dimensions may inform future scenario selection; cellular transmit power, antenna gain, bandwidth, receiver noise figure, SINR thresholds and PRB parameters must not be imported into the radar model. Any future use requires separate approval."
+      ]
+    },
+    {
+      "name": "comm_scenario_k23.bs_tx_power_and_gain",
+      "value": {
+        "bs_tx_power_dbm": 43.0,
+        "antenna_max_gain_dbi": 14.0
+      },
+      "unit": "mixed",
+      "source": "paper_karimi_2023",
+      "reference": "S. Karimi-Bidhendi, G. Geraci, H. Jafarkhani, 'Analysis of UAV Corridors in Cellular Networks', IEEE ICC 2023 (SAC Aerial Communications Track), DOI 10.1109/ICC45041.2023.10279606, printed pp. 2662-2667; Table I (PDF p. 4, printed p. 2665), 'Amax, rho_i: 14 dBi, 43 dBm'",
+      "rationale": "Cellular BS transmit power (43 dBm) and maximum boresight antenna gain (14 dBi) of the ICC 2023 UAV-corridor analysis case study.",
+      "sensitivity_range": null,
+      "notes": [
+        "Communications-domain parameter: NOT applicable to the radar model and NEVER substituted into it (M8A-R1-P task section 6). Deployment geometry and corridor dimensions may inform future scenario selection; cellular transmit power, antenna gain, bandwidth, receiver noise figure, SINR thresholds and PRB parameters must not be imported into the radar model. Any future use requires separate approval.",
+        "CONFLICT PRESERVED vs Benzaghta (46 dBm / 8 dBi): all alternatives are recorded with their sources; no selection is made."
+      ]
+    },
+    {
+      "name": "comm_scenario_k23.pathloss_model",
+      "value": {
+        "a_q_uav_los_db": 34.02,
+        "a_q_gue_db": 38.42,
+        "b_q_uav": 22.0,
+        "b_q_gue": 30.0
+      },
+      "unit": "mixed",
+      "source": "paper_karimi_2023",
+      "reference": "S. Karimi-Bidhendi, G. Geraci, H. Jafarkhani, 'Analysis of UAV Corridors in Cellular Networks', IEEE ICC 2023 (SAC Aerial Communications Track), DOI 10.1109/ICC45041.2023.10279606, printed pp. 2662-2667; Section IV-B / Eqs. (18)-(19) (PDF pp. 4-5, printed pp. 2665-2666) — 3GPP UMa at 2 GHz carrier, LoS condition",
+      "rationale": "3GPP pathloss parameters: a_q = 34.02 dB (UAV corridors) / 38.42 dB (ground); b_q = 22 (pathloss exponent 2.2) / 30 (exponent 3.0).",
+      "sensitivity_range": null,
+      "notes": [
+        "Communications-domain parameter: NOT applicable to the radar model and NEVER substituted into it (M8A-R1-P task section 6). Deployment geometry and corridor dimensions may inform future scenario selection; cellular transmit power, antenna gain, bandwidth, receiver noise figure, SINR thresholds and PRB parameters must not be imported into the radar model. Any future use requires separate approval."
+      ]
+    },
+    {
+      "name": "comm_scenario_k23.case_study_geometry",
+      "value": {
+        "corridor_heights_m_1": 150.0,
+        "corridor_heights_m_2": 120.0,
+        "corridor_heights_m_3": 120.0,
+        "corridor_heights_m_4": 150.0,
+        "ground_extent_m": 750.0,
+        "ground_height_m": 1.5
+      },
+      "unit": "mixed",
+      "source": "paper_karimi_2023",
+      "reference": "S. Karimi-Bidhendi, G. Geraci, H. Jafarkhani, 'Analysis of UAV Corridors in Cellular Networks', IEEE ICC 2023 (SAC Aerial Communications Track), DOI 10.1109/ICC45041.2023.10279606, printed pp. 2662-2667; Section IV-A / Table I (PDF p. 4, printed p. 2665) — four vertical corridor strips [-320,-280]x[-400,400], [-120,-80]x[-400,400], [80,120]x[-400,400], [280,320]x[-400,400]; ground users uniform on [-750,750]^2",
+      "rationale": "Case-study geometry of the ICC 2023 corridor analysis (deployment geometry may inform future scenario selection).",
+      "sensitivity_range": null,
+      "notes": [
+        "Communications-domain parameter: NOT applicable to the radar model and NEVER substituted into it (M8A-R1-P task section 6). Deployment geometry and corridor dimensions may inform future scenario selection; cellular transmit power, antenna gain, bandwidth, receiver noise figure, SINR thresholds and PRB parameters must not be imported into the radar model. Any future use requires separate approval.",
+        "Optimizer settings of that paper (initial tilts 0 deg, random initial partition, learning rate 0.005, kappa 0.999, eps thresholds 1e-8/1e-9) are algorithm-internal settings of THEIR method, not parameters of our framework."
+      ]
+    },
+    {
+      "name": "comm_scenario_k25.bs_tx_power_and_gain",
+      "value": {
+        "bs_tx_power_dbm": 43.0,
+        "antenna_max_gain_dbi": 14.0
+      },
+      "unit": "mixed",
+      "source": "paper_karimi_2025",
+      "reference": "S. Karimi-Bidhendi, G. Geraci, H. Jafarkhani, 'Capacity and Coverage Optimization of Cellular Network Deployments for UAV Corridors', IEEE ICC 2025 (SAC Aerial Communications Track), DOI 10.1109/ICC52391.2025.11161665, printed pp. 4389-4394; Table I (PDF p. 5, printed p. 4393), 'Amax and P: 14 dBi and 43 dBm'",
+      "rationale": "Cellular BS transmit power and antenna gain of the ICC 2025 capacity/coverage optimization case study (consistent with Karimi-2023, conflicting with Benzaghta 46 dBm / 8 dBi — all preserved).",
+      "sensitivity_range": null,
+      "notes": [
+        "Communications-domain parameter: NOT applicable to the radar model and NEVER substituted into it (M8A-R1-P task section 6). Deployment geometry and corridor dimensions may inform future scenario selection; cellular transmit power, antenna gain, bandwidth, receiver noise figure, SINR thresholds and PRB parameters must not be imported into the radar model. Any future use requires separate approval."
+      ]
+    },
+    {
+      "name": "comm_scenario_k25.case_study_geometry",
+      "value": {
+        "corridor_height_low_m": 105.0,
+        "corridor_height_high_m": 120.0,
+        "corridor_height_alt_low_m": 135.0,
+        "corridor_height_alt_high_m": 150.0,
+        "ground_extent_m": 750.0,
+        "ground_height_m": 1.5,
+        "mixing_ratio_r_1": 0.5,
+        "mixing_ratio_r_2": 1.0
+      },
+      "unit": "mixed",
+      "source": "paper_karimi_2025",
+      "reference": "S. Karimi-Bidhendi, G. Geraci, H. Jafarkhani, 'Capacity and Coverage Optimization of Cellular Network Deployments for UAV Corridors', IEEE ICC 2025 (SAC Aerial Communications Track), DOI 10.1109/ICC52391.2025.11161665, printed pp. 4389-4394; Table I / Section IV-A (PDF p. 5, printed p. 4393) — four 3D corridors (40 m wide strips within +/-1000 m extent; heights [135,150] m for two corridors, [105,120] m for the other two); GUEs on [-750,750]^2 at 1.5 m",
+      "rationale": "Case-study geometry of the ICC 2025 deployment-optimization paper.",
+      "sensitivity_range": null,
+      "notes": [
+        "Communications-domain parameter: NOT applicable to the radar model and NEVER substituted into it (M8A-R1-P task section 6). Deployment geometry and corridor dimensions may inform future scenario selection; cellular transmit power, antenna gain, bandwidth, receiver noise figure, SINR thresholds and PRB parameters must not be imported into the radar model. Any future use requires separate approval.",
+        "GUE density is a 4-component GAUSSIAN mixture (weights 0.35/0.25/0.25/0.15); the exact means/covariances are mangled by text extraction and flagged for visual re-verification before any use.",
+        "Pathloss parameters identical to Karimi-2023 (34.02/38.42 dB, exponents 2.2/3.0, UMa-AV LoS / UMa NLoS at 2 GHz); fixed sites S = {1,8,10,12,14,16,18} with reference bearing 30 deg."
+      ]
+    },
+    {
+      "name": "experiment.m8a_r1p_reference_integration",
+      "value": {
+        "available_pdfs": 4.0,
+        "unavailable_pdfs": 1.0,
+        "comm_scenario_entries": 13.0
+      },
+      "unit": "count",
+      "source": "proposed_assumption",
+      "reference": "M8A-R1-P instruction (2026-11-26); workspace inventory + SHA-256 checksums",
+      "rationale": "Reference-document review for M8A-R1-P. AVAILABLE in the workspace (all tracked at commit 9eaf98a or earlier): [1] Analysis_of_UAV_Corridors_in_Cellular_Networks.pdf sha256=ad8fe8b1df94b2702cc9d1a8236df99fb0a4076c0d98b64020ca88691eabdfc2 (Karimi-Bidhendi/Geraci/Jafarkhani, IEEE ICC 2023, DOI 10.1109/ICC45041.2023.10279606, 6 PDF pages = printed pp. 2662-2667, download stamp IIT Jodhpur 2026-05-14); [2] Designing_Cellular_Networks_for_UAV_Corridors_via_Bayesian_Optimization.pdf sha256=12d157f3828f2d4a85394a3ae3a8da219e76fa2f0787e4cabcacb7c306283843 (Benzaghta et al., IEEE GLOBECOM 2023, DOI 10.1109/GLOBECOM54140.2023.10437768, 6 PDF pages = printed pp. 4552-4557, stamp 2026-05-26); [3] Capacity_and_Coverage_Optimization_of_Cellular_Network_Deployments_for_UAV_Corridors.pdf sha256=93feb159308b4f3532e7caba512a36bdeb0fa5916debba1ec2390ebf3e7d0edd (Karimi-Bidhendi/Geraci/Jafarkhani, IEEE ICC 2025, DOI 10.1109/ICC52391.2025.11161665, 6 PDF pages = printed pp. 4389-4394, stamp 2026-06-01); [4] Learning-Based_Cognitive_Radar_Resource_Management_for_Scanning_and_Multi-Target_Tracking.pdf sha256=53115bd8ba64791bfacd29cc85c7db3935548278b3bc115c7d3b8f369df4cfcd (Lu et al., IEEE ICC 2024, DOI 10.1109/ICC51166.2024.10622225, 6 PDF pages = printed pp. 2785-2790, stamp 2026-10-10). UNAVAILABLE (requested but NOT present in the workspace): final_updated_paper.pdf — reported explicitly; its content could NOT be reviewed and NO parameter or citation from it is recorded (the user's statement that it supports the approved 3.5 GHz frequency is preserved as an approval note, not as verified source evidence).",
+      "sensitivity_range": null,
+      "notes": [
+        "Extracted fulltexts: notes/paper_extracts/{analysis_uav_corridors,benzaghta2023_globecom,capacity_coverage_uav_corridors,lu2024_icc}_fulltext.txt (pymupdf 2.2 installed to /tmp/pdftools, outside the project venv and lock; extraction tooling only).",
+        "Communications-domain parameters are stored under comm_scenario.* and are NEVER substituted into the radar model (task section 6); the Lu et al. ICC 2024 paper remains authoritative for its radar equations.",
+        "Conflicting cellular values (BS power 46 vs 43 dBm; antenna gain 8 vs 14 dBi) are PRESERVED with their sources; no selection was made."
+      ]
+    },
+    {
+      "name": "scanning.area_ratio_metric",
+      "value": "Gamma = S_max / S_0 (uncapped)",
+      "unit": null,
+      "source": "paper_lu_2024",
+      "reference": "Z. Lu et al., IEEE ICC 2024, DOI 10.1109/ICC51166.2024.10622225; Eq. (21)",
+      "rationale": "Eq. (21) implemented as a pure metric accepting a modeled detectable area and a strictly positive reference area; the ratio is NOT capped at one. Physical scanning calculations (Eqs. (16)-(20)) are NOT implemented: their parameters are unspecified (Table I).",
+      "sensitivity_range": null,
+      "notes": [
+        "The paper's S0 remains unresolved (scanning.reference_area); the metric raises a parameter-resolution error rather than substituting a default."
+      ]
+    },
+    {
+      "name": "resource.remaining_scanning_time_convention",
+      "value": "tau_s = T0 * max(0, 1 - sum(tau)/T0)",
+      "unit": "s",
+      "source": "paper_lu_2024",
+      "reference": "Z. Lu et al., IEEE ICC 2024, DOI 10.1109/ICC51166.2024.10622225; Eq. (24)",
+      "rationale": "Paper's own nonnegative remaining-time convention implemented verbatim in the resource accountant. The RAW time deficit is recorded alongside so an over-budget allocation is never silently made valid by the clipping; feasibility is judged separately by the constraint manager.",
+      "sensitivity_range": null,
+      "notes": [
+        "M4: an allocation violating the proposed hard per-slot budget is reported infeasible; the Eq. (24) clipping does not rescue it."
+      ]
+    },
+    {
+      "name": "objective.eq23_aggregation",
+      "value": "U = -sum_n w_n c^n_t + beta * Gamma(tau_s)",
+      "unit": null,
+      "source": "paper_lu_2024",
+      "reference": "Z. Lu et al., IEEE ICC 2024, DOI 10.1109/ICC51166.2024.10622225; Eq. (23)",
+      "rationale": "Aggregation structure implemented by the objective evaluator over explicit component interfaces (tracking-cost provider, scanning-performance model). No GP training, acquisition optimization or BO candidate generation inside the evaluator.",
+      "sensitivity_range": null,
+      "notes": [
+        "Single-slot objective; the paper's long-term discounted CMDP objective remains a recorded deviation (README section 14)."
+      ]
+    },
+    {
+      "name": "resource.task_utility_weights",
+      "value": null,
+      "unit": "dimensionless",
+      "source": "proposed_assumption",
+      "reference": "Z. Lu et al., IEEE ICC 2024, DOI 10.1109/ICC51166.2024.10622225; Eq. (23) weights w_n",
+      "rationale": "Per-task weights of the weighted tracking aggregate. None (default) means UNIFORM weights - a proposed software default, NOT a paper value. When supplied, weights must be finite, non-negative and match the task count.",
+      "sensitivity_range": null,
+      "notes": []
+    },
+    {
+      "name": "scanning.synthetic_linear_scanning_model",
+      "value": {
+        "area_rate_m2_per_s": 2000.0,
+        "reference_area_m2": 4000.0
+      },
+      "unit": "m^2/s, m^2",
+      "source": "experimental_setting",
+      "reference": null,
+      "rationale": "SYNTHETIC scanning response S_det(tau_s) = k_synth * tau_s with gamma = S_det / S0_synth, for software integration tests ONLY. Constants are synthetic testing values, not radar physics; outputs must never be presented as validated coverage, detectable range or detection probability.",
+      "sensitivity_range": null,
+      "notes": [
+        "Deterministic; documented numerical domain tau_s >= 0 finite; invalid inputs rejected."
+      ]
+    },
+    {
+      "name": "objective.randomness_policy",
+      "value": "common_random_numbers",
+      "unit": null,
+      "source": "proposed_assumption",
+      "reference": null,
+      "rationale": "Candidate evaluations rebuild the NumPy generator from the snapshot's CAPTURED state, so all candidates see identical random realizations and evaluation order cannot change outcomes. An independent-realizations policy would draw fresh entropy per evaluation; CRN is the documented M4 default and is recorded in every evaluation result.",
+      "sensitivity_range": null,
+      "notes": []
+    },
+    {
+      "name": "allocation.discrete_membership_policy",
+      "value": "exact_match_no_snapping",
+      "unit": null,
+      "source": "proposed_assumption",
+      "reference": null,
+      "rationale": "Flat-vector dwell values must match the configured action set EXACTLY (tolerance 1e-12); near-members are rejected with the nearest member reported for diagnosis. No snapping, rounding, clipping or repair (M4 instruction 9).",
+      "sensitivity_range": null,
+      "notes": []
+    },
+    {
+      "name": "objective.snapshot_truth_exclusion",
+      "value": "frozen_snapshot_is_estimator_facing",
+      "unit": null,
+      "source": "proposed_assumption",
+      "reference": null,
+      "rationale": "The frozen snapshot carries posterior means/covariances, time, task ids and the captured generator state; TRUE simulated states are deliberately NOT copied into snapshots, so candidate-evaluation components cannot receive ground truth through the snapshot interface. Truth stays in the authoritative SimulationState.",
+      "sensitivity_range": null,
+      "notes": [
+        "Snapshot integrity is content-hashed (sha256) and re-verified after every evaluation."
+      ]
+    },
+    {
+      "name": "objective.tracking_provider_m4_scope",
+      "value": "snapshot_diagnostic_eq14 (allocation-independent)",
+      "unit": null,
+      "source": "proposed_assumption",
+      "reference": null,
+      "rationale": "M4 tracking-cost retrieval uses the paper's Eq. (14) on the snapshot's CURRENT posteriors - allocation-independent by design. A candidate's effect on FUTURE tracking requires simulation advancement (M5+); a synthetic allocation-dependent provider exists for aggregation testing only (clearly labeled synthetic).",
+      "sensitivity_range": null,
+      "notes": []
+    },
+    {
+      "name": "bo.problem_interface.scope",
+      "value": "application_free",
+      "unit": null,
+      "source": "proposed_assumption",
+      "reference": null,
+      "rationale": "The generic problem interface (dimension, variable names/types/bounds, discrete values, instantaneous feasibility, scalar objective, direction, noise declaration, evaluation ids) imports NOTHING from the radar/environment/simulation layers (enforced by test_layer_separation). Evaluation ids have the format '{problem_id}_eval_{counter:05d}_{uuid8}'.",
+      "sensitivity_range": null,
+      "notes": []
+    },
+    {
+      "name": "bo.benchmarks.a_b_c.origin",
+      "value": "synthetic_self_defined_for_verification",
+      "unit": null,
+      "source": "proposed_assumption",
+      "reference": null,
+      "rationale": "Benchmarks A/B/C are synthetic problems defined in M5 to VERIFY the generic BO engine (analytic/enumeration-checkable optima). They are NOT taken from Benzaghta et al. or Lu et al.; the M4 diagnostic tracking provider is NOT used as a BO benchmark (M5 instruction 5).",
+      "sensitivity_range": null,
+      "notes": []
+    },
+    {
+      "name": "bo.benchmark_a.reference",
+      "value": {
+        "f_star": 10.0,
+        "u_star": 3.5,
+        "v_star": 7.2
+      },
+      "unit": "dimensionless",
+      "source": "proposed_assumption",
+      "reference": null,
+      "rationale": "Synthetic continuous quadratic benchmark A: f(u,v) = 10 - (u-3.5)^2 - (v-7.2)^2 on [-10,10]^2, maximize. Analytic exact reference derived independently (vertex of the concave quadratic); verified by tests with math.isclose.",
+      "sensitivity_range": null,
+      "notes": [
+        "verification_method = analytic_exact; used as the BO gap reference in the M5 validation experiment."
+      ]
+    },
+    {
+      "name": "bo.benchmark_b.reference",
+      "value": {
+        "f_star": 11.0,
+        "d_star": 2.0,
+        "x_star": 2.0
+      },
+      "unit": "dimensionless",
+      "source": "proposed_assumption",
+      "reference": null,
+      "rationale": "Synthetic constrained mixed-variable benchmark B: discrete d in {0.5,1.0,1.5,2.0}, continuous x in [0,10], constraint x + 3d <= 8, objective f = 4d + x^2/4 (maximize). Enumeration over the 4 discrete values with the analytic clamped inner optimum (x* = min(10, 8 - 3d)) gives per-d optima 3.0/6.0/9.0/11.0; f* = 11.0 at (d=2.0, x=2.0).",
+      "sensitivity_range": null,
+      "notes": [
+        "verification_method = enumeration_exact (per-d values independently derived)."
+      ]
+    },
+    {
+      "name": "bo.benchmark_c.reference",
+      "value": "numerical_approximate (computed by the reference solver at run time)",
+      "unit": null,
+      "source": "proposed_assumption",
+      "reference": null,
+      "rationale": "Synthetic multimodal benchmark C on [-2.5,2.5]^2 (sum of Gaussian bumps). NO analytic optimum is claimed: the reference is computed numerically (differential evolution plus a dense grid scan) by an independent solver and recorded with the result; it may be exceeded by BO because it is approximate.",
+      "sensitivity_range": null,
+      "notes": [
+        "verification_method = numerical_approximate; the reference VALUE is never assumed, only computed and recorded."
+      ]
+    },
+    {
+      "name": "bo.duplicate_tolerance",
+      "value": 1e-9,
+      "unit": "dimensionless",
+      "source": "proposed_assumption",
+      "reference": null,
+      "rationale": "Exact-match tolerance for duplicate-configuration detection (dataset insert and pool generation). Deterministic problems never re-evaluate a known configuration; noisy problems may repeat deliberately (allow_duplicates). Duplicates are never silently merged.",
+      "sensitivity_range": null,
+      "notes": []
+    },
+    {
+      "name": "bo.feasibility_tolerance",
+      "value": 1e-9,
+      "unit": "dimensionless",
+      "source": "proposed_assumption",
+      "reference": null,
+      "rationale": "Numerical tolerance of the instantaneous constraint check in the generic problem interface. Synthetic problems define their OWN explicit constraints (M4 review 3.1: per-action feasibility is distinct from discounted-budget feasibility).",
+      "sensitivity_range": null,
+      "notes": []
+    },
+    {
+      "name": "bo.consecutive_failure_cap",
+      "value": 3.0,
+      "unit": "count",
+      "source": "proposed_assumption",
+      "reference": null,
+      "rationale": "Maximum consecutive objective/GP-fitting failures before the loop stops (prevents unlimited failure loops; failures consume budget by documented policy).",
+      "sensitivity_range": null,
+      "notes": []
+    },
+    {
+      "name": "bo.initial_design_sampling",
+      "value": "seeded_uniform_feasible_random",
+      "unit": null,
+      "source": "experimental_setting",
+      "reference": null,
+      "rationale": "The initial design is seeded uniform random sampling over the feasible region (provisional size 30, README BOConfig experimental). Deliberately NOT Latin hypercube or Sobol (explicit M5 instruction: initial design is random sampling, distinct from the acquisition search).",
+      "sensitivity_range": null,
+      "notes": []
+    },
+    {
+      "name": "bo.refit_policy",
+      "value": "fresh_refit_per_observation",
+      "unit": null,
+      "source": "experimental_setting",
+      "reference": null,
+      "rationale": "M5 initial GP-fitting policy: a fresh fit_gpytorch_mll refit after each successful new observation (no warm-start; warm-starting would be a different, explicitly identified and tested strategy).",
+      "sensitivity_range": null,
+      "notes": []
+    },
+    {
+      "name": "bo.selection_policy",
+      "value": "argmax_finite_log_ei_first_index_tiebreak",
+      "unit": null,
+      "source": "proposed_assumption",
+      "reference": null,
+      "rationale": "Candidates are scored as a batch of single candidates (k, 1, d) against the installed single-candidate LogExpectedImprovement (q=1 verified at runtime); selection is argmax over FINITE log-domain scores with deterministic first-index tie-breaking; non-finite scores are masked and reported, never repaired.",
+      "sensitivity_range": null,
+      "notes": []
+    },
+    {
+      "name": "bo.failures_policy",
+      "value": "consume_budget_log_separately",
+      "unit": null,
+      "source": "proposed_assumption",
+      "reference": null,
+      "rationale": "Failed objective-evaluation attempts consume the evaluation budget (real evaluation cost), are recorded as explicit failure records with preserved tracebacks, and NEVER enter the training dataset (M4 review 3.2 semantics).",
+      "sensitivity_range": null,
+      "notes": []
+    },
+    {
+      "name": "bo.incumbent_policy",
+      "value": "best_observed_never_predicted",
+      "unit": null,
+      "source": "proposed_assumption",
+      "reference": null,
+      "rationale": "The incumbent is the best successfully OBSERVED feasible configuration (exact vector preserved); it is NEVER replaced by an unevaluated GP prediction. Termination is never described as proof of global convergence.",
+      "sensitivity_range": null,
+      "notes": []
+    },
+    {
+      "name": "experiment.m5_synthetic_validation_budget",
+      "value": {
+        "evaluation_budget": 100.0,
+        "initial_design": 30.0
+      },
+      "unit": "count",
+      "source": "experimental_setting",
+      "reference": null,
+      "rationale": "Provisional synthetic budgets for the M5 generic-validation experiment only (benchmarks A/B/C x seeds 0-9 x BO vs random search). Not paper-derived; the general evaluation_budget remains UNRESOLVED and is set per experiment.",
+      "sensitivity_range": [
+        30.0,
+        300.0
+      ],
+      "notes": []
+    },
+    {
+      "name": "bo.blocks.representation",
+      "value": "variable_blocks_index_based",
+      "unit": null,
+      "source": "proposed_assumption",
+      "reference": null,
+      "rationale": "A block names an ordered subset of decision-variable indices; block metadata (ids, active/fixed indices) is recorded as evaluation metadata, NEVER as GP input features. Blocks must not overlap; uncovered variables stay fixed at the current configuration and are reported. Full coverage is validated only when required.",
+      "sensitivity_range": null,
+      "notes": []
+    },
+    {
+      "name": "bo.scheduling.strategy",
+      "value": "deterministic_cyclic",
+      "unit": null,
+      "source": "proposed_assumption",
+      "reference": null,
+      "rationale": "Blocks are visited in given order, repeating; one complete cycle = every block visited or skipped once. Joint = one full-dimension block (M5 baseline); alternating = two user-defined blocks; pair-wise ('coordinate') = at least two two-variable blocks (two two-variable blocks match both readings; the declared search_mode resolves the ambiguity).",
+      "sensitivity_range": null,
+      "notes": []
+    },
+    {
+      "name": "bo.current_config_vs_incumbent",
+      "value": "two_distinct_objects",
+      "unit": null,
+      "source": "proposed_assumption",
+      "reference": null,
+      "rationale": "The CURRENT CONFIGURATION is the feasible complete vector around which block candidates are built; the GLOBAL INCUMBENT is the best successfully evaluated feasible configuration of the whole run. Both always refer to actual stored observations; neither is ever replaced by an unevaluated GP prediction; they are maintained independently and may differ.",
+      "sensitivity_range": null,
+      "notes": []
+    },
+    {
+      "name": "bo.acceptance_policy",
+      "value": "improvement_only_current_config",
+      "unit": null,
+      "source": "proposed_assumption",
+      "reference": null,
+      "rationale": "PROPOSED implementation choice: the current configuration is updated only when a verified evaluation improves its value by more than the configured tolerance improvement_tolerance (default 0). Exploratory evaluations that do not improve remain in the shared dataset. Non-improving-acceptance policies are separate experiments, not mixed with the primary comparison.",
+      "sensitivity_range": null,
+      "notes": []
+    },
+    {
+      "name": "bo.evaluations_per_block_visit",
+      "value": 1.0,
+      "unit": "count",
+      "source": "experimental_setting",
+      "reference": null,
+      "rationale": "Primary M6 strategy: ONE acquisition-selected evaluation per block visit (which is NOT an exact block maximization). Configurable for later experiments; all evaluations share the global budget.",
+      "sensitivity_range": [
+        1.0,
+        5.0
+      ],
+      "notes": []
+    },
+    {
+      "name": "bo.full_gp_dimension_vs_block_dimension",
+      "value": "gp_trains_full_d",
+      "unit": null,
+      "source": "proposed_assumption",
+      "reference": null,
+      "rationale": "ONE shared GP trains on ALL successful COMPLETE configurations (M x d, full dimension) regardless of active block size; only the acquisition-SEARCH dimension shrinks per block. Reducing the block dimension does not reduce GP training cost. Separate per-block GPs would be a distinct, unapproved method.",
+      "sensitivity_range": null,
+      "notes": []
+    },
+    {
+      "name": "bo.benchmark_stagnation_lp.reference",
+      "value": {
+        "f_star": 9.6,
+        "a_star": 1.6,
+        "b_star": 0.0
+      },
+      "unit": "dimensionless",
+      "source": "proposed_assumption",
+      "reference": null,
+      "rationale": "Synthetic block-stagnation LP (dim 4): max 3a1 + b1 + 3a2 + b2 s.t. a1+b1+a2+b2 <= 3.2, all in [0, 1.6]. Analytic exact LP optimum 9.6 at (1.6, 0, 1.6, 0) via the fractional-knapsack greedy argument. From budget-tight configurations the alternating a/b grouping provably cannot improve while the joint optimum exists (demonstrated in tests).",
+      "sensitivity_range": null,
+      "notes": []
+    },
+    {
+      "name": "bo.highdim_benchmarks.origin",
+      "value": "synthetic_self_defined_4_8_16",
+      "unit": null,
+      "source": "proposed_assumption",
+      "reference": null,
+      "rationale": "M6 synthetic benchmarks in dimensions 4/8/16: separable quadratic (analytic exact f* = 10d), coupled quadratic via fixed PD mixing matrix (analytic exact f* = 20), constrained mixed 2-discrete + continuous with shared budget (numerical_approximate reference via enumeration + KKT multiplier bisection), and the block-stagnation LP (analytic exact). All parameters synthetic; none from the reference papers.",
+      "sensitivity_range": null,
+      "notes": []
+    },
+    {
+      "name": "experiment.m6_block_architecture_budget",
+      "value": {
+        "evaluation_budget": 100.0,
+        "initial_design": 30.0
+      },
+      "unit": "count",
+      "source": "experimental_setting",
+      "reference": null,
+      "rationale": "Primary M6 comparison settings inherited from M5: budget 100 total ATTEMPTED objective evaluations (NOT per block), initial design 30, pool 500 per search, seeds 0-9. The budget is shared across architectures for fairness.",
+      "sensitivity_range": [
+        30.0,
+        300.0
+      ],
+      "notes": []
+    },
+    {
+      "name": "optimization.num_initial_observations",
+      "value": 30,
+      "unit": "count",
+      "source": "experimental_setting",
+      "reference": null,
+      "rationale": "Initial space-filling design size; no paper default (README BOConfig proposes 30).",
+      "sensitivity_range": [
+        10.0,
+        60.0
+      ],
+      "notes": []
+    },
+    {
+      "name": "optimization.evaluation_budget",
+      "value": null,
+      "unit": "count",
+      "source": "experimental_setting",
+      "reference": null,
+      "rationale": "UNRESOLVED by design: no paper default; each experiment must set it explicitly (OptimizationConfig.ensure_ready fails clearly otherwise).",
+      "sensitivity_range": null,
+      "notes": []
+    },
+    {
+      "name": "environment.num_targets",
+      "value": 1,
+      "unit": "count",
+      "source": "experimental_setting",
+      "reference": null,
+      "rationale": "Fixed-population synthetic scenario (README 4.4); paper's population is not specified for reproduction.",
+      "sensitivity_range": null,
+      "notes": []
+    },
+    {
+      "name": "environment.random_seed",
+      "value": 0,
+      "unit": null,
+      "source": "experimental_setting",
+      "reference": null,
+      "rationale": "Master seed for reproducibility; per-repetition seeds derived deterministically.",
+      "sensitivity_range": null,
+      "notes": []
+    },
+    {
+      "name": "experiment.repetitions",
+      "value": 5,
+      "unit": "count",
+      "source": "experimental_setting",
+      "reference": null,
+      "rationale": "Independent repetitions for statistical reporting; no paper default.",
+      "sensitivity_range": null,
+      "notes": []
+    },
+    {
+      "name": "resource.time_budget_semantics",
+      "value": "discounted_cumulative",
+      "unit": null,
+      "source": "proposed_assumption",
+      "reference": "Z. Lu et al., IEEE ICC 2024, DOI 10.1109/ICC51166.2024.10622225; Eq. (22)",
+      "rationale": "Default reproduces the paper's discounted cumulative budget. The proposed 'hard_per_slot' alternative is STRICTER (per-slot bound vs discounted cumulative bound); recorded as a deviation whenever used.",
+      "sensitivity_range": null,
+      "notes": [
+        "M3 review (instruction 3.4): 'hard_per_slot' is reserved for the proposed BO configuration profile (M4+); no resource allocation or budget optimization is implemented in M3."
+      ]
+    },
+    {
+      "name": "experiment.m7_runner_architecture",
+      "value": {
+        "checkpoint_per_run_files": 1.0,
+        "atomic_write": 1.0,
+        "resume_compatibility_checks": 7.0
+      },
+      "unit": "policy",
+      "source": "proposed_assumption",
+      "reference": null,
+      "rationale": "M7 experiment runner: per-run atomic JSON records (tmp + os.replace), manifest with explicit statuses (pending/running/completed/failed/skipped + reasons), resume compatibility verified against configuration fingerprint, benchmark/algorithm versions, dependency versions, seeds and run ids; corrupted/incompatible records are REJECTED, never silently combined.",
+      "sensitivity_range": null,
+      "notes": [
+        "Layer separation: the experiment layer never carries radar configuration."
+      ]
+    },
+    {
+      "name": "experiment.m7_shared_initialization_policy",
+      "value": {
+        "policy": 1.0
+      },
+      "unit": "policy",
+      "source": "proposed_assumption",
+      "reference": null,
+      "rationale": "Fairness (item 10): all methods for one (benchmark, seed) run with the same seed through the same deterministic sampler; the runner then VERIFIES identical initial configurations AND identical observed values directly from the stored records (seeds alone are never trusted). Random search has no initial-design phase by construction and is excluded from the comparison, reported explicitly.",
+      "sensitivity_range": null,
+      "notes": [
+        "Deviation documented: initial designs are NOT injected into the engine; the engine's seeded sampler IS the shared design, verified post hoc from records."
+      ]
+    },
+    {
+      "name": "experiment.m7_statistical_conventions",
+      "value": {
+        "bootstrap_replications": 10000.0,
+        "bootstrap_seed": 2026.0,
+        "paired_tie_tolerance": 1e-9,
+        "confidence_level": 0.95
+      },
+      "unit": "setting",
+      "source": "proposed_assumption",
+      "reference": null,
+      "rationale": "M7 statistics: paired comparisons preserve seed-level pairing; ties use the engine duplicate tolerance 1e-9; bootstrap resamples COMPLETE seed-level pairs with a documented seed (2026) and B=10000; Wilcoxon two-sided signed-rank on non-zero differences, Holm-corrected when presented as a family; p-values complement effect sizes and CIs and never imply practical significance alone.",
+      "sensitivity_range": null,
+      "notes": [
+        "Descriptive over 10 seeds; a narrow interval is NOT evidence of universal superiority."
+      ]
+    },
+    {
+      "name": "experiment.m7_threshold_definitions",
+      "value": {
+        "gap_closure_fractions": 0.9
+      },
+      "unit": "fraction",
+      "source": "proposed_assumption",
+      "reference": null,
+      "rationale": "M7 threshold metrics: fractions of the INITIAL REFERENCE GAP (0.5/0.9/0.99 by default), frozen before new comparative experiments; unreached thresholds are reported explicitly (never interpolated); the initial-design-already-meets case is flagged. Distinct from the M6 threshold convention (fraction of f*).",
+      "sensitivity_range": [
+        0.5,
+        0.99
+      ],
+      "notes": []
+    },
+    {
+      "name": "experiment.m7_runtime_accounting",
+      "value": {
+        "stage_timers": 5.0,
+        "unattributed_reported": 1.0
+      },
+      "unit": "policy",
+      "source": "proposed_assumption",
+      "reference": null,
+      "rationale": "M7 runtime decomposition: five disjoint stage timers (GP fit, candidate generation, feasibility validation, acquisition scoring, objective evaluation) plus explicit unattributed overhead = wall - sum(components). FINDING: the archived M6 generation timer INCLUDED nested feasibility validation; the boundary is fixed for M7+ records (disjoint), historical values are preserved unchanged and corrected only in derived artifacts. The decomposition is never claimed to sum exactly to wall time.",
+      "sensitivity_range": null,
+      "notes": [
+        "Serialization, tensor conversion, dataset insertion, incumbent tracking and GP training-tensor preparation are NOT separately timed."
+      ]
+    },
+    {
+      "name": "experiment.m7_candidate_profiling_baseline",
+      "value": {
+        "algorithm_baseline": 1.0
+      },
+      "unit": "policy",
+      "source": "proposed_assumption",
+      "reference": null,
+      "rationale": "M6 candidate-generation algorithm is preserved UNCHANGED as the versioned baseline; profiling distinguishes PROVEN finite-space exhaustion (all-discrete blocks with enumerable combinations) from sampling failure (continuous spaces: an empty pool does not prove an empty feasible set). Any future faster generator must be a new explicitly versioned implementation.",
+      "sensitivity_range": null,
+      "notes": [
+        "M6 measured (mean across 10 seeds, constrained_mixed_8d): alternating generation 251.5 s incl. nested feasibility 67.4 s (corrected derived value 184.1 s); joint 77.4 s; pairwise 103.9 s."
+      ]
+    },
+    {
+      "name": "experiment.m7_validation_matrix",
+      "value": {
+        "benchmarks": 2.0,
+        "seeds": 3.0,
+        "evaluation_budget": 40.0,
+        "initial_design": 10.0
+      },
+      "unit": "count",
+      "source": "experimental_setting",
+      "reference": null,
+      "rationale": "M7 limited validation matrix (item 26): benchmark_a (2-D) + constrained_mixed_8d, methods RS/joint/alternating/pairwise/reference, seeds 0-2, budget 40 total (initial 10). Purpose: validate the INFRASTRUCTURE (runner, checkpoint/resume, metrics, reporting), NOT algorithm superiority. The 230 archived M6 runs are NOT repeated.",
+      "sensitivity_range": null,
+      "notes": [
+        "Manifest records 2 incompatible combinations as skipped with reasons (benchmark_a defines no recommended block groupings)."
+      ]
+    },
+    {
+      "name": "experiment.m7_milestone_reconciliation",
+      "value": {
+        "instruction_stream_milestones": 9.0,
+        "original_roadmap_milestones": 8.0
+      },
+      "unit": "count",
+      "source": "proposed_assumption",
+      "reference": null,
+      "rationale": "Milestone numbering reconciliation: the original README roadmap has EIGHT milestones (M1 repo/env, M2 config/provenance, M3 estimation, M4 interfaces, M5 generic BO, M6 verification of BO components, M7 architectures validation, M8 runner package + analysis, M9 final docs in the instruction stream). The instruction stream's M7 (experimental framework) maps onto the README roadmap's M8 'runner package' plus parts of M7 'analysis extensions'; the instruction stream carries one additional milestone (M9 final documentation) beyond the roadmap's eight. Every deviation is documented in the README.",
+      "sensitivity_range": null,
+      "notes": [
+        "No milestone renumbering was applied to existing artifacts; existing archives keep their original M5/M6 labels."
+      ]
+    },
+    {
+      "name": "experiment.m8a_run_count_reconciliation",
+      "value": {
+        "archived_full_matrix_records": 220.0,
+        "pilot_records": 32.0
+      },
+      "unit": "count",
+      "source": "proposed_assumption",
+      "reference": null,
+      "rationale": "M8A item 3.2 reconciliation: the durable M6 full-matrix archive contains exactly 220 records (160 primary = 4 benchmarks x 4 methods x 10 seeds + 60 dimension-study = 2 x 3 x 10) and the pilot archive 32 records. The '230 runs' figure quoted in the M6/M7 narrative summaries was an ARITHMETIC/REPORTING ERROR (correct count 220); the archives themselves were always internally consistent and were validated as such by the M7 independent checks. No records are missing or invented.",
+      "sensitivity_range": null,
+      "notes": [
+        "Corrected via documentation only; historical archive values untouched."
+      ]
+    },
+    {
+      "name": "experiment.m8a_r1_source_verification",
+      "value": {
+        "pdfs_reextracted": 2.0,
+        "icc_pages": 6.0,
+        "globecom_pages": 6.0
+      },
+      "unit": "count",
+      "source": "proposed_assumption",
+      "reference": null,
+      "rationale": "M8A-R1 Phase A: both original research PDFs (uploaded to the repository root at commit 321e167 and tracked since) were re-extracted to notes/paper_extracts/ (pypdf 7.2.0 installed to a scratch directory OUTSIDE the project venv and lock; documented requirement: no PDF tool existed in the environment) and verified line-by-line: equations (1)-(32), Table I (10 symbols, no values), Table II (14 values), the reference list (14 entries), author names, venue, pages and DOIs. Footer-verified DOIs: 10.1109/ICC51166.2024.10622225 (ICC 2024) and 10.1109/GLOBECOM54140.2023.10437768 (GLOBECOM 2023, pp. 4552-4557). IEEE Xplore download stamps in the PDF footers: IIT Jodhpur, 2026-10-10 (ICC) and 2026-05-26 (GLOBECOM). All M8A documents were corrected accordingly; no numerical assumptions were introduced.",
+      "sensitivity_range": null,
+      "notes": [
+        "Finding: the ICC paper's own Table II row reads 'sigma_w ((m/s^2)^2) 25' — the unit annotation supports the table_variance reading; the accepted resolution is preserved unchanged.",
+        "Finding: ICC Eq. (6) is PRINTED as sigma^2 = sigma^2_0 * SNR (multiplication) while the paper's own prose says variance DECREASES with dwell time and the extended version divides; the inverse_snr operational resolution is preserved.",
+        "Finding: the ICC dwell action set is {0.1..1.0} s (Section V-A.2); the M8A documents that said otherwise were corrected (register value was always right)."
+      ]
+    },
+    {
+      "name": "paper_lu_2024.training_weight_set",
+      "value": [
+        1.0,
+        3.0,
+        5.0
+      ],
+      "unit": "dimensionless",
+      "source": "paper_lu_2024",
+      "reference": "Z. Lu et al., IEEE ICC 2024, DOI 10.1109/ICC51166.2024.10622225; Section VI (Numerical Results), M8A-R1 verified against the source PDF",
+      "rationale": "TRAINING weights: 'During the training, the weights w^n_t assigned for tracking the targets are selected from the set {1, 3, 5}, and DQN is trained using targets with different trajectories and weights.' Recorded as a paper fact for reproduction purposes; this repository's operational default remains the labeled uniform default (resource.task_utility_weights = None) — NOT changed by this record.",
+      "sensitivity_range": null,
+      "notes": [
+        "Adopting {1,3,5} (or any sampled rule) as an operational default would be a proposed numerical selection requiring separate review + approval."
+      ]
+    },
+    {
+      "name": "paper_lu_2024.testing_weight_rule",
+      "value": "Eq. (31): w_n = min{10, 4 + 10000/d0} if d0 <= 10000 else 1, with d0 = min(d_n_r, d_n_a) (estimated distances to radar and to asset); Eq. (32): w_n = min{10, w_n + 5} if A_n < 0 else w_n, with A_n = x_n . xdot_n (position dot velocity; A_n < 0 = target approaching the radar). Weights are TIME-VARYING during tests, computed from ESTIMATED positions/velocities, capped at 10.",
+      "unit": "definition",
+      "source": "paper_lu_2024",
+      "reference": "Z. Lu et al., IEEE ICC 2024, DOI 10.1109/ICC51166.2024.10622225; Section VI, Eqs. (31)-(32), M8A-R1 verified against the source PDF",
+      "rationale": "TESTING weights: the ICC paper defines time-varying test weights from estimated distances (radar/asset) and the approaching-target velocity rule. Recorded as a paper fact; the definition uses ESTIMATED quantities (compatible with our truth-inaccessibility guarantee). Not adopted as an operational default.",
+      "sensitivity_range": null,
+      "notes": [
+        "Both definitions use estimated (not true) quantities, so a faithful reproduction would compute weights inside the estimator-facing snapshot layer."
+      ]
+    },
+    {
+      "name": "experiment.m8a_shared_initial_design_interface",
+      "value": {
+        "engine_parameter": 1.0,
+        "framework_mode": 1.0
+      },
+      "unit": "policy",
+      "source": "proposed_assumption",
+      "reference": null,
+      "rationale": "M8A item 3.3: BayesianOptimizer accepts initial_design_configs (validated immutable explicit shared design: exact count, dimension, finiteness and feasibility enforced fail-fast; input never mutated; pool report records the explicit mode with zero sampling cost). The experiment framework gains initial_design.mode='explicit_shared': one deterministic design per (benchmark, dimension, seed) is generated from the registry sampler and passed UNCHANGED to every applicable method, guaranteeing identical initial configurations AND observed values by construction (still verified from stored records). Default None preserves M5/M6 seeded behavior bit-for-bit (frozen-trajectory regression test passes unchanged).",
+      "sensitivity_range": null,
+      "notes": [
+        "Historical optimization trajectories and archives are unaffected."
+      ]
+    }
+  ]
 }

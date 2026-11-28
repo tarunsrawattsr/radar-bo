@@ -43,11 +43,39 @@ class TestPaperEntries:
         assert "not reported" in (e.rationale or "").lower()
 
     def test_all_scanning_parameters_unresolved_with_units(self, register):
-        for name in RESOLVABLE_FIELDS:
+        """M8A-R1-P updated contract: paper-unspecified scanning parameters
+        stay None with paper provenance; the user-approved parameters
+        (frequency, RCS bounds, system temperature) and the derived wavelength
+        are resolved with EXPLICIT non-paper provenance; the operational
+        single-value RCS stays None (partially resolved by approved bounds)."""
+        paper_unresolved = (
+            "peak_transmit_power", "transmit_antenna_gain", "receive_antenna_gain",
+            "loss_factor", "beam_angular_spacing", "reference_area",
+            "detection_probability", "false_alarm_probability", "required_detection_snr",
+        )
+        for name in paper_unresolved:
             e = register.get(f"scanning.{name}")
             assert e.value is None, f"scanning.{name} must stay unresolved by default"
             assert e.unit, f"scanning.{name} must carry a unit string"
             assert e.source == "paper_lu_2024"
+        # user-approved values (explicit provenance, distinct from paper sources)
+        freq = register.get("scanning.carrier_frequency_hz")
+        assert freq.value == 3.5e9 and freq.unit == "Hz" and freq.source == "user_approved"
+        rcsb = register.get("scanning.radar_cross_section_bounds_m2")
+        assert rcsb.value == [0.004, 0.007] and rcsb.unit == "m^2" and rcsb.source == "user_approved"
+        tsys = register.get("scanning.system_temperature")
+        assert tsys.value == 273.0 and tsys.unit == "K" and tsys.source == "user_approved"
+        # derived wavelength: consistent with c/f, derived_quantity provenance
+        lam = register.get("scanning.wavelength")
+        assert lam.source == "derived_quantity"
+        assert lam.value == pytest.approx(299792458.0 / 3.5e9, rel=1e-12)
+        # operational RCS point value: still unresolved (partially resolved)
+        rcs = register.get("scanning.radar_cross_section")
+        assert rcs.value is None and rcs.source == "paper_lu_2024"
+        assert "PARTIALLY RESOLVED" in (rcs.rationale or "")
+        # every new entry carries a unit string
+        for name in RESOLVABLE_FIELDS:
+            assert register.get(f"scanning.{name}").unit
 
     def test_standard_constant_separated(self, register):
         e = register.get("scanning.boltzmann_constant")
@@ -107,12 +135,22 @@ class TestRegisterBehaviour:
 
     def test_require_resolved_fails_clearly_on_unresolved(self, register):
         with pytest.raises(UnresolvedParameterError) as excinfo:
-            register.require_resolved("tracking.reference_snr", "scanning.wavelength")
+            register.require_resolved("tracking.reference_snr", "scanning.required_detection_snr")
         msg = str(excinfo.value)
         assert "tracking.reference_snr" in msg
-        assert "scanning.wavelength" in msg
+        assert "scanning.required_detection_snr" in msg
         assert "linear SNR" in msg  # unit included
         assert "not reported" in msg  # rationale included
+
+    def test_require_resolved_now_succeeds_for_approved_and_derived(self, register):
+        """M8A-R1-P: the approved temperature/bounds/frequency and the derived
+        wavelength resolve through the standard boundary."""
+        vals = register.require_resolved(
+            "scanning.system_temperature", "scanning.radar_cross_section_bounds_m2",
+            "scanning.carrier_frequency_hz", "scanning.wavelength",
+        )
+        assert vals["scanning.system_temperature"] == 273.0
+        assert vals["scanning.wavelength"] == pytest.approx(299792458.0 / 3.5e9, rel=1e-12)
 
     def test_require_resolved_unknown_name_fails(self, register):
         with pytest.raises(KeyError):

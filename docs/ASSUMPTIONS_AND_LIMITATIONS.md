@@ -8,6 +8,21 @@ attributed to a paper), (D) experimental settings (explicit, not proven optimal)
 scanning metric, resource representations, and β scaling. Understandable independently
 of the project conversation._
 
+**M8A-R1-P addition (2026-11-26) — class (F) USER-APPROVED research assumptions:** a
+new provenance category distinct from (C): values EXPLICITLY approved by the user.
+Currently approved: radar carrier frequency 3.5 GHz (`scanning.carrier_frequency_hz`,
+with the note that the user states `final_updated_paper.pdf` supports it — that file is
+UNAVAILABLE in the workspace and the supporting reference is NOT directly verified; the
+approval is the recorded basis), ordered RCS interval [0.004, 0.007] m²
+(`scanning.radar_cross_section_bounds_m2` — the operational single-value RCS stays
+unresolved, the midpoint 0.0055 m² is descriptive only, and no RCS distribution is
+assumed without approval), and system noise temperature 273 K
+(`scanning.system_temperature`). The wavelength is resolved by DERIVATION (λ = c/f =
+0.085654988 m with SI-exact c), not an independently editable input. None of these
+activates a physical radar calculation; the paper-reference configuration profile
+remains fully unresolved, and the approved values live in the separated proposed-research
+profile. See `M8A_R1_PARAMETER_UPDATE.md` for the full record.
+
 Sources: [Lu2024] (ICC 2024) and [Benz2023] (GLOBECOM 2023) as documented in
 `LITERATURE_AND_SOURCE_REGISTER.md`; parameter-level provenance in
 `PARAMETER_RESOLUTION_REGISTER.md`; equations in `MATHEMATICAL_MODEL_SPECIFICATION.md`.

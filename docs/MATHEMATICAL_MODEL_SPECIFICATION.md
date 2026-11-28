@@ -179,9 +179,22 @@ Implemented in `radar/scanning_model.py`:
   metric chain can be exercised WITHOUT the physical model. It is NOT validated
   detection physics (see item 11 of `ASSUMPTIONS_AND_LIMITATIONS.md`).
 - **Physical Eqs. (16)-(20) (radar range equation / detectable-area build-up): NOT
-  implemented** — the paper lists the symbols (Table I) without values; all twelve
-  associated parameters are unresolved (`scanning.*`), and implementing that chain
-  is out of M8A scope.
+  implemented** — the paper lists the symbols (Table I) without values; implementing
+  that chain is out of M8A/M8A-R1 scope. **M8A-R1-P parameter state (2026-11-26):**
+  three parameters are USER-APPROVED research assumptions (`scanning.carrier_frequency_hz`
+  = 3.5 GHz; `scanning.system_temperature` = 273 K; `scanning.radar_cross_section_bounds_m2`
+  = [0.004, 0.007] m², ordered interval — the operational single-value RCS stays
+  UNRESOLVED, the midpoint 0.0055 m² is descriptive only, and no RCS distribution is
+  assumed without approval), and `scanning.wavelength` is resolved by DERIVATION
+  (λ = c/f = 299,792,458/3.5e9 = 0.085654988 m, SI-exact c; derived, never an
+  independently editable input — an independently supplied wavelength must match c/f
+  within 1e-6 relative tolerance or the configuration is rejected). The remaining
+  parameters (P_t, G_t, G_r, L, φ, S₀, P_d, P_f, SNR_min) stay unresolved; the
+  approvals do NOT activate any physical calculation. Provenance: `user_approved` /
+  `derived_quantity` categories in the canonical register; the paper-reference profile
+  (`ScanningConfig()` with no arguments) remains fully unresolved, and the approved
+  values live in the separated proposed-research profile
+  (`radar_bo/config/proposed_research_profile.py`).
 
 ## 8. Resource allocation, accounting and constraints — **[paper] structure + [proposed] semantics**
 

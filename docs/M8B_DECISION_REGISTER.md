@@ -18,6 +18,17 @@ normalization semantics were corrected (normalization rescales terms, not the co
 the tracking term keeps its negative sign under maximization; no automatic transferability
 claim; still NOT implemented). All entries still require explicit user approval._
 
+_M8A-R1-P update (2026-11-26): the user approved three numerical research parameters
+(carrier frequency 3.5 GHz; RCS interval [0.004, 0.007] m² as ordered bounds; system noise
+temperature 273 K) — recorded with `user_approved` provenance in the canonical register;
+`scanning.wavelength` is resolved by derivation (c/f). Per-decision impact: DR-06 is
+PARTIALLY ADVANCED but STILL BLOCKS M8B (4 hardware symbols, beam spacing, S₀, the
+detector triple, and the operational RCS value/distribution remain open); DR-15 is
+ADVANCED in evidence (corridor papers reviewed, parameters recorded) but unchanged as a
+decision; DR-01–DR-05 and DR-07–DR-14 are UNCHANGED by these approvals. No decision is
+marked fully resolved by the approvals; no mathematical model is considered resolved
+because individual parameters were approved._
+
 ---
 
 ## DR-01 — Reference SNR (SNR₀)
@@ -124,23 +135,37 @@ claim; still NOT implemented). All entries still require explicit user approval.
 
 ## DR-06 — Physical scanning chain activation (Eqs. (16)–(20) + Shnidman detector)
 
-- **Parameter/assumption:** the twelve `scanning.*` parameters + detector model.
+- **Parameter/assumption:** the `scanning.*` parameters + detector model.
 - **Status:** UNRESOLVED; chain NOT implemented (synthetic provider only, labeled).
+  **M8A-R1-P update (2026-11-26): PARTIALLY ADVANCED, still blocking** — three parameters
+  are now resolved by explicit user approval (`scanning.carrier_frequency_hz` = 3.5 GHz;
+  `scanning.system_temperature` = 273 K; `scanning.radar_cross_section_bounds_m2` =
+  [0.004, 0.007] m²) and `scanning.wavelength` is resolved by DERIVATION (c/f =
+  0.085654988 m, SI-exact c). REMAINING blockers: peak transmit power P_t, transmit and
+  receive antenna gains G_t/G_r, loss factor L, beam angular spacing φ, reference area S₀,
+  the detection triple P_d/P_f/SNR_min, and the operational single-value RCS (partially
+  resolved: approved interval only; value + distribution decision still requires approval).
 - **Source-paper evidence:** ICC Table I lists 10 symbols without values (PDF-verified);
   ICC Eqs. (16)–(20) define the chain; Shnidman's equation [12] gives SNR_min for
   (P_d, P_f); Γ = S_max/S_0 (Eq. (21)) with Γ≈1 meaning the intended coverage is met.
+  M8A-R1-P: the three UAV-corridor cellular papers (Benzaghta GLOBECOM 2023;
+  Karimi-Bidhendi ICC 2023/2025, all SHA-256-pinned) provide CELLULAR deployment and
+  channel parameters (stored under `comm_scenario.*`) — explicitly NOT substituted into
+  the radar chain; the Lu et al. ICC 2024 paper remains authoritative for the radar
+  equations and reports no values for the remaining symbols.
 - **Alternatives:** (a) keep synthetic provider (current); (b) implement the chain
   with author-sourced values where available (extended version has NONE either) plus
   approved scenario values; (c) implement parameterized chain, all parameters
   unresolved-None (runs would fail-fast until resolved).
 - **Advantages/limitations:** (a) honest, no physical claims possible; (b) enables
-  physical Γ semantics but requires ~12 approvals and risks invented hardware values;
-  (c) structurally ready but non-runnable until resolution.
+  physical Γ semantics but requires the remaining approvals and risks invented hardware
+  values; (c) structurally ready but non-runnable until resolution.
 - **Recommendation:** none — this is a scope decision, not a parameter choice.
-- **Dependencies:** DR-05; every scanning.* resolution.
+- **Dependencies:** DR-05; every remaining `scanning.*` resolution (list above).
 - **Required validation:** radar-range-equation unit checks against hand-computed
   cases; Γ monotonicity in τ_s; separate synthetic/physical output labeling.
-- **Approval required:** YES (M8B gate).
+- **Approval required:** YES (M8B gate); the M8A-R1-P approvals did NOT activate any
+  physical calculation and do not by themselves resolve this decision.
 
 ## DR-07 — β normalization plan
 
@@ -335,11 +360,19 @@ claim; still NOT implemented). All entries still require explicit user approval.
   large-scale application experiments).
 - **Status:** OUT OF SCOPE for M1–M8A by explicit gate decisions; recorded here as an
   outstanding decision so the register represents ALL outstanding scientific
-  decisions (added in the M8A-R1 final pass; nothing adopted).
-- **Source-paper evidence:** the two source papers describe physical scenario setups
-  (ICC: radar sensing/tracking parameters, Table II; Benzaghta GLOBECOM: corridor
+  decisions (added in the M8A-R1 final pass; nothing adopted). **M8A-R1-P update
+  (2026-11-26): ADVANCED in evidence — three radar parameters are now user-approved
+  (frequency, RCS bounds, system temperature), the wavelength is derived, and FOUR
+  UAV-corridor reference papers are reviewed and SHA-256-pinned with their deployment
+  parameters recorded under `comm_scenario.*`; the decision itself is UNCHANGED and
+  still requires explicit user approval (M8B gate).**
+- **Source-paper evidence:** the available source papers describe physical scenario
+  setups (ICC: radar sensing/tracking parameters, Table II; Benzaghta GLOBECOM: corridor
   geometry, Table I — hex ISD 500 m, 4 corridors, 50 UAVs/corridor, 3 sectors/site,
-  46 dBm, PDF-verified). The repository currently implements NO physical scenario:
+  46 dBm, PDF-verified; Karimi-Bidhendi ICC 2023/2025: corridor deployment geometry and
+  3GPP channel parameters, PDF-verified, SHA-256-pinned; `final_updated_paper.pdf`
+  UNAVAILABLE in the workspace — reported, not inferred). The repository currently
+  implements NO physical scenario:
   all executed experiments are synthetic benchmarks with explicit no-radar-claims
   labels.
 - **Alternatives:** (a) keep the synthetic-only scope until every physical parameter

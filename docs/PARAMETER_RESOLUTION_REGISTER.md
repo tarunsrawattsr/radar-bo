@@ -1,6 +1,6 @@
 # Parameter Resolution Register (M8A)
 
-_Generated from `provenance_register.json` at commit `7e447be64fea` (84 entries; 17 unresolved). This register is the single source of truth for parameter provenance; the JSON register is authoritative and this document is its review companion. No missing value has been replaced by an arbitrary constant; illustrative synthetic values in code are always labeled synthetic._
+_Generated from `provenance_register.json` at commit `9eaf98a7b71d` (102 entries; 15 unresolved). This register is the single source of truth for parameter provenance; the JSON register is authoritative and this document is its review companion. No missing value has been replaced by an arbitrary constant; illustrative synthetic values in code are always labeled synthetic._
 
 ## 1. Classification taxonomy (M8A item 5)
 
@@ -35,16 +35,19 @@ Columns: entry (dotted config path), symbol/meaning, unit, source class, current
 | `scanning.peak_transmit_power` | P_t: peak transmit power [W]; hardware/scenario specification required | W (peak pulse power) | paper_lu_2024 | `None` | UNRESOLVED (None) | radar range equation (Eqs. (16)-(20), NOT implemented) | Hardware-dependent parameter |
 | `scanning.transmit_antenna_gain` | G_t: transmit antenna gain (linear) | linear (dimensionless) | paper_lu_2024 | `None` | UNRESOLVED (None) | radar range equation (Eqs. (16)-(20), NOT implemented) | Hardware-dependent parameter |
 | `scanning.receive_antenna_gain` | G_r: receive antenna gain (linear) | linear (dimensionless) | paper_lu_2024 | `None` | UNRESOLVED (None) | radar range equation (Eqs. (16)-(20), NOT implemented) | Hardware-dependent parameter |
-| `scanning.wavelength` | lambda: carrier wavelength [m] (hardware/frequency plan) | m | paper_lu_2024 | `None` | UNRESOLVED (None) | radar range equation (Eqs. (16)-(20), NOT implemented) | Hardware-dependent parameter |
-| `scanning.radar_cross_section` | sigma_RCS: target radar cross-section [m^2] (target- and aspect-dependent) | m^2 | paper_lu_2024 | `None` | UNRESOLVED (None) | radar range equation (Eqs. (16)-(20), NOT implemented) | Scenario-dependent parameter |
 | `scanning.loss_factor` | L: system loss factor (linear, >= 1) | linear, >= 1 | paper_lu_2024 | `None` | UNRESOLVED (None) | radar range equation (Eqs. (16)-(20), NOT implemented) | Hardware-dependent parameter |
-| `scanning.system_temperature` | T_sys: system noise temperature [K] | K | paper_lu_2024 | `None` | UNRESOLVED (None) | radar range equation (Eqs. (16)-(20), NOT implemented) | Hardware-dependent parameter |
 | `scanning.beam_angular_spacing` | angular spacing between beams [deg] (scan plan) | deg | paper_lu_2024 | `None` | UNRESOLVED (None) | detectable-area geometry (Eq. (16)-(21) chain, NOT implemented) | Scenario-dependent parameter |
 | `scanning.reference_area` | S_0: reference area [m^2] (scenario definition) | m^2 | paper_lu_2024 | `None` | UNRESOLVED (None) | scanning metric normalization (Eq. (21)) | Scenario-dependent parameter |
 | `scanning.detection_probability` | P_d: design detection probability | probability | paper_lu_2024 | `None` | UNRESOLVED (None) | detector model (NOT implemented) | Missing paper parameter |
 | `scanning.false_alarm_probability` | P_fa: design false-alarm probability | probability | paper_lu_2024 | `None` | UNRESOLVED (None) | detector model (NOT implemented) | Missing paper parameter |
 | `scanning.required_detection_snr` | SNR_min: minimum detectable SNR (linear) | linear SNR | paper_lu_2024 | `None` | UNRESOLVED (None) | detector model (NOT implemented) | Missing paper parameter |
+| `scanning.radar_cross_section` | sigma_RCS: operational point value [m^2] stays unresolved; approved interval bounds recorded separately | m^2 | paper_lu_2024 | `None` | UNRESOLVED (None) | radar range equation (Eqs. (16)-(20), NOT implemented) | Scenario-dependent parameter — PARTIALLY RESOLVED (M8A-R1-P) |
+| `scanning.carrier_frequency_hz` | f = 3.5 GHz radar carrier frequency; wavelength is derived from it | Hz | user_approved | `3500000000.0` | RESOLVED | radar range equation (Eqs. (16)-(20), NOT implemented) | USER-APPROVED research assumption (M8A-R1-P) |
+| `scanning.radar_cross_section_bounds_m2` | approved ordered RCS interval [0.004, 0.007] m^2; midpoint descriptive only, no distribution assumed | m^2 | user_approved | `[0.004, 0.007]` | RESOLVED | radar range equation (Eqs. (16)-(20), NOT implemented) | USER-APPROVED research assumption (M8A-R1-P) |
+| `scanning.system_temperature` | T_sys = 273 K system noise temperature (user-approved; paper symbol only) | K | user_approved | `273.0` | RESOLVED | radar range equation (Eqs. (16)-(20), NOT implemented) | USER-APPROVED research assumption (M8A-R1-P) |
+| `scanning.wavelength` | lambda = c/f DERIVED from the user-approved carrier frequency (SI-exact c); not an independently editable input | m | derived_quantity | `0.085654988` | RESOLVED | radar range equation (Eqs. (16)-(20), NOT implemented) | Derived quantity (M8A-R1-P) |
 | `scanning.boltzmann_constant` | k_B = 1.380649e-23 J/K (SI 2019 exact) | J/K | standard_constant | `1.380649e-23` | RESOLVED | noise power (Eqs. (16)-(20) chain, NOT implemented) | Universal physical constant |
+| `scanning.speed_of_light_m_s` | (see entry rationale) | m/s | standard_constant | `299792458.0` | RESOLVED | (see entry rationale) | Proposed research assumption |
 | `tracking.initialization_policy` | zero-vector initialization (diagnostic) vs measurement-driven (operational synthetic) | — | paper_lu_2024 | `paper_zero_identity` | RESOLVED | estimator initialization | Paper-reported parameter |
 | `tracking.measurement_driven_initial_velocity` | velocity prior mean for measurement-driven initialization [m/s] — no paper value; per-scenario | (m/s, m/s) | proposed_assumption | `None` | UNRESOLVED (None) | estimator initialization (operational synthetic) | Scenario-dependent parameter |
 | `tracking.measurement_driven_initial_velocity_variance` | velocity prior variance per axis [(m/s)^2] — no paper value; per-scenario | (m/s)^2 | proposed_assumption | `None` | UNRESOLVED (None) | estimator initialization (operational synthetic) | Scenario-dependent parameter |
@@ -54,6 +57,21 @@ Columns: entry (dotted config path), symbol/meaning, unit, source class, current
 | `optimization.acquisition_xi` | xi = 0.01 (Benzaghta); no effect with installed LogEI API — preserved in register only | dimensionless | paper_benzaghta_2023 | `0.01` | RESOLVED | BO acquisition (provenance only) | Paper-reported parameter |
 | `optimization.num_acquisition_candidates` | Nc = 500 (Benzaghta) | count | paper_benzaghta_2023 | `500` | RESOLVED | BO candidate pools | Paper-reported parameter |
 | `optimization.search_mode` | joint/alternating/coordinate configurations of ONE engine | — | proposed_assumption | `joint` | RESOLVED | BO search architecture | Proposed research assumption |
+| `comm_scenario.cellular_carrier_ghz` | 2 GHz cellular carrier of the Benzaghta corridor scenario | GHz | paper_benzaghta_2023 | `2.0` | RESOLVED | NOT part of the radar model | Communications-domain parameter (context only) |
+| `comm_scenario.cellular_bandwidth_mhz` | 10 MHz cellular bandwidth | MHz | paper_benzaghta_2023 | `10.0` | RESOLVED | NOT part of the radar model | Communications-domain parameter (context only) |
+| `comm_scenario.bs_max_power_dbm` | cellular BS power 46 dBm (Benzaghta) vs 43 dBm (Karimi-2023/2025) — all preserved | dBm | paper_benzaghta_2023 | `46.0` | RESOLVED | NOT part of the radar model | Communications-domain parameter (context only; CONFLICT preserved) |
+| `comm_scenario.bs_antenna_max_gain_dbi` | cellular BS gain 8 dBi (Benzaghta) vs 14 dBi (Karimi-2023/2025) — all preserved | dBi | paper_benzaghta_2023 | `8.0` | RESOLVED | NOT part of the radar model | Communications-domain parameter (context only; CONFLICT preserved) |
+| `comm_scenario.bs_hpbw_deg` | cellular HPBW 10 deg vertical / 65 deg horizontal (consistent across papers) | deg | paper_benzaghta_2023 | `{"vertical": 10.0, "horizontal": 65.0}` | RESOLVED | NOT part of the radar model | Communications-domain parameter (context only) |
+| `comm_scenario.deployment_geometry` | hex ISD 500 m, BS height 25 m, 3 sectors/site, 19 sites / 57 BSs | mixed | paper_benzaghta_2023 | `{"isd_m": 500.0, "bs_height_m": 25.0, "sectors_per_site": 3.0, "n_sites": 19.0, "n_bss": 57.0}` | RESOLVED | may inform future scenario selection | Communications-domain parameter (context only) |
+| `comm_scenario.user_distribution` | 15 GUEs/sector at 1.5 m; 50 UAVs/corridor; 4 corridors at 150/120/120/150 m | mixed | paper_benzaghta_2023 | `{"gue_per_sector": 15.0, "gue_height_m": 1.5, "uav_per_corridor": 50.0, "n_corridors": 4.0, "corridor_heights_m_1": 150.0, "corridor_heights_m_2": 120.0, "corridor_heights_m_3": 120.0, "corridor_heights_m_4": 150.0}` | RESOLVED | may inform future scenario selection | Communications-domain parameter (context only) |
+| `comm_scenario.channel_and_association` | RSS association; omni 0 dBi; UMa; Rayleigh/LoS; -174 dBm/Hz + 9 dB NF | mixed | paper_benzaghta_2023 | `{"thermal_noise_density_dbm_per_hz": -174.0, "noise_figure_db": 9.0, "ue_antenna_gain_dbi": 0.0}` | RESOLVED | NOT part of the radar model | Communications-domain parameter (context only) |
+| `comm_scenario.bo_action_ranges` | Benzaghta BO ranges: tilts [-90, 90] deg, powers [6, 46] dBm; theta_0 = 0 deg, p_0 = 46 dBm | mixed | paper_benzaghta_2023 | `{"tilt_min_deg": -90.0, "tilt_max_deg": 90.0, "power_min_dbm": 6.0, "power_max_dbm": 46.0, "initial_tilt_deg": 0.0, "initial_power_dbm": 46.0}` | RESOLVED | NOT part of the radar model | Communications-domain parameter (context only) |
+| `comm_scenario_k23.bs_tx_power_and_gain` | Karimi-2023: 43 dBm, 14 dBi | mixed | paper_karimi_2023 | `{"bs_tx_power_dbm": 43.0, "antenna_max_gain_dbi": 14.0}` | RESOLVED | NOT part of the radar model | Communications-domain parameter (context only; CONFLICT preserved) |
+| `comm_scenario_k23.pathloss_model` | 3GPP UMa pathloss at 2 GHz: a_q 34.02/38.42 dB, exponents 2.2/3.0 | mixed | paper_karimi_2023 | `{"a_q_uav_los_db": 34.02, "a_q_gue_db": 38.42, "b_q_uav": 22.0, "b_q_gue": 30.0}` | RESOLVED | NOT part of the radar model | Communications-domain parameter (context only) |
+| `comm_scenario_k23.case_study_geometry` | ICC 2023 case-study corridor strips and ground area | mixed | paper_karimi_2023 | `{"corridor_heights_m_1": 150.0, "corridor_heights_m_2": 120.0, "corridor_heights_m_3": 120.0, "corridor_heights_m_4": 150.0, "ground_extent_m": 750.0, "ground_height_m": 1.5}` | RESOLVED | may inform future scenario selection | Communications-domain parameter (context only) |
+| `comm_scenario_k25.bs_tx_power_and_gain` | Karimi-2025: 43 dBm, 14 dBi | mixed | paper_karimi_2025 | `{"bs_tx_power_dbm": 43.0, "antenna_max_gain_dbi": 14.0}` | RESOLVED | NOT part of the radar model | Communications-domain parameter (context only; consistent with K23, conflicts Benzaghta) |
+| `comm_scenario_k25.case_study_geometry` | ICC 2025 3D corridors (105-120 / 135-150 m heights) and Gaussian-mixture GUE density | mixed | paper_karimi_2025 | `{"corridor_height_low_m": 105.0, "corridor_height_high_m": 120.0, "corridor_height_alt_low_m": 135.0, "corridor_height_alt_high_m": 150.0, "ground_extent_m": 750.0, "ground_height_m": 1.5, "mixing_ratio_r_1": 0.5, "mixing_ratio_r_2": 1.0}` | RESOLVED | may inform future scenario selection | Communications-domain parameter (context only) |
+| `experiment.m8a_r1p_reference_integration` | 4 available PDFs pinned by SHA-256; final_updated_paper.pdf UNAVAILABLE (reported, not inferred) | count | proposed_assumption | `{"available_pdfs": 4.0, "unavailable_pdfs": 1.0, "comm_scenario_entries": 13.0}` | RESOLVED | reference-document integrity | Experimental setting (M8A-R1-P) |
 | `scanning.area_ratio_metric` | Gamma = S_max / S_0, uncapped | — | paper_lu_2024 | `Gamma = S_max / S_0 (uncapped)` | RESOLVED | scanning metric (Eq. (21)) | Paper-reported parameter |
 | `resource.remaining_scanning_time_convention` | tau_s = T0 * max(0, 1 - sum(tau)/T0) | s | paper_lu_2024 | `tau_s = T0 * max(0, 1 - sum(tau)/T0)` | RESOLVED | time accounting (Eq. (24)) | Paper-reported parameter |
 | `objective.eq23_aggregation` | U_t = -sum_n w_n c^n_t + beta * Gamma | — | paper_lu_2024 | `U = -sum_n w_n c^n_t + beta * Gamma(tau_s)` | RESOLVED | combined utility (Eq. (23)) | Paper-reported parameter |
@@ -156,45 +174,9 @@ Columns: entry (dotted config path), symbol/meaning, unit, source class, current
 - **Sensitivity analysis appropriate:** Yes — after resolution
 - **Needed for:** FUTURE EXTENSION ONLY.
 
-### `scanning.wavelength`
-
-- **Meaning/unit:** lambda: carrier wavelength [m] (hardware/frequency plan) [m]
-- **Paper reference:** Z. Lu et al., IEEE ICC 2024, DOI 10.1109/ICC51166.2024.10622225; Eqs. (16)-(21), Table I (symbols only, no values)
-- **Universal value exists:** see below
-- **Hardware dependent:** see below
-- **Paper provides sufficient information:** No (see below)
-- **Derivable from known quantities:** No
-- **Additional reference / calibration required:** see below
-- **Sensitivity analysis appropriate:** Yes — after resolution
-- **Needed for:** FUTURE EXTENSION ONLY.
-
-### `scanning.radar_cross_section`
-
-- **Meaning/unit:** sigma_RCS: target radar cross-section [m^2] (target- and aspect-dependent) [m^2]
-- **Paper reference:** Z. Lu et al., IEEE ICC 2024, DOI 10.1109/ICC51166.2024.10622225; Eqs. (16)-(21), Table I (symbols only, no values)
-- **Universal value exists:** see below
-- **Hardware dependent:** see below
-- **Paper provides sufficient information:** No (see below)
-- **Derivable from known quantities:** No
-- **Additional reference / calibration required:** see below
-- **Sensitivity analysis appropriate:** Yes — after resolution
-- **Needed for:** FUTURE EXTENSION ONLY.
-
 ### `scanning.loss_factor`
 
 - **Meaning/unit:** L: system loss factor (linear, >= 1) [linear, >= 1]
-- **Paper reference:** Z. Lu et al., IEEE ICC 2024, DOI 10.1109/ICC51166.2024.10622225; Eqs. (16)-(21), Table I (symbols only, no values)
-- **Universal value exists:** see below
-- **Hardware dependent:** see below
-- **Paper provides sufficient information:** No (see below)
-- **Derivable from known quantities:** No
-- **Additional reference / calibration required:** see below
-- **Sensitivity analysis appropriate:** Yes — after resolution
-- **Needed for:** FUTURE EXTENSION ONLY.
-
-### `scanning.system_temperature`
-
-- **Meaning/unit:** T_sys: system noise temperature [K] [K]
 - **Paper reference:** Z. Lu et al., IEEE ICC 2024, DOI 10.1109/ICC51166.2024.10622225; Eqs. (16)-(21), Table I (symbols only, no values)
 - **Universal value exists:** see below
 - **Hardware dependent:** see below
@@ -264,6 +246,18 @@ Columns: entry (dotted config path), symbol/meaning, unit, source class, current
 - **Sensitivity analysis appropriate:** Yes — after resolution
 - **Needed for:** FUTURE EXTENSION ONLY.
 
+### `scanning.radar_cross_section`
+
+- **Meaning/unit:** sigma_RCS: operational point value [m^2] stays unresolved; approved interval bounds recorded separately [m^2]
+- **Paper reference:** Z. Lu et al., IEEE ICC 2024, DOI 10.1109/ICC51166.2024.10622225; Eqs. (16)-(21), Table I (symbols only, no values)
+- **Universal value exists:** see below
+- **Hardware dependent:** see below
+- **Paper provides sufficient information:** No (see below)
+- **Derivable from known quantities:** No
+- **Additional reference / calibration required:** see below
+- **Sensitivity analysis appropriate:** Yes — after resolution
+- **Needed for:** FUTURE EXTENSION ONLY.
+
 ### `tracking.measurement_driven_initial_velocity`
 
 - **Meaning/unit:** velocity prior mean for measurement-driven initialization [m/s] — no paper value; per-scenario [(m/s, m/s)]
@@ -316,7 +310,7 @@ Columns: entry (dotted config path), symbol/meaning, unit, source class, current
 
 **Required for baseline reproduction of Lu et al.:** the Table II parameters (all RESOLVED paper-reported) plus `tracking.reference_snr` (MISSING paper parameter — the only gap in the tracking chain) and, if the paper's per-task weights exist, `resource.task_utility_weights` (re-verification from the source PDF required). The physical scanning chain (Eqs. (16)-(20)) is NOT required for the tracking/utility baseline because it is not implemented; `scanning.reference_area` is required only when a physical Eq. (21) normalization is activated.
 
-**Required only for future extensions:** the TWELVE unresolved `scanning.*` parameters of the unimplemented radar-range/detector chain — 7 hardware symbols of ICC Table I (P_t, G_t, G_r, lambda, sigma_RCS, L, T_s), the beam angular spacing phi (Eq. (16)), the reference area S_0 (Eq. (21)), and the detection triple P_d / P_f / SNR_min (Sec. III-B, Shnidman) — plus any proposed corridor-specific scanning metric parameters (none defined yet). The universal Boltzmann constant is resolved and the per-target ranges R_t/R_r are problem inputs, not configuration parameters (M8A-R1 count correction).
+**Required only for future extensions:** the unresolved `scanning.*` parameters of the unimplemented radar-range/detector chain (M8A-R1-P update: lambda is now DERIVED from the user-approved 3.5 GHz carrier and T_sys is USER-APPROVED at 273 K, sigma_RCS is PARTIALLY resolved by the approved [0.004, 0.007] m^2 interval) — remaining: 4 hardware symbols of ICC Table I (P_t, G_t, G_r, L), the beam angular spacing phi (Eq. (16)), the reference area S_0 (Eq. (21)), the detection triple P_d / P_f / SNR_min (Sec. III-B, Shnidman), and the operational single-value RCS within the approved interval — plus any proposed corridor-specific scanning metric parameters (none defined yet). The universal constants (k_B, c) are resolved and the per-target ranges R_t/R_r are problem inputs, not configuration parameters (M8A-R1 count correction).
 
 ## 5. Extended-version cross-reference (added 2026-11-26)
 
@@ -339,7 +333,7 @@ The authors of [Lu2024] have an extended journal version on arXiv (arXiv 2606.05
 | Benchmarks | Equal Allocation + Random Allocation (Fig. 5) | EA + DA + OA |
 | Training weights | drawn from {1, 3, 5} (Sec. VI) | (case-based, Sec. VII) |
 | Testing weights | time-varying rules Eqs. (31)-(32), cap 10 | case II position/direction weights |
-| Noise Eq. (6) | PRINTED as sigma^2 = sigma^2_0 * SNR (contradicts own prose) | sigma^2 = sigma^2_0 / SNR (division) |
+| Noise Eq. (6) | sigma^2 = sigma^2_0 / SNR (stacked fraction, DIVISION — M8A-R1 final pass: the earlier 'printed as multiplication' claim was a text-extraction artifact; visual 300-dpi inspection) | sigma^2 = sigma^2_0 / SNR (division) — NO discrepancy |
 
 Benzaghta version note (M8A-R1, verified against the GLOBECOM PDF): the GLOBECOM paper optimizes antenna TILTS + TRANSMIT POWERS with a mean-SINR-mix objective (lambda) on STOCHASTIC system-level simulations (noisy f-tilde; GP with sigma^2*I noise), while the extended journal version optimizes tilts + HPBW on deterministic extraction. Matern-5/2, xi = 0.01, N_c = 500 (10 batches x 50), BoTorch and max-a-posteriori hyperparameter fitting are verified in the GLOBECOM paper itself; block-wise BS-by-BS 2-D subproblems are the paper's own structure (one BS at a time, others fixed at their previous values).
 
@@ -349,10 +343,11 @@ Implications: (a) 'paper-reported' parameter values are VERSION-DEPENDENT — th
 
 Resolving any of these requires an explicit human decision (value + source + approval recorded in the register). None is resolved by this milestone:
 
+0. RESOLVED BY USER APPROVAL (M8A-R1-P, 2026-11-26): `scanning.carrier_frequency_hz` = 3.5 GHz, `scanning.radar_cross_section_bounds_m2` = [0.004, 0.007] m^2, `scanning.system_temperature` = 273 K; `scanning.wavelength` resolved by DERIVATION (c/f). The operational single-value RCS remains open (partially resolved) — an explicit value/distribution decision still requires approval.
 1. `tracking.reference_snr` — supply SNR0 (paper re-verification or an explicitly synthetic scenario value).
 2. `resource.task_utility_weights` — confirm whether the paper reports per-task values; otherwise approve the uniform default as the labeled research assumption.
 3. `tracking.measurement_driven_initial_velocity` + `..._variance` — approve per-scenario synthetic values (or the proposed first-two-observations estimator) for operational synthetic runs.
-4. The TWELVE unresolved `scanning.*` parameters (7 Table-I hardware symbols + beam spacing + S_0 + P_d/P_f/SNR_min) — required only if the physical Eqs. (16)-(20) chain is ever approved for implementation (currently out of scope).
+4. The remaining unresolved `scanning.*` parameters (4 Table-I hardware symbols P_t/G_t/G_r/L + beam spacing + S_0 + P_d/P_f/SNR_min + the operational RCS value/distribution) — required only if the physical Eqs. (16)-(20) chain is ever approved for implementation (currently out of scope).
 5. `optimization.evaluation_budget` — set per experiment (by design unresolved in the register).
 
 ## 7. Policy reminders (unchanged by M8A)

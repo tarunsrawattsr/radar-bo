@@ -40,6 +40,11 @@ Required inputs:
    transients.
 4. Physical scanning chain (`scanning.*`): deferred unless the physical model is
    approved for implementation; deferral is recorded, not hidden.
+   **M8A-R1-P progress (2026-11-26): carrier frequency 3.5 GHz, system temperature
+   273 K and the ordered RCS interval [0.004, 0.007] m² are USER-APPROVED; the
+   wavelength is derived (c/f). Still required for the physical chain: P_t, G_t, G_r,
+   L, φ, S₀, P_d/P_f/SNR_min, and the operational single-value RCS (value +
+   distribution decision).**
 
 Independent checks:
 - Every approved value enters the register with source + version + approval date; the

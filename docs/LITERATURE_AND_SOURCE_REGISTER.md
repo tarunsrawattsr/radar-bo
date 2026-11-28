@@ -127,6 +127,61 @@ below follows the ICC paper.
   silently switch values.** The extended version's P_f = 1e-3 and P₀ diagonal are
   recorded as candidate values requiring separate review and approval (never adopted).
 
+### 1.4 [Corridors2023] — UAV corridor analysis (communications domain; M8A-R1-P review)
+
+- **Citation (PDF-verified, M8A-R1-P):** Saeed Karimi-Bidhendi (Univ. of California,
+  Irvine), Giovanni Geraci (UPF), Hamid Jafarkhani (UC Irvine), *Analysis of UAV
+  Corridors in Cellular Networks*, 2023 IEEE International Conference on Communications
+  (ICC): SAC Aerial Communications Track, pp. 2662–2667 (6 pages).
+- **DOI (footer-verified):** 10.1109/ICC45041.2023.10279606. ISBN 978-1-5386-7462-8/23.
+  IEEE Xplore download stamp: IIT Jodhpur, 2026-05-14.
+- **File + integrity:** AVAILABLE — in-repo PDF
+  `Analysis_of_UAV_Corridors_in_Cellular_Networks.pdf`, SHA-256
+  `ad8fe8b1df94b2702cc9d1a8236df99fb0a4076c0d98b64020ca88691eabdfc2`; full text re-extracted
+  (`notes/paper_extracts/analysis_uav_corridors_fulltext.txt`).
+- **Role:** SECONDARY context source (communications domain). Deployment geometry
+  (19 sites, 57 BSs, ISD 500 m, BS height 25 m, 4 vertical corridors at 150/120/120/150 m
+  over ±400 m, ground area ±750 m at 1.5 m) and 3GPP channel parameters (a_q = 34.02/38.42 dB,
+  b_q = 22/30 at 2 GHz, UMa) MAY inform future scenario selection. BS power 43 dBm and
+  antenna gain 14 dBi CONFLICT with Benzaghta's 46 dBm / 8 dBi — all alternatives preserved
+  (`comm_scenario_k23.*`), never substituted into the radar model (task §6).
+
+### 1.5 [Capacity2025] — UAV corridor deployment optimization (communications domain; M8A-R1-P review)
+
+- **Citation (PDF-verified, M8A-R1-P):** Saeed Karimi-Bidhendi (UC Irvine), Giovanni
+  Geraci (Telefónica Scientific Research + UPF), Hamid Jafarkhani (UC Irvine), *Capacity
+  and Coverage Optimization of Cellular Network Deployments for UAV Corridors*, 2025 IEEE
+  International Conference on Communications (ICC): SAC Aerial Communications Track,
+  pp. 4389–4394 (6 pages).
+- **DOI (footer-verified):** 10.1109/ICC52391.2025.11161665. ISBN 979-8-3315-0521-9/25.
+  IEEE Xplore download stamp: IIT Jodhpur, 2026-06-01.
+- **File + integrity:** AVAILABLE — in-repo PDF
+  `Capacity_and_Coverage_Optimization_of_Cellular_Network_Deployments_for_UAV_Corridors.pdf`,
+  SHA-256 `93feb159308b4f3532e7caba512a36bdeb0fa5916debba1ec2390ebf3e7d0edd`; full text
+  re-extracted (`notes/paper_extracts/capacity_coverage_uav_corridors_fulltext.txt`).
+- **Role:** SECONDARY context source (communications domain). Extends [Corridors2023]
+  to 3D corridors (40 m wide strips within ±1000 m; heights [105,120] m and [135,150] m)
+  with joint location/bearing/tilt/power BS optimization; GUE density is a 4-component
+  Gaussian mixture (weights 0.35/0.25/0.25/0.15; exact means/covariances flagged for
+  visual re-verification before any use). Same conflicts preserved as [Corridors2023]
+  (`comm_scenario_k25.*`).
+- **Honest limitation:** text extraction of the GUE-mixture covariance entries is lossy
+  (minus signs collapsed); the structural facts (component count, weights, area, height)
+  are recorded; exact mixture parameters must be re-read visually before ANY use.
+
+### 1.6 [FinalPaper] — user-designated supporting reference (UNAVAILABLE)
+
+- **Requested:** `final_updated_paper.pdf` (M8A-R1-P instruction: the operating frequency
+  "is also supported by the cellular scenario in final_updated_paper.pdf").
+- **Status:** **UNAVAILABLE — NOT present in the workspace** (workspace inventory and a
+  full filesystem search at M8A-R1-P time found no such file; the user uploaded two other
+  corridor PDFs at commit `9eaf98a`, but not this one).
+- **Honest handling:** NO bibliographic details, NO parameters and NO citations are
+  recorded from it (never inferred, never fabricated). The user's statement that it
+  supports the approved 3.5 GHz frequency is preserved as an APPROVAL NOTE on
+  `scanning.carrier_frequency_hz` — the approval itself is the recorded basis, not a
+  verified source. Re-review will be performed when the document is provided.
+
 ---
 
 ## 2. References cited BY the two papers — item-7 review (M8A-R1: from the verified ICC list)

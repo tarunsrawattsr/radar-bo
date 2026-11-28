@@ -6,9 +6,19 @@ strictly separated:
 
 * ``paper_lu_2024``      — values reported in Lu et al., ICC 2024.
 * ``paper_benzaghta_2023`` — methodological settings in Benzaghta et al., GLOBECOM 2023.
+* ``paper_karimi_2023``  — values reported in Karimi-Bidhendi et al., ICC 2023
+  (UAV corridor analysis; communications domain).
+* ``paper_karimi_2025``  — values reported in Karimi-Bidhendi et al., ICC 2025
+  (capacity/coverage optimization; communications domain).
 * ``standard_constant``  — physics constants with exact SI definitions.
 * ``proposed_assumption`` — our documented proposals (incl. ambiguity defaults).
 * ``experimental_setting`` — experimental settings with no paper basis.
+* ``user_approved``      — values EXPLICITLY approved by the user as research
+  assumptions (M8A-R1-P, 2026-11-26); distinct from paper values and from
+  proposed assumptions, which always require separate approval.
+* ``derived_quantity``   — values computed exactly from resolved quantities
+  (e.g. wavelength from the approved carrier frequency and the SI-exact speed
+  of light); not independently editable inputs.
 
 Unresolved parameters keep ``value=None`` and are preserved, never invented;
 experiments call :meth:`ProvenanceRegister.require_resolved` and fail clearly
@@ -28,14 +38,19 @@ from typing import Literal
 from pydantic import Field
 
 from radar_bo.config.base import StrictModel, UnresolvedParameterError
+from radar_bo.config.scanning_config import SPEED_OF_LIGHT_M_S
 from radar_bo.config.simulation_config import SimulationConfig
 
 ProvenanceSource = Literal[
     "paper_lu_2024",
     "paper_benzaghta_2023",
+    "paper_karimi_2023",
+    "paper_karimi_2025",
     "standard_constant",
     "proposed_assumption",
     "experimental_setting",
+    "user_approved",
+    "derived_quantity",
 ]
 
 ProvenanceValue = float | int | str | list[float] | dict[str, float] | None
@@ -132,6 +147,23 @@ def _entry(
 
 _LU = "Z. Lu et al., IEEE ICC 2024, DOI 10.1109/ICC51166.2024.10622225"
 _BENZ = "M. Benzaghta et al., IEEE GLOBECOM 2023, DOI 10.1109/GLOBECOM54140.2023.10437768"
+_KARIMI23 = (
+    "S. Karimi-Bidhendi, G. Geraci, H. Jafarkhani, 'Analysis of UAV Corridors in Cellular "
+    "Networks', IEEE ICC 2023 (SAC Aerial Communications Track), DOI 10.1109/ICC45041.2023.10279606, "
+    "printed pp. 2662-2667"
+)
+_KARIMI25 = (
+    "S. Karimi-Bidhendi, G. Geraci, H. Jafarkhani, 'Capacity and Coverage Optimization of Cellular "
+    "Network Deployments for UAV Corridors', IEEE ICC 2025 (SAC Aerial Communications Track), "
+    "DOI 10.1109/ICC52391.2025.11161665, printed pp. 4389-4394"
+)
+_COMM_DOMAIN_NOTE = (
+    "Communications-domain parameter: NOT applicable to the radar model and NEVER substituted "
+    "into it (M8A-R1-P task section 6). Deployment geometry and corridor dimensions may inform "
+    "future scenario selection; cellular transmit power, antenna gain, bandwidth, receiver noise "
+    "figure, SINR thresholds and PRB parameters must not be imported into the radar model. Any "
+    "future use requires separate approval."
+)
 
 
 def build_default_provenance(config: SimulationConfig | None = None) -> ProvenanceRegister:
@@ -234,10 +266,7 @@ def build_default_provenance(config: SimulationConfig | None = None) -> Provenan
         ("peak_transmit_power", "W (peak pulse power)", None),
         ("transmit_antenna_gain", "linear (dimensionless)", None),
         ("receive_antenna_gain", "linear (dimensionless)", None),
-        ("wavelength", "m", None),
-        ("radar_cross_section", "m^2", None),
         ("loss_factor", "linear, >= 1", None),
-        ("system_temperature", "K", None),
         ("beam_angular_spacing", "deg",
          "phi in Eq. (16) is called 'phase delay between adjacent beams'; interpreted as angular "
          "spacing in degrees (number of beams = 360/phi). Interpretational assumption, flagged."),
@@ -252,11 +281,107 @@ def build_default_provenance(config: SimulationConfig | None = None) -> Provenan
         reg.register(_entry(f"scanning.{name}", getattr(s, name), unit, "paper_lu_2024",
                             reference=_scan_ref, rationale="Unspecified by the paper.", notes=notes))
 
+    # ---- M8A-R1-P: user-approved research assumptions + derived quantities ----
+    # (the operational single-value RCS stays UNRESOLVED: only the ordered
+    # interval was approved; the midpoint is descriptive only; no distribution
+    # is assumed; physical radar calculations stay inactive)
+    _freq = s.carrier_frequency_hz if s.carrier_frequency_hz is not None else 3.5e9
+    reg.register(_entry(
+        "scanning.radar_cross_section", s.radar_cross_section, "m^2", "paper_lu_2024",
+        reference=_scan_ref,
+        rationale=(
+            "PARTIALLY RESOLVED (M8A-R1-P, 2026-11-26): the paper reports the symbol sigma with no "
+            "value; the user approved the ORDERED INTERVAL [0.004, 0.007] m^2 "
+            "(scanning.radar_cross_section_bounds_m2) but NOT an operational point value. The "
+            "interval midpoint (0.0055 m^2) is recorded for descriptive purposes only and is NOT "
+            "adopted here; no RCS distribution (uniform/Gaussian/other) is assumed without "
+            "separate approval."
+        ),
+        notes=[
+            "The operational value stays None until separately approved (e.g. a specific "
+            "representative RCS within the approved interval); physical radar calculations "
+            "requiring it keep failing clearly.",
+        ]))
+    reg.register(_entry(
+        "scanning.carrier_frequency_hz", _freq, "Hz", "user_approved",
+        reference="User approval, M8A-R1-P instruction (2026-11-26); no paper source (Lu et al. Table I symbols only)",
+        rationale=(
+            "USER-APPROVED radar carrier frequency f = 3.5 GHz (3.5e9 Hz). The user states the "
+            "operating frequency is also supported by the cellular scenario in "
+            "final_updated_paper.pdf — that document is NOT available in the workspace and was "
+            "NOT directly verified; the supporting reference is recorded unavailable and the "
+            "approval itself is the recorded basis. Positive-finite validation enforced in "
+            "ScanningConfig."
+        ),
+        notes=[
+            "The UAV-corridor cellular papers use a 2 GHz carrier (communications domain): a "
+            "DIFFERENT band for a different domain — neither evidence against nor a substitute "
+            "for the approved radar frequency.",
+            "Configuration: ScanningConfig.carrier_frequency_hz; wavelength is DERIVED from it "
+            "(ScanningConfig.derived_wavelength_m = c/f), never an independently editable input.",
+        ]))
+    reg.register(_entry(
+        "scanning.radar_cross_section_bounds_m2", [0.004, 0.007], "m^2", "user_approved",
+        reference="User approval, M8A-R1-P instruction (2026-11-26); no paper source (Lu et al. Table I symbols only)",
+        rationale=(
+            "USER-APPROVED ordered radar cross-section interval [sigma_min, sigma_max] = "
+            "[0.004, 0.007] m^2. Strictly ordered, positive, finite (validated in "
+            "ScanningConfig.radar_cross_section_bounds_m2)."
+        ),
+        notes=[
+            "The operational single-value RCS (scanning.radar_cross_section) stays UNRESOLVED: "
+            "the interval midpoint 0.0055 m^2 is recorded for DESCRIPTIVE purposes only and is "
+            "NOT adopted as the operational value.",
+            "No RCS distribution (uniform/Gaussian/other) is assumed without separate approval.",
+        ]))
+    reg.register(_entry(
+        "scanning.system_temperature", s.system_temperature if s.system_temperature is not None else 273.0,
+        "K", "user_approved",
+        reference=(
+            "User approval, M8A-R1-P instruction (2026-11-26); paper symbol Ts "
+            f"({_LU}; Eqs. (16)-(21), Table I — symbol only, no value)"
+        ),
+        rationale=(
+            "USER-APPROVED system noise temperature T_sys = 273 K (positive, finite; validated "
+            "in ScanningConfig). The paper reports the symbol Ts with no value; the approval "
+            "supplies the research value and is recorded as such."
+        ),
+        notes=[
+            "Boltzmann constant k_B is an SI-exact standard constant (see scanning.boltzmann_constant); "
+            "the product k_B*T_sys (~3.77e-21 W/Hz) is trivially derivable when a noise-power model "
+            "is ever approved — no radar equation is activated by this approval.",
+        ]))
+    reg.register(_entry(
+        "scanning.wavelength",
+        (s.wavelength if s.wavelength is not None
+         else SPEED_OF_LIGHT_M_S / _freq),
+        "m", "derived_quantity",
+        reference=(
+            "Derived: lambda = c/f with c = 299,792,458 m/s (SI 2019 exact) and f = 3.5 GHz "
+            "(user-approved, M8A-R1-P). Paper symbol lambda "
+            f"({_LU}; Eqs. (16)-(21), Table I — symbol only, no value)"
+        ),
+        rationale=(
+            "DERIVED, not independently editable: the wavelength is computed from the "
+            "user-approved carrier frequency and the SI-exact speed of light "
+            "(ScanningConfig.derived_wavelength_m = c/f = 0.085654988 m at 3.5 GHz). An "
+            "independently stored wavelength is accepted only when consistent with c/f "
+            "(relative tolerance 1e-6) and rejected otherwise."
+        ),
+        notes=[
+            "M8A-R1-P change: previously unresolved (paper symbol only); now resolved by "
+            "derivation from the approved frequency. Not a hardware measurement.",
+        ]))
+
     # ---- Standard constants ---------------------------------------------------
     reg.register(_entry(
         "scanning.boltzmann_constant", s.boltzmann_constant, "J/K", "standard_constant",
         reference="SI 2019 exact definition",
         rationale="Boltzmann constant k = 1.380649e-23 J/K; a standard physical constant, not a fitted parameter."))
+    reg.register(_entry(
+        "scanning.speed_of_light_m_s", SPEED_OF_LIGHT_M_S, "m/s", "standard_constant",
+        reference="SI 2019 exact definition",
+        rationale="Speed of light in vacuum c = 299,792,458 m/s; a standard physical constant (SI 2019 exact), used ONLY to derive the wavelength from the approved carrier frequency."))
 
     # ---- Initialization: paper-reported + flagged degenerate geometry --------
     reg.register(_entry(
@@ -348,6 +473,182 @@ def build_default_provenance(config: SimulationConfig | None = None) -> Provenan
                   "(block-wise); 'alternating' mirrors that scheme and 'coordinate' is experimental.",
         notes=["Adaptation, not reproduction: the paper's block-wise scheme is per-BS in their "
                "problem, not a generic harness mode."]))
+
+    # ---- M8A-R1-P: cellular-scenario parameters from the UAV-corridor papers --
+    # Stored SEPARATELY under the comm_scenario.* namespace: communications
+    # domain, never substituted into the radar model (task section 6).
+    # Conflicting values across papers are PRESERVED (never silently selected).
+    reg.register(_entry(
+        "comm_scenario.cellular_carrier_ghz", 2.0, "GHz", "paper_benzaghta_2023",
+        reference=f"{_BENZ}; Table I (PDF p. 2, printed p. 4553), '10 MHz in the 2 GHz band'",
+        rationale="Cellular carrier frequency of the Benzaghta UAV-corridor BO scenario.",
+        notes=[_COMM_DOMAIN_NOTE,
+               "DIFFERENT domain and band from the user-approved 3.5 GHz radar carrier frequency "
+               "(scanning.carrier_frequency_hz): neither evidence against nor a substitute."]))
+    reg.register(_entry(
+        "comm_scenario.cellular_bandwidth_mhz", 10.0, "MHz", "paper_benzaghta_2023",
+        reference=f"{_BENZ}; Table I (PDF p. 2, printed p. 4553)",
+        rationale="Cellular operating bandwidth of the Benzaghta scenario.", notes=[_COMM_DOMAIN_NOTE]))
+    reg.register(_entry(
+        "comm_scenario.bs_max_power_dbm", 46.0, "dBm", "paper_benzaghta_2023",
+        reference=f"{_BENZ}; Table I (PDF p. 2, printed p. 4553), 'BS max power 46 dBm [27]'",
+        rationale="Cellular BS maximum transmit power in the Benzaghta scenario.",
+        notes=[_COMM_DOMAIN_NOTE,
+               "CONFLICT PRESERVED: Karimi-Bidhendi et al. use 43 dBm in both their papers "
+               "(comm_scenario_k23.bs_tx_power_dbm, comm_scenario_k25.bs_tx_power_dbm). "
+               "No selection is made between the conflicting values."]))
+    reg.register(_entry(
+        "comm_scenario.bs_antenna_max_gain_dbi", 8.0, "dBi", "paper_benzaghta_2023",
+        reference=f"{_BENZ}; Table I (PDF p. 2, printed p. 4553), 'max. gain: 8 dBi'",
+        rationale="Cellular BS antenna maximum boresight gain in the Benzaghta scenario.",
+        notes=[_COMM_DOMAIN_NOTE,
+               "CONFLICT PRESERVED: Karimi-Bidhendi et al. use A_max = 14 dBi in both their "
+               "papers. No selection is made between the conflicting values."]))
+    reg.register(_entry(
+        "comm_scenario.bs_hpbw_deg", {"vertical": 10.0, "horizontal": 65.0}, "deg",
+        "paper_benzaghta_2023",
+        reference=f"{_BENZ}; Table I (PDF p. 2, printed p. 4553), 'Vert./Horiz. HPBW: 10 deg / 65 deg'",
+        rationale="Cellular BS antenna half-power beamwidths (consistent across all three "
+                  "available UAV-corridor papers).", notes=[_COMM_DOMAIN_NOTE]))
+    reg.register(_entry(
+        "comm_scenario.deployment_geometry",
+        {"isd_m": 500.0, "bs_height_m": 25.0, "sectors_per_site": 3.0, "n_sites": 19.0, "n_bss": 57.0},
+        "mixed", "paper_benzaghta_2023",
+        reference=(f"{_BENZ}; Table I (PDF p. 2, printed p. 4553) — hexagonal grid ISD 500 m, three "
+                   "sectors per site, BS at 25 m, wrap-around; consistent with "
+                   f"{_KARIMI23} Table I (printed p. 2665) and {_KARIMI25} Table I (printed p. 4393)"),
+        rationale="Cellular deployment geometry shared by the available UAV-corridor papers "
+                  "(19 sites, 57 BSs). May inform future scenario selection.",
+        notes=[_COMM_DOMAIN_NOTE]))
+    reg.register(_entry(
+        "comm_scenario.user_distribution",
+        {"gue_per_sector": 15.0, "gue_height_m": 1.5, "uav_per_corridor": 50.0,
+         "n_corridors": 4.0, "corridor_heights_m_1": 150.0, "corridor_heights_m_2": 120.0,
+         "corridor_heights_m_3": 120.0, "corridor_heights_m_4": 150.0},
+        "mixed", "paper_benzaghta_2023",
+        reference=f"{_BENZ}; Table I (PDF p. 2, printed p. 4553)",
+        rationale="GUE distribution (15 per sector at 1.5 m) and UAV distribution (uniform in "
+                  "four aerial corridors at heights 150/120/120/150 m, 50 UAVs per corridor).",
+        notes=[_COMM_DOMAIN_NOTE,
+               "Corridor heights are CONSISTENT with Karimi-Bidhendi 2023 Table I; corridor "
+               "x-extents DIFFER between the papers (Benzaghta strips at +/-610-650 m within "
+               "+/-780 m; Karimi-2023 strips at +/-80-120 m and +/-280-320 m within +/-400 m; "
+               "Karimi-2025 strips at +/-730-770 m within +/-1000 m) — preserved as distinct "
+               "per-paper scenario definitions, never merged."]))
+    reg.register(_entry(
+        "comm_scenario.channel_and_association",
+        {"thermal_noise_density_dbm_per_hz": -174.0, "noise_figure_db": 9.0, "ue_antenna_gain_dbi": 0.0},
+        "mixed", "paper_benzaghta_2023",
+        reference=(f"{_BENZ}; Table I (PDF p. 2, printed p. 4553) — RSS-based association, omni "
+                   "0 dBi user antenna, Urban Macro large-scale fading, Rayleigh (GUEs) / pure "
+                   "LoS (UAVs), -174 dBm/Hz + 9 dB NF"),
+        rationale="Cellular channel model, association rule and receiver noise parameters.",
+        notes=[_COMM_DOMAIN_NOTE,
+               "Noise figure/density are CELLULAR receiver parameters — must not be substituted "
+               "into the radar noise model (radar uses k_B * T_sys with the user-approved 273 K)."]))
+    reg.register(_entry(
+        "comm_scenario.bo_action_ranges",
+        {"tilt_min_deg": -90.0, "tilt_max_deg": 90.0, "power_min_dbm": 6.0, "power_max_dbm": 46.0,
+         "initial_tilt_deg": 0.0, "initial_power_dbm": 46.0},
+        "mixed", "paper_benzaghta_2023",
+        reference=f"{_BENZ}; Section III-B (PDF p. 3, printed p. 4554)",
+        rationale="BO decision-variable ranges of the Benzaghta scenario: tilts drawn in "
+                  "[-90, 90] deg and powers in [6, 46] dBm for the initial dataset; prior mean "
+                  "theta_0 = 0 deg, p_0 = 46 dBm.",
+        notes=[_COMM_DOMAIN_NOTE]))
+    reg.register(_entry(
+        "comm_scenario_k23.bs_tx_power_and_gain",
+        {"bs_tx_power_dbm": 43.0, "antenna_max_gain_dbi": 14.0},
+        "mixed", "paper_karimi_2023",
+        reference=f"{_KARIMI23}; Table I (PDF p. 4, printed p. 2665), 'Amax, rho_i: 14 dBi, 43 dBm'",
+        rationale="Cellular BS transmit power (43 dBm) and maximum boresight antenna gain "
+                  "(14 dBi) of the ICC 2023 UAV-corridor analysis case study.",
+        notes=[_COMM_DOMAIN_NOTE,
+               "CONFLICT PRESERVED vs Benzaghta (46 dBm / 8 dBi): all alternatives are recorded "
+               "with their sources; no selection is made."]))
+    reg.register(_entry(
+        "comm_scenario_k23.pathloss_model",
+        {"a_q_uav_los_db": 34.02, "a_q_gue_db": 38.42, "b_q_uav": 22.0, "b_q_gue": 30.0},
+        "mixed", "paper_karimi_2023",
+        reference=(f"{_KARIMI23}; Section IV-B / Eqs. (18)-(19) (PDF pp. 4-5, printed pp. 2665-2666) — "
+                   "3GPP UMa at 2 GHz carrier, LoS condition"),
+        rationale="3GPP pathloss parameters: a_q = 34.02 dB (UAV corridors) / 38.42 dB (ground); "
+                  "b_q = 22 (pathloss exponent 2.2) / 30 (exponent 3.0).",
+        notes=[_COMM_DOMAIN_NOTE]))
+    reg.register(_entry(
+        "comm_scenario_k23.case_study_geometry",
+        {"corridor_heights_m_1": 150.0, "corridor_heights_m_2": 120.0, "corridor_heights_m_3": 120.0,
+         "corridor_heights_m_4": 150.0, "ground_extent_m": 750.0, "ground_height_m": 1.5},
+        "mixed", "paper_karimi_2023",
+        reference=(f"{_KARIMI23}; Section IV-A / Table I (PDF p. 4, printed p. 2665) — four vertical "
+                   "corridor strips [-320,-280]x[-400,400], [-120,-80]x[-400,400], [80,120]x[-400,400], "
+                   "[280,320]x[-400,400]; ground users uniform on [-750,750]^2"),
+        rationale="Case-study geometry of the ICC 2023 corridor analysis (deployment geometry may "
+                  "inform future scenario selection).",
+        notes=[_COMM_DOMAIN_NOTE,
+               "Optimizer settings of that paper (initial tilts 0 deg, random initial partition, "
+               "learning rate 0.005, kappa 0.999, eps thresholds 1e-8/1e-9) are algorithm-internal "
+               "settings of THEIR method, not parameters of our framework."]))
+    reg.register(_entry(
+        "comm_scenario_k25.bs_tx_power_and_gain",
+        {"bs_tx_power_dbm": 43.0, "antenna_max_gain_dbi": 14.0},
+        "mixed", "paper_karimi_2025",
+        reference=f"{_KARIMI25}; Table I (PDF p. 5, printed p. 4393), 'Amax and P: 14 dBi and 43 dBm'",
+        rationale="Cellular BS transmit power and antenna gain of the ICC 2025 capacity/coverage "
+                  "optimization case study (consistent with Karimi-2023, conflicting with Benzaghta "
+                  "46 dBm / 8 dBi — all preserved).",
+        notes=[_COMM_DOMAIN_NOTE]))
+    reg.register(_entry(
+        "comm_scenario_k25.case_study_geometry",
+        {"corridor_height_low_m": 105.0, "corridor_height_high_m": 120.0,
+         "corridor_height_alt_low_m": 135.0, "corridor_height_alt_high_m": 150.0,
+         "ground_extent_m": 750.0, "ground_height_m": 1.5, "mixing_ratio_r_1": 0.5,
+         "mixing_ratio_r_2": 1.0},
+        "mixed", "paper_karimi_2025",
+        reference=(f"{_KARIMI25}; Table I / Section IV-A (PDF p. 5, printed p. 4393) — four 3D corridors "
+                   "(40 m wide strips within +/-1000 m extent; heights [135,150] m for two corridors, "
+                   "[105,120] m for the other two); GUEs on [-750,750]^2 at 1.5 m"),
+        rationale="Case-study geometry of the ICC 2025 deployment-optimization paper.",
+        notes=[_COMM_DOMAIN_NOTE,
+               "GUE density is a 4-component GAUSSIAN mixture (weights 0.35/0.25/0.25/0.15); the "
+               "exact means/covariances are mangled by text extraction and flagged for visual "
+               "re-verification before any use.",
+               "Pathloss parameters identical to Karimi-2023 (34.02/38.42 dB, exponents 2.2/3.0, "
+               "UMa-AV LoS / UMa NLoS at 2 GHz); fixed sites S = {1,8,10,12,14,16,18} with "
+               "reference bearing 30 deg."]))
+
+    # ---- M8A-R1-P: reference-document integration record ----------------------
+    reg.register(_entry(
+        "experiment.m8a_r1p_reference_integration",
+        {"available_pdfs": 4.0, "unavailable_pdfs": 1.0, "comm_scenario_entries": 13.0},
+        "count", "proposed_assumption",
+        reference="M8A-R1-P instruction (2026-11-26); workspace inventory + SHA-256 checksums",
+        rationale=(
+            "Reference-document review for M8A-R1-P. AVAILABLE in the workspace (all tracked at "
+            "commit 9eaf98a or earlier): "
+            "[1] Analysis_of_UAV_Corridors_in_Cellular_Networks.pdf sha256=ad8fe8b1df94b2702cc9d1a8236df99fb0a4076c0d98b64020ca88691eabdfc2 "
+            "(Karimi-Bidhendi/Geraci/Jafarkhani, IEEE ICC 2023, DOI 10.1109/ICC45041.2023.10279606, 6 PDF pages = printed pp. 2662-2667, download stamp IIT Jodhpur 2026-05-14); "
+            "[2] Designing_Cellular_Networks_for_UAV_Corridors_via_Bayesian_Optimization.pdf sha256=12d157f3828f2d4a85394a3ae3a8da219e76fa2f0787e4cabcacb7c306283843 "
+            "(Benzaghta et al., IEEE GLOBECOM 2023, DOI 10.1109/GLOBECOM54140.2023.10437768, 6 PDF pages = printed pp. 4552-4557, stamp 2026-05-26); "
+            "[3] Capacity_and_Coverage_Optimization_of_Cellular_Network_Deployments_for_UAV_Corridors.pdf sha256=93feb159308b4f3532e7caba512a36bdeb0fa5916debba1ec2390ebf3e7d0edd "
+            "(Karimi-Bidhendi/Geraci/Jafarkhani, IEEE ICC 2025, DOI 10.1109/ICC52391.2025.11161665, 6 PDF pages = printed pp. 4389-4394, stamp 2026-06-01); "
+            "[4] Learning-Based_Cognitive_Radar_Resource_Management_for_Scanning_and_Multi-Target_Tracking.pdf sha256=53115bd8ba64791bfacd29cc85c7db3935548278b3bc115c7d3b8f369df4cfcd "
+            "(Lu et al., IEEE ICC 2024, DOI 10.1109/ICC51166.2024.10622225, 6 PDF pages = printed pp. 2785-2790, stamp 2026-10-10). "
+            "UNAVAILABLE (requested but NOT present in the workspace): final_updated_paper.pdf — "
+            "reported explicitly; its content could NOT be reviewed and NO parameter or citation "
+            "from it is recorded (the user's statement that it supports the approved 3.5 GHz "
+            "frequency is preserved as an approval note, not as verified source evidence)."
+        ),
+        notes=[
+            "Extracted fulltexts: notes/paper_extracts/{analysis_uav_corridors,benzaghta2023_globecom,"
+            "capacity_coverage_uav_corridors,lu2024_icc}_fulltext.txt (pymupdf 2.2 installed to "
+            "/tmp/pdftools, outside the project venv and lock; extraction tooling only).",
+            "Communications-domain parameters are stored under comm_scenario.* and are NEVER "
+            "substituted into the radar model (task section 6); the Lu et al. ICC 2024 paper "
+            "remains authoritative for its radar equations.",
+            "Conflicting cellular values (BS power 46 vs 43 dBm; antenna gain 8 vs 14 dBi) are "
+            "PRESERVED with their sources; no selection was made.",
+        ]))
 
     # ---- M4: scanning metric, remaining time, aggregation design -------------
     reg.register(_entry(

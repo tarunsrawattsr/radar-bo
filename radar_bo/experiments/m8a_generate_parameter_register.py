@@ -43,14 +43,18 @@ CLASSIFICATION: dict[str, tuple[str, str, str]] = {
         "G_t: transmit antenna gain (linear)"),
     "scanning.receive_antenna_gain": ("Hardware-dependent parameter", "radar range equation (Eqs. (16)-(20), NOT implemented)",
         "G_r: receive antenna gain (linear)"),
-    "scanning.wavelength": ("Hardware-dependent parameter", "radar range equation (Eqs. (16)-(20), NOT implemented)",
-        "lambda: carrier wavelength [m] (hardware/frequency plan)"),
-    "scanning.radar_cross_section": ("Scenario-dependent parameter", "radar range equation (Eqs. (16)-(20), NOT implemented)",
-        "sigma_RCS: target radar cross-section [m^2] (target- and aspect-dependent)"),
+    "scanning.wavelength": ("Derived quantity (M8A-R1-P)", "radar range equation (Eqs. (16)-(20), NOT implemented)",
+        "lambda = c/f DERIVED from the user-approved carrier frequency (SI-exact c); not an independently editable input"),
+    "scanning.carrier_frequency_hz": ("USER-APPROVED research assumption (M8A-R1-P)", "radar range equation (Eqs. (16)-(20), NOT implemented)",
+        "f = 3.5 GHz radar carrier frequency; wavelength is derived from it"),
+    "scanning.radar_cross_section_bounds_m2": ("USER-APPROVED research assumption (M8A-R1-P)", "radar range equation (Eqs. (16)-(20), NOT implemented)",
+        "approved ordered RCS interval [0.004, 0.007] m^2; midpoint descriptive only, no distribution assumed"),
+    "scanning.radar_cross_section": ("Scenario-dependent parameter — PARTIALLY RESOLVED (M8A-R1-P)", "radar range equation (Eqs. (16)-(20), NOT implemented)",
+        "sigma_RCS: operational point value [m^2] stays unresolved; approved interval bounds recorded separately"),
     "scanning.loss_factor": ("Hardware-dependent parameter", "radar range equation (Eqs. (16)-(20), NOT implemented)",
         "L: system loss factor (linear, >= 1)"),
-    "scanning.system_temperature": ("Hardware-dependent parameter", "radar range equation (Eqs. (16)-(20), NOT implemented)",
-        "T_sys: system noise temperature [K]"),
+    "scanning.system_temperature": ("USER-APPROVED research assumption (M8A-R1-P)", "radar range equation (Eqs. (16)-(20), NOT implemented)",
+        "T_sys = 273 K system noise temperature (user-approved; paper symbol only)"),
     "scanning.beam_angular_spacing": ("Scenario-dependent parameter", "detectable-area geometry (Eq. (16)-(21) chain, NOT implemented)",
         "angular spacing between beams [deg] (scan plan)"),
     "scanning.reference_area": ("Scenario-dependent parameter", "scanning metric normalization (Eq. (21))",
@@ -177,6 +181,36 @@ CLASSIFICATION: dict[str, tuple[str, str, str]] = {
         "220 archived full-matrix records (the '230' figure was a narrative arithmetic error, corrected)"),
     "experiment.m8a_shared_initial_design_interface": ("Proposed research assumption", "engine + framework",
         "validated immutable initial_design_configs + framework explicit_shared mode (backward compatible)"),
+    "comm_scenario.cellular_carrier_ghz": ("Communications-domain parameter (context only)", "NOT part of the radar model",
+        "2 GHz cellular carrier of the Benzaghta corridor scenario"),
+    "comm_scenario.cellular_bandwidth_mhz": ("Communications-domain parameter (context only)", "NOT part of the radar model",
+        "10 MHz cellular bandwidth"),
+    "comm_scenario.bs_max_power_dbm": ("Communications-domain parameter (context only; CONFLICT preserved)", "NOT part of the radar model",
+        "cellular BS power 46 dBm (Benzaghta) vs 43 dBm (Karimi-2023/2025) — all preserved"),
+    "comm_scenario.bs_antenna_max_gain_dbi": ("Communications-domain parameter (context only; CONFLICT preserved)", "NOT part of the radar model",
+        "cellular BS gain 8 dBi (Benzaghta) vs 14 dBi (Karimi-2023/2025) — all preserved"),
+    "comm_scenario.bs_hpbw_deg": ("Communications-domain parameter (context only)", "NOT part of the radar model",
+        "cellular HPBW 10 deg vertical / 65 deg horizontal (consistent across papers)"),
+    "comm_scenario.deployment_geometry": ("Communications-domain parameter (context only)", "may inform future scenario selection",
+        "hex ISD 500 m, BS height 25 m, 3 sectors/site, 19 sites / 57 BSs"),
+    "comm_scenario.user_distribution": ("Communications-domain parameter (context only)", "may inform future scenario selection",
+        "15 GUEs/sector at 1.5 m; 50 UAVs/corridor; 4 corridors at 150/120/120/150 m"),
+    "comm_scenario.channel_and_association": ("Communications-domain parameter (context only)", "NOT part of the radar model",
+        "RSS association; omni 0 dBi; UMa; Rayleigh/LoS; -174 dBm/Hz + 9 dB NF"),
+    "comm_scenario.bo_action_ranges": ("Communications-domain parameter (context only)", "NOT part of the radar model",
+        "Benzaghta BO ranges: tilts [-90, 90] deg, powers [6, 46] dBm; theta_0 = 0 deg, p_0 = 46 dBm"),
+    "comm_scenario_k23.bs_tx_power_and_gain": ("Communications-domain parameter (context only; CONFLICT preserved)", "NOT part of the radar model",
+        "Karimi-2023: 43 dBm, 14 dBi"),
+    "comm_scenario_k23.pathloss_model": ("Communications-domain parameter (context only)", "NOT part of the radar model",
+        "3GPP UMa pathloss at 2 GHz: a_q 34.02/38.42 dB, exponents 2.2/3.0"),
+    "comm_scenario_k23.case_study_geometry": ("Communications-domain parameter (context only)", "may inform future scenario selection",
+        "ICC 2023 case-study corridor strips and ground area"),
+    "comm_scenario_k25.bs_tx_power_and_gain": ("Communications-domain parameter (context only; consistent with K23, conflicts Benzaghta)", "NOT part of the radar model",
+        "Karimi-2025: 43 dBm, 14 dBi"),
+    "comm_scenario_k25.case_study_geometry": ("Communications-domain parameter (context only)", "may inform future scenario selection",
+        "ICC 2025 3D corridors (105-120 / 135-150 m heights) and Gaussian-mixture GUE density"),
+    "experiment.m8a_r1p_reference_integration": ("Experimental setting (M8A-R1-P)", "reference-document integrity",
+        "4 available PDFs pinned by SHA-256; final_updated_paper.pdf UNAVAILABLE (reported, not inferred)"),
     "experiment.m8a_r1_source_verification": ("Documentation", "M8A-R1 Phase A",
         "both source PDFs re-extracted and verified line-by-line (equations, tables, references, DOIs)"),
     "paper_lu_2024.training_weight_set": ("Paper-reported parameter", "CDRL training (not reproduced here)",
@@ -341,14 +375,17 @@ def render() -> str:
                  "the tracking/utility baseline because it is not implemented; `scanning.reference_area` "
                  "is required only when a physical Eq. (21) normalization is activated.")
     lines.append("")
-    lines.append("**Required only for future extensions:** the TWELVE unresolved `scanning.*` "
-                 "parameters of the unimplemented radar-range/detector chain — 7 hardware symbols "
-                 "of ICC Table I (P_t, G_t, G_r, lambda, sigma_RCS, L, T_s), the beam angular "
-                 "spacing phi (Eq. (16)), the reference area S_0 (Eq. (21)), and the detection "
-                 "triple P_d / P_f / SNR_min (Sec. III-B, Shnidman) — plus any proposed "
-                 "corridor-specific scanning metric parameters (none defined yet). The universal "
-                 "Boltzmann constant is resolved and the per-target ranges R_t/R_r are problem "
-                 "inputs, not configuration parameters (M8A-R1 count correction).")
+    lines.append("**Required only for future extensions:** the unresolved `scanning.*` "
+                 "parameters of the unimplemented radar-range/detector chain (M8A-R1-P update: "
+                 "lambda is now DERIVED from the user-approved 3.5 GHz carrier and T_sys is "
+                 "USER-APPROVED at 273 K, sigma_RCS is PARTIALLY resolved by the approved "
+                 "[0.004, 0.007] m^2 interval) — remaining: 4 hardware symbols of ICC Table I "
+                 "(P_t, G_t, G_r, L), the beam angular spacing phi (Eq. (16)), the reference area "
+                 "S_0 (Eq. (21)), the detection triple P_d / P_f / SNR_min (Sec. III-B, Shnidman), "
+                 "and the operational single-value RCS within the approved interval — plus any "
+                 "proposed corridor-specific scanning metric parameters (none defined yet). The "
+                 "universal constants (k_B, c) are resolved and the per-target ranges R_t/R_r are "
+                 "problem inputs, not configuration parameters (M8A-R1 count correction).")
     lines.append("")
     lines.append("## 5. Extended-version cross-reference (added 2026-11-26)")
     lines.append("")
@@ -376,7 +413,7 @@ def render() -> str:
     lines.append("| Benchmarks | Equal Allocation + Random Allocation (Fig. 5) | EA + DA + OA |")
     lines.append("| Training weights | drawn from {1, 3, 5} (Sec. VI) | (case-based, Sec. VII) |")
     lines.append("| Testing weights | time-varying rules Eqs. (31)-(32), cap 10 | case II position/direction weights |")
-    lines.append("| Noise Eq. (6) | PRINTED as sigma^2 = sigma^2_0 * SNR (contradicts own prose) | sigma^2 = sigma^2_0 / SNR (division) |")
+    lines.append("| Noise Eq. (6) | sigma^2 = sigma^2_0 / SNR (stacked fraction, DIVISION — M8A-R1 final pass: the earlier 'printed as multiplication' claim was a text-extraction artifact; visual 300-dpi inspection) | sigma^2 = sigma^2_0 / SNR (division) — NO discrepancy |")
     lines.append("")
     lines.append("Benzaghta version note (M8A-R1, verified against the GLOBECOM PDF): the "
                  "GLOBECOM paper optimizes antenna TILTS + TRANSMIT POWERS with a mean-SINR-mix "
@@ -401,10 +438,14 @@ def render() -> str:
     lines.append("Resolving any of these requires an explicit human decision (value + source + "
                  "approval recorded in the register). None is resolved by this milestone:")
     lines.append("")
+    lines.append("0. RESOLVED BY USER APPROVAL (M8A-R1-P, 2026-11-26): `scanning.carrier_frequency_hz` = 3.5 GHz, "
+                 "`scanning.radar_cross_section_bounds_m2` = [0.004, 0.007] m^2, `scanning.system_temperature` = 273 K; "
+                 "`scanning.wavelength` resolved by DERIVATION (c/f). The operational single-value RCS remains open "
+                 "(partially resolved) — an explicit value/distribution decision still requires approval.")
     lines.append("1. `tracking.reference_snr` — supply SNR0 (paper re-verification or an explicitly synthetic scenario value).")
     lines.append("2. `resource.task_utility_weights` — confirm whether the paper reports per-task values; otherwise approve the uniform default as the labeled research assumption.")
     lines.append("3. `tracking.measurement_driven_initial_velocity` + `..._variance` — approve per-scenario synthetic values (or the proposed first-two-observations estimator) for operational synthetic runs.")
-    lines.append("4. The TWELVE unresolved `scanning.*` parameters (7 Table-I hardware symbols + beam spacing + S_0 + P_d/P_f/SNR_min) — required only if the physical Eqs. (16)-(20) chain is ever approved for implementation (currently out of scope).")
+    lines.append("4. The remaining unresolved `scanning.*` parameters (4 Table-I hardware symbols P_t/G_t/G_r/L + beam spacing + S_0 + P_d/P_f/SNR_min + the operational RCS value/distribution) — required only if the physical Eqs. (16)-(20) chain is ever approved for implementation (currently out of scope).")
     lines.append("5. `optimization.evaluation_budget` — set per experiment (by design unresolved in the register).")
     lines.append("")
     lines.append("## 7. Policy reminders (unchanged by M8A)")

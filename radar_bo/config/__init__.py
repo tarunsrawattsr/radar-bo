@@ -25,7 +25,12 @@ from radar_bo.config.provenance import (
     build_default_provenance,
 )
 from radar_bo.config.resource_config import ResourceConfig, TimeBudgetSemantics
-from radar_bo.config.scanning_config import RESOLVABLE_FIELDS, ScanningConfig
+from radar_bo.config.scanning_config import (
+    RESOLVABLE_FIELDS,
+    SPEED_OF_LIGHT_M_S,
+    ScanningConfig,
+)
+from radar_bo.config.proposed_research_profile import ProposedResearchProfile
 from radar_bo.config.simulation_config import SimulationConfig
 from radar_bo.config.tracking_config import (
     CovarianceUpdateMethod,
@@ -44,6 +49,8 @@ __all__ = [
     "ManeuverabilityInterpretation",
     "ScanningConfig",
     "RESOLVABLE_FIELDS",
+    "SPEED_OF_LIGHT_M_S",
+    "ProposedResearchProfile",
     "ResourceConfig",
     "TimeBudgetSemantics",
     "EnvironmentConfig",
