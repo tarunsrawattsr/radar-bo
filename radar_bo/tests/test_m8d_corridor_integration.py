@@ -185,6 +185,47 @@ class TestAbstractAllocationProblem:
             sample = np.full(2 * n, problem.budget_total / (2 * n))
             assert ref.objective_value >= problem.objective(sample)
 
+    def test_reference_solution_variable_order_and_optimality(self):
+        """Regression (M8D execution finding): the KKT water-filling reference
+        must use per-task INTERLEAVED centers matching the variable order
+        [p_0, q_0, p_1, q_1, ...] - a m1-then-m2 concatenation assigned centers
+        to the wrong variables and produced a sub-optimal 'reference' that the
+        BO methods exceeded during the first M8D execution."""
+        problem = AbstractCorridorAllocation(num_tasks=2)
+        ref = problem.reference_solution()
+        # variable order: config center of variable 2i must be m1[i], of 2i+1 m2[i]
+        for i in range(problem.num_tasks):
+            assert problem.variable_names[2 * i] == f"task{i}_alloc_a"
+            assert problem.variable_names[2 * i + 1] == f"task{i}_alloc_b"
+        # independent KKT computation (task-major bisection written out here)
+        w = np.asarray(np.repeat(problem.weights, 2), dtype=np.float64)
+        m = np.asarray([c for i in range(problem.num_tasks)
+                        for c in (problem.m1[i], problem.m2[i])])
+        def total(lam):
+            return float(np.sum(np.clip(m - lam / (2.0 * w), 0.0, problem.u_max)))
+        lo, hi = 0.0, 2.0 * float(np.max(w * m))
+        for _ in range(200):
+            mid = 0.5 * (lo + hi)
+            if total(mid) > problem.budget_total:
+                lo = mid
+            else:
+                hi = mid
+        lam = 0.5 * (lo + hi)
+        x_star = np.clip(m - lam / (2.0 * w), 0.0, problem.u_max)
+        assert ref.objective_value == pytest.approx(problem.objective(x_star), abs=1e-9, rel=1e-12)
+        # budget exactly binding and the reference dominates random feasible sampling
+        assert abs(sum(ref.config) - problem.budget_total) <= 1e-9
+        rng = np.random.default_rng(0)
+        best_random = -np.inf
+        for _ in range(20000):
+            x = rng.uniform(0.0, problem.u_max, 2 * problem.num_tasks)
+            ssum = x.sum()
+            if ssum > problem.budget_total:
+                x = x * (problem.budget_total / ssum)
+            if problem.is_feasible(x):
+                best_random = max(best_random, problem.objective(x))
+        assert ref.objective_value >= best_random
+
     def test_recommended_blocks_enable_block_architectures(self):
         problem = AbstractCorridorAllocation(num_tasks=4)
         blocks = problem.recommended_blocks

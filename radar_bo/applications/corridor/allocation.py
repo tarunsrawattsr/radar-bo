@@ -124,7 +124,10 @@ class AbstractCorridorAllocation(OptimizationProblem):
     def reference_solution(self) -> ReferenceSolution:
         n = self.num_tasks
         w = np.asarray(np.repeat(self.weights, 2), dtype=np.float64)  # per-VARIABLE task weights
-        m = np.asarray(self.m1 + self.m2, dtype=np.float64)  # per-variable centers
+        # per-variable centers in VARIABLE ORDER [p_0, q_0, p_1, q_1, ...]:
+        # variable 2i is task i's a-allocation (center m1[i]), variable 2i+1 its
+        # b-allocation (center m2[i]) — interleaved, NOT m1-then-m2 concatenation.
+        m = np.asarray([c for i in range(n) for c in (self.m1[i], self.m2[i])], dtype=np.float64)
         # p_i(lambda) = clip(m_i - lambda / (2 w_i), 0, u_max); decreasing in lambda.
         def total_alloc(lam: float) -> float:
             return float(np.sum(np.clip(m - lam / (2.0 * w), 0.0, self.u_max)))
