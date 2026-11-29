@@ -1,0 +1,50 @@
+{
+ "group_key": [
+  "benchmark_b",
+  2,
+  1
+ ],
+ "rows": [
+  [
+   1.5,
+   1.4415961271963373
+  ],
+  [
+   1.0,
+   4.091991363691613
+  ],
+  [
+   0.5,
+   5.381433132192782
+  ],
+  [
+   1.0,
+   3.03194829291645
+  ],
+  [
+   0.5,
+   1.3404169724716475
+  ],
+  [
+   1.0,
+   4.031129864471293
+  ],
+  [
+   0.5,
+   4.851909744316351
+  ],
+  [
+   2.0,
+   1.6065200877512686
+  ]
+ ],
+ "design_sha256": "7d8b03a3d266ce7688041fc62b280d04cf207954e410a686a979fb24c5eaf025",
+ "metadata": {
+  "mode": "explicit_shared",
+  "sampler": "seeded_uniform_feasible",
+  "sharing_policy": "same_seed_with_stored_record_verification",
+  "size": 8,
+  "seed": 1,
+  "problem_id": "synthetic_mixed_constrained_B"
+ }
+}

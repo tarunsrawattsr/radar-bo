@@ -1,0 +1,429 @@
+{
+ "experiment_id": "m8c1_comparative_independent",
+ "description": "M8C-1 comparative numerical study: independent random-search control in the default seeded-sampler mode (plain random_search has no initial phase by identity)",
+ "result_label": "generic synthetic numerical experiment; no radar claims",
+ "configuration": {
+  "experiment_id": "m8c1_comparative_independent",
+  "description": "M8C-1 comparative numerical study: independent random-search control in the default seeded-sampler mode (plain random_search has no initial phase by identity)",
+  "result_label": "generic synthetic numerical experiment; no radar claims",
+  "benchmark_ids": [
+   "benchmark_a",
+   "benchmark_b",
+   "separable_4d",
+   "coupled_4d",
+   "constrained_mixed_8d"
+  ],
+  "algorithm_ids": [
+   "random_search"
+  ],
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "dimensions": [],
+  "initial_design": {
+   "size": 8,
+   "sampler": "seeded_uniform_feasible",
+   "mode": "seeded_sampler",
+   "sharing_policy": "same_seed_with_stored_record_verification"
+  },
+  "stopping": {
+   "evaluation_budget": 40,
+   "max_bo_iterations": null,
+   "evaluations_per_block_visit": 1,
+   "cycle_patience": null,
+   "patience": null,
+   "runtime_budget_s": null,
+   "improvement_tolerance": null
+  },
+  "candidate_pool": {
+   "acquisition": "log_expected_improvement",
+   "num_acquisition_candidates": 500
+  },
+  "gp": {
+   "surrogate": "single_task_gp",
+   "kernel": "matern_5_2",
+   "matern_nu": 2.5,
+   "ard_num_dims": true,
+   "input_normalization": true,
+   "outcome_standardization": true,
+   "precision": "float64",
+   "device": "cpu",
+   "refit_per_observation": true,
+   "noise_inferred": true
+  },
+  "acquisition": {
+   "acquisition": "log_expected_improvement",
+   "num_acquisition_candidates": 500
+  },
+  "runtime_measurement": {
+   "stage_timers": true,
+   "per_iteration_diagnostics": true,
+   "per_iteration_elapsed_and_attempts": true,
+   "timer_boundary_documentation": "see framework.runtime_analysis.TIMER_BOUNDARIES"
+  },
+  "statistics": {
+   "threshold_closures": [
+    0.5,
+    0.9,
+    0.99
+   ],
+   "bootstrap_replications": 10000,
+   "bootstrap_seed": 2026,
+   "confidence_level": 0.95,
+   "paired_tie_tolerance": 1e-09,
+   "multiple_comparison_correction": "holm",
+   "audit_recompute_initial_objectives": true
+  },
+  "output_dir": "research_results/m8c1_comparative_study/independent",
+  "checkpoint": {
+   "enabled": true,
+   "atomic_write": true,
+   "per_run_files": true,
+   "resume": true,
+   "verify_compatibility_on_resume": true,
+   "reject_incompatible_records": true,
+   "retry_failed_runs": true
+  }
+ },
+ "status_counts": {
+  "completed": 25
+ },
+ "shared_initialization_verification": {
+  "verified": true,
+  "issues": [],
+  "groups": [],
+  "excluded_no_initial_design_phase": [
+   "random_search"
+  ],
+  "policy_note": "plain random search has no initial-design phase by construction; shared-initial-design fairness applies to the BO methods and the shared-start random search; every method is validated directly against the persisted authoritative design (rows, fingerprint, and on deterministic problems recomputed objectives), cross-method comparison is reported separately from single-method authoritative validation, and missing required records are identified from the requested run manifest",
+  "audit_objective_evaluations": 0,
+  "optimization_objective_evaluations_note": "audit evaluations above are separate from optimization objective calls; audit values never enter the GP dataset or any run's budget"
+ },
+ "analysis": {
+  "incomplete_records_excluded": 0,
+  "benchmark_a": {
+   "per_method": {
+    "random_search": {
+     "n_valid_runs": 5,
+     "final_objective": {
+      "n": 5,
+      "mean": 8.61232072804885,
+      "median": 9.338092524696092,
+      "stdev": 1.3827237320057264,
+      "min": 6.900659078010852,
+      "max": 9.944397243619676,
+      "iqr": 2.1710913961954734
+     },
+     "gap": {
+      "label": "simple_regret",
+      "mean": 1.387679271951151,
+      "median": 0.6619074753039076,
+      "exceeds_reference_runs": 0
+     },
+     "normalized_gap_closure": {
+      "values": [
+       0.9810868452221507,
+       0.9658707892764754,
+       0.9997140844992509,
+       0.9977507547873524,
+       0.9599416302546715
+      ],
+      "undefined_reasons": [],
+      "mean": 0.9808728208079802
+     },
+     "threshold_analysis": [
+      {
+       "fraction": 0.5,
+       "runs_reached": "5/5",
+       "successful_evaluations_required_mean": 6.4,
+       "attempted_evaluations_required_mean": null,
+       "wall_clock_s_required_mean": null
+      },
+      {
+       "fraction": 0.9,
+       "runs_reached": "5/5",
+       "successful_evaluations_required_mean": 9.2,
+       "attempted_evaluations_required_mean": null,
+       "wall_clock_s_required_mean": null
+      },
+      {
+       "fraction": 0.99,
+       "runs_reached": "2/5",
+       "successful_evaluations_required_mean": 17.0,
+       "attempted_evaluations_required_mean": null,
+       "wall_clock_s_required_mean": null
+      }
+     ],
+     "evaluation_failure_frequency": 0.0,
+     "runtime_decomposition_mean_s": {},
+     "unattributed_overhead_mean_s": 0.004080952200092724,
+     "wall_runtime_mean_s": 0.004080952200092724,
+     "stopping_reasons": [
+      "evaluation_budget_exhausted"
+     ]
+    }
+   },
+   "paired_comparisons": {}
+  },
+  "benchmark_b": {
+   "per_method": {
+    "random_search": {
+     "n_valid_runs": 5,
+     "final_objective": {
+      "n": 5,
+      "mean": 9.780043009353578,
+      "median": 9.224302569848795,
+      "stdev": 1.0047010467917037,
+      "min": 8.935614099449689,
+      "max": 10.92193128193236,
+      "iqr": 1.832225842704867
+     },
+     "gap": {
+      "label": "simple_regret",
+      "mean": 1.219956990646421,
+      "median": 1.7756974301512045,
+      "exceeds_reference_runs": 0
+     },
+     "normalized_gap_closure": {
+      "values": [
+       0.6849012057241007,
+       0.9440092043440768,
+       0.984371620129404,
+       0.3625096859394801,
+       0.8647563450714862
+      ],
+      "undefined_reasons": [],
+      "mean": 0.7681096122417096
+     },
+     "threshold_analysis": [
+      {
+       "fraction": 0.5,
+       "runs_reached": "4/5",
+       "successful_evaluations_required_mean": 8.75,
+       "attempted_evaluations_required_mean": null,
+       "wall_clock_s_required_mean": null
+      },
+      {
+       "fraction": 0.9,
+       "runs_reached": "2/5",
+       "successful_evaluations_required_mean": 13.5,
+       "attempted_evaluations_required_mean": null,
+       "wall_clock_s_required_mean": null
+      },
+      {
+       "fraction": 0.99,
+       "runs_reached": "0/5",
+       "successful_evaluations_required_mean": null,
+       "attempted_evaluations_required_mean": null,
+       "wall_clock_s_required_mean": null
+      }
+     ],
+     "evaluation_failure_frequency": 0.0,
+     "runtime_decomposition_mean_s": {},
+     "unattributed_overhead_mean_s": 0.006967497599907802,
+     "wall_runtime_mean_s": 0.006967497599907802,
+     "stopping_reasons": [
+      "evaluation_budget_exhausted"
+     ]
+    }
+   },
+   "paired_comparisons": {}
+  },
+  "constrained_mixed_8d": {
+   "per_method": {
+    "random_search": {
+     "n_valid_runs": 5,
+     "final_objective": {
+      "n": 5,
+      "mean": 38.36561656966066,
+      "median": 38.54438809905023,
+      "stdev": 0.5084181753891134,
+      "min": 37.66780690565895,
+      "max": 38.9247451458098,
+      "iqr": 0.6350278591552225
+     },
+     "gap": {
+      "label": "reference_gap",
+      "mean": 1.1643834303393406,
+      "median": 0.9856119009497704,
+      "exceeds_reference_runs": 0
+     },
+     "normalized_gap_closure": {
+      "values": [
+       0.7344372549598375,
+       0.8310141696293138,
+       0.7498152524415838,
+       0.746361404982516,
+       0.7409441636665439
+      ],
+      "undefined_reasons": [],
+      "mean": 0.760514449135959
+     },
+     "threshold_analysis": [
+      {
+       "fraction": 0.5,
+       "runs_reached": "5/5",
+       "successful_evaluations_required_mean": 12.2,
+       "attempted_evaluations_required_mean": null,
+       "wall_clock_s_required_mean": null
+      },
+      {
+       "fraction": 0.9,
+       "runs_reached": "0/5",
+       "successful_evaluations_required_mean": null,
+       "attempted_evaluations_required_mean": null,
+       "wall_clock_s_required_mean": null
+      },
+      {
+       "fraction": 0.99,
+       "runs_reached": "0/5",
+       "successful_evaluations_required_mean": null,
+       "attempted_evaluations_required_mean": null,
+       "wall_clock_s_required_mean": null
+      }
+     ],
+     "evaluation_failure_frequency": 0.0,
+     "runtime_decomposition_mean_s": {},
+     "unattributed_overhead_mean_s": 0.028727742200499052,
+     "wall_runtime_mean_s": 0.028727742200499052,
+     "stopping_reasons": [
+      "evaluation_budget_exhausted"
+     ]
+    }
+   },
+   "paired_comparisons": {}
+  },
+  "coupled_4d": {
+   "per_method": {
+    "random_search": {
+     "n_valid_runs": 5,
+     "final_objective": {
+      "n": 5,
+      "mean": 3.9792746845744857,
+      "median": 4.176240365559824,
+      "stdev": 7.712086345409475,
+      "min": -8.326944693338337,
+      "max": 11.884669048601081,
+      "iqr": 5.493959527191581
+     },
+     "gap": {
+      "label": "simple_regret",
+      "mean": 16.020725315425512,
+      "median": 15.823759634440176,
+      "exceeds_reference_runs": 0
+     },
+     "normalized_gap_closure": {
+      "values": [
+       0.8234633663622232,
+       0.8817709336469635,
+       0.6722154037950777,
+       0.8922176076710024,
+       0.8985342881706282
+      ],
+      "undefined_reasons": [],
+      "mean": 0.8336403199291791
+     },
+     "threshold_analysis": [
+      {
+       "fraction": 0.5,
+       "runs_reached": "5/5",
+       "successful_evaluations_required_mean": 3.4,
+       "attempted_evaluations_required_mean": null,
+       "wall_clock_s_required_mean": null
+      },
+      {
+       "fraction": 0.9,
+       "runs_reached": "0/5",
+       "successful_evaluations_required_mean": null,
+       "attempted_evaluations_required_mean": null,
+       "wall_clock_s_required_mean": null
+      },
+      {
+       "fraction": 0.99,
+       "runs_reached": "0/5",
+       "successful_evaluations_required_mean": null,
+       "attempted_evaluations_required_mean": null,
+       "wall_clock_s_required_mean": null
+      }
+     ],
+     "evaluation_failure_frequency": 0.0,
+     "runtime_decomposition_mean_s": {},
+     "unattributed_overhead_mean_s": 0.0043257397996057986,
+     "wall_runtime_mean_s": 0.0043257397996057986,
+     "stopping_reasons": [
+      "evaluation_budget_exhausted"
+     ]
+    }
+   },
+   "paired_comparisons": {}
+  },
+  "separable_4d": {
+   "per_method": {
+    "random_search": {
+     "n_valid_runs": 5,
+     "final_objective": {
+      "n": 5,
+      "mean": 29.678544318887543,
+      "median": 32.687065634761545,
+      "stdev": 5.320080113440245,
+      "min": 20.6937760027795,
+      "max": 33.22616733033935,
+      "iqr": 3.975175764832443
+     },
+     "gap": {
+      "label": "simple_regret",
+      "mean": 10.321455681112456,
+      "median": 7.312934365238455,
+      "exceeds_reference_runs": 0
+     },
+     "normalized_gap_closure": {
+      "values": [
+       0.8380472919616399,
+       0.8850320600971298,
+       0.7196515922331955,
+       0.8691031758581486,
+       0.8888991208547918
+      ],
+      "undefined_reasons": [],
+      "mean": 0.8401466482009811
+     },
+     "threshold_analysis": [
+      {
+       "fraction": 0.5,
+       "runs_reached": "5/5",
+       "successful_evaluations_required_mean": 4.4,
+       "attempted_evaluations_required_mean": null,
+       "wall_clock_s_required_mean": null
+      },
+      {
+       "fraction": 0.9,
+       "runs_reached": "0/5",
+       "successful_evaluations_required_mean": null,
+       "attempted_evaluations_required_mean": null,
+       "wall_clock_s_required_mean": null
+      },
+      {
+       "fraction": 0.99,
+       "runs_reached": "0/5",
+       "successful_evaluations_required_mean": null,
+       "attempted_evaluations_required_mean": null,
+       "wall_clock_s_required_mean": null
+      }
+     ],
+     "evaluation_failure_frequency": 0.0,
+     "runtime_decomposition_mean_s": {},
+     "unattributed_overhead_mean_s": 0.004530142200019327,
+     "wall_runtime_mean_s": 0.004530142200019327,
+     "stopping_reasons": [
+      "evaluation_budget_exhausted"
+     ]
+    }
+   },
+   "paired_comparisons": {}
+  }
+ }
+}

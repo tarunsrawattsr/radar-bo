@@ -1,0 +1,33 @@
+{
+ "run_id": "0c9da8ca2001ddf9",
+ "experiment_id": "m8c1_comparative_shared",
+ "experiment_config_fingerprint": "6b4d31b211f58ed05571c6057b9c7fe51679433c8b3e7b8672f2eb86416578e5",
+ "benchmark_id": "coupled_4d",
+ "dimension": 4,
+ "algorithm_id": "reference",
+ "architecture": "reference",
+ "seed": null,
+ "algorithm_version": "independent reference solvers (analytic/enumeration/numerical; no BO)",
+ "source_commit": "c49e047361e79cf675950db6d17d3fb253304d55",
+ "dependency_versions": {
+  "numpy": "2.4.6",
+  "torch": "2.15.0+cu132",
+  "gpytorch": "1.15.2",
+  "botorch": "0.18.1",
+  "scipy": "1.17.1",
+  "pydantic": "2.14.4"
+ },
+ "reference_objective": 20.0,
+ "reference_method": "analytic_exact",
+ "reference_is_exact": true,
+ "reference_config": [
+  0.802496,
+  -2.570666,
+  -2.177797,
+  1.40555
+ ],
+ "stopping_reason": "not_applicable",
+ "runtime_measurements": {
+  "wall_runtime_s": 0.0
+ }
+}

@@ -1,0 +1,486 @@
+{
+ "run_id": "a94de6131a479b98",
+ "experiment_id": "m8c1_comparative_independent",
+ "experiment_config_fingerprint": "e9f0b6cd6515c43bd8fcd3d5c367cc0b0b1a311a2cee01368f1c1f0ff0b179f0",
+ "benchmark_id": "benchmark_a",
+ "dimension": 2,
+ "algorithm_id": "random_search",
+ "architecture": "random_search",
+ "seed": 0,
+ "algorithm_version": "random_search/m6-engine-companion/1.0",
+ "source_commit": "c49e047361e79cf675950db6d17d3fb253304d55",
+ "dependency_versions": {
+  "numpy": "2.4.6",
+  "torch": "2.15.0+cu132",
+  "gpytorch": "1.15.2",
+  "botorch": "0.18.1",
+  "scipy": "1.17.1",
+  "pydantic": "2.14.4"
+ },
+ "hyperparameters": {
+  "evaluation_budget": 40,
+  "num_initial_observations": 8,
+  "num_acquisition_candidates": 500,
+  "evaluations_per_block_visit": 1,
+  "cycle_patience": null,
+  "max_bo_iterations": null,
+  "patience": null,
+  "runtime_budget_s": null,
+  "improvement_tolerance": null,
+  "gp": {
+   "surrogate": "single_task_gp",
+   "kernel": "matern_5_2",
+   "matern_nu": 2.5,
+   "ard_num_dims": true,
+   "input_normalization": true,
+   "outcome_standardization": true,
+   "precision": "float64",
+   "device": "cpu",
+   "refit_per_observation": true,
+   "noise_inferred": true
+  },
+  "acquisition": {
+   "acquisition": "log_expected_improvement",
+   "num_acquisition_candidates": 500
+  },
+  "initial_design": {
+   "size": 8,
+   "sampler": "seeded_uniform_feasible",
+   "mode": "seeded_sampler",
+   "sharing_policy": "same_seed_with_stored_record_verification"
+  }
+ },
+ "initial_design": [],
+ "initial_design_fingerprint": null,
+ "initial_design_source": null,
+ "observations": [
+  {
+   "config": [
+    2.739233746429086,
+    -4.604265724722594
+   ],
+   "objective": -129.91945459243294,
+   "evaluation_id": "synthetic_quadratic_A_eval_00001_b6169e85"
+  },
+  {
+   "config": [
+    -9.180529521276107,
+    -9.669447289429417
+   ],
+   "objective": -435.37408079079233,
+   "evaluation_id": "synthetic_quadratic_A_eval_00002_15bfdc3b"
+  },
+  {
+   "config": [
+    6.265404784005447,
+    8.255111545554435
+   ],
+   "objective": 1.2392760070375164,
+   "evaluation_id": "synthetic_quadratic_A_eval_00003_52e2ce59"
+  },
+  {
+   "config": [
+    2.132715515343598,
+    4.589931219679968
+   ],
+   "objective": 1.3180741000165792,
+   "evaluation_id": "synthetic_quadratic_A_eval_00004_1ee714f2"
+  },
+  {
+   "config": [
+    0.8724998293084578,
+    8.701448475755363
+   ],
+   "objective": 0.8418953276678138,
+   "evaluation_id": "synthetic_quadratic_A_eval_00005_d3853a04"
+  },
+  {
+   "config": [
+    6.317071082430644,
+    -9.945229996597039
+   ],
+   "objective": -291.8948011196778,
+   "evaluation_id": "synthetic_quadratic_A_eval_00006_51b96d62"
+  },
+  {
+   "config": [
+    7.148085531751388,
+    -9.328288493890714
+   ],
+   "objective": -276.492848584254,
+   "evaluation_id": "synthetic_quadratic_A_eval_00007_4de5c0f9"
+  },
+  {
+   "config": [
+    4.59310892859888,
+    -6.48688758794882
+   ],
+   "objective": -178.52577897493006,
+   "evaluation_id": "synthetic_quadratic_A_eval_00008_cbc1457c"
+  },
+  {
+   "config": [
+    7.26357844699773,
+    0.8292244049818347
+   ],
+   "objective": -44.75130440878491,
+   "evaluation_id": "synthetic_quadratic_A_eval_00009_6d1e2de7"
+  },
+  {
+   "config": [
+    -4.005762189252304,
+    -1.546255576046832
+   ],
+   "objective": -122.83345264313982,
+   "evaluation_id": "synthetic_quadratic_A_eval_00010_c5b1d808"
+  },
+  {
+   "config": [
+    -9.43360657709074,
+    -7.514334470008722
+   ],
+   "objective": -373.7898179862517,
+   "evaluation_id": "synthetic_quadratic_A_eval_00011_04632757"
+  },
+  {
+   "config": [
+    3.412488293872606,
+    2.9437902314850017
+   ],
+   "objective": -8.122979892311822,
+   "evaluation_id": "synthetic_quadratic_A_eval_00012_8d60a450"
+  },
+  {
+   "config": [
+    2.307702229625077,
+    -2.326448914762331
+   ],
+   "objective": -82.17480289881739,
+   "evaluation_id": "synthetic_quadratic_A_eval_00013_64b6050e"
+  },
+  {
+   "config": [
+    9.944198715784221,
+    9.616706775524602
+   ],
+   "objective": -37.36816872738152,
+   "evaluation_id": "synthetic_quadratic_A_eval_00014_e792eab5"
+  },
+  {
+   "config": [
+    3.710839689613895,
+    3.009185525356326
+   ],
+   "objective": -7.60737933559942,
+   "evaluation_id": "synthetic_quadratic_A_eval_00015_ec4598b7"
+  },
+  {
+   "config": [
+    3.7689346114188016,
+    -2.2215715204179247
+   ],
+   "objective": -78.83833573956909,
+   "evaluation_id": "synthetic_quadratic_A_eval_00016_01c32103"
+  },
+  {
+   "config": [
+    -7.298069899551775,
+    4.429766803881634
+   ],
+   "objective": -114.27250551648225,
+   "evaluation_id": "synthetic_quadratic_A_eval_00017_8367e79d"
+  },
+  {
+   "config": [
+    0.5070864495145173,
+    -3.7951624888208872
+   ],
+   "objective": -119.85112967625358,
+   "evaluation_id": "synthetic_quadratic_A_eval_00018_ecd5f265"
+  },
+  {
+   "config": [
+    -0.2832928233642189,
+    7.789756686980006
+   ],
+   "objective": -4.661117537156836,
+   "evaluation_id": "synthetic_quadratic_A_eval_00019_c9fa777c"
+  },
+  {
+   "config": [
+    8.680870319124992,
+    -2.8440960658185954
+   ],
+   "objective": -117.72528304298291,
+   "evaluation_id": "synthetic_quadratic_A_eval_00020_5d5180f5"
+  },
+  {
+   "config": [
+    1.4305966145952187,
+    -3.5626121784811566
+   ],
+   "objective": -110.11625127591566,
+   "evaluation_id": "synthetic_quadratic_A_eval_00021_0ccc0a20"
+  },
+  {
+   "config": [
+    1.886000603993935,
+    -3.2417754898573348
+   ],
+   "objective": -101.63566943089333,
+   "evaluation_id": "synthetic_quadratic_A_eval_00022_608bf8ce"
+  },
+  {
+   "config": [
+    -2.1676199894367754,
+    7.805487040095848
+   ],
+   "objective": -22.488530900387342,
+   "evaluation_id": "synthetic_quadratic_A_eval_00023_b0448d91"
+  },
+  {
+   "config": [
+    -5.456848129332405,
+    2.4637428937208483
+   ],
+   "objective": -92.65725978870518,
+   "evaluation_id": "synthetic_quadratic_A_eval_00024_54b89fd8"
+  },
+  {
+   "config": [
+    -8.319693128352304,
+    6.652882953067955
+   ],
+   "objective": -130.00448271146232,
+   "evaluation_id": "synthetic_quadratic_A_eval_00025_70cce3d4"
+  },
+  {
+   "config": [
+    5.741966149773667,
+    -5.212611140140957
+   ],
+   "objective": -149.09932753308235,
+   "evaluation_id": "synthetic_quadratic_A_eval_00026_b20c8139"
+  },
+  {
+   "config": [
+    7.529684616214077,
+    -8.828639303896113
+   ],
+   "objective": -263.1556360405557,
+   "evaluation_id": "synthetic_quadratic_A_eval_00027_7ba57d49"
+  },
+  {
+   "config": [
+    -3.277658789086793,
+    -6.994410662103219
+   ],
+   "objective": -237.41795270571504,
+   "evaluation_id": "synthetic_quadratic_A_eval_00028_49f6a187"
+  },
+  {
+   "config": [
+    -0.9932126670142605,
+    5.9264854057458844
+   ],
+   "objective": -11.81079949279563,
+   "evaluation_id": "synthetic_quadratic_A_eval_00029_8581b36a"
+  },
+  {
+   "config": [
+    -5.387155820125051,
+    -8.959573978711807
+   ],
+   "objective": -330.11336974464234,
+   "evaluation_id": "synthetic_quadratic_A_eval_00030_e117445e"
+  },
+  {
+   "config": [
+    -1.908963203569435,
+    -6.029739109814893
+   ],
+   "objective": -194.2828798513339,
+   "evaluation_id": "synthetic_quadratic_A_eval_00031_195d6c4a"
+  },
+  {
+   "config": [
+    -8.184939087617561,
+    1.6066477197370137
+   ],
+   "objective": -157.82339121245587,
+   "evaluation_id": "synthetic_quadratic_A_eval_00032_043b10ab"
+  },
+  {
+   "config": [
+    -4.026077343621548,
+    3.4398975591271874
+   ],
+   "objective": -60.780210548031256,
+   "evaluation_id": "synthetic_quadratic_A_eval_00033_145f62d9"
+  },
+  {
+   "config": [
+    -6.009691120635734,
+    8.842262210129956
+   ],
+   "objective": -83.13125037671905,
+   "evaluation_id": "synthetic_quadratic_A_eval_00034_56f73d81"
+  },
+  {
+   "config": [
+    -2.697796635103429,
+    -7.8900944085954094
+   ],
+   "objective": -256.1236323904218,
+   "evaluation_id": "synthetic_quadratic_A_eval_00035_7efdf8bd"
+  },
+  {
+   "config": [
+    2.5821630307941845,
+    8.543091061357348
+   ],
+   "objective": 7.353681698861076,
+   "evaluation_id": "synthetic_quadratic_A_eval_00036_2deb6d35"
+  },
+  {
+   "config": [
+    -1.1924569056843204,
+    9.091809873814746
+   ],
+   "objective": -15.598096410367434,
+   "evaluation_id": "synthetic_quadratic_A_eval_00037_1c5c901f"
+  },
+  {
+   "config": [
+    -0.0020837262470596585,
+    -1.4954275030184903
+   ],
+   "objective": -77.87504988589485,
+   "evaluation_id": "synthetic_quadratic_A_eval_00038_da6ad817"
+  },
+  {
+   "config": [
+    2.4042690403075557,
+    9.901930104706484
+   ],
+   "objective": 1.4989473732522862,
+   "evaluation_id": "synthetic_quadratic_A_eval_00039_cb5cbc75"
+  },
+  {
+   "config": [
+    8.978873498755306,
+    -0.7990972138180794
+   ],
+   "objective": -84.00361105147537,
+   "evaluation_id": "synthetic_quadratic_A_eval_00040_82ff8526"
+  }
+ ],
+ "failures": [],
+ "evaluation_sequence": [
+  -129.91945459243294,
+  -435.37408079079233,
+  1.2392760070375164,
+  1.3180741000165792,
+  0.8418953276678138,
+  -291.8948011196778,
+  -276.492848584254,
+  -178.52577897493006,
+  -44.75130440878491,
+  -122.83345264313982,
+  -373.7898179862517,
+  -8.122979892311822,
+  -82.17480289881739,
+  -37.36816872738152,
+  -7.60737933559942,
+  -78.83833573956909,
+  -114.27250551648225,
+  -119.85112967625358,
+  -4.661117537156836,
+  -117.72528304298291,
+  -110.11625127591566,
+  -101.63566943089333,
+  -22.488530900387342,
+  -92.65725978870518,
+  -130.00448271146232,
+  -149.09932753308235,
+  -263.1556360405557,
+  -237.41795270571504,
+  -11.81079949279563,
+  -330.11336974464234,
+  -194.2828798513339,
+  -157.82339121245587,
+  -60.780210548031256,
+  -83.13125037671905,
+  -256.1236323904218,
+  7.353681698861076,
+  -15.598096410367434,
+  -77.87504988589485,
+  1.4989473732522862,
+  -84.00361105147537
+ ],
+ "incumbent_history": [
+  -129.91945459243294,
+  -129.91945459243294,
+  1.2392760070375164,
+  1.3180741000165792,
+  1.3180741000165792,
+  1.3180741000165792,
+  1.3180741000165792,
+  1.3180741000165792,
+  1.3180741000165792,
+  1.3180741000165792,
+  1.3180741000165792,
+  1.3180741000165792,
+  1.3180741000165792,
+  1.3180741000165792,
+  1.3180741000165792,
+  1.3180741000165792,
+  1.3180741000165792,
+  1.3180741000165792,
+  1.3180741000165792,
+  1.3180741000165792,
+  1.3180741000165792,
+  1.3180741000165792,
+  1.3180741000165792,
+  1.3180741000165792,
+  1.3180741000165792,
+  1.3180741000165792,
+  1.3180741000165792,
+  1.3180741000165792,
+  1.3180741000165792,
+  1.3180741000165792,
+  1.3180741000165792,
+  1.3180741000165792,
+  1.3180741000165792,
+  1.3180741000165792,
+  1.3180741000165792,
+  7.353681698861076,
+  7.353681698861076,
+  7.353681698861076,
+  7.353681698861076,
+  7.353681698861076
+ ],
+ "final_incumbent_config": [
+  2.5821630307941845,
+  8.543091061357348
+ ],
+ "final_objective": 7.353681698861076,
+ "reference_objective": 10.0,
+ "reference_method": "analytic_exact",
+ "reference_is_exact": true,
+ "evaluation_counts": {
+  "n_objective_evaluations": 40,
+  "n_failed_attempts": 0,
+  "n_rejected_infeasible": 0,
+  "n_skipped_duplicates": 0
+ },
+ "block_cycle_diagnostics": {
+  "search_strategy": "random_search"
+ },
+ "iteration_diagnostics": [],
+ "runtime_measurements": {
+  "wall_runtime_s": 0.0041082829993683845
+ },
+ "stopping_reason": "evaluation_budget_exhausted",
+ "early_completion": "full"
+}
