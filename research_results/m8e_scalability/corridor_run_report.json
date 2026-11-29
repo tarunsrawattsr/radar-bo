@@ -1,0 +1,13 @@
+{
+ "scope": "M8D UAV corridor scenario simulation (planar, computer-based; no radar claims)",
+ "output_dir": "research_results/m8e_scalability",
+ "optimization": {
+  "execution_status": "completed",
+  "output_dir": "research_results/m8e_scalability/corridor_optimization",
+  "demo_summary_path": "research_results/m8e_scalability/corridor_optimization/demo_summary.json",
+  "per_config_status": {
+   "m8e_scalability_n16_shared": "completed",
+   "m8e_scalability_n16_independent": "completed"
+  }
+ }
+}

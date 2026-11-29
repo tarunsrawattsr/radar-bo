@@ -1,0 +1,118 @@
+{
+ "config": {
+  "model_dump": {
+   "experiment_id": "m8e_scalability_n16_shared",
+   "description": "M8E scalability extension: abstract corridor allocation at population N=16 (dimension 32; explicit_shared)",
+   "result_label": "M8E population-dependent ABSTRACT resource-allocation demonstration; synthetic performance provider; generic synthetic numerical results (no radar claims, no physical sensing)",
+   "benchmark_ids": [
+    "corridor_allocation_n16"
+   ],
+   "algorithm_ids": [
+    "joint_bo",
+    "alternating_bo",
+    "pairwise_bo",
+    "random_search_shared_start",
+    "reference"
+   ],
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "dimensions": [],
+   "initial_design": {
+    "size": 8,
+    "sampler": "seeded_uniform_feasible",
+    "mode": "explicit_shared",
+    "sharing_policy": "same_seed_with_stored_record_verification"
+   },
+   "stopping": {
+    "evaluation_budget": 40,
+    "max_bo_iterations": null,
+    "evaluations_per_block_visit": 1,
+    "cycle_patience": null,
+    "patience": null,
+    "runtime_budget_s": null,
+    "improvement_tolerance": null
+   },
+   "candidate_pool": {
+    "acquisition": "log_expected_improvement",
+    "num_acquisition_candidates": 500
+   },
+   "gp": {
+    "surrogate": "single_task_gp",
+    "kernel": "matern_5_2",
+    "matern_nu": 2.5,
+    "ard_num_dims": true,
+    "input_normalization": true,
+    "outcome_standardization": true,
+    "precision": "float64",
+    "device": "cpu",
+    "refit_per_observation": true,
+    "noise_inferred": true
+   },
+   "acquisition": {
+    "acquisition": "log_expected_improvement",
+    "num_acquisition_candidates": 500
+   },
+   "runtime_measurement": {
+    "stage_timers": true,
+    "per_iteration_diagnostics": true,
+    "per_iteration_elapsed_and_attempts": true,
+    "timer_boundary_documentation": "see framework.runtime_analysis.TIMER_BOUNDARIES"
+   },
+   "statistics": {
+    "threshold_closures": [
+     0.5,
+     0.9,
+     0.99
+    ],
+    "bootstrap_replications": 10000,
+    "bootstrap_seed": 2026,
+    "confidence_level": 0.95,
+    "paired_tie_tolerance": 1e-09,
+    "multiple_comparison_correction": "holm",
+    "audit_recompute_initial_objectives": true
+   },
+   "output_dir": "research_results/m8e_scalability/corridor_optimization/shared",
+   "checkpoint": {
+    "enabled": true,
+    "atomic_write": true,
+    "per_run_files": true,
+    "resume": true,
+    "verify_compatibility_on_resume": true,
+    "reject_incompatible_records": true,
+    "retry_failed_runs": true
+   }
+  },
+  "fingerprint": "4961512dd88170971eb89b5515d2d95494d69382f673b9b14f730dedbc8cee70"
+ },
+ "compatibility": {
+  "config_fingerprint": "4961512dd88170971eb89b5515d2d95494d69382f673b9b14f730dedbc8cee70",
+  "benchmark_versions": {
+   "corridor_allocation_n16": "radar_bo.applications.corridor.allocation.AbstractCorridorAllocation (M8D abstract resource-allocation demonstration; synthetic performance provider)"
+  },
+  "algorithm_versions": {
+   "joint_bo": "bo_single_candidate_log_ei_matern52 (block-cyclic engine, M6 refactor; joint preserved bit-for-bit vs M5)",
+   "alternating_bo": "bo_single_candidate_log_ei_matern52 (block-cyclic engine, M6 refactor; joint preserved bit-for-bit vs M5)",
+   "pairwise_bo": "bo_single_candidate_log_ei_matern52 (block-cyclic engine, M6 refactor; joint preserved bit-for-bit vs M5)",
+   "random_search_shared_start": "random_search/m6-engine-companion/1.0 + shared-start prefix (M8A-R1: authoritative initial design evaluated first, remaining budget uniform random; separately identified from plain random_search)",
+   "reference": "independent reference solvers (analytic/enumeration/numerical; no BO)"
+  },
+  "dependency_versions": {
+   "numpy": "2.4.6",
+   "torch": "2.15.0+cu132",
+   "gpytorch": "1.15.2",
+   "botorch": "0.18.1",
+   "scipy": "1.17.1",
+   "pydantic": "2.14.4"
+  },
+  "source_commit": "e69738aa6a20f7a5386dd4cdf751beee7edda6cb",
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "python": "3.11.2"
+ }
+}

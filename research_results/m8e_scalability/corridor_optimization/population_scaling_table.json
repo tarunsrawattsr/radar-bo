@@ -1,0 +1,105 @@
+{
+  "scope": "M8E population-scaling assembly from persisted M8D (N=2/4/8) + M8E (N=16) summaries; abstract allocation; no radar claims",
+  "per_size": [
+    {
+      "num_tasks": 2,
+      "reference": 156.25,
+      "per_method_mean_final": {
+        "alternating_bo": 154.9081386956966,
+        "joint_bo": 154.1894076879972,
+        "pairwise_bo": 154.1850883127502,
+        "random_search": 151.91779030866044,
+        "random_search_shared_start": 151.91779030866044
+      },
+      "per_method_mean_runtime_s": {
+        "alternating_bo": 27.616752619333358,
+        "joint_bo": 27.713708192000013,
+        "pairwise_bo": 26.240656221666843,
+        "random_search": 0.010766073666673037,
+        "random_search_shared_start": 0.010844455666907985
+      },
+      "n_runs_per_method": {
+        "alternating_bo": 3,
+        "joint_bo": 3,
+        "pairwise_bo": 3,
+        "random_search": 3,
+        "random_search_shared_start": 3
+      }
+    },
+    {
+      "num_tasks": 4,
+      "reference": 275.3846153846154,
+      "per_method_mean_final": {
+        "alternating_bo": 272.985563382948,
+        "joint_bo": 268.3868994099474,
+        "pairwise_bo": 273.1341279085212,
+        "random_search": 259.36861819500723,
+        "random_search_shared_start": 259.36861819500723
+      },
+      "per_method_mean_runtime_s": {
+        "alternating_bo": 48.90537848333346,
+        "joint_bo": 48.772160082666836,
+        "pairwise_bo": 45.27188172966665,
+        "random_search": 0.01673725800022415,
+        "random_search_shared_start": 0.017042005666856614
+      },
+      "n_runs_per_method": {
+        "alternating_bo": 3,
+        "joint_bo": 3,
+        "pairwise_bo": 3,
+        "random_search": 3,
+        "random_search_shared_start": 3
+      }
+    },
+    {
+      "num_tasks": 8,
+      "reference": 511.1111111111111,
+      "per_method_mean_final": {
+        "alternating_bo": 496.3540834919873,
+        "joint_bo": 487.50246669198617,
+        "pairwise_bo": 492.3394661539248,
+        "random_search": 470.9506957194355,
+        "random_search_shared_start": 470.9506957194355
+      },
+      "per_method_mean_runtime_s": {
+        "alternating_bo": 73.52308565533349,
+        "joint_bo": 77.43904291633378,
+        "pairwise_bo": 89.06673821433287,
+        "random_search": 0.05004415533342884,
+        "random_search_shared_start": 0.05075360800007426
+      },
+      "n_runs_per_method": {
+        "alternating_bo": 3,
+        "joint_bo": 3,
+        "pairwise_bo": 3,
+        "random_search": 3,
+        "random_search_shared_start": 3
+      }
+    },
+    {
+      "num_tasks": 16,
+      "reference": 983.7288135593221,
+      "per_method_mean_final": {
+        "alternating_bo": 918.7764853524242,
+        "joint_bo": 889.2599161056743,
+        "pairwise_bo": 897.837527152788,
+        "random_search": 885.1099600683975,
+        "random_search_shared_start": 885.1099600683975
+      },
+      "per_method_mean_runtime_s": {
+        "alternating_bo": 78.91418445199997,
+        "joint_bo": 171.12745695166663,
+        "pairwise_bo": 70.38496835333324,
+        "random_search": 0.3028292099999514,
+        "random_search_shared_start": 0.29473895266695155
+      },
+      "n_runs_per_method": {
+        "alternating_bo": 3,
+        "joint_bo": 3,
+        "pairwise_bo": 3,
+        "random_search": 3,
+        "random_search_shared_start": 3
+      }
+    }
+  ]
+}
