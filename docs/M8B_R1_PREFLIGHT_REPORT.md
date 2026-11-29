@@ -310,3 +310,92 @@ overwritten); no large-scale matrices executed.
   signature groups, zero actionable).
 - **Published commit:** the evidence-commit hash = branch tip at push time
   (`git log -1 origin/arena/7ed2bf69-radar-bo`).
+
+## Addendum — evidence-quality corrections (2026-11-26; reviewed commit `89f68f8`)
+
+Concise record of the "M8B-R1 — Final Integration Evidence Corrections"
+instruction. The implementation/evidence commit policy was independently
+verified and accepted; only the limited test-evidence and documentation
+corrections below were performed. Production implementation, parameter
+profiles, provenance register and historical evidence untouched; no
+physical-model changes, no new sensing capabilities, no application-specific
+optimization.
+
+1. **Corrected readiness counts.** 20 unique components, exactly ONE PRIMARY
+   classification each: 11 ISV (1, 2, 5–13), 3 CA (3, 4, 16), 2 PM (14, 15),
+   2 SU (17, 18), 2 OAS (19, 20) — primaries sum to 20. FIVE components
+   additionally carry a SECONDARY sub-element label (6 +CA, 7 +PM, 8 +SU,
+   15 +CA, 18 +CA): 25 label assignments across 20 unique components. The
+   earlier "13 ISV / 3 CA / 2 PM / 2 SU / 2 OAS" summary conflated unique
+   components with multiple readiness-label assignments and is superseded
+   (register §2 rewritten; this report's §6 corrected; README row corrected).
+   No classification was upgraded; nothing is classified physically validated.
+
+2. **Clarified integration-test coverage (resume).** The composed resume step
+   asserts FOUR distinct properties: (a) reopening completed results (status
+   counts); (b) preservation of existing result records (FULL record-content
+   equality after the resumed execution); (c) zero repeated OPTIMIZATION
+   evaluations — proven by unchanged per-run accounting content, a post-resume
+   whole-store re-validation (evaluation-id uniqueness, accounting identities,
+   incumbent correspondence) and no new records; the unchanged file count is
+   retained only as necessary-but-NOT-sufficient corroboration; (d) AUDIT
+   evaluations are a SEPARATE counter — the resumed execution's only objective
+   evaluations are fresh audit recomputations of the authoritative design rows
+   (`shared_initialization_verification.audit_objective_evaluations` == 6 =
+   2 seeds × 3 rows), which never enter any run's budget or the GP dataset.
+   Interrupted-run recovery is NOT re-claimed by the composed test: it remains
+   covered by the existing checkpoint regression evidence
+   (`test_m7_integration.py::test_interrupted_run_detected_and_redone_once`,
+   `::test_resume_does_not_repeat_completed_runs`, `test_checkpointing.py`).
+
+3. **Corrected reproducibility claims.** The composed comparison establishes
+   FINAL-OBJECTIVE reproducibility: identical per-(method, seed) final incumbent
+   objective values across independent executions into separate directories.
+   Complete trajectory or configuration-sequence reproducibility is NOT claimed.
+   Exact shared START configurations across methods remain verified by the
+   existing fairness verification (row-wise 1e-12 comparison against the
+   persisted authoritative design). All validation stays on generic synthetic
+   benchmarks.
+
+4. **Clarified objective-accounting evidence.** A correctly sized configuration
+   vector and an evaluation-ID prefix do NOT independently establish
+   objective-value ↔ exact-configuration correspondence. The stronger property
+   rests on: analytic benchmark verification including reference-value
+   recomputation at recorded configurations (`test_benchmarks.py`,
+   `test_benchmarks_highdim.py`); the runner's audit recomputation of
+   authoritative design rows (`verify_shared_initialization` +
+   `_recompute_authoritative_objectives`, audit counter separate from budgets);
+   archive validation (incumbent correspondence within 1e-12, per-observation
+   feasibility recomputation, evaluation-id uniqueness, reference-objective
+   consistency); and the composed test's NEW per-observation recomputation for
+   the deterministic noise-free benchmark_a. Qualification: for NOISY problems,
+   stored objectives are stochastic samples and the audit path declines
+   recomputation by design. No numerical algorithm modified.
+
+5. **Documented framework limitations.** Method/mode combinations are NOT
+   unrestricted: plain `random_search` cannot participate in `explicit_shared`
+   matrices, and the incompatibility is rejected at the RUNTIME record-validation
+   boundary (record check 8, at record adoption during `execute()`); the
+   constructor's pre-execution validation (registry ids) does NOT screen the
+   combination. `ExperimentConfig.fingerprint()` includes the declared
+   `output_dir` — execution-DIRECTORY identity, distinguished from scientific
+   configuration identity in test/docstring/register/architecture doc/report;
+   the fingerprint implementation was NOT redesigned. Runner and comparison
+   methods unchanged.
+
+6. **Focused test results.** Assertions were modified, so the affected generic
+   integration tests were executed:
+   `research_results/m8b_r1_correction_focused_test_report.json` —
+   **6 passed / 0 failed / 0 skipped, exit code 0**, 26.3 s, Python 3.11.2 with
+   the locked dependency set, zero actionable warning categories, on the clean
+   corrections commit below. No full-suite rerun performed (test +
+   documentation changes only, per the correction instruction §8).
+
+7. **Exact tested and published commits.**
+   - Full-suite tested commit (accepted implementation, 898/898):
+     `d3a2e788f8d64e20b27bc7328d50a2a85f5f9d44` — PRESERVED unamended.
+   - Correction-round tested commit (docs + test-assertion corrections, clean at
+     focused-test time): `a21df68186cd9ab43432deabd930c4b675592177`.
+   - Evidence/published commit: this commit (appends the focused evidence JSON
+     and this addendum in a SEPARATE subsequent commit per the accepted policy;
+     hash = `git log -1 origin/arena/7ed2bf69-radar-bo` after push).

@@ -1,0 +1,65 @@
+{
+ "generated_at_utc": "2026-11-29T05:55:50+00:00",
+ "command": "/home/user/radar-bo/.venv/bin/python -m pytest -q --junitxml=results/m8b_r1_correction_focused_junit.xml radar_bo/tests/test_m8b_r1_integration.py",
+ "working_directory": "/home/user/radar-bo",
+ "source": {
+  "commit": "a21df68186cd9ab43432deabd930c4b675592177",
+  "tree": "9c4964418531769f146424047c8488c05c345b98",
+  "branch": "arena/7ed2bf69-radar-bo",
+  "dirty": false,
+  "dirty_paths": 0
+ },
+ "environment": {
+  "python_version": "3.11.2",
+  "python_implementation": "CPython",
+  "platform": "Linux-6.1.158+-x86_64-with-glibc2.36",
+  "dependency_versions": {
+   "torch": "2.15.0",
+   "botorch": "0.18.1",
+   "gpytorch": "1.15.2",
+   "numpy": "2.4.6",
+   "scipy": "1.17.1",
+   "pydantic": "2.14.4",
+   "linear-operator": "0.6.1",
+   "pytest": "9.2.0"
+  }
+ },
+ "exit_code": 0,
+ "wall_runtime_s": 26.3,
+ "summary_tail": "6 passed, 6 warnings in 25.54s",
+ "totals": {
+  "tests": 6,
+  "passed": 6,
+  "failed": 0,
+  "errors": 0,
+  "skipped": 0
+ },
+ "warnings": {
+  "expected_library": {
+   "FutureWarning :: torch": {
+    "n_distinct_signature_lines": 1,
+    "example_message": "`torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.",
+    "sources": [
+     "_script.py"
+    ]
+   },
+   "UserWarning :: scipy": {
+    "n_distinct_signature_lines": 1,
+    "example_message": "delta_grad == 0.0. Check if the approximated function is linear. If the function is linear better results can be obtained by defining the Hessian as zero instead of using quasi-Newton approximations.",
+    "sources": [
+     "_differentiable_functions.py"
+    ]
+   }
+  },
+  "actionable": {},
+  "pytest_reported_total": 6,
+  "per_test_file_occurrence_counts": {
+   "radar_bo/tests/test_m8b_r1_integration.py": 6
+  },
+  "occurrence_accounting_note": "pytest collapses repeated occurrences of the same warning into '<test file>: N warnings' aggregation lines; per_test_file_occurrence_counts reconciles those occurrences per test file (they sum to pytest_reported_total), while the expected/actionable groups list the DISTINCT warning signatures (one line each) with origin and an example message. A signature line per group is printed once by pytest regardless of how many times that warning occurred, so group entries are signatures, not occurrences.",
+  "policy_note": "expected_library = informational deprecations/user warnings originating in the third-party stack (torch/gpytorch/scipy/botorch/pydantic); actionable = anything originating in radar_bo itself or any numerical warning class (RuntimeWarning/DeprecationWarning) regardless of origin. Nothing is suppressed; each group keeps an example message and its source files for audit."
+ },
+ "junit_xml": "results/m8b_r1_correction_focused_junit.xml",
+ "stdout_tail": "......                                                                   [100%]\n=============================== warnings summary ===============================\nradar_bo/tests/test_m8b_r1_integration.py::TestComposedGenericWorkflow::test_complete_workflow_config_to_reproducible_results\nradar_bo/tests/test_m8b_r1_integration.py::TestComposedGenericWorkflow::test_complete_workflow_config_to_reproducible_results\nradar_bo/tests/test_m8b_r1_integration.py::TestComposedGenericWorkflow::test_complete_workflow_config_to_reproducible_results\nradar_bo/tests/test_m8b_r1_integration.py::TestComposedGenericWorkflow::test_report_generated_from_persisted_records\nradar_bo/tests/test_m8b_r1_integration.py::TestConfigurationCompatibilityBoundary::test_plain_rs_with_explicit_shared_mode_is_rejected_explicitly\n  /home/user/radar-bo/.venv/lib/python3.11/site-packages/scipy/optimize/_differentiable_functions.py:737: UserWarning: delta_grad == 0.0. Check if the approximated function is linear. If the function is linear better results can be obtained by defining the Hessian as zero instead of using quasi-Newton approximations.\n    self.H.update(delta_x, delta_g)\n\nradar_bo/tests/test_m8b_r1_integration.py::TestComposedGenericWorkflow::test_complete_workflow_config_to_reproducible_results\n  /home/user/radar-bo/.venv/lib/python3.11/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.\n    warnings.warn(\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n6 passed, 6 warnings in 25.54s",
+ "stderr_tail": ""
+}
