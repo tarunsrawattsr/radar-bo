@@ -378,7 +378,9 @@ def fig_candidate_efficiency(records: list[dict], out_dir: Path) -> None:
         ax.set_ylabel(ylabel)
         ax.set_xticks(range(len(benchmarks)))
         ax.set_xticklabels(benchmarks, fontsize=7, rotation=20)
-    axes[0].legend(fontsize=7)
+    _handles, _labels = axes[0].get_legend_handles_labels()
+    if _handles:  # degenerate-data runs can draw no labeled bars; never warn
+        axes[0].legend(fontsize=7)
     fig.suptitle(f"Candidate-generation efficiency (M6 baseline algorithm, unchanged) — {LABEL}", fontsize=11)
     fig.tight_layout()
     fig.savefig(out_dir / "candidate_generation_efficiency.png", dpi=150)
@@ -412,7 +414,9 @@ def fig_performance_vs_dimension(records: list[dict], out_dir: Path) -> None:
     ax.set_xlabel("problem dimension (separable quadratic family)")
     ax.set_ylabel("best objective / analytic optimum (dimensionless)")
     ax.set_title(f"Performance versus problem dimension\n{LABEL}", fontsize=10)
-    ax.legend(fontsize=8)
+    _handles, _labels = ax.get_legend_handles_labels()
+    if _handles:  # no separable family in the records: no labeled artists
+        ax.legend(fontsize=8)
     fig.tight_layout()
     fig.savefig(out_dir / "performance_vs_dimension.png", dpi=150)
     plt.close(fig)
