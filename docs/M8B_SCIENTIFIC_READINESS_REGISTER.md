@@ -39,7 +39,7 @@ Baseline documents reviewed (treated as accepted): `M8B_PARAMETER_RESOLUTION_REP
 | 9 | Objective + constraints + allocation + resource accounting (`optimization/objective.py`, `constraints.py`, `allocation.py`, `resource_accounting.py`) | Complete (Eq. (23) aggregation; feasibility; Eq. (24) convention; budget accounting) | `ResourceConfig` (weights per approved set/policy at composition) | Lu Eqs. (22)–(24) PDF-verified | Paper equations; uniform-retirement policy documented | `test_objective_evaluator.py`, `test_constraints.py`, `test_allocation.py`, `test_resource_accounting.py`, `test_accounting_identities.py` | Per-task weight lists composed at scenario time; β = 1e6 reproduction-only | 1, 3, 8 | **ISV** |
 | 10 | BO engine (BoTorch SingleTaskGP, Matérn-5/2, LogEI, candidate generation, dataset) | Complete | `OptimizationConfig` (Nc=500, Benzaghta settings) | Kernel/acquisition settings paper-reported (Benzaghta); engine = ours | Settings paper-sourced; engine ours | `test_surrogate_acquisition.py`, `test_candidates.py`, `test_dataset_conversions.py`, M5 | Budget value pending protocol (not needed for generic runs) | botorch/gpytorch | **ISV** |
 | 11 | Optimization architectures (joint / alternating / pair-wise BO; independent RS; shared-start RS) | Complete (one engine; block/scheduling layer; shared-design mode) | Registry-configured; explicit_shared authoritative designs | Ours (methodology) | M6/M7/M8A decisions preserved; no new algorithms in M8B-R1 | M6/M7 archives (220 full + 32 pilot runs); `test_block_bo.py`, `test_reference_solvers_random_search.py`, `test_shared_initial_design.py` | Results are synthetic-only; never operational claims | 10 | **ISV** |
-| 12 | Experiment framework (runner, manifest, registries, checkpointing, design store, record validation) | Complete (atomic records; consolidated validation boundary; audit counter) | `ExperimentConfig` | Ours | M7/M8A decisions | `test_m7_integration.py` (workflow, interruption/resume), `test_checkpointing.py`, `test_experiment_matrix.py`, NEW `test_m8b_r1_integration.py` (composed 10-step workflow, cross-execution reproducibility, resume-without-repetition, accounting, boundary behavior) | FINDING (M8B-R1, documented + pinned by test, not changed): plain `random_search` (no initial phase) combined with `initial_design.mode="explicit_shared"` stores a None design fingerprint and is REJECTED at record validation — the supported shared-mode composition is `random_search_shared_start` + BO; independent RS runs in default (seeded-sampler) mode | 9, 10, 11 | **ISV** (M8B-R1 composed re-verification added) |
+| 12 | Experiment framework (runner, manifest, registries, checkpointing, design store, record validation) | Complete (atomic records; consolidated validation boundary; audit counter) | `ExperimentConfig` | Ours | M7/M8A decisions | `test_m7_integration.py` (workflow, interruption/resume), `test_checkpointing.py`, `test_experiment_matrix.py`, NEW `test_m8b_r1_integration.py` (composed 10-step workflow, final-objective cross-execution reproducibility, resume coverage: reopening completed results / record preservation / no repeated optimization evaluations with audit evaluations reported separately, accounting with stored-objective recomputation, boundary behavior) | FINDING (M8B-R1, documented + pinned by test, not changed): plain `random_search` (no initial phase) combined with `initial_design.mode="explicit_shared"` stores a None design fingerprint and is REJECTED at record validation — the supported shared-mode composition is `random_search_shared_start` + BO; independent RS runs in default (seeded-sampler) mode | 9, 10, 11 | **ISV** (M8B-R1 composed re-verification added) |
 | 13 | Statistical analysis + reporting (`metrics.py`, `reporting.py`, `figures.py`) | Complete (paired stats, bootstrap B=10000 seed 2026, Wilcoxon+Holm, convergence curves) | Conventions recorded | Ours | M7 conventions | `test_reporting_sensitivity_simulator.py`, M7 archives | Descriptive-only synthetic claims | 12 | **ISV** |
 | 14 | Measurement-driven finite-difference initialization (operational wiring) | NOT wired (policy exists; estimator path for finite-difference velocity pending) | Methodology registered; candidate variance available | Extended Lu (bibliographic-only this round) | Methodology approved (M8B); wiring needs implementation + NEES validation before comparative use | — | Requires DR-04 NEES battery before comparative use | 7 | **PM** |
 | 15 | Non-uniform weight composition (per-task lists from {1,3,5} + policy) | Config fields exist; composition at scenario time | Set approved (paper-sourced); POLICY pending explicit confirmation | Lu §VI (workspace-verified) | Set: approved; policy: proposed (audit finding, retained limitation) | `test_m8b_parameter_resolution.py` (fields/policy validators) | Concrete lists never composed in an experiment yet | 9 | **PM** (policy), set = **CA** |
@@ -49,13 +49,39 @@ Baseline documents reviewed (treated as accepted): `M8B_PARAMETER_RESOLUTION_REP
 | 19 | Application scenario (UAV-corridor cellular configurations, corridor sensing, application-specific optimization) | Not implemented | Cellular literature parameters stored separately (`comm_scenario.*`) | Five corridor papers (workspace, fully inspected) | Explicitly gated (DR-15) | n/a | Requires explicit user approval + DR-06 activation + application validation plan execution | 17 | **OAS** |
 | 20 | Physical-hardware validation (any operational radar claim) | Not applicable | n/a | n/a | n/a | n/a | No physical radar exists in this repository | all | **OAS** |
 
-## 2. Summary counts
+## 2. Summary counts (unique components vs readiness-label assignments)
 
-- **ISV:** components 1–3, 5–13 (13 of 20 — the validated generic computational foundation).
-- **CA:** 3/4/6/15/16 (approved configuration objects awaiting authorized scientific use).
-- **PM:** 14, 15 (approved-but-unwired methodology; proposed policy).
-- **SU:** 17 (physical-chain parameters + activation), 18 (budget value).
-- **OAS:** 19, 20.
+Each of the 20 components carries exactly ONE PRIMARY classification, so the
+primaries sum to 20. Five components ADDITIONALLY carry a SECONDARY label
+marking a distinct sub-element at a different readiness level; total
+readiness-label assignments = 25 across 20 unique components. Secondary labels
+never upgrade a component's readiness, and nothing is classified physically
+validated (M8B-R1 correction round: the earlier summary conflated unique
+components with multiple label assignments and is superseded by this section).
+
+Primary classifications (component ids from §1):
+
+- **ISV (11):** 1, 2, 5, 6, 7, 8, 9, 10, 11, 12, 13 — the validated generic
+  computational foundation.
+- **CA (3):** 3, 4, 16 — approved configuration objects awaiting authorized
+  scientific use.
+- **PM (2):** 14, 15 — approved-but-unwired methodology; proposed policy.
+- **SU (2):** 17 (physical-chain parameters + activation), 18 (budget value).
+- **OAS (2):** 19, 20.
+
+Secondary assignments (NOT additional components):
+
+- Component 6: primary ISV (synthetic measurement/estimation chains); secondary
+  **CA** for the SNR₀-normalized absolute-noise chain (configuration available,
+  not yet exercised in an experiment).
+- Component 7: primary ISV (estimator policies); secondary **PM** for the
+  finite-difference operational wiring.
+- Component 8: primary ISV (metric + synthetic provider); secondary **SU** for
+  the physical scanning chain.
+- Component 15: primary PM (composition policy); secondary **CA** for the
+  approved weight set.
+- Component 18: primary SU (budget value); secondary **CA** for the resolved
+  COCO-based protocol.
 
 ## 3. Documentation-consistency findings (§4 review; nothing silently changed)
 

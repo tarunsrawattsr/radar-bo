@@ -24,6 +24,13 @@ inputs fail before experiment execution); every module graph is layered
   `None` and stay `None` (never defaulted). `ensure_resolved(names)` /
   `ProvenanceRegister.require_resolved(*names)` fail with `UnresolvedParameterError`
   listing missing fields + units.
+- **Identity note (M8B-R1 correction round):** `ExperimentConfig.fingerprint()`
+  hashes the full declared dump minus the checkpoint-resume policy; the declared
+  `output_dir` is execution-DIRECTORY identity (part of the hash, NOT a
+  scientific parameter). Scientific-content equality is asserted by normalizing
+  the storage location on both sides; a storage-location-only change also
+  changes the hash. The fingerprint implementation is NOT redesigned (documented
+  boundary, pinned by `test_m8b_r1_integration.py`).
 - **Array dimensions:** scalar fields; tuples for ordered pairs
   (`radar_cross_section_bounds_m2`); 4×4 lists for covariances.
 - **Units:** SI (Hz, m, m², K, W, s, linear ratios; dB/dBi/km² only as
@@ -176,7 +183,11 @@ inputs fail before experiment execution); every module graph is layered
   consolidated summary with status counts; fairness verification
   (`verify_shared_initialization`); consolidated record-validation boundary
   (`validate_complete_record`: spec + config fingerprint + environment metadata +
-  budget + design fingerprint).
+  budget + design fingerprint). Fairness verification includes objective AUDIT
+  recomputation of the authoritative design rows on fresh deterministic
+  problems — audit evaluations are counted separately
+  (`shared_initialization_verification.audit_objective_evaluations`) and never
+  enter any run's budget or the GP dataset.
 - **Dimensions:** matrix = benchmarks × algorithms × seeds (+ dimensions).
 - **Units:** benchmark units; budgets in evaluation counts.
 - **Ownership:** `ExperimentConfig` owns the single configuration fingerprint.
@@ -194,10 +205,14 @@ inputs fail before experiment execution); every module graph is layered
 - **Documented boundary (M8B-R1 preflight finding, behavior preserved):**
   `initial_design.mode="explicit_shared"` requires every search method in the
   matrix to carry the authoritative-design fingerprint; plain `random_search`
-  has no initial phase and is therefore REJECTED at the record-validation
-  boundary in that mode (`RecordRejected: initial-design fingerprint
-  mismatch`) — use `random_search_shared_start` in shared matrices and plain
-  `random_search` in default (seeded-sampler) mode. Pinned by
+  has no initial phase and is therefore REJECTED at the RUNTIME record-validation
+  boundary (record check 8 — shared initial-design fingerprint — at record
+  adoption DURING `execute()`; `RecordRejected: initial-design fingerprint
+  mismatch`). The constructor's PRE-EXECUTION validation (registry ids) does
+  NOT screen this combination: the framework does NOT support unrestricted
+  method/mode combinations. Supported shared-mode composition is
+  `random_search_shared_start` + BO; plain `random_search` belongs in default
+  (seeded-sampler) mode. Pinned by
   `test_plain_rs_with_explicit_shared_mode_is_rejected_explicitly`.
 
 ## 9. Evaluation accounting — `radar_bo/optimization/resource_accounting.py`, engine budget fields, runner audit counter

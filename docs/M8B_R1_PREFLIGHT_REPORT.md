@@ -47,18 +47,27 @@ now pinned by `test_m8b_r1_integration.py` + the existing suites:
    resolutions — three distinct, separately importable artifacts.
 2. **Serialization preserves values + metadata:** `model_validate_json(model_dump_json())`
    equality for all profiles and applied configs (incl. provenance strings).
-3. **Fingerprints identify scientific configurations:** `ExperimentConfig.fingerprint()`
-   = sha256 over canonical config content (checkpoint policy excluded as an
-   operational resume setting — documented behavior, now exercised by the M8B-R1
-   test); equal configs → equal fingerprints; one numeric change → different
-   fingerprint; storage location is part of the raw dump but the test demonstrates
-   the content-level identity explicitly.
+3. **Fingerprints identify declared configurations (identity distinction,
+   M8B-R1 correction round):** `ExperimentConfig.fingerprint()` = sha256 over
+   the canonical dump minus the checkpoint policy (an operational resume
+   setting — documented behavior, exercised by the M8B-R1 test). The declared
+   `output_dir` is execution-DIRECTORY identity: it is part of the hash but is
+   NOT a scientific parameter. Scientific-CONTENT equality is asserted by
+   normalizing the storage location on both sides (composed test), and the
+   sensitivity test changes ONE numerical field with the execution directory
+   HELD FIXED; a storage-location-only change also changes the hash (asserted,
+   pinning the distinction). The fingerprint implementation is NOT redesigned.
 4. **No unapproved inheritance of approvals:** frozen profiles reject tampered
    deserialization; modified M8A values cannot carry approval strings; the M8B
    profile carries its own provenance strings (audit-verified).
-5. **Invalid inputs fail before execution:** 14-case negative battery (M8B audit)
-   + config validators + runner registry validation (ids validated in the
-   constructor before anything executes).
+5. **Invalid inputs rejected at the appropriate boundary:** 14-case negative
+   battery (M8B audit) + config validators reject invalid CONFIGURATIONS before
+   execution; runner registry ids are validated in the constructor
+   (pre-execution). Method/mode COMPATIBILITY is not fully pre-executable
+   knowledge: the plain-`random_search` + `explicit_shared` incompatibility is
+   rejected at the RUNTIME record-validation boundary during `execute()`
+   (`RecordRejected`) — the framework does not support unrestricted
+   combinations (see §7 findings and Known limitations).
 6. **Unresolved fields explicitly identifiable:** exactly 5 register value-None
    entries; `ensure_resolved` fails clearly for `beam_angular_spacing`/
    `beam_duration_s` even with the M8B profile applied (composed test).
@@ -73,13 +82,18 @@ now pinned by `test_m8b_r1_integration.py` + the existing suites:
 ## Component readiness classifications (§6)
 
 Full per-component register with the required nine fields and the six fixed
-classifications: `docs/M8B_SCIENTIFIC_READINESS_REGISTER.md`. Summary:
-13 × IMPLEMENTED AND SYNTHETICALLY VALIDATED (the generic stack), 3 × CONFIGURATION
-AVAILABLE (M8A profile, M8B profile, SNR₀-normalized chains), 2 × PROPOSED
-METHODOLOGY (finite-difference initialization wiring; weight-composition policy —
-explicitly NOT approved), 2 × SCIENTIFICALLY UNRESOLVED (physical scanning chain;
-evaluation-budget value), 2 × OUTSIDE AUTHORIZED SCOPE (application scenario;
-physical-hardware validation). **No component is classified physically validated.**
+classifications: `docs/M8B_SCIENTIFIC_READINESS_REGISTER.md`. Corrected summary
+(M8B-R1 correction round — unique components vs label assignments): each of the
+20 components carries exactly ONE PRIMARY classification, so the primaries sum
+to 20: **11 × IMPLEMENTED AND SYNTHETICALLY VALIDATED** (components 1, 2, 5–13 —
+the generic stack), **3 × CONFIGURATION AVAILABLE** (3, 4, 16), **2 × PROPOSED
+METHODOLOGY** (14, 15 — explicitly NOT approved), **2 × SCIENTIFICALLY
+UNRESOLVED** (17 physical scanning chain; 18 evaluation-budget value), **2 ×
+OUTSIDE AUTHORIZED SCOPE** (19, 20). FIVE components additionally carry a
+SECONDARY sub-element label (6 +CA, 7 +PM, 8 +SU, 15 +CA, 18 +CA): 25 label
+assignments across 20 unique components. **No component is classified
+physically validated; no count conflates unique components with multiple label
+assignments; no classification was upgraded.**
 
 ## Integration-interface inventory (§7)
 
@@ -102,16 +116,25 @@ coverage:
    design (explicit_shared, fingerprinted) → joint BO + shared-start RS execution
    → complete evaluated configurations in atomic records → evaluation accounting
    (each search run attempted exactly the budget; observations + failures =
-   attempted; evaluation-id correspondence) → archive-store validation → resume
-   without repeating completed runs → summary statistics from stored records →
-   **cross-execution reproducibility**: two independent executions of the same
-   recorded configuration + seeds into separate directories produce IDENTICAL
-   per-(method, seed) final incumbents.
+   attempted; stored objectives recomputed from the stored configurations —
+   benchmark_a is deterministic and noise-free) → archive-store validation →
+   resume coverage, four distinct properties (reopening completed results;
+   preservation of existing result records; zero repeated OPTIMIZATION
+   evaluations proven by unchanged accounting content and store re-validation —
+   the unchanged file count retained only as necessary-not-sufficient;
+   AUDIT evaluations reported on a separate counter) → summary statistics from
+   stored records → **final-objective reproducibility**: two independent
+   executions of the same recorded configuration + seeds into separate
+   directories produce IDENTICAL per-(method, seed) final incumbent objective
+   values (complete trajectory/configuration-sequence reproducibility is NOT
+   claimed).
 2. **Report generation** from persisted records only.
 3. **Fingerprint identity/sensitivity** (serialization round-trip; content-level
-   equality; numeric-change sensitivity).
-4. **Plain-RS + explicit_shared boundary** pinned (`RecordRejected` — see
-   findings).
+   equality; single-numerical-field sensitivity with the execution directory
+   held fixed; execution-directory identity distinguished and pinned).
+4. **Plain-RS + explicit_shared boundary** pinned at the RUNTIME record-validation
+   boundary (`RecordRejected` during `execute()`; pre-execution validation does
+   not screen the combination — see findings/limitations).
 5. **M8B configuration does not unlock the physical chain** (approved set
    resolves; unsupplied quantities keep failing clearly).
 6. **Optimization defaults preserved** (Nc = 500, Matérn-5/2; all five
@@ -134,10 +157,38 @@ Verified via existing suites + the composed test: initial-design/attempted/
 successful/failed evaluation counts; evaluation-budget consumption (exact:
 attempted == budget per search run); feasibility rejection; current-configuration
 vs global-incumbent semantics; early stopping (COMPLETED-early classification);
-checkpoint recovery; audit evaluations tracked on a SEPARATE runner counter and
-excluded from optimization budgets and surrogate training (existing M8A tests +
-accounting-identity tests). Every reported objective value belongs to its exact
-evaluated configuration (evaluation-id correspondence asserted).
+checkpoint recovery — interrupted-run detection/redone-once and missing-record
+repair covered by the EXISTING suites
+(`test_m7_integration.py::test_interrupted_run_detected_and_redone_once`,
+`test_resume_does_not_repeat_completed_runs`, `test_checkpointing.py`); the
+composed M8B-R1 resume step covers the COMPLETED-resume case only; audit
+evaluations tracked on a SEPARATE runner counter and excluded from optimization
+budgets and surrogate training (existing M8A tests + accounting-identity tests).
+
+Objective-value ↔ exact-configuration correspondence — evidence chain (M8B-R1
+correction: a correctly sized configuration vector and an evaluation-ID prefix
+alone do NOT establish this property):
+1. Benchmark implementations are verified against analytic/known references,
+   including recomputation of registry reference values at their recorded
+   configurations (`test_benchmarks.py`, `test_benchmarks_highdim.py`);
+2. the runner's fairness verification RECOMPUTES the authoritative design rows'
+   objectives on independent fresh problem instances (audit;
+   `statistics.audit_recompute_initial_objectives`, default True) and compares
+   them to the stored initial objectives (`verify_shared_initialization`),
+   with audit evaluations counted separately and excluded from budgets/GP;
+3. archive validation (`validate_run_record`) enforces incumbent correspondence
+   (`final_objective` must be an OBSERVED value matching a stored configuration
+   within 1e-12), per-observation feasibility recomputation, evaluation-id
+   uniqueness, accounting identities and reference-objective consistency
+   (recorded 10.0 = registry analytic reference);
+4. the composed M8B-R1 test ALSO recomputes every stored observation's
+   objective from its stored configuration for the deterministic, noise-free
+   benchmark_a (exact within 1e-12).
+
+Qualification where evidence is incomplete: for NOISY problems, stored
+objectives are stochastic samples — value recomputation is not meaningful and
+the audit path declines it by design; the value-level property above is
+verified for deterministic problems. No numerical algorithm was modified.
 
 ## Generic comparison-readiness assessment (§11)
 
@@ -184,6 +235,14 @@ COCO, extended Lu) remain candidates — NOT converted into established source f
   code only; docs are documentation.
 - Focused runs first: config/provenance/M8B/framework suites all green (239 +
   framework subsets; final counts in the evidence commit).
+- M8B-R1 correction round (evidence-quality): test assertions refined only
+  (fingerprint sensitivity isolated to a single numerical field; resume
+  evidence upgraded from file counts to accounting content + store
+  re-validation + audit-counter distinction; per-observation objective
+  recomputation added). Focused machine-readable evidence for the corrected
+  file is appended in a separate subsequent commit
+  (`research_results/m8b_r1_correction_focused_test_report.json`); a full-suite
+  rerun is NOT required — test + documentation changes only.
 - Full regression suite: EXECUTED against the identifiable implementation commit
   per §14 (the workflow/persistence layers interact with the new test file, so a
   full run provides the milestone's machine-readable evidence): result appended
@@ -207,15 +266,37 @@ overwritten); no large-scale matrices executed.
   `docs/M8B_R1_PREFLIGHT_REPORT.md`, `radar_bo/tests/test_m8b_r1_integration.py`,
   `research_results/m8b_r1_preflight_test_report.json` (evidence commit).
 - MODIFIED: `README.md` (milestone row).
+- M8B-R1 correction round: MODIFIED `radar_bo/tests/test_m8b_r1_integration.py`
+  (assertion refinement only), `docs/M8B_SCIENTIFIC_READINESS_REGISTER.md`,
+  `docs/M8B_R1_PREFLIGHT_REPORT.md`, `docs/M8B_INTEGRATION_ARCHITECTURE.md`,
+  `README.md`; NEW `research_results/m8b_r1_correction_focused_test_report.json`
+  (subsequent evidence commit). No executable source code modified.
 
 ## Known limitations
 
-1. Plain `random_search` cannot participate in `explicit_shared` matrices
-   (documented boundary, pinned by test; use `random_search_shared_start` there).
-2. Literature candidates remain bibliographic-identity-only (retained limitation).
-3. The original external approval instruction remains unauthenticated
+1. Framework method/mode combinations are NOT unrestricted: plain
+   `random_search` cannot participate in `explicit_shared` matrices, and the
+   incompatibility is detected at the RUNTIME record-validation boundary
+   (during `execute()`), not by pre-execution configuration validation
+   (documented boundary, pinned by test; use `random_search_shared_start`
+   there). Behavior preserved; no runner redesign in this milestone.
+2. `ExperimentConfig.fingerprint()` hashes the declared dump minus the
+   checkpoint policy, so the declared `output_dir` (execution-directory
+   identity, not a scientific parameter) is part of the hash; scientific
+   equality is asserted by normalizing the storage location. Implementation
+   preserved by instruction (no redesign in the correction round).
+3. The composed reproducibility claim is FINAL-OBJECTIVE reproducibility only;
+   complete trajectory/configuration-sequence reproducibility is not verified
+   by it. (Exact shared START configurations across methods remain verified by
+   the existing fairness verification: row-wise 1e-12 comparison against the
+   persisted authoritative design.)
+4. Objective-value recomputation applies to deterministic problems; for noisy
+   problems stored objectives are stochastic samples and the audit path
+   declines recomputation by design.
+5. Literature candidates remain bibliographic-identity-only (retained limitation).
+6. The original external approval instruction remains unauthenticated
    independently (retained limitation).
-4. Parameter availability ≠ scientific validity: nothing physical is validated;
+7. Parameter availability ≠ scientific validity: nothing physical is validated;
    all results remain generic synthetic numerical experiments.
 
 ## Exact tested and published commits

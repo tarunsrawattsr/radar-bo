@@ -11,10 +11,16 @@ Composes the EXISTING validated components into the complete generic workflow
  6. maintain valid objective/evaluation accounting (budgets, observation/failed
     correspondence);
  7. persist results (checkpoint store + archive validation);
- 8. resume an interrupted experiment without repeating completed runs;
+ 8. resume a COMPLETED experiment: reopen the completed results, preserve the
+    existing result records, and perform no repeated optimization evaluations
+    (interrupted-run recovery and checkpoint repair are covered by the EXISTING
+    checkpoint suites — test_m7_integration.py, test_checkpointing.py — and are
+    not re-claimed here);
  9. generate summary statistics from stored records only;
-10. verify reproducibility using the recorded metadata (two independent
-    executions of the same configuration produce identical incumbents).
+10. verify FINAL-OBJECTIVE reproducibility: two independent executions of the
+    same configuration produce identical per-(method, seed) final incumbent
+    objective values (complete trajectory or configuration-sequence
+    reproducibility is NOT claimed by this comparison).
 
 These are generic synthetic numerical experiments; nothing here associates any
 result with operational detection or tracking performance.
@@ -22,9 +28,10 @@ result with operational detection or tracking performance.
 
 from __future__ import annotations
 
-import dataclasses
 import json
 import pytest
+
+import numpy as np
 
 from pathlib import Path
 
@@ -88,10 +95,24 @@ class TestComposedGenericWorkflow:
             else:
                 assert counts["n_initial_evaluations"] + counts["n_bo_evaluations"] == 8
                 assert len(record["observations"]) + len(record["failures"]) == 8
-            # 5: every recorded observation carries its complete configuration
+            # 5/6: STRUCTURAL linkage — every recorded observation carries a
+            # complete, correctly-shaped configuration and a benchmark-scoped
+            # evaluation id (size + id prefix alone do NOT prove value
+            # correspondence; the value-level check follows)
             for obs in record["observations"]:
                 assert len(obs["config"]) == 2  # benchmark_a dimension
                 assert obs["evaluation_id"].startswith("synthetic_quadratic")
+            # 6: VALUE-level correspondence — benchmark_a is deterministic and
+            # noise-free (observation_noise_std=None), so every stored objective
+            # must equal a fresh, independent recomputation from the STORED
+            # configuration (same evidence class as the runner's audit
+            # recomputation of the authoritative design rows)
+            problem = BenchmarkRegistry().get("benchmark_a").problem()
+            for obs in record["observations"]:
+                assert obs["objective"] == pytest.approx(
+                    float(problem.evaluate(np.asarray(obs["config"], dtype=np.float64))),
+                    abs=1e-12,
+                )
 
         # 3: the authoritative shared design was persisted with a fingerprint
         design_dir = Path(config_a.output_dir) / "initial_designs"
@@ -105,12 +126,40 @@ class TestComposedGenericWorkflow:
         )
         assert result["valid"] is True, result["issues"]
 
-        # 8: resume — a fresh runner on the SAME directory repeats nothing
+        # 8: resume — a fresh runner on the SAME directory REOPENS the completed
+        # results. Four distinct properties are asserted:
+        #   (a) reopening completed results — every run still reports completed;
+        #   (b) preservation of existing result records — FULL record content
+        #       unchanged across the resumed execution (so every per-run budget
+        #       identity asserted above persists: no re-consumed budgets);
+        #   (c) no repeated OPTIMIZATION evaluations — no new records/statuses,
+        #       and the whole store re-validates after resume (evaluation-id
+        #       uniqueness + accounting identities). The unchanged file count is
+        #       retained only as necessary-but-NOT-sufficient corroboration.
+        #   (d) AUDIT evaluations are a separate counter — the resumed
+        #       execution's only objective evaluations are fresh audit
+        #       recomputations of the authoritative design rows
+        #       (2 seeds x 3 rows = 6), which never enter any run's budget or
+        #       the GP dataset. Interrupted-run recovery is NOT claimed here.
+        records_before = {
+            spec["run_id"]: store_a.load_run_record(spec["run_id"])
+            for spec in store_a.specs() if spec["status"] == "completed"
+        }
         runner_again = ExperimentRunner(config_a, BenchmarkRegistry(), AlgorithmRegistry())
         summary_again = runner_again.execute()
-        assert summary_again["status_counts"].get("completed") == 5
-        run_files_again = list((Path(config_a.output_dir) / "runs").glob("*.json"))
-        assert len(run_files_again) == 5  # no new records written
+        assert summary_again["status_counts"].get("completed") == 5  # (a)
+        for run_id, before in records_before.items():
+            assert store_a.load_run_record(run_id) == before  # (b) full content
+        assert len(list((Path(config_a.output_dir) / "runs").glob("*.json"))) == 5  # necessary, not sufficient
+        store_again = validate_experiment_store(  # (c) re-validated post-resume
+            Path(config_a.output_dir),
+            feasibility_checker=BenchmarkRegistry().get("benchmark_a").problem().is_feasible,
+            expected_reference_by_benchmark={"benchmark_a": 10.0},
+        )
+        assert store_again["valid"] is True, store_again["issues"]
+        verif = summary_again["shared_initialization_verification"]  # (d) audit != optimization
+        assert verif["audit_objective_evaluations"] == 6  # 2 seeds x 3 authoritative rows
+        assert "separate from optimization objective calls" in verif["optimization_objective_evaluations_note"]
 
         # 9: summary statistics generated from stored records only
         analysis = summary_a["analysis"]["benchmark_a"]
@@ -118,8 +167,11 @@ class TestComposedGenericWorkflow:
         assert analysis["per_method"]["joint_bo"]["final_objective"]["n"] == 2
         assert analysis["per_method"]["random_search_shared_start"]["final_objective"]["n"] == 2
 
-        # 10: reproducibility — an INDEPENDENT execution with the same recorded
-        # configuration+seeds produces identical per-(method, seed) incumbents
+        # 10: FINAL-OBJECTIVE reproducibility — an INDEPENDENT execution with the
+        # same recorded configuration+seeds produces identical per-(method, seed)
+        # final incumbent objective values. (Only final incumbent objectives are
+        # compared; complete trajectory/configuration-sequence reproducibility
+        # is NOT claimed by this comparison.)
         config_b, summary_b = self._execute(str(tmp_path / "run_b"), "m8b_r1_workflow")
         # The scientific fingerprint is over the configuration CONTENT: the two
         # executions are scientifically identical (only the storage location
@@ -158,14 +210,29 @@ class TestConfigurationCompatibilityBoundary:
 
     def test_config_fingerprint_identity_and_sensitivity(self):
         """Serialization round-trip preserves identity; equal configs share one
-        scientific fingerprint; any numeric change changes the fingerprint."""
+        fingerprint; changing ONE numerical field with the execution directory
+        HELD FIXED changes the fingerprint (sensitivity isolated to a single
+        scientific setting).
+
+        Documented identity distinction (implementation NOT redesigned here):
+        ``fingerprint()`` hashes the full declared dump minus the checkpoint
+        policy, so the declared ``output_dir`` — execution-DIRECTORY identity,
+        not a scientific parameter — is part of the hash. Scientific-content
+        equality is asserted by normalizing the storage location on both sides
+        (composed test); a storage-location-only change also changes the hash,
+        asserted below to pin the distinction."""
         c1 = make_config("/tmp/unused_a")
-        c2 = ExperimentConfig(**dataclasses.asdict(c1)) if dataclasses.is_dataclass(c1) else make_config("/tmp/unused_b")
         # pydantic model: rebuild from dumped fields
         c2 = type(c1).model_validate(c1.model_dump())
         assert c1.fingerprint() == c2.fingerprint()
-        changed = make_config("/tmp/unused_d", stopping=StoppingSettings(evaluation_budget=9))
+        # sensitivity to a single NUMERICAL field, execution directory fixed
+        changed = make_config("/tmp/unused_a", stopping=StoppingSettings(evaluation_budget=9))
         assert changed.fingerprint() != c1.fingerprint()
+        # execution-directory identity: changing ONLY the output directory also
+        # changes the declared-configuration hash — output_dir is not science,
+        # which is why scientific-equality comparisons normalize it explicitly
+        moved = make_config("/tmp/unused_elsewhere")
+        assert moved.fingerprint() != c1.fingerprint()
         # JSON round-trip preserves the fingerprint
         c4 = type(c1).model_validate_json(c1.model_dump_json())
         assert c4.fingerprint() == c1.fingerprint()
@@ -173,8 +240,12 @@ class TestConfigurationCompatibilityBoundary:
     def test_plain_rs_with_explicit_shared_mode_is_rejected_explicitly(self, tmp_path):
         """Documented integration boundary (M8B-R1 preflight finding): plain
         random_search carries NO initial phase, so its record stores a None
-        design fingerprint; in explicit_shared mode the validation boundary
-        REJECTS that combination explicitly (it is never silently accepted).
+        design fingerprint; in explicit_shared mode that combination is
+        REJECTED explicitly at the RUNTIME record-validation boundary (record
+        check 8 — shared initial-design fingerprint — at record adoption
+        during execute()); it is never silently accepted. The constructor's
+        PRE-EXECUTION validation does NOT screen this combination: the
+        framework does not support unrestricted method/mode combinations.
         Supported shared-mode composition: random_search_shared_start + BO."""
         config = make_config(str(tmp_path / "plain_rs_shared"), "m8b_r1_boundary",
                              algorithm_ids=["random_search", "joint_bo", "reference"])
