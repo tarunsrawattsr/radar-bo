@@ -49,6 +49,7 @@ class AbstractCorridorAllocation(OptimizationProblem):
         u_max: float = 4.0,
         budget_per_task_total: float = 3.0,
         weight_cycle: tuple[float, ...] = DEFAULT_WEIGHT_CYCLE,
+        utility_centers: tuple[list[float], list[float]] | None = None,
     ) -> None:
         if num_tasks < 1:
             raise ValueError(f"num_tasks must be >= 1; got {num_tasks}.")
@@ -66,10 +67,25 @@ class AbstractCorridorAllocation(OptimizationProblem):
         self.utility_scale = float(utility_scale)
         self.u_max = float(u_max)
         self.budget_total = float(budget_per_task_total) * self.num_tasks
-        # deterministic synthetic utility centers in (0, u_max), distinct per task/variable
-        frac = np.arange(self.num_tasks, dtype=np.float64) / max(1, self.num_tasks)
-        self.m1 = (1.0 + 2.0 * frac).tolist()          # in [1, 3)
-        self.m2 = (3.0 - 2.0 * frac).tolist()          # in (1, 3]
+        if utility_centers is None:
+            # deterministic synthetic utility centers in (0, u_max), distinct per task/variable
+            frac = np.arange(self.num_tasks, dtype=np.float64) / max(1, self.num_tasks)
+            self.m1 = (1.0 + 2.0 * frac).tolist()          # in [1, 3)
+            self.m2 = (3.0 - 2.0 * frac).tolist()          # in (1, 3]
+        else:
+            m1_in, m2_in = utility_centers
+            if len(m1_in) != self.num_tasks or len(m2_in) != self.num_tasks:
+                raise ValueError(
+                    f"utility_centers must provide exactly {self.num_tasks} centers per variable group; "
+                    f"got {len(m1_in)} / {len(m2_in)}."
+                )
+            for value in list(m1_in) + list(m2_in):
+                if not (np.isfinite(value) and 0.0 < float(value) < self.u_max):
+                    raise ValueError(
+                        f"utility centers must be finite and strictly inside (0, u_max={self.u_max}); got {value!r}."
+                    )
+            self.m1 = [float(v) for v in m1_in]
+            self.m2 = [float(v) for v in m2_in]
         names: list[str] = []
         for i in range(self.num_tasks):
             names += [f"task{i}_alloc_a", f"task{i}_alloc_b"]

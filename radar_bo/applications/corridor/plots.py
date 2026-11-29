@@ -99,6 +99,38 @@ def plot_estimation_results(scenario_result: dict, estimation_result: dict, out_
     return paths
 
 
+def plot_runtime_vs_population(per_size_results: list[dict], out_dir: Path) -> Path:
+    """Measured mean wall-clock runtime per run vs population size, per method
+    (assembled from persisted comparative statistics; never re-measured)."""
+    out_dir.mkdir(parents=True, exist_ok=True)
+    fig, ax = plt.subplots(figsize=(7, 4.8))
+    methods = sorted({m for entry in per_size_results for m in entry["per_method_mean_runtime_s"]})
+    colors = plt.rcParams["axes.prop_cycle"].by_key().get("color", ["#1f77b4"])
+    for mi, method in enumerate(methods):
+        xs, ys, ns = [], [], []
+        for entry in per_size_results:
+            if method in entry["per_method_mean_runtime_s"]:
+                xs.append(entry["num_tasks"])
+                ys.append(entry["per_method_mean_runtime_s"][method])
+                ns.append(entry["n_runs_per_method"].get(method, 0))
+        if xs:
+            color = colors[mi % len(colors)]
+            ax.plot(xs, ys, marker="s", color=color, label=method)
+            for x, y, n in zip(xs, ys, ns):
+                ax.annotate(f"n={n}", (x, y), textcoords="offset points", xytext=(0, 5),
+                            fontsize=6, color=color)
+    ax.set_xlabel("population size N (abstract allocation tasks; optimization dimension 2N)")
+    ax.set_ylabel("mean wall-clock runtime per run (seconds, measured)")
+    ax.set_title(f"Computational runtime vs population size (equal budgets per size)\n{LABEL}", fontsize=9)
+    ax.set_xticks(sorted({e["num_tasks"] for e in per_size_results}))
+    ax.legend(fontsize=7)
+    fig.tight_layout()
+    path = out_dir / "runtime_vs_population.png"
+    fig.savefig(path, dpi=150)
+    plt.close(fig)
+    return path
+
+
 def plot_performance_vs_population(per_size_results: list[dict], out_dir: Path) -> Path:
     """Final-objective closure (final / reference) vs population size per method.
 
