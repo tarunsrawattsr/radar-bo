@@ -1,0 +1,40 @@
+{
+ "scope": "M8D UAV corridor scenario simulation (planar, computer-based; no radar claims)",
+ "output_dir": "research_results/m8d_corridor_integration",
+ "scenario": {
+  "num_uavs": 5,
+  "num_steps": 100,
+  "result_file": "research_results/m8d_corridor_integration/corridor_scenario/scenario_result.json"
+ },
+ "estimation": {
+  "num_uavs": 5,
+  "population_position_error_stats": {
+   "n": 505,
+   "mean": 36.43987223655376,
+   "median": 10.981867379668111,
+   "stdev": 71.72046890127523,
+   "min": 0.01442335271341096,
+   "max": 540.4911679180285,
+   "iqr": 32.143736665660036
+  },
+  "population_velocity_error_stats": {
+   "n": 505,
+   "mean": 8.611195488003329,
+   "median": 7.497689150883535,
+   "stdev": 6.336653533623595,
+   "min": 0.24376931040144145,
+   "max": 36.07977387708996,
+   "iqr": 8.474075166791149
+  },
+  "result_file": "research_results/m8d_corridor_integration/corridor_estimation/estimation_result.json"
+ },
+ "optimization": {
+  "execution_status": "completed",
+  "output_dir": "research_results/m8d_corridor_integration/corridor_optimization",
+  "demo_summary_path": "research_results/m8d_corridor_integration/corridor_optimization/demo_summary.json",
+  "per_config_status": {
+   "m8d_corridor_allocation_shared": "completed",
+   "m8d_corridor_allocation_independent": "completed"
+  }
+ }
+}

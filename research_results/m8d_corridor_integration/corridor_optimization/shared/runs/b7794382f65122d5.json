@@ -1,0 +1,33 @@
+{
+ "run_id": "b7794382f65122d5",
+ "experiment_id": "m8d_corridor_allocation_shared",
+ "experiment_config_fingerprint": "986603d01b7787745292263d8227eb06fc2c2287cb2d5212c1b1f1d7a9ad8625",
+ "benchmark_id": "corridor_allocation_n2",
+ "dimension": 4,
+ "algorithm_id": "reference",
+ "architecture": "reference",
+ "seed": null,
+ "algorithm_version": "independent reference solvers (analytic/enumeration/numerical; no BO)",
+ "source_commit": "df8088fb00dedc91bf1df7376d38b821524eca2f",
+ "dependency_versions": {
+  "numpy": "2.4.6",
+  "torch": "2.15.0+cu132",
+  "gpytorch": "1.15.2",
+  "botorch": "0.18.1",
+  "scipy": "1.17.1",
+  "pydantic": "2.14.4"
+ },
+ "reference_objective": 156.25,
+ "reference_method": "numerical_approximate",
+ "reference_is_exact": false,
+ "reference_config": [
+  0.6249999999999997,
+  2.625,
+  1.375,
+  1.375
+ ],
+ "stopping_reason": "not_applicable",
+ "runtime_measurements": {
+  "wall_runtime_s": 0.0
+ }
+}

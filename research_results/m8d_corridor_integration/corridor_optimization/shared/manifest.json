@@ -1,0 +1,2257 @@
+{
+ "runs": [
+  {
+   "run_id": "aed5b61ee75139c6",
+   "experiment_id": "m8d_corridor_allocation_shared",
+   "benchmark_id": "corridor_allocation_n2",
+   "dimension": 4,
+   "algorithm_id": "joint_bo",
+   "architecture": "joint",
+   "seed": 0,
+   "config_fingerprint": "986603d01b7787745292263d8227eb06fc2c2287cb2d5212c1b1f1d7a9ad8625",
+   "hyperparameters": {
+    "evaluation_budget": 40,
+    "num_initial_observations": 8,
+    "num_acquisition_candidates": 500,
+    "evaluations_per_block_visit": 1,
+    "cycle_patience": null,
+    "max_bo_iterations": null,
+    "patience": null,
+    "runtime_budget_s": null,
+    "improvement_tolerance": null,
+    "gp": {
+     "surrogate": "single_task_gp",
+     "kernel": "matern_5_2",
+     "matern_nu": 2.5,
+     "ard_num_dims": true,
+     "input_normalization": true,
+     "outcome_standardization": true,
+     "precision": "float64",
+     "device": "cpu",
+     "refit_per_observation": true,
+     "noise_inferred": true
+    },
+    "acquisition": {
+     "acquisition": "log_expected_improvement",
+     "num_acquisition_candidates": 500
+    },
+    "initial_design": {
+     "size": 8,
+     "sampler": "seeded_uniform_feasible",
+     "mode": "explicit_shared",
+     "sharing_policy": "same_seed_with_stored_record_verification"
+    }
+   },
+   "status": "completed",
+   "reason": null,
+   "history": [
+    {
+     "status": "running",
+     "reason": null,
+     "at": "2026-11-29T11:24:03+0000"
+    },
+    {
+     "status": "completed",
+     "reason": null,
+     "at": "2026-11-29T11:24:32+0000"
+    }
+   ]
+  },
+  {
+   "run_id": "ca88d9bae926fedf",
+   "experiment_id": "m8d_corridor_allocation_shared",
+   "benchmark_id": "corridor_allocation_n2",
+   "dimension": 4,
+   "algorithm_id": "joint_bo",
+   "architecture": "joint",
+   "seed": 1,
+   "config_fingerprint": "986603d01b7787745292263d8227eb06fc2c2287cb2d5212c1b1f1d7a9ad8625",
+   "hyperparameters": {
+    "evaluation_budget": 40,
+    "num_initial_observations": 8,
+    "num_acquisition_candidates": 500,
+    "evaluations_per_block_visit": 1,
+    "cycle_patience": null,
+    "max_bo_iterations": null,
+    "patience": null,
+    "runtime_budget_s": null,
+    "improvement_tolerance": null,
+    "gp": {
+     "surrogate": "single_task_gp",
+     "kernel": "matern_5_2",
+     "matern_nu": 2.5,
+     "ard_num_dims": true,
+     "input_normalization": true,
+     "outcome_standardization": true,
+     "precision": "float64",
+     "device": "cpu",
+     "refit_per_observation": true,
+     "noise_inferred": true
+    },
+    "acquisition": {
+     "acquisition": "log_expected_improvement",
+     "num_acquisition_candidates": 500
+    },
+    "initial_design": {
+     "size": 8,
+     "sampler": "seeded_uniform_feasible",
+     "mode": "explicit_shared",
+     "sharing_policy": "same_seed_with_stored_record_verification"
+    }
+   },
+   "status": "completed",
+   "reason": null,
+   "history": [
+    {
+     "status": "running",
+     "reason": null,
+     "at": "2026-11-29T11:24:32+0000"
+    },
+    {
+     "status": "completed",
+     "reason": null,
+     "at": "2026-11-29T11:24:59+0000"
+    }
+   ]
+  },
+  {
+   "run_id": "8db0ad32bee955a0",
+   "experiment_id": "m8d_corridor_allocation_shared",
+   "benchmark_id": "corridor_allocation_n2",
+   "dimension": 4,
+   "algorithm_id": "joint_bo",
+   "architecture": "joint",
+   "seed": 2,
+   "config_fingerprint": "986603d01b7787745292263d8227eb06fc2c2287cb2d5212c1b1f1d7a9ad8625",
+   "hyperparameters": {
+    "evaluation_budget": 40,
+    "num_initial_observations": 8,
+    "num_acquisition_candidates": 500,
+    "evaluations_per_block_visit": 1,
+    "cycle_patience": null,
+    "max_bo_iterations": null,
+    "patience": null,
+    "runtime_budget_s": null,
+    "improvement_tolerance": null,
+    "gp": {
+     "surrogate": "single_task_gp",
+     "kernel": "matern_5_2",
+     "matern_nu": 2.5,
+     "ard_num_dims": true,
+     "input_normalization": true,
+     "outcome_standardization": true,
+     "precision": "float64",
+     "device": "cpu",
+     "refit_per_observation": true,
+     "noise_inferred": true
+    },
+    "acquisition": {
+     "acquisition": "log_expected_improvement",
+     "num_acquisition_candidates": 500
+    },
+    "initial_design": {
+     "size": 8,
+     "sampler": "seeded_uniform_feasible",
+     "mode": "explicit_shared",
+     "sharing_policy": "same_seed_with_stored_record_verification"
+    }
+   },
+   "status": "completed",
+   "reason": null,
+   "history": [
+    {
+     "status": "running",
+     "reason": null,
+     "at": "2026-11-29T11:24:59+0000"
+    },
+    {
+     "status": "completed",
+     "reason": null,
+     "at": "2026-11-29T11:25:26+0000"
+    }
+   ]
+  },
+  {
+   "run_id": "bc52e0f1f1f59ef9",
+   "experiment_id": "m8d_corridor_allocation_shared",
+   "benchmark_id": "corridor_allocation_n2",
+   "dimension": 4,
+   "algorithm_id": "alternating_bo",
+   "architecture": "alternating",
+   "seed": 0,
+   "config_fingerprint": "986603d01b7787745292263d8227eb06fc2c2287cb2d5212c1b1f1d7a9ad8625",
+   "hyperparameters": {
+    "evaluation_budget": 40,
+    "num_initial_observations": 8,
+    "num_acquisition_candidates": 500,
+    "evaluations_per_block_visit": 1,
+    "cycle_patience": null,
+    "max_bo_iterations": null,
+    "patience": null,
+    "runtime_budget_s": null,
+    "improvement_tolerance": null,
+    "gp": {
+     "surrogate": "single_task_gp",
+     "kernel": "matern_5_2",
+     "matern_nu": 2.5,
+     "ard_num_dims": true,
+     "input_normalization": true,
+     "outcome_standardization": true,
+     "precision": "float64",
+     "device": "cpu",
+     "refit_per_observation": true,
+     "noise_inferred": true
+    },
+    "acquisition": {
+     "acquisition": "log_expected_improvement",
+     "num_acquisition_candidates": 500
+    },
+    "initial_design": {
+     "size": 8,
+     "sampler": "seeded_uniform_feasible",
+     "mode": "explicit_shared",
+     "sharing_policy": "same_seed_with_stored_record_verification"
+    }
+   },
+   "status": "completed",
+   "reason": null,
+   "history": [
+    {
+     "status": "running",
+     "reason": null,
+     "at": "2026-11-29T11:25:26+0000"
+    },
+    {
+     "status": "completed",
+     "reason": null,
+     "at": "2026-11-29T11:25:53+0000"
+    }
+   ]
+  },
+  {
+   "run_id": "c226e3c20b3e2f35",
+   "experiment_id": "m8d_corridor_allocation_shared",
+   "benchmark_id": "corridor_allocation_n2",
+   "dimension": 4,
+   "algorithm_id": "alternating_bo",
+   "architecture": "alternating",
+   "seed": 1,
+   "config_fingerprint": "986603d01b7787745292263d8227eb06fc2c2287cb2d5212c1b1f1d7a9ad8625",
+   "hyperparameters": {
+    "evaluation_budget": 40,
+    "num_initial_observations": 8,
+    "num_acquisition_candidates": 500,
+    "evaluations_per_block_visit": 1,
+    "cycle_patience": null,
+    "max_bo_iterations": null,
+    "patience": null,
+    "runtime_budget_s": null,
+    "improvement_tolerance": null,
+    "gp": {
+     "surrogate": "single_task_gp",
+     "kernel": "matern_5_2",
+     "matern_nu": 2.5,
+     "ard_num_dims": true,
+     "input_normalization": true,
+     "outcome_standardization": true,
+     "precision": "float64",
+     "device": "cpu",
+     "refit_per_observation": true,
+     "noise_inferred": true
+    },
+    "acquisition": {
+     "acquisition": "log_expected_improvement",
+     "num_acquisition_candidates": 500
+    },
+    "initial_design": {
+     "size": 8,
+     "sampler": "seeded_uniform_feasible",
+     "mode": "explicit_shared",
+     "sharing_policy": "same_seed_with_stored_record_verification"
+    }
+   },
+   "status": "completed",
+   "reason": null,
+   "history": [
+    {
+     "status": "running",
+     "reason": null,
+     "at": "2026-11-29T11:25:53+0000"
+    },
+    {
+     "status": "completed",
+     "reason": null,
+     "at": "2026-11-29T11:26:20+0000"
+    }
+   ]
+  },
+  {
+   "run_id": "4d9c520bbb11fca3",
+   "experiment_id": "m8d_corridor_allocation_shared",
+   "benchmark_id": "corridor_allocation_n2",
+   "dimension": 4,
+   "algorithm_id": "alternating_bo",
+   "architecture": "alternating",
+   "seed": 2,
+   "config_fingerprint": "986603d01b7787745292263d8227eb06fc2c2287cb2d5212c1b1f1d7a9ad8625",
+   "hyperparameters": {
+    "evaluation_budget": 40,
+    "num_initial_observations": 8,
+    "num_acquisition_candidates": 500,
+    "evaluations_per_block_visit": 1,
+    "cycle_patience": null,
+    "max_bo_iterations": null,
+    "patience": null,
+    "runtime_budget_s": null,
+    "improvement_tolerance": null,
+    "gp": {
+     "surrogate": "single_task_gp",
+     "kernel": "matern_5_2",
+     "matern_nu": 2.5,
+     "ard_num_dims": true,
+     "input_normalization": true,
+     "outcome_standardization": true,
+     "precision": "float64",
+     "device": "cpu",
+     "refit_per_observation": true,
+     "noise_inferred": true
+    },
+    "acquisition": {
+     "acquisition": "log_expected_improvement",
+     "num_acquisition_candidates": 500
+    },
+    "initial_design": {
+     "size": 8,
+     "sampler": "seeded_uniform_feasible",
+     "mode": "explicit_shared",
+     "sharing_policy": "same_seed_with_stored_record_verification"
+    }
+   },
+   "status": "completed",
+   "reason": null,
+   "history": [
+    {
+     "status": "running",
+     "reason": null,
+     "at": "2026-11-29T11:26:20+0000"
+    },
+    {
+     "status": "completed",
+     "reason": null,
+     "at": "2026-11-29T11:26:49+0000"
+    }
+   ]
+  },
+  {
+   "run_id": "d047f93d8272d6b2",
+   "experiment_id": "m8d_corridor_allocation_shared",
+   "benchmark_id": "corridor_allocation_n2",
+   "dimension": 4,
+   "algorithm_id": "pairwise_bo",
+   "architecture": "pairwise",
+   "seed": 0,
+   "config_fingerprint": "986603d01b7787745292263d8227eb06fc2c2287cb2d5212c1b1f1d7a9ad8625",
+   "hyperparameters": {
+    "evaluation_budget": 40,
+    "num_initial_observations": 8,
+    "num_acquisition_candidates": 500,
+    "evaluations_per_block_visit": 1,
+    "cycle_patience": null,
+    "max_bo_iterations": null,
+    "patience": null,
+    "runtime_budget_s": null,
+    "improvement_tolerance": null,
+    "gp": {
+     "surrogate": "single_task_gp",
+     "kernel": "matern_5_2",
+     "matern_nu": 2.5,
+     "ard_num_dims": true,
+     "input_normalization": true,
+     "outcome_standardization": true,
+     "precision": "float64",
+     "device": "cpu",
+     "refit_per_observation": true,
+     "noise_inferred": true
+    },
+    "acquisition": {
+     "acquisition": "log_expected_improvement",
+     "num_acquisition_candidates": 500
+    },
+    "initial_design": {
+     "size": 8,
+     "sampler": "seeded_uniform_feasible",
+     "mode": "explicit_shared",
+     "sharing_policy": "same_seed_with_stored_record_verification"
+    }
+   },
+   "status": "completed",
+   "reason": null,
+   "history": [
+    {
+     "status": "running",
+     "reason": null,
+     "at": "2026-11-29T11:26:49+0000"
+    },
+    {
+     "status": "completed",
+     "reason": null,
+     "at": "2026-11-29T11:27:16+0000"
+    }
+   ]
+  },
+  {
+   "run_id": "a22074c784c1368f",
+   "experiment_id": "m8d_corridor_allocation_shared",
+   "benchmark_id": "corridor_allocation_n2",
+   "dimension": 4,
+   "algorithm_id": "pairwise_bo",
+   "architecture": "pairwise",
+   "seed": 1,
+   "config_fingerprint": "986603d01b7787745292263d8227eb06fc2c2287cb2d5212c1b1f1d7a9ad8625",
+   "hyperparameters": {
+    "evaluation_budget": 40,
+    "num_initial_observations": 8,
+    "num_acquisition_candidates": 500,
+    "evaluations_per_block_visit": 1,
+    "cycle_patience": null,
+    "max_bo_iterations": null,
+    "patience": null,
+    "runtime_budget_s": null,
+    "improvement_tolerance": null,
+    "gp": {
+     "surrogate": "single_task_gp",
+     "kernel": "matern_5_2",
+     "matern_nu": 2.5,
+     "ard_num_dims": true,
+     "input_normalization": true,
+     "outcome_standardization": true,
+     "precision": "float64",
+     "device": "cpu",
+     "refit_per_observation": true,
+     "noise_inferred": true
+    },
+    "acquisition": {
+     "acquisition": "log_expected_improvement",
+     "num_acquisition_candidates": 500
+    },
+    "initial_design": {
+     "size": 8,
+     "sampler": "seeded_uniform_feasible",
+     "mode": "explicit_shared",
+     "sharing_policy": "same_seed_with_stored_record_verification"
+    }
+   },
+   "status": "completed",
+   "reason": null,
+   "history": [
+    {
+     "status": "running",
+     "reason": null,
+     "at": "2026-11-29T11:27:16+0000"
+    },
+    {
+     "status": "completed",
+     "reason": null,
+     "at": "2026-11-29T11:27:42+0000"
+    }
+   ]
+  },
+  {
+   "run_id": "edd38b8319a9b79a",
+   "experiment_id": "m8d_corridor_allocation_shared",
+   "benchmark_id": "corridor_allocation_n2",
+   "dimension": 4,
+   "algorithm_id": "pairwise_bo",
+   "architecture": "pairwise",
+   "seed": 2,
+   "config_fingerprint": "986603d01b7787745292263d8227eb06fc2c2287cb2d5212c1b1f1d7a9ad8625",
+   "hyperparameters": {
+    "evaluation_budget": 40,
+    "num_initial_observations": 8,
+    "num_acquisition_candidates": 500,
+    "evaluations_per_block_visit": 1,
+    "cycle_patience": null,
+    "max_bo_iterations": null,
+    "patience": null,
+    "runtime_budget_s": null,
+    "improvement_tolerance": null,
+    "gp": {
+     "surrogate": "single_task_gp",
+     "kernel": "matern_5_2",
+     "matern_nu": 2.5,
+     "ard_num_dims": true,
+     "input_normalization": true,
+     "outcome_standardization": true,
+     "precision": "float64",
+     "device": "cpu",
+     "refit_per_observation": true,
+     "noise_inferred": true
+    },
+    "acquisition": {
+     "acquisition": "log_expected_improvement",
+     "num_acquisition_candidates": 500
+    },
+    "initial_design": {
+     "size": 8,
+     "sampler": "seeded_uniform_feasible",
+     "mode": "explicit_shared",
+     "sharing_policy": "same_seed_with_stored_record_verification"
+    }
+   },
+   "status": "completed",
+   "reason": null,
+   "history": [
+    {
+     "status": "running",
+     "reason": null,
+     "at": "2026-11-29T11:27:42+0000"
+    },
+    {
+     "status": "completed",
+     "reason": null,
+     "at": "2026-11-29T11:28:08+0000"
+    }
+   ]
+  },
+  {
+   "run_id": "f56d4c713340ed0f",
+   "experiment_id": "m8d_corridor_allocation_shared",
+   "benchmark_id": "corridor_allocation_n2",
+   "dimension": 4,
+   "algorithm_id": "random_search_shared_start",
+   "architecture": "random_search_shared_start",
+   "seed": 0,
+   "config_fingerprint": "986603d01b7787745292263d8227eb06fc2c2287cb2d5212c1b1f1d7a9ad8625",
+   "hyperparameters": {
+    "evaluation_budget": 40,
+    "num_initial_observations": 8,
+    "num_acquisition_candidates": 500,
+    "evaluations_per_block_visit": 1,
+    "cycle_patience": null,
+    "max_bo_iterations": null,
+    "patience": null,
+    "runtime_budget_s": null,
+    "improvement_tolerance": null,
+    "gp": {
+     "surrogate": "single_task_gp",
+     "kernel": "matern_5_2",
+     "matern_nu": 2.5,
+     "ard_num_dims": true,
+     "input_normalization": true,
+     "outcome_standardization": true,
+     "precision": "float64",
+     "device": "cpu",
+     "refit_per_observation": true,
+     "noise_inferred": true
+    },
+    "acquisition": {
+     "acquisition": "log_expected_improvement",
+     "num_acquisition_candidates": 500
+    },
+    "initial_design": {
+     "size": 8,
+     "sampler": "seeded_uniform_feasible",
+     "mode": "explicit_shared",
+     "sharing_policy": "same_seed_with_stored_record_verification"
+    }
+   },
+   "status": "completed",
+   "reason": null,
+   "history": [
+    {
+     "status": "running",
+     "reason": null,
+     "at": "2026-11-29T11:28:08+0000"
+    },
+    {
+     "status": "completed",
+     "reason": null,
+     "at": "2026-11-29T11:28:08+0000"
+    }
+   ]
+  },
+  {
+   "run_id": "0115606cb3df57d1",
+   "experiment_id": "m8d_corridor_allocation_shared",
+   "benchmark_id": "corridor_allocation_n2",
+   "dimension": 4,
+   "algorithm_id": "random_search_shared_start",
+   "architecture": "random_search_shared_start",
+   "seed": 1,
+   "config_fingerprint": "986603d01b7787745292263d8227eb06fc2c2287cb2d5212c1b1f1d7a9ad8625",
+   "hyperparameters": {
+    "evaluation_budget": 40,
+    "num_initial_observations": 8,
+    "num_acquisition_candidates": 500,
+    "evaluations_per_block_visit": 1,
+    "cycle_patience": null,
+    "max_bo_iterations": null,
+    "patience": null,
+    "runtime_budget_s": null,
+    "improvement_tolerance": null,
+    "gp": {
+     "surrogate": "single_task_gp",
+     "kernel": "matern_5_2",
+     "matern_nu": 2.5,
+     "ard_num_dims": true,
+     "input_normalization": true,
+     "outcome_standardization": true,
+     "precision": "float64",
+     "device": "cpu",
+     "refit_per_observation": true,
+     "noise_inferred": true
+    },
+    "acquisition": {
+     "acquisition": "log_expected_improvement",
+     "num_acquisition_candidates": 500
+    },
+    "initial_design": {
+     "size": 8,
+     "sampler": "seeded_uniform_feasible",
+     "mode": "explicit_shared",
+     "sharing_policy": "same_seed_with_stored_record_verification"
+    }
+   },
+   "status": "completed",
+   "reason": null,
+   "history": [
+    {
+     "status": "running",
+     "reason": null,
+     "at": "2026-11-29T11:28:08+0000"
+    },
+    {
+     "status": "completed",
+     "reason": null,
+     "at": "2026-11-29T11:28:08+0000"
+    }
+   ]
+  },
+  {
+   "run_id": "e488b8b156be9b3d",
+   "experiment_id": "m8d_corridor_allocation_shared",
+   "benchmark_id": "corridor_allocation_n2",
+   "dimension": 4,
+   "algorithm_id": "random_search_shared_start",
+   "architecture": "random_search_shared_start",
+   "seed": 2,
+   "config_fingerprint": "986603d01b7787745292263d8227eb06fc2c2287cb2d5212c1b1f1d7a9ad8625",
+   "hyperparameters": {
+    "evaluation_budget": 40,
+    "num_initial_observations": 8,
+    "num_acquisition_candidates": 500,
+    "evaluations_per_block_visit": 1,
+    "cycle_patience": null,
+    "max_bo_iterations": null,
+    "patience": null,
+    "runtime_budget_s": null,
+    "improvement_tolerance": null,
+    "gp": {
+     "surrogate": "single_task_gp",
+     "kernel": "matern_5_2",
+     "matern_nu": 2.5,
+     "ard_num_dims": true,
+     "input_normalization": true,
+     "outcome_standardization": true,
+     "precision": "float64",
+     "device": "cpu",
+     "refit_per_observation": true,
+     "noise_inferred": true
+    },
+    "acquisition": {
+     "acquisition": "log_expected_improvement",
+     "num_acquisition_candidates": 500
+    },
+    "initial_design": {
+     "size": 8,
+     "sampler": "seeded_uniform_feasible",
+     "mode": "explicit_shared",
+     "sharing_policy": "same_seed_with_stored_record_verification"
+    }
+   },
+   "status": "completed",
+   "reason": null,
+   "history": [
+    {
+     "status": "running",
+     "reason": null,
+     "at": "2026-11-29T11:28:08+0000"
+    },
+    {
+     "status": "completed",
+     "reason": null,
+     "at": "2026-11-29T11:28:08+0000"
+    }
+   ]
+  },
+  {
+   "run_id": "b7794382f65122d5",
+   "experiment_id": "m8d_corridor_allocation_shared",
+   "benchmark_id": "corridor_allocation_n2",
+   "dimension": 4,
+   "algorithm_id": "reference",
+   "architecture": "reference",
+   "seed": null,
+   "config_fingerprint": "986603d01b7787745292263d8227eb06fc2c2287cb2d5212c1b1f1d7a9ad8625",
+   "hyperparameters": {
+    "evaluation_budget": 40,
+    "num_initial_observations": 8,
+    "num_acquisition_candidates": 500,
+    "evaluations_per_block_visit": 1,
+    "cycle_patience": null,
+    "max_bo_iterations": null,
+    "patience": null,
+    "runtime_budget_s": null,
+    "improvement_tolerance": null,
+    "gp": {
+     "surrogate": "single_task_gp",
+     "kernel": "matern_5_2",
+     "matern_nu": 2.5,
+     "ard_num_dims": true,
+     "input_normalization": true,
+     "outcome_standardization": true,
+     "precision": "float64",
+     "device": "cpu",
+     "refit_per_observation": true,
+     "noise_inferred": true
+    },
+    "acquisition": {
+     "acquisition": "log_expected_improvement",
+     "num_acquisition_candidates": 500
+    },
+    "initial_design": {
+     "size": 8,
+     "sampler": "seeded_uniform_feasible",
+     "mode": "explicit_shared",
+     "sharing_policy": "same_seed_with_stored_record_verification"
+    }
+   },
+   "status": "completed",
+   "reason": null,
+   "history": [
+    {
+     "status": "running",
+     "reason": null,
+     "at": "2026-11-29T11:28:08+0000"
+    },
+    {
+     "status": "completed",
+     "reason": null,
+     "at": "2026-11-29T11:28:08+0000"
+    }
+   ]
+  },
+  {
+   "run_id": "ac40a71c84dda367",
+   "experiment_id": "m8d_corridor_allocation_shared",
+   "benchmark_id": "corridor_allocation_n4",
+   "dimension": 8,
+   "algorithm_id": "joint_bo",
+   "architecture": "joint",
+   "seed": 0,
+   "config_fingerprint": "986603d01b7787745292263d8227eb06fc2c2287cb2d5212c1b1f1d7a9ad8625",
+   "hyperparameters": {
+    "evaluation_budget": 40,
+    "num_initial_observations": 8,
+    "num_acquisition_candidates": 500,
+    "evaluations_per_block_visit": 1,
+    "cycle_patience": null,
+    "max_bo_iterations": null,
+    "patience": null,
+    "runtime_budget_s": null,
+    "improvement_tolerance": null,
+    "gp": {
+     "surrogate": "single_task_gp",
+     "kernel": "matern_5_2",
+     "matern_nu": 2.5,
+     "ard_num_dims": true,
+     "input_normalization": true,
+     "outcome_standardization": true,
+     "precision": "float64",
+     "device": "cpu",
+     "refit_per_observation": true,
+     "noise_inferred": true
+    },
+    "acquisition": {
+     "acquisition": "log_expected_improvement",
+     "num_acquisition_candidates": 500
+    },
+    "initial_design": {
+     "size": 8,
+     "sampler": "seeded_uniform_feasible",
+     "mode": "explicit_shared",
+     "sharing_policy": "same_seed_with_stored_record_verification"
+    }
+   },
+   "status": "completed",
+   "reason": null,
+   "history": [
+    {
+     "status": "running",
+     "reason": null,
+     "at": "2026-11-29T11:28:08+0000"
+    },
+    {
+     "status": "completed",
+     "reason": null,
+     "at": "2026-11-29T11:28:58+0000"
+    }
+   ]
+  },
+  {
+   "run_id": "2799d8b6c25b2bb1",
+   "experiment_id": "m8d_corridor_allocation_shared",
+   "benchmark_id": "corridor_allocation_n4",
+   "dimension": 8,
+   "algorithm_id": "joint_bo",
+   "architecture": "joint",
+   "seed": 1,
+   "config_fingerprint": "986603d01b7787745292263d8227eb06fc2c2287cb2d5212c1b1f1d7a9ad8625",
+   "hyperparameters": {
+    "evaluation_budget": 40,
+    "num_initial_observations": 8,
+    "num_acquisition_candidates": 500,
+    "evaluations_per_block_visit": 1,
+    "cycle_patience": null,
+    "max_bo_iterations": null,
+    "patience": null,
+    "runtime_budget_s": null,
+    "improvement_tolerance": null,
+    "gp": {
+     "surrogate": "single_task_gp",
+     "kernel": "matern_5_2",
+     "matern_nu": 2.5,
+     "ard_num_dims": true,
+     "input_normalization": true,
+     "outcome_standardization": true,
+     "precision": "float64",
+     "device": "cpu",
+     "refit_per_observation": true,
+     "noise_inferred": true
+    },
+    "acquisition": {
+     "acquisition": "log_expected_improvement",
+     "num_acquisition_candidates": 500
+    },
+    "initial_design": {
+     "size": 8,
+     "sampler": "seeded_uniform_feasible",
+     "mode": "explicit_shared",
+     "sharing_policy": "same_seed_with_stored_record_verification"
+    }
+   },
+   "status": "completed",
+   "reason": null,
+   "history": [
+    {
+     "status": "running",
+     "reason": null,
+     "at": "2026-11-29T11:28:58+0000"
+    },
+    {
+     "status": "completed",
+     "reason": null,
+     "at": "2026-11-29T11:29:48+0000"
+    }
+   ]
+  },
+  {
+   "run_id": "dee4f3dac9226241",
+   "experiment_id": "m8d_corridor_allocation_shared",
+   "benchmark_id": "corridor_allocation_n4",
+   "dimension": 8,
+   "algorithm_id": "joint_bo",
+   "architecture": "joint",
+   "seed": 2,
+   "config_fingerprint": "986603d01b7787745292263d8227eb06fc2c2287cb2d5212c1b1f1d7a9ad8625",
+   "hyperparameters": {
+    "evaluation_budget": 40,
+    "num_initial_observations": 8,
+    "num_acquisition_candidates": 500,
+    "evaluations_per_block_visit": 1,
+    "cycle_patience": null,
+    "max_bo_iterations": null,
+    "patience": null,
+    "runtime_budget_s": null,
+    "improvement_tolerance": null,
+    "gp": {
+     "surrogate": "single_task_gp",
+     "kernel": "matern_5_2",
+     "matern_nu": 2.5,
+     "ard_num_dims": true,
+     "input_normalization": true,
+     "outcome_standardization": true,
+     "precision": "float64",
+     "device": "cpu",
+     "refit_per_observation": true,
+     "noise_inferred": true
+    },
+    "acquisition": {
+     "acquisition": "log_expected_improvement",
+     "num_acquisition_candidates": 500
+    },
+    "initial_design": {
+     "size": 8,
+     "sampler": "seeded_uniform_feasible",
+     "mode": "explicit_shared",
+     "sharing_policy": "same_seed_with_stored_record_verification"
+    }
+   },
+   "status": "completed",
+   "reason": null,
+   "history": [
+    {
+     "status": "running",
+     "reason": null,
+     "at": "2026-11-29T11:29:48+0000"
+    },
+    {
+     "status": "completed",
+     "reason": null,
+     "at": "2026-11-29T11:30:34+0000"
+    }
+   ]
+  },
+  {
+   "run_id": "bc6c5fcccafb2df1",
+   "experiment_id": "m8d_corridor_allocation_shared",
+   "benchmark_id": "corridor_allocation_n4",
+   "dimension": 8,
+   "algorithm_id": "alternating_bo",
+   "architecture": "alternating",
+   "seed": 0,
+   "config_fingerprint": "986603d01b7787745292263d8227eb06fc2c2287cb2d5212c1b1f1d7a9ad8625",
+   "hyperparameters": {
+    "evaluation_budget": 40,
+    "num_initial_observations": 8,
+    "num_acquisition_candidates": 500,
+    "evaluations_per_block_visit": 1,
+    "cycle_patience": null,
+    "max_bo_iterations": null,
+    "patience": null,
+    "runtime_budget_s": null,
+    "improvement_tolerance": null,
+    "gp": {
+     "surrogate": "single_task_gp",
+     "kernel": "matern_5_2",
+     "matern_nu": 2.5,
+     "ard_num_dims": true,
+     "input_normalization": true,
+     "outcome_standardization": true,
+     "precision": "float64",
+     "device": "cpu",
+     "refit_per_observation": true,
+     "noise_inferred": true
+    },
+    "acquisition": {
+     "acquisition": "log_expected_improvement",
+     "num_acquisition_candidates": 500
+    },
+    "initial_design": {
+     "size": 8,
+     "sampler": "seeded_uniform_feasible",
+     "mode": "explicit_shared",
+     "sharing_policy": "same_seed_with_stored_record_verification"
+    }
+   },
+   "status": "completed",
+   "reason": null,
+   "history": [
+    {
+     "status": "running",
+     "reason": null,
+     "at": "2026-11-29T11:30:34+0000"
+    },
+    {
+     "status": "completed",
+     "reason": null,
+     "at": "2026-11-29T11:31:23+0000"
+    }
+   ]
+  },
+  {
+   "run_id": "318b2c67094a0721",
+   "experiment_id": "m8d_corridor_allocation_shared",
+   "benchmark_id": "corridor_allocation_n4",
+   "dimension": 8,
+   "algorithm_id": "alternating_bo",
+   "architecture": "alternating",
+   "seed": 1,
+   "config_fingerprint": "986603d01b7787745292263d8227eb06fc2c2287cb2d5212c1b1f1d7a9ad8625",
+   "hyperparameters": {
+    "evaluation_budget": 40,
+    "num_initial_observations": 8,
+    "num_acquisition_candidates": 500,
+    "evaluations_per_block_visit": 1,
+    "cycle_patience": null,
+    "max_bo_iterations": null,
+    "patience": null,
+    "runtime_budget_s": null,
+    "improvement_tolerance": null,
+    "gp": {
+     "surrogate": "single_task_gp",
+     "kernel": "matern_5_2",
+     "matern_nu": 2.5,
+     "ard_num_dims": true,
+     "input_normalization": true,
+     "outcome_standardization": true,
+     "precision": "float64",
+     "device": "cpu",
+     "refit_per_observation": true,
+     "noise_inferred": true
+    },
+    "acquisition": {
+     "acquisition": "log_expected_improvement",
+     "num_acquisition_candidates": 500
+    },
+    "initial_design": {
+     "size": 8,
+     "sampler": "seeded_uniform_feasible",
+     "mode": "explicit_shared",
+     "sharing_policy": "same_seed_with_stored_record_verification"
+    }
+   },
+   "status": "completed",
+   "reason": null,
+   "history": [
+    {
+     "status": "running",
+     "reason": null,
+     "at": "2026-11-29T11:31:23+0000"
+    },
+    {
+     "status": "completed",
+     "reason": null,
+     "at": "2026-11-29T11:32:10+0000"
+    }
+   ]
+  },
+  {
+   "run_id": "06f9a715abce3571",
+   "experiment_id": "m8d_corridor_allocation_shared",
+   "benchmark_id": "corridor_allocation_n4",
+   "dimension": 8,
+   "algorithm_id": "alternating_bo",
+   "architecture": "alternating",
+   "seed": 2,
+   "config_fingerprint": "986603d01b7787745292263d8227eb06fc2c2287cb2d5212c1b1f1d7a9ad8625",
+   "hyperparameters": {
+    "evaluation_budget": 40,
+    "num_initial_observations": 8,
+    "num_acquisition_candidates": 500,
+    "evaluations_per_block_visit": 1,
+    "cycle_patience": null,
+    "max_bo_iterations": null,
+    "patience": null,
+    "runtime_budget_s": null,
+    "improvement_tolerance": null,
+    "gp": {
+     "surrogate": "single_task_gp",
+     "kernel": "matern_5_2",
+     "matern_nu": 2.5,
+     "ard_num_dims": true,
+     "input_normalization": true,
+     "outcome_standardization": true,
+     "precision": "float64",
+     "device": "cpu",
+     "refit_per_observation": true,
+     "noise_inferred": true
+    },
+    "acquisition": {
+     "acquisition": "log_expected_improvement",
+     "num_acquisition_candidates": 500
+    },
+    "initial_design": {
+     "size": 8,
+     "sampler": "seeded_uniform_feasible",
+     "mode": "explicit_shared",
+     "sharing_policy": "same_seed_with_stored_record_verification"
+    }
+   },
+   "status": "completed",
+   "reason": null,
+   "history": [
+    {
+     "status": "running",
+     "reason": null,
+     "at": "2026-11-29T11:32:10+0000"
+    },
+    {
+     "status": "completed",
+     "reason": null,
+     "at": "2026-11-29T11:33:01+0000"
+    }
+   ]
+  },
+  {
+   "run_id": "935e6fd2775f6b09",
+   "experiment_id": "m8d_corridor_allocation_shared",
+   "benchmark_id": "corridor_allocation_n4",
+   "dimension": 8,
+   "algorithm_id": "pairwise_bo",
+   "architecture": "pairwise",
+   "seed": 0,
+   "config_fingerprint": "986603d01b7787745292263d8227eb06fc2c2287cb2d5212c1b1f1d7a9ad8625",
+   "hyperparameters": {
+    "evaluation_budget": 40,
+    "num_initial_observations": 8,
+    "num_acquisition_candidates": 500,
+    "evaluations_per_block_visit": 1,
+    "cycle_patience": null,
+    "max_bo_iterations": null,
+    "patience": null,
+    "runtime_budget_s": null,
+    "improvement_tolerance": null,
+    "gp": {
+     "surrogate": "single_task_gp",
+     "kernel": "matern_5_2",
+     "matern_nu": 2.5,
+     "ard_num_dims": true,
+     "input_normalization": true,
+     "outcome_standardization": true,
+     "precision": "float64",
+     "device": "cpu",
+     "refit_per_observation": true,
+     "noise_inferred": true
+    },
+    "acquisition": {
+     "acquisition": "log_expected_improvement",
+     "num_acquisition_candidates": 500
+    },
+    "initial_design": {
+     "size": 8,
+     "sampler": "seeded_uniform_feasible",
+     "mode": "explicit_shared",
+     "sharing_policy": "same_seed_with_stored_record_verification"
+    }
+   },
+   "status": "completed",
+   "reason": null,
+   "history": [
+    {
+     "status": "running",
+     "reason": null,
+     "at": "2026-11-29T11:33:01+0000"
+    },
+    {
+     "status": "completed",
+     "reason": null,
+     "at": "2026-11-29T11:33:45+0000"
+    }
+   ]
+  },
+  {
+   "run_id": "674c68d5e260fcf1",
+   "experiment_id": "m8d_corridor_allocation_shared",
+   "benchmark_id": "corridor_allocation_n4",
+   "dimension": 8,
+   "algorithm_id": "pairwise_bo",
+   "architecture": "pairwise",
+   "seed": 1,
+   "config_fingerprint": "986603d01b7787745292263d8227eb06fc2c2287cb2d5212c1b1f1d7a9ad8625",
+   "hyperparameters": {
+    "evaluation_budget": 40,
+    "num_initial_observations": 8,
+    "num_acquisition_candidates": 500,
+    "evaluations_per_block_visit": 1,
+    "cycle_patience": null,
+    "max_bo_iterations": null,
+    "patience": null,
+    "runtime_budget_s": null,
+    "improvement_tolerance": null,
+    "gp": {
+     "surrogate": "single_task_gp",
+     "kernel": "matern_5_2",
+     "matern_nu": 2.5,
+     "ard_num_dims": true,
+     "input_normalization": true,
+     "outcome_standardization": true,
+     "precision": "float64",
+     "device": "cpu",
+     "refit_per_observation": true,
+     "noise_inferred": true
+    },
+    "acquisition": {
+     "acquisition": "log_expected_improvement",
+     "num_acquisition_candidates": 500
+    },
+    "initial_design": {
+     "size": 8,
+     "sampler": "seeded_uniform_feasible",
+     "mode": "explicit_shared",
+     "sharing_policy": "same_seed_with_stored_record_verification"
+    }
+   },
+   "status": "completed",
+   "reason": null,
+   "history": [
+    {
+     "status": "running",
+     "reason": null,
+     "at": "2026-11-29T11:33:45+0000"
+    },
+    {
+     "status": "completed",
+     "reason": null,
+     "at": "2026-11-29T11:34:38+0000"
+    }
+   ]
+  },
+  {
+   "run_id": "5038e600e5fc3e18",
+   "experiment_id": "m8d_corridor_allocation_shared",
+   "benchmark_id": "corridor_allocation_n4",
+   "dimension": 8,
+   "algorithm_id": "pairwise_bo",
+   "architecture": "pairwise",
+   "seed": 2,
+   "config_fingerprint": "986603d01b7787745292263d8227eb06fc2c2287cb2d5212c1b1f1d7a9ad8625",
+   "hyperparameters": {
+    "evaluation_budget": 40,
+    "num_initial_observations": 8,
+    "num_acquisition_candidates": 500,
+    "evaluations_per_block_visit": 1,
+    "cycle_patience": null,
+    "max_bo_iterations": null,
+    "patience": null,
+    "runtime_budget_s": null,
+    "improvement_tolerance": null,
+    "gp": {
+     "surrogate": "single_task_gp",
+     "kernel": "matern_5_2",
+     "matern_nu": 2.5,
+     "ard_num_dims": true,
+     "input_normalization": true,
+     "outcome_standardization": true,
+     "precision": "float64",
+     "device": "cpu",
+     "refit_per_observation": true,
+     "noise_inferred": true
+    },
+    "acquisition": {
+     "acquisition": "log_expected_improvement",
+     "num_acquisition_candidates": 500
+    },
+    "initial_design": {
+     "size": 8,
+     "sampler": "seeded_uniform_feasible",
+     "mode": "explicit_shared",
+     "sharing_policy": "same_seed_with_stored_record_verification"
+    }
+   },
+   "status": "completed",
+   "reason": null,
+   "history": [
+    {
+     "status": "running",
+     "reason": null,
+     "at": "2026-11-29T11:34:38+0000"
+    },
+    {
+     "status": "completed",
+     "reason": null,
+     "at": "2026-11-29T11:35:17+0000"
+    }
+   ]
+  },
+  {
+   "run_id": "5db641ae9c27e278",
+   "experiment_id": "m8d_corridor_allocation_shared",
+   "benchmark_id": "corridor_allocation_n4",
+   "dimension": 8,
+   "algorithm_id": "random_search_shared_start",
+   "architecture": "random_search_shared_start",
+   "seed": 0,
+   "config_fingerprint": "986603d01b7787745292263d8227eb06fc2c2287cb2d5212c1b1f1d7a9ad8625",
+   "hyperparameters": {
+    "evaluation_budget": 40,
+    "num_initial_observations": 8,
+    "num_acquisition_candidates": 500,
+    "evaluations_per_block_visit": 1,
+    "cycle_patience": null,
+    "max_bo_iterations": null,
+    "patience": null,
+    "runtime_budget_s": null,
+    "improvement_tolerance": null,
+    "gp": {
+     "surrogate": "single_task_gp",
+     "kernel": "matern_5_2",
+     "matern_nu": 2.5,
+     "ard_num_dims": true,
+     "input_normalization": true,
+     "outcome_standardization": true,
+     "precision": "float64",
+     "device": "cpu",
+     "refit_per_observation": true,
+     "noise_inferred": true
+    },
+    "acquisition": {
+     "acquisition": "log_expected_improvement",
+     "num_acquisition_candidates": 500
+    },
+    "initial_design": {
+     "size": 8,
+     "sampler": "seeded_uniform_feasible",
+     "mode": "explicit_shared",
+     "sharing_policy": "same_seed_with_stored_record_verification"
+    }
+   },
+   "status": "completed",
+   "reason": null,
+   "history": [
+    {
+     "status": "running",
+     "reason": null,
+     "at": "2026-11-29T11:35:17+0000"
+    },
+    {
+     "status": "completed",
+     "reason": null,
+     "at": "2026-11-29T11:35:17+0000"
+    }
+   ]
+  },
+  {
+   "run_id": "09606d56e05cba67",
+   "experiment_id": "m8d_corridor_allocation_shared",
+   "benchmark_id": "corridor_allocation_n4",
+   "dimension": 8,
+   "algorithm_id": "random_search_shared_start",
+   "architecture": "random_search_shared_start",
+   "seed": 1,
+   "config_fingerprint": "986603d01b7787745292263d8227eb06fc2c2287cb2d5212c1b1f1d7a9ad8625",
+   "hyperparameters": {
+    "evaluation_budget": 40,
+    "num_initial_observations": 8,
+    "num_acquisition_candidates": 500,
+    "evaluations_per_block_visit": 1,
+    "cycle_patience": null,
+    "max_bo_iterations": null,
+    "patience": null,
+    "runtime_budget_s": null,
+    "improvement_tolerance": null,
+    "gp": {
+     "surrogate": "single_task_gp",
+     "kernel": "matern_5_2",
+     "matern_nu": 2.5,
+     "ard_num_dims": true,
+     "input_normalization": true,
+     "outcome_standardization": true,
+     "precision": "float64",
+     "device": "cpu",
+     "refit_per_observation": true,
+     "noise_inferred": true
+    },
+    "acquisition": {
+     "acquisition": "log_expected_improvement",
+     "num_acquisition_candidates": 500
+    },
+    "initial_design": {
+     "size": 8,
+     "sampler": "seeded_uniform_feasible",
+     "mode": "explicit_shared",
+     "sharing_policy": "same_seed_with_stored_record_verification"
+    }
+   },
+   "status": "completed",
+   "reason": null,
+   "history": [
+    {
+     "status": "running",
+     "reason": null,
+     "at": "2026-11-29T11:35:17+0000"
+    },
+    {
+     "status": "completed",
+     "reason": null,
+     "at": "2026-11-29T11:35:17+0000"
+    }
+   ]
+  },
+  {
+   "run_id": "803b287fffce3370",
+   "experiment_id": "m8d_corridor_allocation_shared",
+   "benchmark_id": "corridor_allocation_n4",
+   "dimension": 8,
+   "algorithm_id": "random_search_shared_start",
+   "architecture": "random_search_shared_start",
+   "seed": 2,
+   "config_fingerprint": "986603d01b7787745292263d8227eb06fc2c2287cb2d5212c1b1f1d7a9ad8625",
+   "hyperparameters": {
+    "evaluation_budget": 40,
+    "num_initial_observations": 8,
+    "num_acquisition_candidates": 500,
+    "evaluations_per_block_visit": 1,
+    "cycle_patience": null,
+    "max_bo_iterations": null,
+    "patience": null,
+    "runtime_budget_s": null,
+    "improvement_tolerance": null,
+    "gp": {
+     "surrogate": "single_task_gp",
+     "kernel": "matern_5_2",
+     "matern_nu": 2.5,
+     "ard_num_dims": true,
+     "input_normalization": true,
+     "outcome_standardization": true,
+     "precision": "float64",
+     "device": "cpu",
+     "refit_per_observation": true,
+     "noise_inferred": true
+    },
+    "acquisition": {
+     "acquisition": "log_expected_improvement",
+     "num_acquisition_candidates": 500
+    },
+    "initial_design": {
+     "size": 8,
+     "sampler": "seeded_uniform_feasible",
+     "mode": "explicit_shared",
+     "sharing_policy": "same_seed_with_stored_record_verification"
+    }
+   },
+   "status": "completed",
+   "reason": null,
+   "history": [
+    {
+     "status": "running",
+     "reason": null,
+     "at": "2026-11-29T11:35:17+0000"
+    },
+    {
+     "status": "completed",
+     "reason": null,
+     "at": "2026-11-29T11:35:17+0000"
+    }
+   ]
+  },
+  {
+   "run_id": "2883ea331b988a2c",
+   "experiment_id": "m8d_corridor_allocation_shared",
+   "benchmark_id": "corridor_allocation_n4",
+   "dimension": 8,
+   "algorithm_id": "reference",
+   "architecture": "reference",
+   "seed": null,
+   "config_fingerprint": "986603d01b7787745292263d8227eb06fc2c2287cb2d5212c1b1f1d7a9ad8625",
+   "hyperparameters": {
+    "evaluation_budget": 40,
+    "num_initial_observations": 8,
+    "num_acquisition_candidates": 500,
+    "evaluations_per_block_visit": 1,
+    "cycle_patience": null,
+    "max_bo_iterations": null,
+    "patience": null,
+    "runtime_budget_s": null,
+    "improvement_tolerance": null,
+    "gp": {
+     "surrogate": "single_task_gp",
+     "kernel": "matern_5_2",
+     "matern_nu": 2.5,
+     "ard_num_dims": true,
+     "input_normalization": true,
+     "outcome_standardization": true,
+     "precision": "float64",
+     "device": "cpu",
+     "refit_per_observation": true,
+     "noise_inferred": true
+    },
+    "acquisition": {
+     "acquisition": "log_expected_improvement",
+     "num_acquisition_candidates": 500
+    },
+    "initial_design": {
+     "size": 8,
+     "sampler": "seeded_uniform_feasible",
+     "mode": "explicit_shared",
+     "sharing_policy": "same_seed_with_stored_record_verification"
+    }
+   },
+   "status": "completed",
+   "reason": null,
+   "history": [
+    {
+     "status": "running",
+     "reason": null,
+     "at": "2026-11-29T11:35:17+0000"
+    },
+    {
+     "status": "completed",
+     "reason": null,
+     "at": "2026-11-29T11:35:17+0000"
+    }
+   ]
+  },
+  {
+   "run_id": "2ef9adf2987b928a",
+   "experiment_id": "m8d_corridor_allocation_shared",
+   "benchmark_id": "corridor_allocation_n8",
+   "dimension": 16,
+   "algorithm_id": "joint_bo",
+   "architecture": "joint",
+   "seed": 0,
+   "config_fingerprint": "986603d01b7787745292263d8227eb06fc2c2287cb2d5212c1b1f1d7a9ad8625",
+   "hyperparameters": {
+    "evaluation_budget": 40,
+    "num_initial_observations": 8,
+    "num_acquisition_candidates": 500,
+    "evaluations_per_block_visit": 1,
+    "cycle_patience": null,
+    "max_bo_iterations": null,
+    "patience": null,
+    "runtime_budget_s": null,
+    "improvement_tolerance": null,
+    "gp": {
+     "surrogate": "single_task_gp",
+     "kernel": "matern_5_2",
+     "matern_nu": 2.5,
+     "ard_num_dims": true,
+     "input_normalization": true,
+     "outcome_standardization": true,
+     "precision": "float64",
+     "device": "cpu",
+     "refit_per_observation": true,
+     "noise_inferred": true
+    },
+    "acquisition": {
+     "acquisition": "log_expected_improvement",
+     "num_acquisition_candidates": 500
+    },
+    "initial_design": {
+     "size": 8,
+     "sampler": "seeded_uniform_feasible",
+     "mode": "explicit_shared",
+     "sharing_policy": "same_seed_with_stored_record_verification"
+    }
+   },
+   "status": "completed",
+   "reason": null,
+   "history": [
+    {
+     "status": "running",
+     "reason": null,
+     "at": "2026-11-29T11:35:17+0000"
+    },
+    {
+     "status": "completed",
+     "reason": null,
+     "at": "2026-11-29T11:36:27+0000"
+    }
+   ]
+  },
+  {
+   "run_id": "2406cdf8207393a9",
+   "experiment_id": "m8d_corridor_allocation_shared",
+   "benchmark_id": "corridor_allocation_n8",
+   "dimension": 16,
+   "algorithm_id": "joint_bo",
+   "architecture": "joint",
+   "seed": 1,
+   "config_fingerprint": "986603d01b7787745292263d8227eb06fc2c2287cb2d5212c1b1f1d7a9ad8625",
+   "hyperparameters": {
+    "evaluation_budget": 40,
+    "num_initial_observations": 8,
+    "num_acquisition_candidates": 500,
+    "evaluations_per_block_visit": 1,
+    "cycle_patience": null,
+    "max_bo_iterations": null,
+    "patience": null,
+    "runtime_budget_s": null,
+    "improvement_tolerance": null,
+    "gp": {
+     "surrogate": "single_task_gp",
+     "kernel": "matern_5_2",
+     "matern_nu": 2.5,
+     "ard_num_dims": true,
+     "input_normalization": true,
+     "outcome_standardization": true,
+     "precision": "float64",
+     "device": "cpu",
+     "refit_per_observation": true,
+     "noise_inferred": true
+    },
+    "acquisition": {
+     "acquisition": "log_expected_improvement",
+     "num_acquisition_candidates": 500
+    },
+    "initial_design": {
+     "size": 8,
+     "sampler": "seeded_uniform_feasible",
+     "mode": "explicit_shared",
+     "sharing_policy": "same_seed_with_stored_record_verification"
+    }
+   },
+   "status": "completed",
+   "reason": null,
+   "history": [
+    {
+     "status": "running",
+     "reason": null,
+     "at": "2026-11-29T11:36:27+0000"
+    },
+    {
+     "status": "completed",
+     "reason": null,
+     "at": "2026-11-29T11:37:48+0000"
+    }
+   ]
+  },
+  {
+   "run_id": "24a20de15fdc04ed",
+   "experiment_id": "m8d_corridor_allocation_shared",
+   "benchmark_id": "corridor_allocation_n8",
+   "dimension": 16,
+   "algorithm_id": "joint_bo",
+   "architecture": "joint",
+   "seed": 2,
+   "config_fingerprint": "986603d01b7787745292263d8227eb06fc2c2287cb2d5212c1b1f1d7a9ad8625",
+   "hyperparameters": {
+    "evaluation_budget": 40,
+    "num_initial_observations": 8,
+    "num_acquisition_candidates": 500,
+    "evaluations_per_block_visit": 1,
+    "cycle_patience": null,
+    "max_bo_iterations": null,
+    "patience": null,
+    "runtime_budget_s": null,
+    "improvement_tolerance": null,
+    "gp": {
+     "surrogate": "single_task_gp",
+     "kernel": "matern_5_2",
+     "matern_nu": 2.5,
+     "ard_num_dims": true,
+     "input_normalization": true,
+     "outcome_standardization": true,
+     "precision": "float64",
+     "device": "cpu",
+     "refit_per_observation": true,
+     "noise_inferred": true
+    },
+    "acquisition": {
+     "acquisition": "log_expected_improvement",
+     "num_acquisition_candidates": 500
+    },
+    "initial_design": {
+     "size": 8,
+     "sampler": "seeded_uniform_feasible",
+     "mode": "explicit_shared",
+     "sharing_policy": "same_seed_with_stored_record_verification"
+    }
+   },
+   "status": "completed",
+   "reason": null,
+   "history": [
+    {
+     "status": "running",
+     "reason": null,
+     "at": "2026-11-29T11:37:48+0000"
+    },
+    {
+     "status": "completed",
+     "reason": null,
+     "at": "2026-11-29T11:39:09+0000"
+    }
+   ]
+  },
+  {
+   "run_id": "507ba05779035e05",
+   "experiment_id": "m8d_corridor_allocation_shared",
+   "benchmark_id": "corridor_allocation_n8",
+   "dimension": 16,
+   "algorithm_id": "alternating_bo",
+   "architecture": "alternating",
+   "seed": 0,
+   "config_fingerprint": "986603d01b7787745292263d8227eb06fc2c2287cb2d5212c1b1f1d7a9ad8625",
+   "hyperparameters": {
+    "evaluation_budget": 40,
+    "num_initial_observations": 8,
+    "num_acquisition_candidates": 500,
+    "evaluations_per_block_visit": 1,
+    "cycle_patience": null,
+    "max_bo_iterations": null,
+    "patience": null,
+    "runtime_budget_s": null,
+    "improvement_tolerance": null,
+    "gp": {
+     "surrogate": "single_task_gp",
+     "kernel": "matern_5_2",
+     "matern_nu": 2.5,
+     "ard_num_dims": true,
+     "input_normalization": true,
+     "outcome_standardization": true,
+     "precision": "float64",
+     "device": "cpu",
+     "refit_per_observation": true,
+     "noise_inferred": true
+    },
+    "acquisition": {
+     "acquisition": "log_expected_improvement",
+     "num_acquisition_candidates": 500
+    },
+    "initial_design": {
+     "size": 8,
+     "sampler": "seeded_uniform_feasible",
+     "mode": "explicit_shared",
+     "sharing_policy": "same_seed_with_stored_record_verification"
+    }
+   },
+   "status": "completed",
+   "reason": null,
+   "history": [
+    {
+     "status": "running",
+     "reason": null,
+     "at": "2026-11-29T11:39:09+0000"
+    },
+    {
+     "status": "completed",
+     "reason": null,
+     "at": "2026-11-29T11:40:21+0000"
+    }
+   ]
+  },
+  {
+   "run_id": "f5108fa34b5b204e",
+   "experiment_id": "m8d_corridor_allocation_shared",
+   "benchmark_id": "corridor_allocation_n8",
+   "dimension": 16,
+   "algorithm_id": "alternating_bo",
+   "architecture": "alternating",
+   "seed": 1,
+   "config_fingerprint": "986603d01b7787745292263d8227eb06fc2c2287cb2d5212c1b1f1d7a9ad8625",
+   "hyperparameters": {
+    "evaluation_budget": 40,
+    "num_initial_observations": 8,
+    "num_acquisition_candidates": 500,
+    "evaluations_per_block_visit": 1,
+    "cycle_patience": null,
+    "max_bo_iterations": null,
+    "patience": null,
+    "runtime_budget_s": null,
+    "improvement_tolerance": null,
+    "gp": {
+     "surrogate": "single_task_gp",
+     "kernel": "matern_5_2",
+     "matern_nu": 2.5,
+     "ard_num_dims": true,
+     "input_normalization": true,
+     "outcome_standardization": true,
+     "precision": "float64",
+     "device": "cpu",
+     "refit_per_observation": true,
+     "noise_inferred": true
+    },
+    "acquisition": {
+     "acquisition": "log_expected_improvement",
+     "num_acquisition_candidates": 500
+    },
+    "initial_design": {
+     "size": 8,
+     "sampler": "seeded_uniform_feasible",
+     "mode": "explicit_shared",
+     "sharing_policy": "same_seed_with_stored_record_verification"
+    }
+   },
+   "status": "completed",
+   "reason": null,
+   "history": [
+    {
+     "status": "running",
+     "reason": null,
+     "at": "2026-11-29T11:40:21+0000"
+    },
+    {
+     "status": "completed",
+     "reason": null,
+     "at": "2026-11-29T11:41:31+0000"
+    }
+   ]
+  },
+  {
+   "run_id": "7352e890b5a5f337",
+   "experiment_id": "m8d_corridor_allocation_shared",
+   "benchmark_id": "corridor_allocation_n8",
+   "dimension": 16,
+   "algorithm_id": "alternating_bo",
+   "architecture": "alternating",
+   "seed": 2,
+   "config_fingerprint": "986603d01b7787745292263d8227eb06fc2c2287cb2d5212c1b1f1d7a9ad8625",
+   "hyperparameters": {
+    "evaluation_budget": 40,
+    "num_initial_observations": 8,
+    "num_acquisition_candidates": 500,
+    "evaluations_per_block_visit": 1,
+    "cycle_patience": null,
+    "max_bo_iterations": null,
+    "patience": null,
+    "runtime_budget_s": null,
+    "improvement_tolerance": null,
+    "gp": {
+     "surrogate": "single_task_gp",
+     "kernel": "matern_5_2",
+     "matern_nu": 2.5,
+     "ard_num_dims": true,
+     "input_normalization": true,
+     "outcome_standardization": true,
+     "precision": "float64",
+     "device": "cpu",
+     "refit_per_observation": true,
+     "noise_inferred": true
+    },
+    "acquisition": {
+     "acquisition": "log_expected_improvement",
+     "num_acquisition_candidates": 500
+    },
+    "initial_design": {
+     "size": 8,
+     "sampler": "seeded_uniform_feasible",
+     "mode": "explicit_shared",
+     "sharing_policy": "same_seed_with_stored_record_verification"
+    }
+   },
+   "status": "completed",
+   "reason": null,
+   "history": [
+    {
+     "status": "running",
+     "reason": null,
+     "at": "2026-11-29T11:41:31+0000"
+    },
+    {
+     "status": "completed",
+     "reason": null,
+     "at": "2026-11-29T11:42:50+0000"
+    }
+   ]
+  },
+  {
+   "run_id": "bc64dcbeeebd1104",
+   "experiment_id": "m8d_corridor_allocation_shared",
+   "benchmark_id": "corridor_allocation_n8",
+   "dimension": 16,
+   "algorithm_id": "pairwise_bo",
+   "architecture": "pairwise",
+   "seed": 0,
+   "config_fingerprint": "986603d01b7787745292263d8227eb06fc2c2287cb2d5212c1b1f1d7a9ad8625",
+   "hyperparameters": {
+    "evaluation_budget": 40,
+    "num_initial_observations": 8,
+    "num_acquisition_candidates": 500,
+    "evaluations_per_block_visit": 1,
+    "cycle_patience": null,
+    "max_bo_iterations": null,
+    "patience": null,
+    "runtime_budget_s": null,
+    "improvement_tolerance": null,
+    "gp": {
+     "surrogate": "single_task_gp",
+     "kernel": "matern_5_2",
+     "matern_nu": 2.5,
+     "ard_num_dims": true,
+     "input_normalization": true,
+     "outcome_standardization": true,
+     "precision": "float64",
+     "device": "cpu",
+     "refit_per_observation": true,
+     "noise_inferred": true
+    },
+    "acquisition": {
+     "acquisition": "log_expected_improvement",
+     "num_acquisition_candidates": 500
+    },
+    "initial_design": {
+     "size": 8,
+     "sampler": "seeded_uniform_feasible",
+     "mode": "explicit_shared",
+     "sharing_policy": "same_seed_with_stored_record_verification"
+    }
+   },
+   "status": "completed",
+   "reason": null,
+   "history": [
+    {
+     "status": "running",
+     "reason": null,
+     "at": "2026-11-29T11:42:50+0000"
+    },
+    {
+     "status": "completed",
+     "reason": null,
+     "at": "2026-11-29T11:44:34+0000"
+    }
+   ]
+  },
+  {
+   "run_id": "2429f504d4dc4ffe",
+   "experiment_id": "m8d_corridor_allocation_shared",
+   "benchmark_id": "corridor_allocation_n8",
+   "dimension": 16,
+   "algorithm_id": "pairwise_bo",
+   "architecture": "pairwise",
+   "seed": 1,
+   "config_fingerprint": "986603d01b7787745292263d8227eb06fc2c2287cb2d5212c1b1f1d7a9ad8625",
+   "hyperparameters": {
+    "evaluation_budget": 40,
+    "num_initial_observations": 8,
+    "num_acquisition_candidates": 500,
+    "evaluations_per_block_visit": 1,
+    "cycle_patience": null,
+    "max_bo_iterations": null,
+    "patience": null,
+    "runtime_budget_s": null,
+    "improvement_tolerance": null,
+    "gp": {
+     "surrogate": "single_task_gp",
+     "kernel": "matern_5_2",
+     "matern_nu": 2.5,
+     "ard_num_dims": true,
+     "input_normalization": true,
+     "outcome_standardization": true,
+     "precision": "float64",
+     "device": "cpu",
+     "refit_per_observation": true,
+     "noise_inferred": true
+    },
+    "acquisition": {
+     "acquisition": "log_expected_improvement",
+     "num_acquisition_candidates": 500
+    },
+    "initial_design": {
+     "size": 8,
+     "sampler": "seeded_uniform_feasible",
+     "mode": "explicit_shared",
+     "sharing_policy": "same_seed_with_stored_record_verification"
+    }
+   },
+   "status": "completed",
+   "reason": null,
+   "history": [
+    {
+     "status": "running",
+     "reason": null,
+     "at": "2026-11-29T11:44:34+0000"
+    },
+    {
+     "status": "completed",
+     "reason": null,
+     "at": "2026-11-29T11:45:54+0000"
+    }
+   ]
+  },
+  {
+   "run_id": "3a1d0006f1936b70",
+   "experiment_id": "m8d_corridor_allocation_shared",
+   "benchmark_id": "corridor_allocation_n8",
+   "dimension": 16,
+   "algorithm_id": "pairwise_bo",
+   "architecture": "pairwise",
+   "seed": 2,
+   "config_fingerprint": "986603d01b7787745292263d8227eb06fc2c2287cb2d5212c1b1f1d7a9ad8625",
+   "hyperparameters": {
+    "evaluation_budget": 40,
+    "num_initial_observations": 8,
+    "num_acquisition_candidates": 500,
+    "evaluations_per_block_visit": 1,
+    "cycle_patience": null,
+    "max_bo_iterations": null,
+    "patience": null,
+    "runtime_budget_s": null,
+    "improvement_tolerance": null,
+    "gp": {
+     "surrogate": "single_task_gp",
+     "kernel": "matern_5_2",
+     "matern_nu": 2.5,
+     "ard_num_dims": true,
+     "input_normalization": true,
+     "outcome_standardization": true,
+     "precision": "float64",
+     "device": "cpu",
+     "refit_per_observation": true,
+     "noise_inferred": true
+    },
+    "acquisition": {
+     "acquisition": "log_expected_improvement",
+     "num_acquisition_candidates": 500
+    },
+    "initial_design": {
+     "size": 8,
+     "sampler": "seeded_uniform_feasible",
+     "mode": "explicit_shared",
+     "sharing_policy": "same_seed_with_stored_record_verification"
+    }
+   },
+   "status": "completed",
+   "reason": null,
+   "history": [
+    {
+     "status": "running",
+     "reason": null,
+     "at": "2026-11-29T11:45:54+0000"
+    },
+    {
+     "status": "completed",
+     "reason": null,
+     "at": "2026-11-29T11:47:17+0000"
+    }
+   ]
+  },
+  {
+   "run_id": "d9be1d57f397a86f",
+   "experiment_id": "m8d_corridor_allocation_shared",
+   "benchmark_id": "corridor_allocation_n8",
+   "dimension": 16,
+   "algorithm_id": "random_search_shared_start",
+   "architecture": "random_search_shared_start",
+   "seed": 0,
+   "config_fingerprint": "986603d01b7787745292263d8227eb06fc2c2287cb2d5212c1b1f1d7a9ad8625",
+   "hyperparameters": {
+    "evaluation_budget": 40,
+    "num_initial_observations": 8,
+    "num_acquisition_candidates": 500,
+    "evaluations_per_block_visit": 1,
+    "cycle_patience": null,
+    "max_bo_iterations": null,
+    "patience": null,
+    "runtime_budget_s": null,
+    "improvement_tolerance": null,
+    "gp": {
+     "surrogate": "single_task_gp",
+     "kernel": "matern_5_2",
+     "matern_nu": 2.5,
+     "ard_num_dims": true,
+     "input_normalization": true,
+     "outcome_standardization": true,
+     "precision": "float64",
+     "device": "cpu",
+     "refit_per_observation": true,
+     "noise_inferred": true
+    },
+    "acquisition": {
+     "acquisition": "log_expected_improvement",
+     "num_acquisition_candidates": 500
+    },
+    "initial_design": {
+     "size": 8,
+     "sampler": "seeded_uniform_feasible",
+     "mode": "explicit_shared",
+     "sharing_policy": "same_seed_with_stored_record_verification"
+    }
+   },
+   "status": "completed",
+   "reason": null,
+   "history": [
+    {
+     "status": "running",
+     "reason": null,
+     "at": "2026-11-29T11:47:17+0000"
+    },
+    {
+     "status": "completed",
+     "reason": null,
+     "at": "2026-11-29T11:47:17+0000"
+    }
+   ]
+  },
+  {
+   "run_id": "0e4d911fe8586030",
+   "experiment_id": "m8d_corridor_allocation_shared",
+   "benchmark_id": "corridor_allocation_n8",
+   "dimension": 16,
+   "algorithm_id": "random_search_shared_start",
+   "architecture": "random_search_shared_start",
+   "seed": 1,
+   "config_fingerprint": "986603d01b7787745292263d8227eb06fc2c2287cb2d5212c1b1f1d7a9ad8625",
+   "hyperparameters": {
+    "evaluation_budget": 40,
+    "num_initial_observations": 8,
+    "num_acquisition_candidates": 500,
+    "evaluations_per_block_visit": 1,
+    "cycle_patience": null,
+    "max_bo_iterations": null,
+    "patience": null,
+    "runtime_budget_s": null,
+    "improvement_tolerance": null,
+    "gp": {
+     "surrogate": "single_task_gp",
+     "kernel": "matern_5_2",
+     "matern_nu": 2.5,
+     "ard_num_dims": true,
+     "input_normalization": true,
+     "outcome_standardization": true,
+     "precision": "float64",
+     "device": "cpu",
+     "refit_per_observation": true,
+     "noise_inferred": true
+    },
+    "acquisition": {
+     "acquisition": "log_expected_improvement",
+     "num_acquisition_candidates": 500
+    },
+    "initial_design": {
+     "size": 8,
+     "sampler": "seeded_uniform_feasible",
+     "mode": "explicit_shared",
+     "sharing_policy": "same_seed_with_stored_record_verification"
+    }
+   },
+   "status": "completed",
+   "reason": null,
+   "history": [
+    {
+     "status": "running",
+     "reason": null,
+     "at": "2026-11-29T11:47:17+0000"
+    },
+    {
+     "status": "completed",
+     "reason": null,
+     "at": "2026-11-29T11:47:17+0000"
+    }
+   ]
+  },
+  {
+   "run_id": "0fdcb236f4917e41",
+   "experiment_id": "m8d_corridor_allocation_shared",
+   "benchmark_id": "corridor_allocation_n8",
+   "dimension": 16,
+   "algorithm_id": "random_search_shared_start",
+   "architecture": "random_search_shared_start",
+   "seed": 2,
+   "config_fingerprint": "986603d01b7787745292263d8227eb06fc2c2287cb2d5212c1b1f1d7a9ad8625",
+   "hyperparameters": {
+    "evaluation_budget": 40,
+    "num_initial_observations": 8,
+    "num_acquisition_candidates": 500,
+    "evaluations_per_block_visit": 1,
+    "cycle_patience": null,
+    "max_bo_iterations": null,
+    "patience": null,
+    "runtime_budget_s": null,
+    "improvement_tolerance": null,
+    "gp": {
+     "surrogate": "single_task_gp",
+     "kernel": "matern_5_2",
+     "matern_nu": 2.5,
+     "ard_num_dims": true,
+     "input_normalization": true,
+     "outcome_standardization": true,
+     "precision": "float64",
+     "device": "cpu",
+     "refit_per_observation": true,
+     "noise_inferred": true
+    },
+    "acquisition": {
+     "acquisition": "log_expected_improvement",
+     "num_acquisition_candidates": 500
+    },
+    "initial_design": {
+     "size": 8,
+     "sampler": "seeded_uniform_feasible",
+     "mode": "explicit_shared",
+     "sharing_policy": "same_seed_with_stored_record_verification"
+    }
+   },
+   "status": "completed",
+   "reason": null,
+   "history": [
+    {
+     "status": "running",
+     "reason": null,
+     "at": "2026-11-29T11:47:17+0000"
+    },
+    {
+     "status": "completed",
+     "reason": null,
+     "at": "2026-11-29T11:47:17+0000"
+    }
+   ]
+  },
+  {
+   "run_id": "d3c3603000468ea0",
+   "experiment_id": "m8d_corridor_allocation_shared",
+   "benchmark_id": "corridor_allocation_n8",
+   "dimension": 16,
+   "algorithm_id": "reference",
+   "architecture": "reference",
+   "seed": null,
+   "config_fingerprint": "986603d01b7787745292263d8227eb06fc2c2287cb2d5212c1b1f1d7a9ad8625",
+   "hyperparameters": {
+    "evaluation_budget": 40,
+    "num_initial_observations": 8,
+    "num_acquisition_candidates": 500,
+    "evaluations_per_block_visit": 1,
+    "cycle_patience": null,
+    "max_bo_iterations": null,
+    "patience": null,
+    "runtime_budget_s": null,
+    "improvement_tolerance": null,
+    "gp": {
+     "surrogate": "single_task_gp",
+     "kernel": "matern_5_2",
+     "matern_nu": 2.5,
+     "ard_num_dims": true,
+     "input_normalization": true,
+     "outcome_standardization": true,
+     "precision": "float64",
+     "device": "cpu",
+     "refit_per_observation": true,
+     "noise_inferred": true
+    },
+    "acquisition": {
+     "acquisition": "log_expected_improvement",
+     "num_acquisition_candidates": 500
+    },
+    "initial_design": {
+     "size": 8,
+     "sampler": "seeded_uniform_feasible",
+     "mode": "explicit_shared",
+     "sharing_policy": "same_seed_with_stored_record_verification"
+    }
+   },
+   "status": "completed",
+   "reason": null,
+   "history": [
+    {
+     "status": "running",
+     "reason": null,
+     "at": "2026-11-29T11:47:17+0000"
+    },
+    {
+     "status": "completed",
+     "reason": null,
+     "at": "2026-11-29T11:47:17+0000"
+    }
+   ]
+  }
+ ],
+ "compatibility": {
+  "config_fingerprint": "986603d01b7787745292263d8227eb06fc2c2287cb2d5212c1b1f1d7a9ad8625",
+  "benchmark_versions": {
+   "corridor_allocation_n2": "radar_bo.applications.corridor.allocation.AbstractCorridorAllocation (M8D abstract resource-allocation demonstration; synthetic performance provider)",
+   "corridor_allocation_n4": "radar_bo.applications.corridor.allocation.AbstractCorridorAllocation (M8D abstract resource-allocation demonstration; synthetic performance provider)",
+   "corridor_allocation_n8": "radar_bo.applications.corridor.allocation.AbstractCorridorAllocation (M8D abstract resource-allocation demonstration; synthetic performance provider)"
+  },
+  "algorithm_versions": {
+   "joint_bo": "bo_single_candidate_log_ei_matern52 (block-cyclic engine, M6 refactor; joint preserved bit-for-bit vs M5)",
+   "alternating_bo": "bo_single_candidate_log_ei_matern52 (block-cyclic engine, M6 refactor; joint preserved bit-for-bit vs M5)",
+   "pairwise_bo": "bo_single_candidate_log_ei_matern52 (block-cyclic engine, M6 refactor; joint preserved bit-for-bit vs M5)",
+   "random_search_shared_start": "random_search/m6-engine-companion/1.0 + shared-start prefix (M8A-R1: authoritative initial design evaluated first, remaining budget uniform random; separately identified from plain random_search)",
+   "reference": "independent reference solvers (analytic/enumeration/numerical; no BO)"
+  },
+  "dependency_versions": {
+   "numpy": "2.4.6",
+   "torch": "2.15.0+cu132",
+   "gpytorch": "1.15.2",
+   "botorch": "0.18.1",
+   "scipy": "1.17.1",
+   "pydantic": "2.14.4"
+  },
+  "source_commit": "df8088fb00dedc91bf1df7376d38b821524eca2f",
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "python": "3.11.2"
+ }
+}

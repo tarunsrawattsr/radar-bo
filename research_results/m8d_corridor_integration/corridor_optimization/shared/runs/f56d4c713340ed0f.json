@@ -1,0 +1,649 @@
+{
+ "run_id": "f56d4c713340ed0f",
+ "experiment_id": "m8d_corridor_allocation_shared",
+ "experiment_config_fingerprint": "986603d01b7787745292263d8227eb06fc2c2287cb2d5212c1b1f1d7a9ad8625",
+ "benchmark_id": "corridor_allocation_n2",
+ "dimension": 4,
+ "algorithm_id": "random_search_shared_start",
+ "architecture": "random_search_shared_start",
+ "seed": 0,
+ "algorithm_version": "random_search/m6-engine-companion/1.0 + shared-start prefix (M8A-R1: authoritative initial design evaluated first, remaining budget uniform random; separately identified from plain random_search)",
+ "source_commit": "df8088fb00dedc91bf1df7376d38b821524eca2f",
+ "dependency_versions": {
+  "numpy": "2.4.6",
+  "torch": "2.15.0+cu132",
+  "gpytorch": "1.15.2",
+  "botorch": "0.18.1",
+  "scipy": "1.17.1",
+  "pydantic": "2.14.4"
+ },
+ "hyperparameters": {
+  "evaluation_budget": 40,
+  "num_initial_observations": 8,
+  "num_acquisition_candidates": 500,
+  "evaluations_per_block_visit": 1,
+  "cycle_patience": null,
+  "max_bo_iterations": null,
+  "patience": null,
+  "runtime_budget_s": null,
+  "improvement_tolerance": null,
+  "gp": {
+   "surrogate": "single_task_gp",
+   "kernel": "matern_5_2",
+   "matern_nu": 2.5,
+   "ard_num_dims": true,
+   "input_normalization": true,
+   "outcome_standardization": true,
+   "precision": "float64",
+   "device": "cpu",
+   "refit_per_observation": true,
+   "noise_inferred": true
+  },
+  "acquisition": {
+   "acquisition": "log_expected_improvement",
+   "num_acquisition_candidates": 500
+  },
+  "initial_design": {
+   "size": 8,
+   "sampler": "seeded_uniform_feasible",
+   "mode": "explicit_shared",
+   "sharing_policy": "same_seed_with_stored_record_verification"
+  }
+ },
+ "initial_design": [
+  {
+   "config": [
+    2.5478467492858172,
+    1.0791468550554812,
+    0.16389409574477876,
+    0.06611054211411638
+   ],
+   "objective": 108.23882820052128,
+   "evaluation_id": "abstract_corridor_allocation_2tasks_eval_00001_f1071273"
+  },
+  {
+   "config": [
+    0.11327868458185186,
+    0.4971331059982558,
+    2.6824976587745213,
+    2.5887580462970003
+   ],
+   "objective": 122.30959582452937,
+   "evaluation_id": "abstract_corridor_allocation_2tasks_eval_00002_121455c7"
+  },
+  {
+   "config": [
+    3.5059369232428153,
+    0.2342721392207774,
+    1.3444682421826415,
+    0.6011178675793563
+   ],
+   "objective": 83.19536836645106,
+   "evaluation_id": "abstract_corridor_allocation_2tasks_eval_00003_21590eff"
+  },
+  {
+   "config": [
+    1.6182073592861128,
+    0.7940521780370213,
+    0.3630121824764876,
+    2.3213295439474027
+   ],
+   "objective": 125.40912396690489,
+   "evaluation_id": "abstract_corridor_allocation_2tasks_eval_00004_d8ea1661"
+  },
+  {
+   "config": [
+    0.16204284475373854,
+    2.928024782626243,
+    2.4574929877959866,
+    0.11346146045408423
+   ],
+   "objective": 145.15825438505436,
+   "evaluation_id": "abstract_corridor_allocation_2tasks_eval_00005_f779203d"
+  },
+  {
+   "config": [
+    1.27872654513066,
+    0.7500308629111396,
+    2.690106535667477,
+    0.7804295938272201
+   ],
+   "objective": 128.40895495738548,
+   "evaluation_id": "abstract_corridor_allocation_2tasks_eval_00006_0737eaf0"
+  },
+  {
+   "config": [
+    0.25158199381988533,
+    2.903523455103107,
+    0.3510715470379471,
+    1.5803668334318703
+   ],
+   "objective": 148.46764270913522,
+   "evaluation_id": "abstract_corridor_allocation_2tasks_eval_00007_61926355"
+  },
+  {
+   "config": [
+    3.6612958404470635,
+    0.5096120361956253,
+    0.29425162132252813,
+    0.28130501427687227
+   ],
+   "objective": 75.98689124085536,
+   "evaluation_id": "abstract_corridor_allocation_2tasks_eval_00008_cf4e01db"
+  }
+ ],
+ "initial_design_fingerprint": "2c23406fd2e4a166683f057b99aff41ca577092ca885e692b1b4c07c63857c00",
+ "initial_design_source": "persisted_shared_design",
+ "observations": [
+  {
+   "config": [
+    2.5478467492858172,
+    1.0791468550554812,
+    0.16389409574477876,
+    0.06611054211411638
+   ],
+   "objective": 108.23882820052128,
+   "evaluation_id": "abstract_corridor_allocation_2tasks_eval_00001_f1071273"
+  },
+  {
+   "config": [
+    0.11327868458185186,
+    0.4971331059982558,
+    2.6824976587745213,
+    2.5887580462970003
+   ],
+   "objective": 122.30959582452937,
+   "evaluation_id": "abstract_corridor_allocation_2tasks_eval_00002_121455c7"
+  },
+  {
+   "config": [
+    3.5059369232428153,
+    0.2342721392207774,
+    1.3444682421826415,
+    0.6011178675793563
+   ],
+   "objective": 83.19536836645106,
+   "evaluation_id": "abstract_corridor_allocation_2tasks_eval_00003_21590eff"
+  },
+  {
+   "config": [
+    1.6182073592861128,
+    0.7940521780370213,
+    0.3630121824764876,
+    2.3213295439474027
+   ],
+   "objective": 125.40912396690489,
+   "evaluation_id": "abstract_corridor_allocation_2tasks_eval_00004_d8ea1661"
+  },
+  {
+   "config": [
+    0.16204284475373854,
+    2.928024782626243,
+    2.4574929877959866,
+    0.11346146045408423
+   ],
+   "objective": 145.15825438505436,
+   "evaluation_id": "abstract_corridor_allocation_2tasks_eval_00005_f779203d"
+  },
+  {
+   "config": [
+    1.27872654513066,
+    0.7500308629111396,
+    2.690106535667477,
+    0.7804295938272201
+   ],
+   "objective": 128.40895495738548,
+   "evaluation_id": "abstract_corridor_allocation_2tasks_eval_00006_0737eaf0"
+  },
+  {
+   "config": [
+    0.25158199381988533,
+    2.903523455103107,
+    0.3510715470379471,
+    1.5803668334318703
+   ],
+   "objective": 148.46764270913522,
+   "evaluation_id": "abstract_corridor_allocation_2tasks_eval_00007_61926355"
+  },
+  {
+   "config": [
+    3.6612958404470635,
+    0.5096120361956253,
+    0.29425162132252813,
+    0.28130501427687227
+   ],
+   "objective": 75.98689124085536,
+   "evaluation_id": "abstract_corridor_allocation_2tasks_eval_00008_cf4e01db"
+  },
+  {
+   "config": [
+    1.4492318019382764,
+    1.6697924488175193,
+    2.1656399345206583,
+    0.45045466216222874
+   ],
+   "objective": 142.85811126875365,
+   "evaluation_id": "abstract_corridor_allocation_2tasks_eval_00009_db68580c"
+  },
+  {
+   "config": [
+    2.2827391434379964,
+    0.37538061373322495,
+    1.5655217052186567,
+    0.2949640535912237
+   ],
+   "objective": 108.04200993407633,
+   "evaluation_id": "abstract_corridor_allocation_2tasks_eval_00010_84839a3e"
+  },
+  {
+   "config": [
+    0.29063339459328397,
+    0.07156568358790105,
+    2.319880722256379,
+    0.7644410938402992
+   ],
+   "objective": 109.71856890678332,
+   "evaluation_id": "abstract_corridor_allocation_2tasks_eval_00011_17fb9cf5"
+  },
+  {
+   "config": [
+    0.33123430358597883,
+    1.4109736627856204,
+    2.079332297336927,
+    1.7068845749209642
+   ],
+   "objective": 144.86210791723454,
+   "evaluation_id": "abstract_corridor_allocation_2tasks_eval_00012_f70099ae"
+  },
+  {
+   "config": [
+    0.16247024749098093,
+    0.7761098196031728,
+    3.780098593218506,
+    0.6502788990132728
+   ],
+   "objective": 116.79278773990177,
+   "evaluation_id": "abstract_corridor_allocation_2tasks_eval_00013_4573e086"
+  },
+  {
+   "config": [
+    0.8086723759019385,
+    3.751620434543957,
+    0.37910671344466795,
+    0.019597659954302404
+   ],
+   "objective": 137.34443688858886,
+   "evaluation_id": "abstract_corridor_allocation_2tasks_eval_00014_48d33492"
+  },
+  {
+   "config": [
+    1.1837073880376532,
+    2.2976430752112686,
+    0.5720083370571221,
+    0.05495143446591433
+   ],
+   "objective": 139.8976093937468,
+   "evaluation_id": "abstract_corridor_allocation_2tasks_eval_00015_14797ef0"
+  },
+  {
+   "config": [
+    3.322525765087036,
+    1.0381956245551125,
+    0.6091798513952558,
+    0.7972156364280001
+   ],
+   "objective": 103.64277558190619,
+   "evaluation_id": "abstract_corridor_allocation_2tasks_eval_00016_29df9082"
+  },
+  {
+   "config": [
+    1.2260288701228088,
+    0.9254902906189821,
+    2.603065339053593,
+    1.058744007290782
+   ],
+   "objective": 134.47765013683795,
+   "evaluation_id": "abstract_corridor_allocation_2tasks_eval_00017_fc3427ad"
+  },
+  {
+   "config": [
+    0.48760888534122504,
+    0.3057560836728679,
+    2.1369240944149626,
+    0.6629246078090887
+   ],
+   "objective": 116.97296888866337,
+   "evaluation_id": "abstract_corridor_allocation_2tasks_eval_00018_46e7aaf4"
+  },
+  {
+   "config": [
+    0.866113202707298,
+    1.423624878069162,
+    0.8911657421138086,
+    1.127312425338903
+   ],
+   "objective": 141.51228795905155,
+   "evaluation_id": "abstract_corridor_allocation_2tasks_eval_00019_69d2c5dc"
+  },
+  {
+   "config": [
+    0.026394095122819206,
+    0.7313715158188026,
+    1.683513620781393,
+    1.5134775216346186
+   ],
+   "objective": 128.51647846319295,
+   "evaluation_id": "abstract_corridor_allocation_2tasks_eval_00020_436ea000"
+  },
+  {
+   "config": [
+    0.10093102441853796,
+    0.739296057913593,
+    0.96761188458854,
+    2.928320333479537
+   ],
+   "objective": 124.62165172972624,
+   "evaluation_id": "abstract_corridor_allocation_2tasks_eval_00021_bcea197c"
+  },
+  {
+   "config": [
+    0.3020761422443905,
+    0.03756147848472935,
+    1.1710118912781406,
+    1.6029790710462573
+   ],
+   "objective": 111.14976076780113,
+   "evaluation_id": "abstract_corridor_allocation_2tasks_eval_00022_0182405a"
+  },
+  {
+   "config": [
+    0.5194940990925385,
+    1.4643212346826342,
+    1.5236056283236428,
+    0.9742900012085833
+   ],
+   "objective": 143.21692624777538,
+   "evaluation_id": "abstract_corridor_allocation_2tasks_eval_00023_bc40a26b"
+  },
+  {
+   "config": [
+    3.8005400484492697,
+    0.12212828633422212,
+    0.264441034292878,
+    0.11126362478907703
+   ],
+   "objective": 59.63567912809698,
+   "evaluation_id": "abstract_corridor_allocation_2tasks_eval_00024_f3c469ae"
+  },
+  {
+   "config": [
+    0.4977143929373975,
+    2.4649670011882048,
+    1.0848267310478636,
+    1.5406092969050897
+   ],
+   "objective": 154.16149850471731,
+   "evaluation_id": "abstract_corridor_allocation_2tasks_eval_00025_55c08fda"
+  },
+  {
+   "config": [
+    2.4404380395359024,
+    0.056236340595647416,
+    0.4469912612121769,
+    0.6448312684266067
+   ],
+   "objective": 93.55201355778455,
+   "evaluation_id": "abstract_corridor_allocation_2tasks_eval_00026_05ef142c"
+  },
+  {
+   "config": [
+    2.5768020720130997,
+    0.8489042795286372,
+    0.5202819738203339,
+    0.5017253146126119
+   ],
+   "objective": 111.12923472570375,
+   "evaluation_id": "abstract_corridor_allocation_2tasks_eval_00027_7502bcda"
+  },
+  {
+   "config": [
+    0.9053321911771368,
+    0.13028939925844396,
+    0.7213443461827311,
+    3.0919148226444246
+   ],
+   "objective": 110.29728058697266,
+   "evaluation_id": "abstract_corridor_allocation_2tasks_eval_00028_fda7859d"
+  },
+  {
+   "config": [
+    0.9725953571258068,
+    0.09795384079193248,
+    2.633012313165243,
+    1.6450307779337123
+   ],
+   "objective": 116.30676216517374,
+   "evaluation_id": "abstract_corridor_allocation_2tasks_eval_00029_125ea3dd"
+  },
+  {
+   "config": [
+    1.4189127335612373,
+    1.825998508615795,
+    2.397228228804524,
+    0.11314389740230935
+   ],
+   "objective": 141.07711444643158,
+   "evaluation_id": "abstract_corridor_allocation_2tasks_eval_00030_3629b4c1"
+  },
+  {
+   "config": [
+    1.3592446195886985,
+    0.000886798841192693,
+    1.9301504880066918,
+    2.432002660321761
+   ],
+   "objective": 113.80680079110537,
+   "evaluation_id": "abstract_corridor_allocation_2tasks_eval_00031_5e1e28ef"
+  },
+  {
+   "config": [
+    1.163315334562752,
+    3.1605112106408093,
+    1.099229983538737,
+    0.2948237422314244
+   ],
+   "objective": 148.5807831859366,
+   "evaluation_id": "abstract_corridor_allocation_2tasks_eval_00032_031d86ec"
+  },
+  {
+   "config": [
+    0.31221294005828026,
+    1.533277586191328,
+    0.6594548701059466,
+    1.520031586533026
+   ],
+   "objective": 140.79607883541394,
+   "evaluation_id": "abstract_corridor_allocation_2tasks_eval_00033_beb1ef8f"
+  },
+  {
+   "config": [
+    0.19797683084864692,
+    1.0655963749331634,
+    0.26484739281905156,
+    0.1662339486955493
+   ],
+   "objective": 118.95384975399284,
+   "evaluation_id": "abstract_corridor_allocation_2tasks_eval_00034_328f52ff"
+  },
+  {
+   "config": [
+    1.6721160168210312,
+    1.5698712975046951,
+    0.541236976017557,
+    0.45287954332512204
+   ],
+   "objective": 133.9502459683578,
+   "evaluation_id": "abstract_corridor_allocation_2tasks_eval_00035_7871d8e5"
+  },
+  {
+   "config": [
+    0.1630493092344576,
+    0.7526180149710808,
+    0.36260893369983505,
+    1.3333736561191132
+   ],
+   "objective": 121.86761821390601,
+   "evaluation_id": "abstract_corridor_allocation_2tasks_eval_00036_713ba20c"
+  },
+  {
+   "config": [
+    0.43912214780442804,
+    1.1850238201573715,
+    2.043841915685801,
+    1.9886598602906145
+   ],
+   "objective": 141.95023537058282,
+   "evaluation_id": "abstract_corridor_allocation_2tasks_eval_00037_a3eaa9f0"
+  },
+  {
+   "config": [
+    0.08074581203887732,
+    0.9452826541660442,
+    3.482213217240773,
+    1.4004199992451487
+   ],
+   "objective": 126.99618523721972,
+   "evaluation_id": "abstract_corridor_allocation_2tasks_eval_00038_22e8be59"
+  },
+  {
+   "config": [
+    1.142821970762745,
+    3.0713552079032715,
+    0.07039190590921951,
+    0.5192839262463345
+   ],
+   "objective": 142.12482913130327,
+   "evaluation_id": "abstract_corridor_allocation_2tasks_eval_00039_534081eb"
+  },
+  {
+   "config": [
+    0.428178080178955,
+    2.2667131440786745,
+    0.3839781357735337,
+    0.5664093512924939
+   ],
+   "objective": 141.67642395356717,
+   "evaluation_id": "abstract_corridor_allocation_2tasks_eval_00040_f835ce75"
+  }
+ ],
+ "failures": [],
+ "evaluation_sequence": [
+  108.23882820052128,
+  122.30959582452937,
+  83.19536836645106,
+  125.40912396690489,
+  145.15825438505436,
+  128.40895495738548,
+  148.46764270913522,
+  75.98689124085536,
+  142.85811126875365,
+  108.04200993407633,
+  109.71856890678332,
+  144.86210791723454,
+  116.79278773990177,
+  137.34443688858886,
+  139.8976093937468,
+  103.64277558190619,
+  134.47765013683795,
+  116.97296888866337,
+  141.51228795905155,
+  128.51647846319295,
+  124.62165172972624,
+  111.14976076780113,
+  143.21692624777538,
+  59.63567912809698,
+  154.16149850471731,
+  93.55201355778455,
+  111.12923472570375,
+  110.29728058697266,
+  116.30676216517374,
+  141.07711444643158,
+  113.80680079110537,
+  148.5807831859366,
+  140.79607883541394,
+  118.95384975399284,
+  133.9502459683578,
+  121.86761821390601,
+  141.95023537058282,
+  126.99618523721972,
+  142.12482913130327,
+  141.67642395356717
+ ],
+ "incumbent_history": [
+  108.23882820052128,
+  122.30959582452937,
+  122.30959582452937,
+  125.40912396690489,
+  145.15825438505436,
+  145.15825438505436,
+  148.46764270913522,
+  148.46764270913522,
+  148.46764270913522,
+  148.46764270913522,
+  148.46764270913522,
+  148.46764270913522,
+  148.46764270913522,
+  148.46764270913522,
+  148.46764270913522,
+  148.46764270913522,
+  148.46764270913522,
+  148.46764270913522,
+  148.46764270913522,
+  148.46764270913522,
+  148.46764270913522,
+  148.46764270913522,
+  148.46764270913522,
+  148.46764270913522,
+  154.16149850471731,
+  154.16149850471731,
+  154.16149850471731,
+  154.16149850471731,
+  154.16149850471731,
+  154.16149850471731,
+  154.16149850471731,
+  154.16149850471731,
+  154.16149850471731,
+  154.16149850471731,
+  154.16149850471731,
+  154.16149850471731,
+  154.16149850471731,
+  154.16149850471731,
+  154.16149850471731,
+  154.16149850471731
+ ],
+ "final_incumbent_config": [
+  0.4977143929373975,
+  2.4649670011882048,
+  1.0848267310478636,
+  1.5406092969050897
+ ],
+ "final_objective": 154.16149850471731,
+ "reference_objective": 156.25,
+ "reference_method": "numerical_approximate",
+ "reference_is_exact": false,
+ "evaluation_counts": {
+  "n_objective_evaluations": 40,
+  "n_failed_attempts": 0,
+  "n_rejected_infeasible": 236,
+  "n_skipped_duplicates": 8
+ },
+ "block_cycle_diagnostics": {
+  "search_strategy": "random_search"
+ },
+ "iteration_diagnostics": [],
+ "runtime_measurements": {
+  "wall_runtime_s": 0.011949202000323567
+ },
+ "stopping_reason": "evaluation_budget_exhausted",
+ "early_completion": "full"
+}
