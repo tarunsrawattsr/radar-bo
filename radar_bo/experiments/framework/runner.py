@@ -465,8 +465,12 @@ class ExperimentRunner:
             design_groups = sorted({
                 (spec["benchmark_id"], spec["dimension"], spec["seed"])
                 for spec in self.store.specs()
-                if spec["architecture"] != "reference"
+                if spec["architecture"] != "reference" and spec.get("seed") is not None
             })
+            # seed=None specs are explicitly-recorded SKIPPED combinations (e.g.
+            # block-restricted searches on benchmarks without recommended
+            # groupings) and the reference "runs"; they have no comparison group
+            # and no authoritative design.
             for (bid, dim, seed) in design_groups:
                 benchmark = self.benchmarks.get(bid)
                 problem = benchmark.problem(dim)

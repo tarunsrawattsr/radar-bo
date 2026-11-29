@@ -435,6 +435,113 @@ def fig_sensitivity(sensitivity_summaries: list[dict], out_dir: Path) -> None:
     plt.close(fig)
 
 
+# ---- M8B-R2 additions (demo comparison set; additive, existing set unchanged) ----
+def _attempted_evaluations(record: dict) -> float | None:
+    """Attempted objective evaluations of one stored run record (both record
+    kinds: BO records carry n_initial_evaluations + n_bo_evaluations, random
+    search records carry n_objective_evaluations)."""
+    counts = record.get("evaluation_counts") or {}
+    if "n_objective_evaluations" in counts:
+        return float(counts["n_objective_evaluations"])
+    if "n_initial_evaluations" in counts:
+        return float(counts.get("n_initial_evaluations", 0) + counts.get("n_bo_evaluations", 0))
+    return None
+
+
+def _rejected_infeasible(record: dict) -> float:
+    counts = record.get("evaluation_counts") or {}
+    for key in ("pool_rejected_infeasible_total", "n_rejected_infeasible"):
+        if counts.get(key) is not None:
+            return float(counts[key])
+    if record.get("n_rejected_infeasible") is not None:
+        return float(record["n_rejected_infeasible"])
+    return 0.0
+
+
+def fig_evaluation_counts(records: list[dict], out_dir: Path) -> None:
+    """Attempted vs successful objective evaluations per benchmark x method
+    (evaluation-accounting view, reproducible from stored records)."""
+    benchmarks = sorted({r["benchmark_id"] for r in records})
+    if not benchmarks:
+        return
+    fig, axes = plt.subplots(1, len(benchmarks), figsize=(5 * len(benchmarks), 4.5), squeeze=False)
+    for ax, benchmark_id in zip(axes[0], benchmarks):
+        groups: dict[str, list[dict]] = {}
+        for r in records:
+            if r["benchmark_id"] == benchmark_id and r.get("algorithm_id") != "reference":
+                groups.setdefault(r.get("algorithm_id", r.get("method")), []).append(r)
+        methods = sorted(groups)
+        attempted: list[float] = []
+        successful: list[float] = []
+        for m in methods:
+            att = [v for v in (_attempted_evaluations(r) for r in groups[m]) if v is not None]
+            attempted.append(float(np.mean(att)) if att else 0.0)
+            successful.append(float(np.mean([len(r.get("observations") or []) for r in groups[m]])))
+        xs = np.arange(len(methods))
+        ax.bar(xs - 0.2, attempted, width=0.4, label="attempted evaluations")
+        ax.bar(xs + 0.2, successful, width=0.4, label="successful observations")
+        ax.set_xticks(xs)
+        ax.set_xticklabels([f"{m}\n(n={len(groups[m])})" for m in methods], fontsize=7)
+        ax.set_ylabel("objective evaluations (count)")
+        ax.set_title(benchmark_id, fontsize=10)
+        ax.tick_params(axis="x", labelsize=7)
+    handles, labels = axes[0][0].get_legend_handles_labels()
+    fig.legend(handles, labels, fontsize=8, loc="upper right")
+    fig.suptitle(f"Attempted vs successful objective evaluations — {LABEL}", fontsize=11)
+    fig.tight_layout(rect=[0, 0, 0.88, 0.94])
+    fig.savefig(out_dir / "evaluation_counts.png", dpi=150)
+    plt.close(fig)
+
+
+def fig_constraint_satisfaction(records: list[dict], out_dir: Path,
+                                feasibility_by_benchmark: dict[str, list[list[bool]]]) -> None:
+    """Constraint satisfaction for CONSTRAINED benchmarks only ('where
+    applicable'): feasible stored observations (recomputed from the stored
+    decision vectors against the registered problem definitions), failed
+    attempts and infeasible-candidate rejections, per method.
+
+    ``feasibility_by_benchmark`` maps benchmark_id -> per-record lists of
+    per-observation feasibility flags (recomputed; never assumed).
+    """
+    if not feasibility_by_benchmark:
+        return
+    constrained = sorted(feasibility_by_benchmark)
+    fig, axes = plt.subplots(1, len(constrained), figsize=(5 * len(constrained), 4.5), squeeze=False)
+    for ax, benchmark_id in zip(axes[0], constrained):
+        rows = [r for r in records if r["benchmark_id"] == benchmark_id and r.get("algorithm_id") != "reference"]
+        groups: dict[str, list[dict]] = {}
+        for r in rows:
+            groups.setdefault(r.get("algorithm_id", r.get("method")), []).append(r)
+        methods = sorted(groups)
+        # per-method aggregates from the recomputed flags aligned with `rows`
+        feasible_means, failed_means, rejected_means = [], [], []
+        for m in methods:
+            m_rows = groups[m]
+            feas_flags = [f for r, f in zip(rows, feasibility_by_benchmark[benchmark_id])
+                          if r.get("algorithm_id", r.get("method")) == m]
+            if feas_flags:
+                feasible_means.append(float(np.mean([sum(f) for f in feas_flags])))
+            else:
+                feasible_means.append(0.0)
+            failed_means.append(float(np.mean([len(r.get("failures") or []) for r in m_rows])))
+            rejected_means.append(float(np.mean([_rejected_infeasible(r) for r in m_rows])))
+        xs = np.arange(len(methods))
+        ax.bar(xs - 0.25, feasible_means, width=0.25, label="feasible observations")
+        ax.bar(xs, failed_means, width=0.25, label="failed attempts")
+        ax.bar(xs + 0.25, rejected_means, width=0.25, label="infeasible candidates rejected")
+        ax.set_xticks(xs)
+        ax.set_xticklabels([f"{m}\n(n={len(groups[m])})" for m in methods], fontsize=7)
+        ax.set_ylabel("evaluations (count)")
+        ax.set_title(benchmark_id, fontsize=10)
+        ax.tick_params(axis="x", labelsize=7)
+    handles, labels = axes[0][0].get_legend_handles_labels()
+    fig.legend(handles, labels, fontsize=8, loc="upper right")
+    fig.suptitle(f"Constraint satisfaction (recomputed from stored decision vectors) — {LABEL}", fontsize=11)
+    fig.tight_layout(rect=[0, 0, 0.88, 0.94])
+    fig.savefig(out_dir / "constraint_satisfaction.png", dpi=150)
+    plt.close(fig)
+
+
 def generate_all_figures(records: list[dict], out_dir: str | Path,
                          fractions: list[float] | None = None) -> Path:
     """Standardized figure set for one experiment (item 28)."""
