@@ -546,6 +546,73 @@ def fig_constraint_satisfaction(records: list[dict], out_dir: Path,
     plt.close(fig)
 
 
+def fig_final_objective_distributions(records: list[dict], out_dir: Path) -> None:
+    """Distribution of final verified objective values per benchmark x method
+    (per-seed observations; sample sizes labeled; reference lines where the
+    record carries one)."""
+    benchmarks = sorted({r["benchmark_id"] for r in records})
+    if not benchmarks:
+        return
+    fig, axes = plt.subplots(1, len(benchmarks), figsize=(5 * len(benchmarks), 4.5), squeeze=False)
+    for ax, benchmark_id in zip(axes[0], benchmarks):
+        groups: dict[str, list[dict]] = {}
+        for r in records:
+            if r["benchmark_id"] == benchmark_id:
+                groups.setdefault(r.get("algorithm_id", r.get("method")), []).append(r)
+        methods, data, refs = [], [], []
+        for m in sorted(groups):
+            finals = [r["final_objective"] for r in groups[m] if r.get("final_objective") is not None]
+            if finals:
+                methods.append(m)
+                data.append(finals)
+                refs.append(next((r.get("reference_objective") for r in groups[m]
+                                  if r.get("reference_objective") is not None), None))
+        if data:
+            ax.boxplot(data, tick_labels=[f"{m}\n(n={len(d)})" for m, d in zip(methods, data)],
+                       showmeans=True)
+            for i, ref in enumerate(refs, start=1):
+                if ref is not None:
+                    ax.hlines(ref, i - 0.3, i + 0.3, colors="k", linestyles="--", linewidth=1)
+        ax.set_ylabel("final objective (benchmark units)")
+        ax.set_title(benchmark_id, fontsize=10)
+        ax.tick_params(axis="x", labelsize=7)
+    fig.suptitle(f"Final-objective distributions across seeds — {LABEL}", fontsize=11)
+    fig.tight_layout()
+    fig.savefig(out_dir / "final_objective_distributions.png", dpi=150)
+    plt.close(fig)
+
+
+def fig_runtime_distributions(records: list[dict], out_dir: Path) -> None:
+    """Distribution of per-run wall-clock runtimes per benchmark x method
+    (recorded runtime measurements; sample sizes labeled)."""
+    benchmarks = sorted({r["benchmark_id"] for r in records})
+    if not benchmarks:
+        return
+    fig, axes = plt.subplots(1, len(benchmarks), figsize=(5 * len(benchmarks), 4.5), squeeze=False)
+    for ax, benchmark_id in zip(axes[0], benchmarks):
+        groups: dict[str, list[dict]] = {}
+        for r in records:
+            if r["benchmark_id"] == benchmark_id:
+                groups.setdefault(r.get("algorithm_id", r.get("method")), []).append(r)
+        methods, data = [], []
+        for m in sorted(groups):
+            walls = [(r.get("runtime_measurements") or {}).get("wall_runtime_s") for r in groups[m]]
+            walls = [w for w in walls if w is not None]
+            if walls:
+                methods.append(m)
+                data.append(walls)
+        if data:
+            ax.boxplot(data, tick_labels=[f"{m}\n(n={len(d)})" for m, d in zip(methods, data)],
+                       showmeans=True)
+        ax.set_ylabel("wall-clock runtime per run (seconds)")
+        ax.set_title(benchmark_id, fontsize=10)
+        ax.tick_params(axis="x", labelsize=7)
+    fig.suptitle(f"Runtime distributions across seeds (measured wall clock) — {LABEL}", fontsize=11)
+    fig.tight_layout()
+    fig.savefig(out_dir / "runtime_distributions.png", dpi=150)
+    plt.close(fig)
+
+
 def generate_all_figures(records: list[dict], out_dir: str | Path,
                          fractions: list[float] | None = None) -> Path:
     """Standardized figure set for one experiment (item 28)."""

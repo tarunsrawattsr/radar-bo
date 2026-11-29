@@ -69,7 +69,9 @@ class TestEntryPointWorkflow:
 
         runs = {r["algorithm_id"]: r for r in exp["runs"]}
         # budget consistency: equal ATTEMPTED budgets across the compared methods
-        assert exp["equal_attempted_budgets"] is True
+        # (M8C-1 4.3: per-run compliance and group equivalence reported separately)
+        assert exp["budget_accounting"]["per_run_budget_compliance"] is True
+        assert exp["budget_accounting"]["comparison_group_budget_equivalence_ok"] is True
         assert runs["joint_bo"]["n_attempted_evaluations"] == 6
         assert runs["random_search_shared_start"]["n_attempted_evaluations"] == 6
         # complete evaluated configurations persisted (complete decision vectors)
@@ -195,6 +197,6 @@ class TestEntryPointWorkflow:
         malformed.write_text('{"experiment_id": "broken"', encoding="utf-8")
         assert main(["--config", str(malformed), "--demo-dir", str(tmp_path / "d3")]) == 2
         err = capsys.readouterr().err
-        assert "invalid experiment configuration or store" in err
+        assert "invalid experiment configuration" in err
         # no demo artifacts written for the failed invocation
         assert not (tmp_path / "d1" / "demo_summary.json").exists()
