@@ -61,7 +61,7 @@ class CandidateGenerator:
         num_candidates: int = 500,
         seed: int = 0,
         exclude_evaluated: bool = True,
-        max_attempts_multiplier: int = 50,
+        max_attempts_multiplier: int = 1000,
     ) -> None:
         if num_candidates < 1:
             raise ValueError(f"num_candidates must be >= 1; got {num_candidates}.")
@@ -73,6 +73,15 @@ class CandidateGenerator:
         # problems, re-evaluating sampled configurations may be legitimate.
         self.exclude_evaluated = bool(exclude_evaluated)
         self.max_attempts_multiplier = int(max_attempts_multiplier)
+        # M8E: attempt headroom raised (50 -> 1000) for high-dimensional
+        # budget-constrained problems where the uniform-box feasible fraction
+        # shrinks with dimension (e.g. the M8D/M8E abstract allocation family:
+        # ~4% feasible at 16 variables, ~0.7% at 32 variables). The attempt cap
+        # only TRUNCATES the deterministic per-seed sample stream when reached:
+        # every generation that previously succeeded produces the bit-identical
+        # pool (same seed -> same stream prefix), so no historical result,
+        # stored design or completed experiment is altered by this change.
+        # Emptiness/under-fill remains REPORTED, never hidden (see below).
 
     def _sample(self, rng: np.random.Generator) -> np.ndarray:
         x = np.empty(self.problem.dimension, dtype=np.float64)
