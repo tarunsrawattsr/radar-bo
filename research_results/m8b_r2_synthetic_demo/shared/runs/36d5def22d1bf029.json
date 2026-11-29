@@ -1,0 +1,37 @@
+{
+ "run_id": "36d5def22d1bf029",
+ "experiment_id": "m8b_r2_demo_shared",
+ "experiment_config_fingerprint": "437fbeaa710f7d2c471b47e82a7b70400c155f8d7bedcc2265700bba2dd17728",
+ "benchmark_id": "constrained_mixed_8d",
+ "dimension": 8,
+ "algorithm_id": "reference",
+ "architecture": "reference",
+ "seed": null,
+ "algorithm_version": "independent reference solvers (analytic/enumeration/numerical; no BO)",
+ "source_commit": "35a3f9366d022451b2b5e6eeecd7bf1dfec4324f",
+ "dependency_versions": {
+  "numpy": "2.4.6",
+  "torch": "2.15.0+cu132",
+  "gpytorch": "1.15.2",
+  "botorch": "0.18.1",
+  "scipy": "1.17.1",
+  "pydantic": "2.14.4"
+ },
+ "reference_objective": 39.53,
+ "reference_method": "numerical_approximate",
+ "reference_is_exact": false,
+ "reference_config": [
+  0.5,
+  2.0,
+  0.5,
+  0.8500000000000001,
+  1.2,
+  1.55,
+  1.9000000000000001,
+  0.5
+ ],
+ "stopping_reason": "not_applicable",
+ "runtime_measurements": {
+  "wall_runtime_s": 0.0
+ }
+}

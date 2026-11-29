@@ -1,0 +1,483 @@
+{
+ "run_id": "6fd8df92dffcbceb",
+ "experiment_id": "m8b_r2_demo_shared",
+ "experiment_config_fingerprint": "437fbeaa710f7d2c471b47e82a7b70400c155f8d7bedcc2265700bba2dd17728",
+ "benchmark_id": "constrained_mixed_8d",
+ "dimension": 8,
+ "algorithm_id": "random_search_shared_start",
+ "architecture": "random_search_shared_start",
+ "seed": 1,
+ "algorithm_version": "random_search/m6-engine-companion/1.0 + shared-start prefix (M8A-R1: authoritative initial design evaluated first, remaining budget uniform random; separately identified from plain random_search)",
+ "source_commit": "35a3f9366d022451b2b5e6eeecd7bf1dfec4324f",
+ "dependency_versions": {
+  "numpy": "2.4.6",
+  "torch": "2.15.0+cu132",
+  "gpytorch": "1.15.2",
+  "botorch": "0.18.1",
+  "scipy": "1.17.1",
+  "pydantic": "2.14.4"
+ },
+ "hyperparameters": {
+  "evaluation_budget": 20,
+  "num_initial_observations": 5,
+  "num_acquisition_candidates": 500,
+  "evaluations_per_block_visit": 1,
+  "cycle_patience": null,
+  "max_bo_iterations": null,
+  "patience": null,
+  "runtime_budget_s": null,
+  "improvement_tolerance": null,
+  "gp": {
+   "surrogate": "single_task_gp",
+   "kernel": "matern_5_2",
+   "matern_nu": 2.5,
+   "ard_num_dims": true,
+   "input_normalization": true,
+   "outcome_standardization": true,
+   "precision": "float64",
+   "device": "cpu",
+   "refit_per_observation": true,
+   "noise_inferred": true
+  },
+  "acquisition": {
+   "acquisition": "log_expected_improvement",
+   "num_acquisition_candidates": 500
+  },
+  "initial_design": {
+   "size": 5,
+   "sampler": "seeded_uniform_feasible",
+   "mode": "explicit_shared",
+   "sharing_policy": "same_seed_with_stored_record_verification"
+  }
+ },
+ "initial_design": [
+  {
+   "config": [
+    0.5,
+    1.0,
+    1.813991557922606,
+    0.536166788988659,
+    1.612451945788517,
+    0.8138209627045985,
+    1.049253361767398,
+    3.0014586905202103
+   ],
+   "objective": 34.39989696338107,
+   "evaluation_id": "synthetic_constrained_mixed_8d_eval_00001_fdb3b89b"
+  },
+  {
+   "config": [
+    1.5,
+    0.5,
+    1.5850246488679458,
+    0.023298380431923782,
+    1.049978851000406,
+    1.684755256915821,
+    0.4236849468292978,
+    2.532639784146231
+   ],
+   "objective": 34.983312303147365,
+   "evaluation_id": "synthetic_constrained_mixed_8d_eval_00002_77484bed"
+  },
+  {
+   "config": [
+    0.5,
+    0.5,
+    0.8129661763495863,
+    1.1352259557765243,
+    1.2565355824092088,
+    1.2521914352797507,
+    2.306798865011808,
+    3.8867599024790187
+   ],
+   "objective": 33.48192662196354,
+   "evaluation_id": "synthetic_constrained_mixed_8d_eval_00003_f072d1f9"
+  },
+  {
+   "config": [
+    1.5,
+    0.5,
+    2.8694869044249387,
+    1.105252056380611,
+    0.5365359004871331,
+    0.18394872268206264,
+    0.6993421515904945,
+    0.7671948668942656
+   ],
+   "objective": 33.543794985734564,
+   "evaluation_id": "synthetic_constrained_mixed_8d_eval_00004_87ffe875"
+  },
+  {
+   "config": [
+    0.5,
+    1.0,
+    2.7408143595993706,
+    0.6253865996143455,
+    1.5426313786302033,
+    0.07933658187974757,
+    0.32743198830896825,
+    0.8658143199962156
+   ],
+   "objective": 32.327621863146746,
+   "evaluation_id": "synthetic_constrained_mixed_8d_eval_00005_7aa65472"
+  }
+ ],
+ "initial_design_fingerprint": "e4be9270308b99d026db1c83b82333ccefa5df08478207efaf3aaaa4ed944c2b",
+ "initial_design_source": "persisted_shared_design",
+ "observations": [
+  {
+   "config": [
+    0.5,
+    1.0,
+    1.813991557922606,
+    0.536166788988659,
+    1.612451945788517,
+    0.8138209627045985,
+    1.049253361767398,
+    3.0014586905202103
+   ],
+   "objective": 34.39989696338107,
+   "evaluation_id": "synthetic_constrained_mixed_8d_eval_00001_fdb3b89b"
+  },
+  {
+   "config": [
+    1.5,
+    0.5,
+    1.5850246488679458,
+    0.023298380431923782,
+    1.049978851000406,
+    1.684755256915821,
+    0.4236849468292978,
+    2.532639784146231
+   ],
+   "objective": 34.983312303147365,
+   "evaluation_id": "synthetic_constrained_mixed_8d_eval_00002_77484bed"
+  },
+  {
+   "config": [
+    0.5,
+    0.5,
+    0.8129661763495863,
+    1.1352259557765243,
+    1.2565355824092088,
+    1.2521914352797507,
+    2.306798865011808,
+    3.8867599024790187
+   ],
+   "objective": 33.48192662196354,
+   "evaluation_id": "synthetic_constrained_mixed_8d_eval_00003_f072d1f9"
+  },
+  {
+   "config": [
+    1.5,
+    0.5,
+    2.8694869044249387,
+    1.105252056380611,
+    0.5365359004871331,
+    0.18394872268206264,
+    0.6993421515904945,
+    0.7671948668942656
+   ],
+   "objective": 33.543794985734564,
+   "evaluation_id": "synthetic_constrained_mixed_8d_eval_00004_87ffe875"
+  },
+  {
+   "config": [
+    0.5,
+    1.0,
+    2.7408143595993706,
+    0.6253865996143455,
+    1.5426313786302033,
+    0.07933658187974757,
+    0.32743198830896825,
+    0.8658143199962156
+   ],
+   "objective": 32.327621863146746,
+   "evaluation_id": "synthetic_constrained_mixed_8d_eval_00005_7aa65472"
+  },
+  {
+   "config": [
+    1.0,
+    0.5,
+    1.1550171110486618,
+    3.1228967389337114,
+    0.08068375223940638,
+    0.6599757117939506,
+    1.2438736833862576,
+    2.1280442875380823
+   ],
+   "objective": 33.49276937782901,
+   "evaluation_id": "synthetic_constrained_mixed_8d_eval_00006_b39ad342"
+  },
+  {
+   "config": [
+    1.0,
+    0.5,
+    1.2505996999522564,
+    1.0208497531064178,
+    2.9844035875945627,
+    1.43623931670527,
+    0.34875296395500754,
+    1.4817684072644663
+   ],
+   "objective": 35.36589772173961,
+   "evaluation_id": "synthetic_constrained_mixed_8d_eval_00007_73353b9b"
+  },
+  {
+   "config": [
+    1.0,
+    0.5,
+    0.2763608429303286,
+    0.35967506654948656,
+    3.336117156000218,
+    2.0712333020653833,
+    0.5143360591978774,
+    2.099978595531239
+   ],
+   "objective": 34.237835847954216,
+   "evaluation_id": "synthetic_constrained_mixed_8d_eval_00008_a3d5dce3"
+  },
+  {
+   "config": [
+    0.5,
+    0.5,
+    1.7819326238956088,
+    0.4390450403145101,
+    2.1736285676871225,
+    2.4983332674843086,
+    2.327764570834767,
+    0.2865941754065715
+   ],
+   "objective": 36.69108458235413,
+   "evaluation_id": "synthetic_constrained_mixed_8d_eval_00009_af0bc810"
+  },
+  {
+   "config": [
+    0.5,
+    0.5,
+    0.5345072229056198,
+    3.2240011889108007,
+    2.42348407195752,
+    0.8602025006944589,
+    2.7841689120070936,
+    0.5216191748510823
+   ],
+   "objective": 35.02757399420584,
+   "evaluation_id": "synthetic_constrained_mixed_8d_eval_00010_b13e426d"
+  },
+  {
+   "config": [
+    1.0,
+    1.0,
+    0.7707086152203044,
+    1.4700809092902922,
+    0.06393298868892883,
+    1.753277105843126,
+    0.18907976884135147,
+    0.97884099359799
+   ],
+   "objective": 35.16499923758346,
+   "evaluation_id": "synthetic_constrained_mixed_8d_eval_00011_eb6fa774"
+  },
+  {
+   "config": [
+    2.0,
+    0.5,
+    0.24250619509308624,
+    1.2539878627774752,
+    0.35747343342408033,
+    1.5696452429808527,
+    2.313721745104654,
+    0.3367585343455284
+   ],
+   "objective": 38.66308527846977,
+   "evaluation_id": "synthetic_constrained_mixed_8d_eval_00012_9531983b"
+  },
+  {
+   "config": [
+    0.5,
+    0.5,
+    1.9027299431888443,
+    0.9611248451725407,
+    3.054343689642942,
+    1.0045652791882658,
+    1.048730394106888,
+    0.0487071071760683
+   ],
+   "objective": 34.27193348305809,
+   "evaluation_id": "synthetic_constrained_mixed_8d_eval_00013_9442df68"
+  },
+  {
+   "config": [
+    1.0,
+    0.5,
+    0.22537177489345206,
+    0.12159130570195309,
+    0.4273418537125915,
+    1.0219365850749411,
+    0.19354716408617323,
+    2.3857853731926446
+   ],
+   "objective": 32.06789222761001,
+   "evaluation_id": "synthetic_constrained_mixed_8d_eval_00014_737a8c81"
+  },
+  {
+   "config": [
+    0.5,
+    0.5,
+    0.09447404889259836,
+    2.404824839094178,
+    0.16859805896313995,
+    0.20977171121236982,
+    1.6497713207572011,
+    1.7931560860806148
+   ],
+   "objective": 32.8160170143951,
+   "evaluation_id": "synthetic_constrained_mixed_8d_eval_00015_f1561308"
+  },
+  {
+   "config": [
+    1.5,
+    1.0,
+    0.6974702748782224,
+    1.8681137121597926,
+    0.21434445080627995,
+    0.7891154384637922,
+    0.2605135719484082,
+    1.827729904792497
+   ],
+   "objective": 35.40170381421707,
+   "evaluation_id": "synthetic_constrained_mixed_8d_eval_00016_ea24a6a4"
+  },
+  {
+   "config": [
+    0.5,
+    1.0,
+    0.9464697528442954,
+    3.2400538065924245,
+    0.4360888500964992,
+    1.9900396657312927,
+    2.1138606023760933,
+    0.03744373553816471
+   ],
+   "objective": 35.64047836621657,
+   "evaluation_id": "synthetic_constrained_mixed_8d_eval_00017_f3bdd196"
+  },
+  {
+   "config": [
+    0.5,
+    0.5,
+    1.9073972954002363,
+    0.3242826265009824,
+    2.3035008732540057,
+    0.3083668180424408,
+    0.35672505469376947,
+    3.8830620448447903
+   ],
+   "objective": 28.916674601021167,
+   "evaluation_id": "synthetic_constrained_mixed_8d_eval_00018_9633c300"
+  },
+  {
+   "config": [
+    1.0,
+    0.5,
+    0.5250041189225376,
+    1.728821047578737,
+    3.1033380405160482,
+    1.6175430036119018,
+    0.5841709595516074,
+    0.6716854796403307
+   ],
+   "objective": 35.66084817435004,
+   "evaluation_id": "synthetic_constrained_mixed_8d_eval_00019_f2696d67"
+  },
+  {
+   "config": [
+    0.5,
+    0.5,
+    1.251568641187264,
+    2.8314097985167583,
+    2.4731237196605105,
+    2.128129249770516,
+    0.7294546013981256,
+    1.189864490121404
+   ],
+   "objective": 35.256481754460594,
+   "evaluation_id": "synthetic_constrained_mixed_8d_eval_00020_cb05859f"
+  }
+ ],
+ "failures": [],
+ "evaluation_sequence": [
+  34.39989696338107,
+  34.983312303147365,
+  33.48192662196354,
+  33.543794985734564,
+  32.327621863146746,
+  33.49276937782901,
+  35.36589772173961,
+  34.237835847954216,
+  36.69108458235413,
+  35.02757399420584,
+  35.16499923758346,
+  38.66308527846977,
+  34.27193348305809,
+  32.06789222761001,
+  32.8160170143951,
+  35.40170381421707,
+  35.64047836621657,
+  28.916674601021167,
+  35.66084817435004,
+  35.256481754460594
+ ],
+ "incumbent_history": [
+  34.39989696338107,
+  34.983312303147365,
+  34.983312303147365,
+  34.983312303147365,
+  34.983312303147365,
+  34.983312303147365,
+  35.36589772173961,
+  35.36589772173961,
+  36.69108458235413,
+  36.69108458235413,
+  36.69108458235413,
+  38.66308527846977,
+  38.66308527846977,
+  38.66308527846977,
+  38.66308527846977,
+  38.66308527846977,
+  38.66308527846977,
+  38.66308527846977,
+  38.66308527846977,
+  38.66308527846977
+ ],
+ "final_incumbent_config": [
+  2.0,
+  0.5,
+  0.24250619509308624,
+  1.2539878627774752,
+  0.35747343342408033,
+  1.5696452429808527,
+  2.313721745104654,
+  0.3367585343455284
+ ],
+ "final_objective": 38.66308527846977,
+ "reference_objective": 39.53,
+ "reference_method": "numerical_approximate",
+ "reference_is_exact": false,
+ "evaluation_counts": {
+  "n_objective_evaluations": 20,
+  "n_failed_attempts": 0,
+  "n_rejected_infeasible": 277,
+  "n_skipped_duplicates": 5
+ },
+ "block_cycle_diagnostics": {
+  "search_strategy": "random_search"
+ },
+ "iteration_diagnostics": [],
+ "runtime_measurements": {
+  "wall_runtime_s": 0.01571311699990474
+ },
+ "stopping_reason": "evaluation_budget_exhausted",
+ "early_completion": "full"
+}

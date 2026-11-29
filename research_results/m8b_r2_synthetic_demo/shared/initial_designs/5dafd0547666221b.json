@@ -1,0 +1,38 @@
+{
+ "group_key": [
+  "benchmark_a",
+  2,
+  1
+ ],
+ "rows": [
+  [
+   0.23643249400513433,
+   9.009273926518706
+  ],
+  [
+   -7.116807745607325,
+   8.972988942744877
+  ],
+  [
+   -3.763370959790291,
+   -1.533471020548486
+  ],
+  [
+   6.554051876408835,
+   -1.816017272616774
+  ],
+  [
+   0.9918737534611903,
+   -9.448817735138633
+  ]
+ ],
+ "design_sha256": "4d1eec27ab77c8c7eb940369e293784b8b50da282f206a165100159e6c198bc4",
+ "metadata": {
+  "mode": "explicit_shared",
+  "sampler": "seeded_uniform_feasible",
+  "sharing_policy": "same_seed_with_stored_record_verification",
+  "size": 5,
+  "seed": 1,
+  "problem_id": "synthetic_quadratic_A"
+ }
+}

@@ -1,0 +1,118 @@
+{
+ "config": {
+  "model_dump": {
+   "experiment_id": "m8b_r2_demo_shared",
+   "description": "M8B-R2 executable synthetic demonstration: explicit authoritative shared designs (joint/alternating/pair-wise BO + shared-start random search + registry reference)",
+   "result_label": "generic synthetic numerical demonstration; no radar claims",
+   "benchmark_ids": [
+    "benchmark_a",
+    "constrained_mixed_8d"
+   ],
+   "algorithm_ids": [
+    "joint_bo",
+    "alternating_bo",
+    "pairwise_bo",
+    "random_search_shared_start",
+    "reference"
+   ],
+   "seeds": [
+    0,
+    1
+   ],
+   "dimensions": [],
+   "initial_design": {
+    "size": 5,
+    "sampler": "seeded_uniform_feasible",
+    "mode": "explicit_shared",
+    "sharing_policy": "same_seed_with_stored_record_verification"
+   },
+   "stopping": {
+    "evaluation_budget": 20,
+    "max_bo_iterations": null,
+    "evaluations_per_block_visit": 1,
+    "cycle_patience": null,
+    "patience": null,
+    "runtime_budget_s": null,
+    "improvement_tolerance": null
+   },
+   "candidate_pool": {
+    "acquisition": "log_expected_improvement",
+    "num_acquisition_candidates": 500
+   },
+   "gp": {
+    "surrogate": "single_task_gp",
+    "kernel": "matern_5_2",
+    "matern_nu": 2.5,
+    "ard_num_dims": true,
+    "input_normalization": true,
+    "outcome_standardization": true,
+    "precision": "float64",
+    "device": "cpu",
+    "refit_per_observation": true,
+    "noise_inferred": true
+   },
+   "acquisition": {
+    "acquisition": "log_expected_improvement",
+    "num_acquisition_candidates": 500
+   },
+   "runtime_measurement": {
+    "stage_timers": true,
+    "per_iteration_diagnostics": true,
+    "per_iteration_elapsed_and_attempts": true,
+    "timer_boundary_documentation": "see framework.runtime_analysis.TIMER_BOUNDARIES"
+   },
+   "statistics": {
+    "threshold_closures": [
+     0.5,
+     0.9,
+     0.99
+    ],
+    "bootstrap_replications": 10000,
+    "bootstrap_seed": 2026,
+    "confidence_level": 0.95,
+    "paired_tie_tolerance": 1e-09,
+    "multiple_comparison_correction": "holm",
+    "audit_recompute_initial_objectives": true
+   },
+   "output_dir": "research_results/m8b_r2_synthetic_demo/shared",
+   "checkpoint": {
+    "enabled": true,
+    "atomic_write": true,
+    "per_run_files": true,
+    "resume": true,
+    "verify_compatibility_on_resume": true,
+    "reject_incompatible_records": true,
+    "retry_failed_runs": true
+   }
+  },
+  "fingerprint": "437fbeaa710f7d2c471b47e82a7b70400c155f8d7bedcc2265700bba2dd17728"
+ },
+ "compatibility": {
+  "config_fingerprint": "437fbeaa710f7d2c471b47e82a7b70400c155f8d7bedcc2265700bba2dd17728",
+  "benchmark_versions": {
+   "benchmark_a": "radar_bo.optimization.bo.benchmarks.BenchmarkAQuadratic (M5, unchanged since commit 8c825a6)",
+   "constrained_mixed_8d": "radar_bo.optimization.bo.benchmarks_highdim.ConstrainedMixedHD (M6)"
+  },
+  "algorithm_versions": {
+   "joint_bo": "bo_single_candidate_log_ei_matern52 (block-cyclic engine, M6 refactor; joint preserved bit-for-bit vs M5)",
+   "alternating_bo": "bo_single_candidate_log_ei_matern52 (block-cyclic engine, M6 refactor; joint preserved bit-for-bit vs M5)",
+   "pairwise_bo": "bo_single_candidate_log_ei_matern52 (block-cyclic engine, M6 refactor; joint preserved bit-for-bit vs M5)",
+   "random_search_shared_start": "random_search/m6-engine-companion/1.0 + shared-start prefix (M8A-R1: authoritative initial design evaluated first, remaining budget uniform random; separately identified from plain random_search)",
+   "reference": "independent reference solvers (analytic/enumeration/numerical; no BO)"
+  },
+  "dependency_versions": {
+   "numpy": "2.4.6",
+   "torch": "2.15.0+cu132",
+   "gpytorch": "1.15.2",
+   "botorch": "0.18.1",
+   "scipy": "1.17.1",
+   "pydantic": "2.14.4"
+  },
+  "source_commit": "35a3f9366d022451b2b5e6eeecd7bf1dfec4324f",
+  "seeds": [
+   0,
+   1
+  ],
+  "python": "3.11.2"
+ }
+}
