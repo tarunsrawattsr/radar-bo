@@ -220,8 +220,12 @@ overwritten); no large-scale matrices executed.
 
 ## Exact tested and published commits
 
-- **Tested commit (implementation + tests):** recorded in the evidence JSON and
-  in the conversation completion report (the implementation commit is preserved
-  unamended; evidence appended in a separate commit per §14).
+- **Tested commit (implementation + tests):** `d3a2e788f8d64e20b27bc7328d50a2a85f5f9d44`
+  (clean tree at test time; recorded in the evidence JSON's `source` block) —
+  PRESERVED unamended. Full suite: **898 passed / 0 failed / 0 skipped** in
+  1030.3 s (846 accepted + 45 M8B parameter-resolution + 6 M8B-R1 + 1 net from
+  updated register-state tests), exit code 0; environment Python 3.11.2 with the
+  locked dependency set; warning categories recorded (3 expected third-party
+  signature groups, zero actionable).
 - **Published commit:** the evidence-commit hash = branch tip at push time
   (`git log -1 origin/arena/7ed2bf69-radar-bo`).
