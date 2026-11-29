@@ -357,3 +357,45 @@ physical assumption, automatic resolution of outstanding parameters, or historic
 experiment rerun is authorized. M8B has NOT been started. The next stage is the
 user's review of `docs/M8B_DECISION_SUMMARY.md` and `docs/M8B_DECISION_REGISTER.md`;
 all further implementation work STOPS until explicit instructions are provided.
+
+## 17. M8B parameter-resolution audit acceptance — retained review limitations (2026-11-26)
+
+_The M8B parameter-resolution verification and approval audit
+(`docs/M8B_VERIFICATION_AUDIT.md`) was ACCEPTED by the independent review of commit
+`7869e30b1620885c237b76cd29174e8b9584efc4`, within its documented scope. Per the
+acceptance instruction, the following review limitations are RETAINED in the
+scientific review record (verbatim in substance; no corrective work authorized by
+this acceptance):_
+
+1. **The original external approval instruction has not been independently
+   authenticated.** The register's `user_approved` / `supervisor_approved` records
+   cite the 2026-11-26 "M8B — Final Parameter Resolution and Configuration
+   Instructions" text as the approval record; that instruction itself has not been
+   independently authenticated beyond this repository's conversation record.
+2. **Several cited literature candidates remain subject to direct source
+   verification:** the extended Lu et al. paper (arXiv:2606.05526), Schöpe et al.
+   (2021), Shnidman (2002) and Hansen et al. COCO (arXiv:1603.08776) are
+   bibliographic-identity-verified only (their PDFs are not in the workspace; see
+   `M8B_VERIFICATION_AUDIT.md` §2 for the claims NOT checked against full texts).
+3. **The earlier tested commit (`1c29557`) remains unavailable through the remote
+   repository** (published amendment `f9ae678` differs from it only by the two
+   report files; recorded in `M8B_VERIFICATION_AUDIT.md` §5).
+4. **The proposed utility-assignment policy (`seeded_random_draw_from_set`) is NOT
+   an explicitly approved assumption** — it is classified `proposed_assumption`
+   (audit reclassification) and awaits explicit user confirmation.
+5. **The focused regression results are reported rather than independently
+   reproduced** by the review.
+
+**Standing policy (per the acceptance):** the current implementation is PRESERVED —
+no additional physical parameters, no sensing-model activation, no optimization-
+algorithm alterations, no application-specific experiments, no historical experiment
+reruns, no additional development milestone. For subsequent regression testing, the
+tested commit is PRESERVED and the regression evidence is APPENDED in a separate
+commit (the tested implementation commit is never amended away).
+
+**Status (2026-11-26):** all implementation work STOPPED after the verification
+audit; no additional milestone is authorized. Remaining open items are recorded in
+`M8B_VERIFICATION_AUDIT.md` §4 (unsupplied angular beam spacing and beam duration
+τ_beam; calibrated physical reference SNR₀; evaluation-budget value; DR-06 chain
+activation and DR-15 application scope — both requiring explicit user approval —
+and the confirmation of the proposed assignment policy).

@@ -140,3 +140,15 @@ methodology-resolved / populated-proposed / unresolved) instead of a bare
 RESOLVED/UNRESOLVED flag, with the explicit caution that **the number of non-null
 register entries is NOT a measure of scientific-model completeness** and that **no
 parameter is physically validated** (the physical model is not activated).
+
+## 7. Acceptance (2026-11-26)
+
+This verification and approval audit was ACCEPTED by the independent review of
+`7869e30b1620885c237b76cd29174e8b9584efc4`, within its documented scope (all
+deliverables acknowledged: approval-provenance mapping; two corrected
+classifications; source-verification limitations; status taxonomy;
+configuration-validation findings; 113/5 register; 239 focused tests;
+tested-commit relationship; evidence preservation). Five review limitations are
+RETAINED in `ASSUMPTIONS_AND_LIMITATIONS.md` §17. The current implementation is
+preserved; the policy "preserve the tested commit, append evidence in a separate
+commit" is in force; STOP — no additional development milestone is authorized.
