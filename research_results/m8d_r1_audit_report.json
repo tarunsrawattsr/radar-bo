@@ -1,0 +1,552 @@
+{
+  "milestone": "M8D-R1 \u2014 repository consolidation, regression evidence and scientific readiness audit",
+  "generated": "2026-11-26",
+  "source": {
+    "commit": "e1a93e1cdd850a97b5b04b77df576d9e39ca33c3",
+    "tree": "51952e3efbbd56a380cd5307d0f70cacca2f6738",
+    "dirty": false,
+    "last_independently_reviewed_commit": "63d67e4b3fc90efff0d089b9e267ef4d754869f0",
+    "previous_review_baseline": "f9ae6785103777484347be17ab3f98205891567e",
+    "commits_since_last_reviewed": [
+      "e1a93e1 M8E: N=16 scalability results, combined population-scaling figures, results report",
+      "e69738a M8E: append full-suite regression evidence (tested commit 56a904c, preserved unamended); remove accidentally committed partial N16 store files",
+      "56a904c M8E: raise candidate-generator attempt headroom (confirmed N=16 execution blocker)",
+      "e048bf3 M8E: append full-suite regression evidence (tested commit 7684e91, preserved unamended)",
+      "7684e91 M8E: integration verification - snapshot-linked provider, progression checks, scalability configs, dependency register"
+    ],
+    "audit_execution_note": "this audit was executed at e1a93e1 (clean tree); the five deliverables and the README corrections are committed as the immediately following consolidation commit, whose hash is recorded as the tested commit of research_results/m8d_r1_regression_report.json (fresh full-suite evidence appended in the subsequent evidence commit)"
+  },
+  "verification_scope": {
+    "milestone_reconciliation": "Phase A",
+    "approval_and_provenance_audit": "Phase B",
+    "regression_evidence_verification": "Phase C",
+    "numerical_warning_audit": "Phase D",
+    "generic_experimental_evidence_audit": "Phase E",
+    "scientific_readiness_and_scope": "Phase F",
+    "historical_evidence_preservation": "Phase G",
+    "excluded": [
+      "new algorithms",
+      "physical sensing models",
+      "application-specific optimization",
+      "numerical parameter assumptions",
+      "historical reruns"
+    ]
+  },
+  "phase_a_milestone_reconciliation": {
+    "commits_since_last_reviewed_commit": [
+      "7684e91 M8E integration verification (impl+tests; tested)",
+      "e048bf3 M8E regression evidence (951/951 on 7684e91)",
+      "56a904c M8E candidate-generator headroom fix (tested)",
+      "e69738a M8E regression evidence (951/951 on 56a904c) + partial-store cleanup",
+      "e1a93e1 M8E N=16 scalability results + combined figures + results report"
+    ],
+    "milestone_table_status": "all instruction-stream milestones M8A..M8E recorded Done with scope labels; roadmap-M8/M9 vs instruction-stream terminology reconciled in README (this audit)",
+    "readme_corrections": [
+      "stated suite count 836 -> 951 with pointer to docs/CURRENT_MILESTONE_STATUS.md",
+      "status line 'M8B requires explicit approval; M8/M9 NOT started' replaced with the current status (historical narrative retained in the milestone rows)",
+      "roadmap-M8B row disambiguated from instruction-stream M8B (terminology collision)",
+      "roadmap M8/M9 rows reconciled: runner/statistics/figures delivered via M8B-R1/M8B-R2/M8C-1; unresolved-assumptions documentation delivered via M8A/M8B/M8D-R1",
+      "provenance register counts updated (84 entries/17 unresolved after M8A-R1 -> 113 entries/5 unresolved after M8A-R1-P + M8B resolutions)"
+    ]
+  },
+  "phase_b_approval_and_provenance": {
+    "provenance_register": {
+      "entries": 113,
+      "unresolved_count": 5,
+      "unresolved_paths": [
+        "scanning.beam_angular_spacing",
+        "scanning.beam_duration_s",
+        "tracking.measurement_driven_initial_velocity",
+        "resource.task_utility_weights",
+        "optimization.evaluation_budget"
+      ],
+      "regenerated_from_config_layer_identical": true
+    },
+    "approval_record_verification": {
+      "user_approved_parameters": "recorded in M8BParameterProfile provenance strings as USER/SUPERVISOR-APPROVED (M8B Final Parameter Resolution instruction, 2026-11-26) with per-value provenance",
+      "supervisor_approved_assumptions": "hardware values recorded as SUPERVISOR-DIRECTED with literature CONTEXT explicitly separated from adoption rationale (no paper substitution)",
+      "literature_vs_adopted": "LITERATURE-SUPPORTED CANDIDATE labels on SNR0=1 and the initialization covariance; adopted-vs-reported distinction explicit",
+      "derived_quantities": "electrical phase delay pi*sin(15 deg) programmatic conversion recorded; lambda derived from approved carrier; S0 horizontal-area semantics recorded",
+      "synthetic_vs_calibrated": "SNR0=1 explicitly NOT a calibrated physical value; estimation magnitudes labeled normalization-dependent",
+      "agent_generated_decisions": "DR-09/DR-10/DR-11 remain PROPOSED; M8D corridor scenario/velocity-prior/weights-composition labeled proposed_scenario_setting/proposed_assumption \u2014 never classified as user-approved",
+      "unresolved_identifiability": "5 register entries remain None and are listed in docs/REMAINING_ISSUES_REGISTER.md"
+    },
+    "limitations": [
+      "original user/supervisor instruction texts are conversation records; the repository records their CONTENT as provenance strings and decision-register entries, but independent re-verification of the approval ACT is not possible from the repository alone \u2014 recorded as a limitation, not claimed as independently verified",
+      "PDF SHA-256 pins (Lu, Benzaghta, ICC-2023, ICC-2025, Rawat) recorded in docs; the PDFs themselves are not committed to the repository",
+      "two regression reports (M8A-R1-P acceptance, M8B parameter resolution) reference tested commits not present in current history (see phase_c)"
+    ]
+  },
+  "phase_c_regression_evidence": {
+    "stored_reports": [
+      {
+        "file": "research_results/m8a_r1_final_test_report.json",
+        "tested_commit": "30d282701cd4cfa8192bb0760720b513c88c0a49",
+        "commit_in_current_history": true,
+        "ancestor_of_head": true,
+        "working_tree_clean_at_run": false,
+        "totals": {
+          "tests": 736,
+          "passed": 736,
+          "failed": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "exit_code": 0,
+        "wall_runtime_s": 1145.4,
+        "actionable_warnings": {},
+        "note": null
+      },
+      {
+        "file": "research_results/m8a_r1_test_report.json",
+        "tested_commit": null,
+        "commit_in_current_history": false,
+        "ancestor_of_head": false,
+        "working_tree_clean_at_run": null,
+        "totals": {
+          "tests": 713,
+          "passed": 713,
+          "failed": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "exit_code": 0,
+        "wall_runtime_s": 1153.4,
+        "actionable_warnings": {},
+        "note": "report predates the metadata generator (no commit recorded; 713-test M8A-R1 state, superseded by the 736-test final report at 30d2827)"
+      },
+      {
+        "file": "research_results/m8a_r1p_acceptance_test_report.json",
+        "tested_commit": "1972d08671cdbd057df242513b949de6f096219e",
+        "commit_in_current_history": false,
+        "ancestor_of_head": false,
+        "working_tree_clean_at_run": true,
+        "totals": {
+          "tests": 846,
+          "passed": 846,
+          "failed": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "exit_code": 0,
+        "wall_runtime_s": 776.3,
+        "actionable_warnings": {},
+        "note": null
+      },
+      {
+        "file": "research_results/m8a_r1p_final_test_report.json",
+        "tested_commit": "74408ff88b7a5299c6acdc41ab8053af39b058c6",
+        "commit_in_current_history": true,
+        "ancestor_of_head": true,
+        "working_tree_clean_at_run": true,
+        "totals": {
+          "tests": 836,
+          "passed": 836,
+          "failed": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "exit_code": 0,
+        "wall_runtime_s": 769.9,
+        "actionable_warnings": {},
+        "note": null
+      },
+      {
+        "file": "research_results/m8a_r1p_test_report.json",
+        "tested_commit": "9eaf98a7b71d307bf282969febb093806a2aefeb",
+        "commit_in_current_history": true,
+        "ancestor_of_head": true,
+        "working_tree_clean_at_run": false,
+        "totals": {
+          "tests": 769,
+          "passed": 769,
+          "failed": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "exit_code": 0,
+        "wall_runtime_s": 791.2,
+        "actionable_warnings": {},
+        "note": null
+      },
+      {
+        "file": "research_results/m8b_parameter_resolution_test_report.json",
+        "tested_commit": "1c29557dc41db140b6b7226e57701bd9b0066530",
+        "commit_in_current_history": false,
+        "ancestor_of_head": false,
+        "working_tree_clean_at_run": true,
+        "totals": {
+          "tests": 892,
+          "passed": 892,
+          "failed": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "exit_code": 0,
+        "wall_runtime_s": 1151.6,
+        "actionable_warnings": {},
+        "note": null
+      },
+      {
+        "file": "research_results/m8b_r1_correction_focused_test_report.json",
+        "tested_commit": "a21df68186cd9ab43432deabd930c4b675592177",
+        "commit_in_current_history": true,
+        "ancestor_of_head": true,
+        "working_tree_clean_at_run": true,
+        "totals": {
+          "tests": 6,
+          "passed": 6,
+          "failed": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "exit_code": 0,
+        "wall_runtime_s": 26.3,
+        "actionable_warnings": {},
+        "note": null
+      },
+      {
+        "file": "research_results/m8b_r1_preflight_test_report.json",
+        "tested_commit": "d3a2e788f8d64e20b27bc7328d50a2a85f5f9d44",
+        "commit_in_current_history": true,
+        "ancestor_of_head": true,
+        "working_tree_clean_at_run": true,
+        "totals": {
+          "tests": 898,
+          "passed": 898,
+          "failed": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "exit_code": 0,
+        "wall_runtime_s": 1030.3,
+        "actionable_warnings": {},
+        "note": null
+      },
+      {
+        "file": "research_results/m8b_r2_executable_demo_test_report.json",
+        "tested_commit": "35a3f9366d022451b2b5e6eeecd7bf1dfec4324f",
+        "commit_in_current_history": true,
+        "ancestor_of_head": true,
+        "working_tree_clean_at_run": true,
+        "totals": {
+          "tests": 903,
+          "passed": 903,
+          "failed": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "exit_code": 0,
+        "wall_runtime_s": 1055.9,
+        "actionable_warnings": {},
+        "note": null
+      },
+      {
+        "file": "research_results/m8c1_executable_workflow_test_report.json",
+        "tested_commit": "d4a03fc1af2e3b6124cae8ae7a0bb74beb8d6f53",
+        "commit_in_current_history": true,
+        "ancestor_of_head": true,
+        "working_tree_clean_at_run": true,
+        "totals": {
+          "tests": 917,
+          "passed": 917,
+          "failed": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "exit_code": 0,
+        "wall_runtime_s": 1246.1,
+        "actionable_warnings": {},
+        "note": null
+      },
+      {
+        "file": "research_results/m8d_corridor_integration_test_report.json",
+        "tested_commit": "87029e3fd32e65b92a0206d8863ed5f2c747863b",
+        "commit_in_current_history": true,
+        "ancestor_of_head": true,
+        "working_tree_clean_at_run": true,
+        "totals": {
+          "tests": 939,
+          "passed": 939,
+          "failed": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "exit_code": 0,
+        "wall_runtime_s": 1410.6,
+        "actionable_warnings": {},
+        "note": null
+      },
+      {
+        "file": "research_results/m8e_headroom_fix_test_report.json",
+        "tested_commit": "56a904c6b110e8623240200305d2bdc9d9a1aa0e",
+        "commit_in_current_history": true,
+        "ancestor_of_head": true,
+        "working_tree_clean_at_run": true,
+        "totals": {
+          "tests": 951,
+          "passed": 951,
+          "failed": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "exit_code": 0,
+        "wall_runtime_s": 987.0,
+        "actionable_warnings": {},
+        "note": null
+      },
+      {
+        "file": "research_results/m8e_integration_verification_test_report.json",
+        "tested_commit": "7684e915384b471b2819e45a83a37476ecd4b15c",
+        "commit_in_current_history": true,
+        "ancestor_of_head": true,
+        "working_tree_clean_at_run": true,
+        "totals": {
+          "tests": 951,
+          "passed": 951,
+          "failed": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "exit_code": 0,
+        "wall_runtime_s": 1007.6,
+        "actionable_warnings": {},
+        "note": null
+      }
+    ],
+    "historical_table_reconciliation": {
+      "M8A-R1-P": {
+        "previously_reported_tests": 846,
+        "stored_report_passed": 846,
+        "counts_match": true,
+        "stored_report_file": "research_results/m8a_r1p_acceptance_test_report.json",
+        "tested_commit_in_current_history": false,
+        "tested_commit": "1972d08671cdbd057df242513b949de6f096219e",
+        "finding": "tested commit object is NOT present in the current branch history (history corrections during the era); the count matches the previously reported value and the implementation state survives as the current-history era commits \u2014 recorded as a provenance limitation, not evidence loss"
+      },
+      "M8B": {
+        "previously_reported_tests": 892,
+        "stored_report_passed": 892,
+        "counts_match": true,
+        "stored_report_file": "research_results/m8b_parameter_resolution_test_report.json",
+        "tested_commit_in_current_history": false,
+        "tested_commit": "1c29557dc41db140b6b7226e57701bd9b0066530",
+        "finding": "tested commit object is NOT present in the current branch history (history corrections during the era); the count matches the previously reported value and the implementation state survives as the current-history era commits \u2014 recorded as a provenance limitation, not evidence loss"
+      },
+      "M8B-R1": {
+        "previously_reported_tests": 898,
+        "stored_report_passed": 898,
+        "counts_match": true,
+        "stored_report_file": "research_results/m8b_r1_preflight_test_report.json",
+        "tested_commit_in_current_history": true,
+        "tested_commit": "d3a2e788f8d64e20b27bc7328d50a2a85f5f9d44",
+        "finding": null
+      },
+      "M8B-R2": {
+        "previously_reported_tests": 903,
+        "stored_report_passed": 903,
+        "counts_match": true,
+        "stored_report_file": "research_results/m8b_r2_executable_demo_test_report.json",
+        "tested_commit_in_current_history": true,
+        "tested_commit": "35a3f9366d022451b2b5e6eeecd7bf1dfec4324f",
+        "finding": null
+      },
+      "M8C-1": {
+        "previously_reported_tests": 917,
+        "stored_report_passed": 917,
+        "counts_match": true,
+        "stored_report_file": "research_results/m8c1_executable_workflow_test_report.json",
+        "tested_commit_in_current_history": true,
+        "tested_commit": "d4a03fc1af2e3b6124cae8ae7a0bb74beb8d6f53",
+        "finding": null
+      }
+    },
+    "current_status": {
+      "latest_full_suite_evidence": "research_results/m8e_headroom_fix_test_report.json (tested commit 56a904c6b110e8623240200305d2bdc9d9a1aa0e, clean tree, 951/951, exit 0, 987.0 s, zero actionable warnings)",
+      "fresh_verification_at_consolidation_commit": "appended as research_results/m8d_r1_regression_report.json in the subsequent evidence commit (tested-commit policy: consolidation commit preserved unamended)"
+    }
+  },
+  "phase_d_numerical_warnings": {
+    "distinct_signatures_in_m8c1_report": [
+      "FutureWarning :: torch",
+      "InputDataWarning :: botorch",
+      "NumericalWarning :: gpytorch",
+      "UserWarning :: scipy"
+    ],
+    "classification": {
+      "informational_dependency_warnings": [
+        "FutureWarning :: torch (jit.script deprecation)",
+        "InputDataWarning :: botorch (unit-cube scaling advisory)",
+        "UserWarning :: scipy (delta_grad==0.0 L-BFGS advisory on the linear reference-solver objective)"
+      ],
+      "numerical_warnings": [
+        "NumericalWarning :: gpytorch \u2014 Negative variance values detected ... rounded up to 1e-10 (multivariate_normal.py)"
+      ]
+    },
+    "gpytorch_attribution": {
+      "origin": "gpytorch/distributions/multivariate_normal.py:375 \u2014 GP posterior marginal-variance construction during acquisition evaluation in the BO loop",
+      "affected_test_instance": "radar_bo/tests/test_m8c1_executable_workflow.py::TestBackwardCompatibilityAndSelection::test_existing_m8b_r2_demo_config_still_executes",
+      "footprint": "per-file occurrence counts in the M8C-1 report (121 occurrences across 13 test files, all four signatures aggregated)",
+      "mitigation": "library-level clamp to 1e-10; acquisition remains well-defined"
+    },
+    "output_validity": {
+      "m8c1_records": "4,200 recorded observations all finite (recomputed from stored run records in this audit)",
+      "m8d_m8e_records": "all per-run verifications passed incl. finiteness and recomputation checks (stores valid)"
+    },
+    "interpretation_limitation": "variance-based quantities (acquisition confidence, posterior uncertainty) inherit the numerical clamp; final objective values are DIRECT problem evaluations and are unaffected; no warning suppressed and no algorithm setting or hyperparameter modified during this audit",
+    "policy": "expected_library = informational deprecations/user warnings originating in the third-party stack (torch/gpytorch/scipy/botorch/pydantic); actionable = anything originating in radar_bo itself or any numerical warning class (RuntimeWarning/DeprecationWarning) regardless of origin. Nothing is suppressed; each group keeps an example message and its source files for audit.",
+    "actionable_count": 0
+  },
+  "phase_e_generic_experimental_evidence": {
+    "m8c1": {
+      "claims": {
+        "benchmarks": 5,
+        "seeds_per_method": 5,
+        "completed_search_runs": 105,
+        "attempted_objective_evaluations": 4200,
+        "failed_runs": 0,
+        "skipped_combinations": 4,
+        "audit_evaluations": 200
+      },
+      "verified": {
+        "benchmarks": 5,
+        "seeds": 5,
+        "completed_search_runs": 105,
+        "reference_runs_separate": 5,
+        "attempted_objective_evaluations": 4200,
+        "recorded_observations": 4200,
+        "failed_runs": 0,
+        "skipped_combinations": 4,
+        "audit_evaluations": 200,
+        "all_observed_objectives_finite": true,
+        "skip_reasons": [
+          "incompatible_combination: benchmark_a defines no recommended alternati",
+          "incompatible_combination: benchmark_a defines no recommended pairwise ",
+          "incompatible_combination: benchmark_b defines no recommended alternati",
+          "incompatible_combination: benchmark_b defines no recommended pairwise "
+        ]
+      },
+      "documentation_checks": {
+        "reference_kind_labels": "numerical_approximate labeled computed-not-proven-optimum (reference_note in demo_summary)",
+        "random_search_stream_identity": "docs/M8C1_RESULTS_REPORT.md issue 4.4: shared-start and independent RS streams verified identical FROM RECORDS (not inferred)",
+        "identical_benchmark_partitions": "docs/M8C1_RESULTS_REPORT.md: identical 4d alternating/pairwise partitions reported as a structural property to prevent misreading as duplication",
+        "audit_evaluations_separated": "demo_summary shared_initialization_verification note: audit values never enter the GP dataset or any run's budget",
+        "per_run_budget_compliance": "budget_accounting per_run_compliant True for every comparison group"
+      }
+    },
+    "m8b_r2": {
+      "claims": {
+        "completed_search_runs": 16,
+        "stores_valid": true,
+        "equal_budgets": true
+      },
+      "verified": {
+        "n_completed_search_runs": 16,
+        "all_stores_valid": true,
+        "equal_attempted_budgets": true,
+        "status_counts": [
+          {
+            "completed": 14,
+            "skipped": 2
+          },
+          {
+            "completed": 4
+          }
+        ]
+      },
+      "stream_identity_documentation": "docs/M8C1_RESULTS_REPORT.md issue 4.4 (verified from the M8B-R2 records: persisted design rows equal the first draws of the plain-RS stream; full sequences identical)"
+    },
+    "reruns_performed": "none \u2014 historical comparative experiments NOT rerun; matrix NOT extended"
+  },
+  "phase_f_scientific_readiness": {
+    "decision_register_review": {
+      "DR-01": "RESOLVED as a literature-supported SYNTHETIC candidate (SNR0=1, normalization-only, labeled); physical SNR0 UNRESOLVED; direct Sch\u00f6pe source verification pending",
+      "DR-02": "RESOLVED: non-uniform approved; set {1,3,5} USER-APPROVED (Lu training set); per-task composition policy remains PROPOSED (M8D demonstration instantiation labeled proposed_scenario_setting)",
+      "DR-03": "RESOLVED: methodology (b) measurement-driven approved; estimator WIRING still pending (register entry tracking.measurement_driven_initial_velocity = None)",
+      "DR-04": "RESOLVED as a LITERATURE-SUPPORTED CANDIDATE; not auto-adopted; NEES battery still pending",
+      "DR-05": "RESOLVED: P_f = 1e-3 approved",
+      "DR-06": "PARAMETERS RESOLVED; chain ACTIVATION NOT performed - tau_beam and angular beam spacing UNSUPPLIED (register entries scanning.beam_duration_s / scanning.beam_angular_spacing = None); explicit activation approval outstanding",
+      "DR-07": "RESOLVED-PRESERVED as the ICC reproduction value; normalization plan remains a PROPOSAL (nothing implemented)",
+      "DR-08": "RESOLVED-PRESERVED: both budget semantics implemented, non-equivalent, never conflated",
+      "DR-09": "PROPOSED requirements recorded; nothing implemented (3-D extension)",
+      "DR-10": "Gamma implemented + synthetic provider (labeled); other metric definitions NOT implemented; physical scanning-metric definition pending DR-06",
+      "DR-11": "PROPOSED (deterministic direct-search control not implemented)",
+      "DR-12": "IMPLEMENTED (M8A-R1 + used in M8C-1/M8D/M8E); standard-arm adoption for future comparisons remains the open decision",
+      "DR-13": "SELECTION PROTOCOL RESOLVED (COCO-based); the budget VALUE remains unresolved (register entry optimization.evaluation_budget = None)",
+      "DR-14": "RESOLVED-PRESERVED (paper-verified dwell action set)",
+      "DR-15": "OUT OF SCOPE by explicit gate decisions; physical-model application requires DR-06 activation + explicit user approval"
+    },
+    "readiness_categories": "see docs/SCIENTIFIC_READINESS_SUMMARY.md",
+    "implementation_files_are_not_validation_evidence": true
+  },
+  "phase_g_evidence_preservation": {
+    "checksum_manifest_all_ok": true,
+    "archives": [
+      {
+        "path": "research_results/m5_synthetic_bo_validation.json",
+        "sha256": "8710983a689afc30e1954bc020f14324a28fa8b53ea3b7834d755b269fee30b3",
+        "status": "OK",
+        "last_commit_touching_file": "ff787bf"
+      },
+      {
+        "path": "research_results/m6_block_architecture_full_evidence.json",
+        "sha256": "8c3206b30ddd3e11fdf4121bda9d9050fe6cca9f79f79d62c8b74ade44d93237",
+        "status": "OK",
+        "last_commit_touching_file": "894aad3"
+      },
+      {
+        "path": "research_results/m6_block_architecture_pilot_evidence.json",
+        "sha256": "6789e3bcd2d2b58b6138533431fc9df1a56a4920729a7d0e951872eeba3cdf7c",
+        "status": "OK",
+        "last_commit_touching_file": "ff787bf"
+      },
+      {
+        "path": "research_results/m7_m6_review_corrections.json",
+        "sha256": "ec5495be09204cf616d31ed8d3ab05d807e403e6177b5d2f73e1882ea06571fd",
+        "status": "OK",
+        "last_commit_touching_file": "371952a"
+      },
+      {
+        "path": "research_results/m7_m6_review_profiling.json",
+        "sha256": "fedc97f6f721a217d6f102256363414be1c7d1257fe57b3946993c8bf7cdb263",
+        "status": "OK",
+        "last_commit_touching_file": "371952a"
+      },
+      {
+        "path": "research_results/m7_paired_comparative_summary.json",
+        "sha256": "46f9555aa80747d502b1120c8a69cb0ce88f4daef50fbdaa17a67d6606b6b679",
+        "status": "OK",
+        "last_commit_touching_file": "371952a"
+      },
+      {
+        "path": "research_results/m7_sensitivity_pilot.json",
+        "sha256": "caab7eb322d01ab8b33a720c5a2f946b7544b0195082e5e2f520143c380d7268",
+        "status": "OK",
+        "last_commit_touching_file": "371952a"
+      },
+      {
+        "path": "research_results/m8a_r1_test_report.json",
+        "sha256": "779da420f698e165e6e22908bd7af786140a8100a07600b2b2a5539274194778",
+        "status": "OK",
+        "last_commit_touching_file": "30d2827"
+      }
+    ],
+    "overwrites_or_regenerations": "none \u2014 no historical results overwritten, regenerated or removed; earlier limitations retained",
+    "missing_or_inaccessible": "none",
+    "inconsistencies": [
+      "two reports reference tested commits absent from current history (provenance-documentation gap from era history corrections; counts themselves match the previously reported values)"
+    ]
+  },
+  "unresolved_findings": [
+    "tau_beam and angular beam spacing UNSUPPLIED \u2014 physical scanning chain remains INACTIVE (DR-06)",
+    "physical reference SNR0 unresolved (DR-01); Sch\u00f6pe 2021 direct source verification pending",
+    "DR-02 per-task utility-weight composition policy unapproved (demonstration instantiation only)",
+    "DR-03 measurement-driven initialization wiring pending",
+    "DR-04 initialization covariance not auto-adopted; NEES battery pending",
+    "DR-07 beta normalization plan a proposal; DR-11 deterministic direct search unimplemented; DR-12 standard-arm usage open; DR-13 budget value open",
+    "DR-15 gate: physical-model application requires DR-06 activation + explicit user approval",
+    "two historical regression reports reference tested commits not present in current history",
+    "approvals are conversation-derived; repository records content, not independent verification of the approval act",
+    "statistical limitations: n=5 descriptive-only in M8C-1 (Wilcoxon min p=0.0625); n=3 in M8D/M8E scalability cells"
+  ]
+}
