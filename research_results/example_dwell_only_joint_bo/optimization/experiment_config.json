@@ -1,0 +1,112 @@
+{
+ "config": {
+  "model_dump": {
+   "experiment_id": "example_dwell_only_joint_bo",
+   "description": "TEMPORARY EXAMPLE SIMULATION (not a research milestone): dwell-time-only Joint BO on the corridor radar objective for N=10 and N=15; N=4 is reused from the M8F-M9 registered records; conditional numerical demonstration",
+   "result_label": "Temporary example simulation; dwell-only Joint BO; conditional numerical demonstration; physical scanning chain INACTIVE; no radar claims",
+   "benchmark_ids": [
+    "radar_objective_n10",
+    "radar_objective_n15"
+   ],
+   "algorithm_ids": [
+    "joint_bo"
+   ],
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "dimensions": [],
+   "initial_design": {
+    "size": 8,
+    "sampler": "seeded_uniform_feasible",
+    "mode": "explicit_shared",
+    "sharing_policy": "same_seed_with_stored_record_verification"
+   },
+   "stopping": {
+    "evaluation_budget": 40,
+    "max_bo_iterations": null,
+    "evaluations_per_block_visit": 1,
+    "cycle_patience": null,
+    "patience": null,
+    "runtime_budget_s": null,
+    "improvement_tolerance": null
+   },
+   "candidate_pool": {
+    "acquisition": "log_expected_improvement",
+    "num_acquisition_candidates": 500
+   },
+   "gp": {
+    "surrogate": "single_task_gp",
+    "kernel": "matern_5_2",
+    "matern_nu": 2.5,
+    "ard_num_dims": true,
+    "input_normalization": true,
+    "outcome_standardization": true,
+    "precision": "float64",
+    "device": "cpu",
+    "refit_per_observation": true,
+    "noise_inferred": true
+   },
+   "acquisition": {
+    "acquisition": "log_expected_improvement",
+    "num_acquisition_candidates": 500
+   },
+   "runtime_measurement": {
+    "stage_timers": true,
+    "per_iteration_diagnostics": true,
+    "per_iteration_elapsed_and_attempts": true,
+    "timer_boundary_documentation": "see framework.runtime_analysis.TIMER_BOUNDARIES"
+   },
+   "statistics": {
+    "threshold_closures": [
+     0.5,
+     0.9,
+     0.99
+    ],
+    "bootstrap_replications": 10000,
+    "bootstrap_seed": 2026,
+    "confidence_level": 0.95,
+    "paired_tie_tolerance": 1e-09,
+    "multiple_comparison_correction": "holm",
+    "audit_recompute_initial_objectives": true
+   },
+   "output_dir": "research_results/example_dwell_only_joint_bo/optimization",
+   "checkpoint": {
+    "enabled": true,
+    "atomic_write": true,
+    "per_run_files": true,
+    "resume": true,
+    "verify_compatibility_on_resume": true,
+    "reject_incompatible_records": true,
+    "retry_failed_runs": true
+   }
+  },
+  "fingerprint": "7478926fc99ba475baf774a66e1351b9f05863d6011683ea376de9f11fcab3f9"
+ },
+ "compatibility": {
+  "config_fingerprint": "7478926fc99ba475baf774a66e1351b9f05863d6011683ea376de9f11fcab3f9",
+  "benchmark_versions": {
+   "radar_objective_n10": "radar_bo.applications.corridor.radar_objective.CorridorRadarObjective (M8F-M9 intended radar objective, Lu et al. Eq. (23), integrated with the corridor simulation; conditional numerical demonstration - NOT validated physical performance) | EXAMPLE OVERLAY: temporary example simulation (dwell-only Joint BO; N=10/15 executed by this example driver; N=4 reused from the M8F-M9 registered records); the only difference from the registered dwell-only problem is the optional feasible-set sampler hook used by the candidate generator (documented in radar_bo/optimization/bo/candidates.py); evaluations/objective/references are the registered ones",
+   "radar_objective_n15": "radar_bo.applications.corridor.radar_objective.CorridorRadarObjective (M8F-M9 intended radar objective, Lu et al. Eq. (23), integrated with the corridor simulation; conditional numerical demonstration - NOT validated physical performance) | EXAMPLE OVERLAY: temporary example simulation (dwell-only Joint BO; N=10/15 executed by this example driver; N=4 reused from the M8F-M9 registered records); the only difference from the registered dwell-only problem is the optional feasible-set sampler hook used by the candidate generator (documented in radar_bo/optimization/bo/candidates.py); evaluations/objective/references are the registered ones"
+  },
+  "algorithm_versions": {
+   "joint_bo": "bo_single_candidate_log_ei_matern52 (block-cyclic engine, M6 refactor; joint preserved bit-for-bit vs M5)"
+  },
+  "dependency_versions": {
+   "numpy": "2.4.6",
+   "torch": "2.15.0+cu132",
+   "gpytorch": "1.15.2",
+   "botorch": "0.18.1",
+   "scipy": "1.17.1",
+   "pydantic": "2.14.4"
+  },
+  "source_commit": "48acba077f3905f9d769ebc2bba72ce826ced1bd",
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "python": "3.11.2"
+ }
+}

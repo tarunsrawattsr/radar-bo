@@ -118,7 +118,23 @@ class CandidateGenerator:
 
         while len(pool) < self.num_candidates and n_generated < max_attempts:
             n_generated += 1
-            x = self._sample(rng)
+            # OPTIONAL problem-level feasible-set sampler (example_dwell_only
+            # temporary extension, documented): a problem MAY provide
+            # ``sample_feasible_configuration(rng)`` returning one FEASIBLE
+            # configuration drawn directly from the feasible set. This exists
+            # for high-dimensional discrete budget problems where the uniform
+            # feasible fraction is far below what any rejection budget can
+            # reach (e.g. the N=15 dwell-only family: ~3e-9 feasible fraction).
+            # Problems WITHOUT the attribute take the historical uniform+reject
+            # path below, bit-identical (same seed -> same stream prefix).
+            # Hook outputs are still feasibility-validated and deduplicated
+            # exactly like sampled points; emptiness/under-fill remains
+            # REPORTED, never hidden.
+            hook = getattr(self.problem, "sample_feasible_configuration", None)
+            if hook is not None:
+                x = np.asarray(hook(rng), dtype=np.float64).flatten()
+            else:
+                x = self._sample(rng)
             t_feas = time.perf_counter()
             feasible = problem.is_feasible(x)
             feasibility_seconds += time.perf_counter() - t_feas

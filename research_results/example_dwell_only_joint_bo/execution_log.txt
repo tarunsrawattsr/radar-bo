@@ -1,0 +1,20 @@
+=== Temporary example simulation: dwell-only Joint BO (N=4 reuse, N=10/15 fresh) ===
+repository baseline: see git log
+scenario: duration 100 s, T0 2.5 s, scenario seed 2026, budget 40, design 8, seeds 0-2
+scope: Joint BO ONLY; decision vector = dwell times only (dimension N); transmission power fixed at the reference condition (M10 2N vector untouched)
+[config] example_dwell_only_joint_bo.json: benchmarks=['radar_objective_n10', 'radar_objective_n15'] algorithms=['joint_bo'] seeds=[0, 1, 2] budget=40 design=explicit_shared/8
+[run] Resume rejected: stored compatibility metadata differs from current environment — source_commit: stored 48acba077f3905f9d769ebc2bba72ce826ced1bd != current 213cdf95a5bebc87165d847702ee2a0228c4dc62
+[run] reloading the completed example store read-only (no re-optimization)
+[run] execution_status=completed wall=56.0s store_valid=True
+[reuse] N=4: 3 Joint BO records loaded read-only from the M8F-M9 store
+[figure] tracking_error_cdf: ['tracking_error_cdf.png', 'tracking_error_cdf.pdf']
+[figure] scanning_time_vs_population: ['scanning_time_vs_population.png', 'scanning_time_vs_population.pdf']
+[figure] uavs_scanned_tracked_vs_time_combined: ['uavs_scanned_tracked_vs_time_combined.png', 'uavs_scanned_tracked_vs_time_combined.pdf']
+[validate] only_dwell_times_optimized: True
+[validate] dimension_equals_n: True
+[validate] joint_bo_only: True
+[validate] time_budget_respected_by_all_incumbents: True
+[validate] graphs_from_stored_results: True
+[validate] framework_store_valid: True
+[validate] combined_graph_full_duration: True
+[validate] m10_dw_power_implementation_intact: True

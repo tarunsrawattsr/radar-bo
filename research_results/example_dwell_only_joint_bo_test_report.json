@@ -1,0 +1,102 @@
+{
+ "generated_at_utc": "2026-11-30T19:29:35+00:00",
+ "command": "/home/user/radar-bo/.venv/bin/python -m pytest -q --junitxml=results/example_junit.xml",
+ "working_directory": "/home/user/radar-bo",
+ "source": {
+  "commit": "48acba077f3905f9d769ebc2bba72ce826ced1bd",
+  "tree": "75b7d77cd7d4e58e5579d5e17c7188f4a765e187",
+  "branch": "arena/7ed2bf69-radar-bo",
+  "dirty": true,
+  "dirty_paths": 5
+ },
+ "environment": {
+  "python_version": "3.11.2",
+  "python_implementation": "CPython",
+  "platform": "Linux-6.1.158+-x86_64-with-glibc2.36",
+  "dependency_versions": {
+   "torch": "2.15.0",
+   "botorch": "0.18.1",
+   "gpytorch": "1.15.2",
+   "numpy": "2.4.6",
+   "scipy": "1.17.1",
+   "pydantic": "2.14.4",
+   "linear-operator": "0.6.1",
+   "pytest": "9.2.0"
+  }
+ },
+ "exit_code": 0,
+ "wall_runtime_s": 1840.1,
+ "summary_tail": "1021 passed, 130 warnings in 1838.60s (0:30:38)",
+ "totals": {
+  "tests": 1021,
+  "passed": 1021,
+  "failed": 0,
+  "errors": 0,
+  "skipped": 0
+ },
+ "warnings": {
+  "expected_library": {
+   "FutureWarning :: torch": {
+    "n_distinct_signature_lines": 1,
+    "example_message": "`torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.",
+    "sources": [
+     "_script.py"
+    ]
+   },
+   "InputDataWarning :: botorch": {
+    "n_distinct_signature_lines": 1,
+    "example_message": "Data (input features) is not contained to the unit cube. Please consider min-max scaling the input data.",
+    "sources": [
+     "assorted.py"
+    ]
+   },
+   "NumericalWarning :: gpytorch": {
+    "n_distinct_signature_lines": 1,
+    "example_message": "Negative variance values detected. This is likely due to numerical instabilities. Rounding negative variances up to 1e-10.",
+    "sources": [
+     "multivariate_normal.py"
+    ]
+   },
+   "PytestRemovedIn10Warning :: _pytest": {
+    "n_distinct_signature_lines": 1,
+    "example_message": "Class-scoped fixtures defined as instance methods are deprecated.",
+    "sources": [
+     "fixtures.py"
+    ]
+   },
+   "UserWarning :: scipy": {
+    "n_distinct_signature_lines": 1,
+    "example_message": "delta_grad == 0.0. Check if the approximated function is linear. If the function is linear better results can be obtained by defining the Hessian as zero instead of using quasi-Newton approximations.",
+    "sources": [
+     "_differentiable_functions.py"
+    ]
+   }
+  },
+  "actionable": {},
+  "pytest_reported_total": 130,
+  "per_test_file_occurrence_counts": {
+   "radar_bo/tests/test_accounting_identities.py": 1,
+   "radar_bo/tests/test_benchmark_registry.py": 9,
+   "radar_bo/tests/test_checkpointing.py": 12,
+   "radar_bo/tests/test_experiment_matrix.py": 6,
+   "radar_bo/tests/test_m10_dw_power_architecture.py": 3,
+   "radar_bo/tests/test_m7_integration.py": 13,
+   "radar_bo/tests/test_m8a_r1_corrections.py": 40,
+   "radar_bo/tests/test_m8b_r1_integration.py": 5,
+   "radar_bo/tests/test_m8b_r2_executable_demo.py": 6,
+   "radar_bo/tests/test_m8c1_executable_workflow.py": 19,
+   "radar_bo/tests/test_m8d_corridor_integration.py": 3,
+   "radar_bo/tests/test_m8e_integration_verification.py": 2,
+   "radar_bo/tests/test_m8f_radar_objective.py": 1,
+   "radar_bo/tests/test_reference_solvers_random_search.py": 1,
+   "radar_bo/tests/test_reporting_sensitivity_simulator.py": 6,
+   "radar_bo/tests/test_shared_initial_design.py": 2,
+   "radar_bo/tests/test_surrogate_acquisition.py": 1
+  },
+  "occurrence_accounting_note": "pytest collapses repeated occurrences of the same warning into '<test file>: N warnings' aggregation lines; per_test_file_occurrence_counts reconciles those occurrences per test file (they sum to pytest_reported_total), while the expected/actionable groups list the DISTINCT warning signatures (one line each) with origin and an example message. A signature line per group is printed once by pytest regardless of how many times that warning occurred, so group entries are signatures, not occurrences.",
+  "policy_note": "expected_library = informational deprecations/user warnings originating in the third-party stack (torch/gpytorch/scipy/botorch/pydantic); actionable = anything originating in radar_bo itself or any numerical warning class (RuntimeWarning/DeprecationWarning) regardless of origin. Nothing is suppressed; each group keeps an example message and its source files for audit."
+ },
+ "junit_xml": "results/example_junit.xml",
+ "stdout_tail": "........................................................................ [ 42%]\n........................................................................ [ 49%]\n........................................................................ [ 56%]\n........................................................................ [ 63%]\n........................................................................ [ 70%]\n........................................................................ [ 77%]\n........................................................................ [ 84%]\n........................................................................ [ 91%]\n........................................................................ [ 98%]\n.............                                                            [100%]\n=============================== warnings summary ===============================\nradar_bo/tests/test_accounting_identities.py::TestAccountingIdentities::test_joint_clean_run\n  /home/user/radar-bo/.venv/lib/python3.11/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.\n    warnings.warn(\n\nradar_bo/tests/test_benchmark_registry.py: 9 warnings\nradar_bo/tests/test_checkpointing.py: 12 warnings\nradar_bo/tests/test_experiment_matrix.py: 6 warnings\nradar_bo/tests/test_m10_dw_power_architecture.py: 2 warnings\nradar_bo/tests/test_m7_integration.py: 13 warnings\nradar_bo/tests/test_m8a_r1_corrections.py: 40 warnings\nradar_bo/tests/test_m8b_r1_integration.py: 5 warnings\nradar_bo/tests/test_m8b_r2_executable_demo.py: 6 warnings\nradar_bo/tests/test_m8c1_executable_workflow.py: 18 warnings\nradar_bo/tests/test_m8d_corridor_integration.py: 3 warnings\nradar_bo/tests/test_m8e_integration_verification.py: 2 warnings\nradar_bo/tests/test_m8f_radar_objective.py: 1 warning\nradar_bo/tests/test_reference_solvers_random_search.py: 1 warning\nradar_bo/tests/test_reporting_sensitivity_simulator.py: 6 warnings\nradar_bo/tests/test_shared_initial_design.py: 2 warnings\n  /home/user/radar-bo/.venv/lib/python3.11/site-packages/scipy/optimize/_differentiable_functions.py:737: UserWarning: delta_grad == 0.0. Check if the approximated function is linear. If the function is linear better results can be obtained by defining the Hessian as zero instead of using quasi-Newton approximations.\n    self.H.update(delta_x, delta_g)\n\nradar_bo/tests/test_m10_dw_power_architecture.py::TestEngineBlockBehavior::test_block_runs_complete_and_dimension_is_2n\n  /home/user/radar-bo/.venv/lib/python3.11/site-packages/_pytest/fixtures.py:1392: PytestRemovedIn10Warning: Class-scoped fixtures defined as instance methods are deprecated.\n  Instance attributes set in the 'engine_run' fixture will NOT be visible to test methods,\n  as each test gets a new instance while the fixture runs only once per class.\n  Use a @classmethod decorator below @pytest.fixture and set attributes on cls instead.\n  See https://docs.pytest.org/en/stable/deprecations.html#class-scoped-fixture-as-instance-method\n    fixturefunc = resolve_fixture_function(fixturedef, request)\n\nradar_bo/tests/test_m8c1_executable_workflow.py::TestBackwardCompatibilityAndSelection::test_existing_m8b_r2_demo_config_still_executes\n  /home/user/radar-bo/.venv/lib/python3.11/site-packages/gpytorch/distributions/multivariate_normal.py:375: NumericalWarning: Negative variance values detected. This is likely due to numerical instabilities. Rounding negative variances up to 1e-10.\n    warnings.warn(\n\nradar_bo/tests/test_surrogate_acquisition.py::TestSurrogateConfiguration::test_default_kernel_would_have_been_rbf\n  /home/user/radar-bo/.venv/lib/python3.11/site-packages/botorch/models/utils/assorted.py:276: InputDataWarning: Data (input features) is not contained to the unit cube. Please consider min-max scaling the input data.\n    check_min_max_scaling(\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n1021 passed, 130 warnings in 1838.60s (0:30:38)",
+ "stderr_tail": ""
+}

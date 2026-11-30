@@ -1,0 +1,341 @@
+{
+ "experiment_id": "example_dwell_only_joint_bo",
+ "description": "TEMPORARY EXAMPLE SIMULATION (not a research milestone): dwell-time-only Joint BO on the corridor radar objective for N=10 and N=15; N=4 is reused from the M8F-M9 registered records; conditional numerical demonstration",
+ "result_label": "Temporary example simulation; dwell-only Joint BO; conditional numerical demonstration; physical scanning chain INACTIVE; no radar claims",
+ "configuration": {
+  "experiment_id": "example_dwell_only_joint_bo",
+  "description": "TEMPORARY EXAMPLE SIMULATION (not a research milestone): dwell-time-only Joint BO on the corridor radar objective for N=10 and N=15; N=4 is reused from the M8F-M9 registered records; conditional numerical demonstration",
+  "result_label": "Temporary example simulation; dwell-only Joint BO; conditional numerical demonstration; physical scanning chain INACTIVE; no radar claims",
+  "benchmark_ids": [
+   "radar_objective_n10",
+   "radar_objective_n15"
+  ],
+  "algorithm_ids": [
+   "joint_bo"
+  ],
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "dimensions": [],
+  "initial_design": {
+   "size": 8,
+   "sampler": "seeded_uniform_feasible",
+   "mode": "explicit_shared",
+   "sharing_policy": "same_seed_with_stored_record_verification"
+  },
+  "stopping": {
+   "evaluation_budget": 40,
+   "max_bo_iterations": null,
+   "evaluations_per_block_visit": 1,
+   "cycle_patience": null,
+   "patience": null,
+   "runtime_budget_s": null,
+   "improvement_tolerance": null
+  },
+  "candidate_pool": {
+   "acquisition": "log_expected_improvement",
+   "num_acquisition_candidates": 500
+  },
+  "gp": {
+   "surrogate": "single_task_gp",
+   "kernel": "matern_5_2",
+   "matern_nu": 2.5,
+   "ard_num_dims": true,
+   "input_normalization": true,
+   "outcome_standardization": true,
+   "precision": "float64",
+   "device": "cpu",
+   "refit_per_observation": true,
+   "noise_inferred": true
+  },
+  "acquisition": {
+   "acquisition": "log_expected_improvement",
+   "num_acquisition_candidates": 500
+  },
+  "runtime_measurement": {
+   "stage_timers": true,
+   "per_iteration_diagnostics": true,
+   "per_iteration_elapsed_and_attempts": true,
+   "timer_boundary_documentation": "see framework.runtime_analysis.TIMER_BOUNDARIES"
+  },
+  "statistics": {
+   "threshold_closures": [
+    0.5,
+    0.9,
+    0.99
+   ],
+   "bootstrap_replications": 10000,
+   "bootstrap_seed": 2026,
+   "confidence_level": 0.95,
+   "paired_tie_tolerance": 1e-09,
+   "multiple_comparison_correction": "holm",
+   "audit_recompute_initial_objectives": true
+  },
+  "output_dir": "research_results/example_dwell_only_joint_bo/optimization",
+  "checkpoint": {
+   "enabled": true,
+   "atomic_write": true,
+   "per_run_files": true,
+   "resume": true,
+   "verify_compatibility_on_resume": true,
+   "reject_incompatible_records": true,
+   "retry_failed_runs": true
+  }
+ },
+ "status_counts": {
+  "completed": 6
+ },
+ "shared_initialization_verification": {
+  "verified": true,
+  "issues": [],
+  "groups": [
+   {
+    "benchmark_id": "radar_objective_n10",
+    "dimension": 10,
+    "seed": 0,
+    "methods": [
+     "joint_bo"
+    ],
+    "n_initial": 8,
+    "initial_config_sha256": "77505640097abfec907b1bf2c3655e7808ad94312dbf32484acce006fbf8b0d5",
+    "identical": true,
+    "cross_method_comparison": false,
+    "single_method_authoritative_validation": true,
+    "issue_count": 0,
+    "authoritative_match": true,
+    "authoritative_fingerprint": "77505640097abfec907b1bf2c3655e7808ad94312dbf32484acce006fbf8b0d5",
+    "authoritative_objectives_match": true
+   },
+   {
+    "benchmark_id": "radar_objective_n10",
+    "dimension": 10,
+    "seed": 1,
+    "methods": [
+     "joint_bo"
+    ],
+    "n_initial": 8,
+    "initial_config_sha256": "448dfd6f2982f50ee0cecf3edb36d4d888592e5468832b43c218b81f0bc8593c",
+    "identical": true,
+    "cross_method_comparison": false,
+    "single_method_authoritative_validation": true,
+    "issue_count": 0,
+    "authoritative_match": true,
+    "authoritative_fingerprint": "448dfd6f2982f50ee0cecf3edb36d4d888592e5468832b43c218b81f0bc8593c",
+    "authoritative_objectives_match": true
+   },
+   {
+    "benchmark_id": "radar_objective_n10",
+    "dimension": 10,
+    "seed": 2,
+    "methods": [
+     "joint_bo"
+    ],
+    "n_initial": 8,
+    "initial_config_sha256": "2bb41f1cc77b0f3e6651d8257ed4394f01a5824a55c21aea61214218a7259e0c",
+    "identical": true,
+    "cross_method_comparison": false,
+    "single_method_authoritative_validation": true,
+    "issue_count": 0,
+    "authoritative_match": true,
+    "authoritative_fingerprint": "2bb41f1cc77b0f3e6651d8257ed4394f01a5824a55c21aea61214218a7259e0c",
+    "authoritative_objectives_match": true
+   },
+   {
+    "benchmark_id": "radar_objective_n15",
+    "dimension": 15,
+    "seed": 0,
+    "methods": [
+     "joint_bo"
+    ],
+    "n_initial": 8,
+    "initial_config_sha256": "b653b2b5745e423ce97b7c4769b1a9f12bc6723ef0a7faaf477e26fbf7d2a639",
+    "identical": true,
+    "cross_method_comparison": false,
+    "single_method_authoritative_validation": true,
+    "issue_count": 0,
+    "authoritative_match": true,
+    "authoritative_fingerprint": "b653b2b5745e423ce97b7c4769b1a9f12bc6723ef0a7faaf477e26fbf7d2a639",
+    "authoritative_objectives_match": true
+   },
+   {
+    "benchmark_id": "radar_objective_n15",
+    "dimension": 15,
+    "seed": 1,
+    "methods": [
+     "joint_bo"
+    ],
+    "n_initial": 8,
+    "initial_config_sha256": "691ca40b774782839fcd699d6c64f29079c12caa539192147ad2a1b822a71431",
+    "identical": true,
+    "cross_method_comparison": false,
+    "single_method_authoritative_validation": true,
+    "issue_count": 0,
+    "authoritative_match": true,
+    "authoritative_fingerprint": "691ca40b774782839fcd699d6c64f29079c12caa539192147ad2a1b822a71431",
+    "authoritative_objectives_match": true
+   },
+   {
+    "benchmark_id": "radar_objective_n15",
+    "dimension": 15,
+    "seed": 2,
+    "methods": [
+     "joint_bo"
+    ],
+    "n_initial": 8,
+    "initial_config_sha256": "72ad402dae681653df0a5f65959b49de11b79d24063e618431b051a10ba56a82",
+    "identical": true,
+    "cross_method_comparison": false,
+    "single_method_authoritative_validation": true,
+    "issue_count": 0,
+    "authoritative_match": true,
+    "authoritative_fingerprint": "72ad402dae681653df0a5f65959b49de11b79d24063e618431b051a10ba56a82",
+    "authoritative_objectives_match": true
+   }
+  ],
+  "excluded_no_initial_design_phase": [],
+  "policy_note": "plain random search has no initial-design phase by construction; shared-initial-design fairness applies to the BO methods and the shared-start random search; every method is validated directly against the persisted authoritative design (rows, fingerprint, and on deterministic problems recomputed objectives), cross-method comparison is reported separately from single-method authoritative validation, and missing required records are identified from the requested run manifest",
+  "audit_objective_evaluations": 48,
+  "optimization_objective_evaluations_note": "audit evaluations above are separate from optimization objective calls; audit values never enter the GP dataset or any run's budget"
+ },
+ "analysis": {
+  "incomplete_records_excluded": 0,
+  "radar_objective_n10": {
+   "per_method": {
+    "joint_bo": {
+     "n_valid_runs": 3,
+     "final_objective": {
+      "n": 3,
+      "mean": -1952809.0563374518,
+      "median": -1952676.3579106696,
+      "stdev": 34882.63089729068,
+      "min": -1987757.8471463257,
+      "max": -1917992.9639553602,
+      "iqr": 34882.44159548264
+     },
+     "gap": {
+      "label": "simple_regret",
+      "mean": 235496.24073716285,
+      "median": 235363.5423103806,
+      "exceeds_reference_runs": 0
+     },
+     "normalized_gap_closure": {
+      "values": [
+       0.5791740868819816,
+       0.5382028786207189,
+       0.5967992962664093
+      ],
+      "undefined_reasons": [],
+      "mean": 0.5713920872563699
+     },
+     "threshold_analysis": [
+      {
+       "fraction": 0.5,
+       "runs_reached": "3/3",
+       "successful_evaluations_required_mean": 4.666666666666667,
+       "attempted_evaluations_required_mean": 12.666666666666666,
+       "wall_clock_s_required_mean": 9.50609601233009
+      },
+      {
+       "fraction": 0.9,
+       "runs_reached": "0/3",
+       "successful_evaluations_required_mean": null,
+       "attempted_evaluations_required_mean": null,
+       "wall_clock_s_required_mean": null
+      },
+      {
+       "fraction": 0.99,
+       "runs_reached": "0/3",
+       "successful_evaluations_required_mean": null,
+       "attempted_evaluations_required_mean": null,
+       "wall_clock_s_required_mean": null
+      }
+     ],
+     "evaluation_failure_frequency": 0.0,
+     "runtime_decomposition_mean_s": {
+      "gp_fit_runtime_s": 35.15616046766081,
+      "acquisition_runtime_s": 0.2225885896574861,
+      "objective_runtime_s": 7.652883182003279,
+      "candidate_generation_runtime_s": 18.47596377731922,
+      "constraint_validation_runtime_s": 1.4740519843495956
+     },
+     "unattributed_overhead_mean_s": 0.051766278011200484,
+     "wall_runtime_mean_s": 63.03341427900159,
+     "stopping_reasons": [
+      "evaluation_budget_exhausted"
+     ]
+    }
+   },
+   "paired_comparisons": {}
+  },
+  "radar_objective_n15": {
+   "per_method": {
+    "joint_bo": {
+     "n_valid_runs": 3,
+     "final_objective": {
+      "n": 3,
+      "mean": -2964542.4845638056,
+      "median": -2959752.3467259035,
+      "stdev": 14734.724614844507,
+      "min": -2981076.260782073,
+      "max": -2952798.846183441,
+      "iqr": 14138.70729931537
+     },
+     "gap": {
+      "label": "simple_regret",
+      "mean": 253172.15095340894,
+      "median": 248382.01311550662,
+      "exceeds_reference_runs": 0
+     },
+     "normalized_gap_closure": {
+      "values": [
+       0.5785362277166334,
+       0.5449300266409454,
+       0.3360692311171595
+      ],
+      "undefined_reasons": [],
+      "mean": 0.4865118284915793
+     },
+     "threshold_analysis": [
+      {
+       "fraction": 0.5,
+       "runs_reached": "2/3",
+       "successful_evaluations_required_mean": 11.5,
+       "attempted_evaluations_required_mean": 19.5,
+       "wall_clock_s_required_mean": 28.381833473998995
+      },
+      {
+       "fraction": 0.9,
+       "runs_reached": "0/3",
+       "successful_evaluations_required_mean": null,
+       "attempted_evaluations_required_mean": null,
+       "wall_clock_s_required_mean": null
+      },
+      {
+       "fraction": 0.99,
+       "runs_reached": "0/3",
+       "successful_evaluations_required_mean": null,
+       "attempted_evaluations_required_mean": null,
+       "wall_clock_s_required_mean": null
+      }
+     ],
+     "evaluation_failure_frequency": 0.0,
+     "runtime_decomposition_mean_s": {
+      "gp_fit_runtime_s": 50.29969477966612,
+      "acquisition_runtime_s": 0.22361301700099526,
+      "objective_runtime_s": 11.32104741701672,
+      "candidate_generation_runtime_s": 27.06221705615705,
+      "constraint_validation_runtime_s": 3.6142600311747324
+     },
+     "unattributed_overhead_mean_s": 0.04610316931696919,
+     "wall_runtime_mean_s": 92.56693547033258,
+     "stopping_reasons": [
+      "evaluation_budget_exhausted"
+     ]
+    }
+   },
+   "paired_comparisons": {}
+  }
+ }
+}
