@@ -499,11 +499,14 @@ def radar_populations_reporting(experiments: list[dict], benchmark_registry, pop
     }}
     per_size: list[dict] = []
     contributions_all: dict[str, dict] = {}
+    cdf_all: dict[str, list] = {}  # combined tracking-error CDF data (population-labeled)
     for n in sorted(set(int(v) for v in population_sizes)):
         bid = radar_benchmark_id(n)
         entry = benchmark_registry.get(bid)
         problem = entry.problem(n)
-        runs = [r for exp in experiments for r in exp.get("records", [])
+        # summary run entries (not raw records: raw records carry no execution status;
+        # the summary entries merge the manifest status with the incumbent config)
+        runs = [r for exp in experiments for r in exp.get("runs", exp.get("records", []))
                 if r.get("benchmark_id") == bid and r.get("algorithm_id") != "reference"
                 and r.get("status") == "completed" and r.get("final_incumbent_config")]
         per_method_errors: dict[str, list] = {}
@@ -544,16 +547,19 @@ def radar_populations_reporting(experiments: list[dict], benchmark_registry, pop
             contributions.setdefault(method, {"tracking": [], "scanning": []})
             contributions[method]["tracking"].append(float(np.mean(breakdown["per_slot_tracking_term"][1:])))
             contributions[method]["scanning"].append(breakdown["scanning_term_beta_gamma"])
-        # figures for this population
-        plot_tracking_error_cdf({m: v for m, v in per_method_errors.items()}, figures_dir)
+        # figures for this population (per-population files; the tracking-error
+        # CDF is combined across populations with population-labeled methods)
+        suffix = f"_n{n}"
+        for m, v in per_method_errors.items():
+            cdf_all[f"{m} (N={n})"] = v
         plot_uavs_scanned_tracked_vs_time(problem._scenario["timestamps_s"][1:],
                                           {m: {"scanned_mean": np.mean(v["scanned"], axis=0).tolist(),
                                                "tracked_instant_mean": np.mean(v["tracked_instant"], axis=0).tolist(),
                                                "tracked_unique_mean": np.mean(v["tracked_unique"], axis=0).tolist()}
-                                           for m, v in series.items()}, figures_dir)
+                                           for m, v in series.items()}, figures_dir, suffix=suffix)
         plot_utility_vs_time(problem._scenario["timestamps_s"][1:],
                              {m: {"utility_mean": np.mean(v["utility"], axis=0).tolist()}
-                              for m, v in series.items()}, figures_dir)
+                              for m, v in series.items()}, figures_dir, suffix=suffix)
         contributions_all.update({
             f"{bid}:{m}": {"tracking_term_mean": float(np.mean(v["tracking"])),
                            "scanning_term_mean": float(np.mean(v["scanning"])),
@@ -561,7 +567,7 @@ def radar_populations_reporting(experiments: list[dict], benchmark_registry, pop
             for m, v in contributions.items()})
         plot_utility_contributions({m: {"tracking_term_mean": float(np.mean(v["tracking"])),
                                         "scanning_term_mean": float(np.mean(v["scanning"]))}
-                                    for m, v in contributions.items()}, figures_dir)
+                                    for m, v in contributions.items()}, figures_dir, suffix=suffix)
         per_size.append({
             "num_uavs": n,
             "per_method_scanning_s": {m: {"mean": float(np.mean(v)), "min": float(np.min(v)),
@@ -570,6 +576,7 @@ def radar_populations_reporting(experiments: list[dict], benchmark_registry, pop
             "per_method_tracking_s": {m: {"mean": float(np.mean(v)), "n_seeds": len(v)}
                                       for m, v in per_method_tracking.items()},
         })
+    plot_tracking_error_cdf(cdf_all, figures_dir)  # combined, population-labeled
     plot_scanning_time_vs_population(per_size, figures_dir)
     # cross-population closure + runtime figures from the persisted summaries
     per_size_perf = []

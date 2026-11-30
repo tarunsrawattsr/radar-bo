@@ -1,0 +1,543 @@
+{
+ "runs": [
+  {
+   "run_id": "be59aa0f9b6f515c",
+   "experiment_id": "m8f_radar_objective_independent",
+   "benchmark_id": "radar_objective_n4",
+   "dimension": 4,
+   "algorithm_id": "random_search",
+   "architecture": "random_search",
+   "seed": 0,
+   "config_fingerprint": "d631f9457c0591a7753071dbf878e4bc5a89733f2cecd8db03e8a1ec5067838e",
+   "hyperparameters": {
+    "evaluation_budget": 40,
+    "num_initial_observations": 8,
+    "num_acquisition_candidates": 500,
+    "evaluations_per_block_visit": 1,
+    "cycle_patience": null,
+    "max_bo_iterations": null,
+    "patience": null,
+    "runtime_budget_s": null,
+    "improvement_tolerance": null,
+    "gp": {
+     "surrogate": "single_task_gp",
+     "kernel": "matern_5_2",
+     "matern_nu": 2.5,
+     "ard_num_dims": true,
+     "input_normalization": true,
+     "outcome_standardization": true,
+     "precision": "float64",
+     "device": "cpu",
+     "refit_per_observation": true,
+     "noise_inferred": true
+    },
+    "acquisition": {
+     "acquisition": "log_expected_improvement",
+     "num_acquisition_candidates": 500
+    },
+    "initial_design": {
+     "size": 8,
+     "sampler": "seeded_uniform_feasible",
+     "mode": "seeded_sampler",
+     "sharing_policy": "same_seed_with_stored_record_verification"
+    }
+   },
+   "status": "completed",
+   "reason": null,
+   "history": [
+    {
+     "status": "running",
+     "reason": null,
+     "at": "2026-11-30T08:48:30+0000"
+    },
+    {
+     "status": "completed",
+     "reason": null,
+     "at": "2026-11-30T08:48:33+0000"
+    }
+   ]
+  },
+  {
+   "run_id": "9d01aff63c00311a",
+   "experiment_id": "m8f_radar_objective_independent",
+   "benchmark_id": "radar_objective_n4",
+   "dimension": 4,
+   "algorithm_id": "random_search",
+   "architecture": "random_search",
+   "seed": 1,
+   "config_fingerprint": "d631f9457c0591a7753071dbf878e4bc5a89733f2cecd8db03e8a1ec5067838e",
+   "hyperparameters": {
+    "evaluation_budget": 40,
+    "num_initial_observations": 8,
+    "num_acquisition_candidates": 500,
+    "evaluations_per_block_visit": 1,
+    "cycle_patience": null,
+    "max_bo_iterations": null,
+    "patience": null,
+    "runtime_budget_s": null,
+    "improvement_tolerance": null,
+    "gp": {
+     "surrogate": "single_task_gp",
+     "kernel": "matern_5_2",
+     "matern_nu": 2.5,
+     "ard_num_dims": true,
+     "input_normalization": true,
+     "outcome_standardization": true,
+     "precision": "float64",
+     "device": "cpu",
+     "refit_per_observation": true,
+     "noise_inferred": true
+    },
+    "acquisition": {
+     "acquisition": "log_expected_improvement",
+     "num_acquisition_candidates": 500
+    },
+    "initial_design": {
+     "size": 8,
+     "sampler": "seeded_uniform_feasible",
+     "mode": "seeded_sampler",
+     "sharing_policy": "same_seed_with_stored_record_verification"
+    }
+   },
+   "status": "completed",
+   "reason": null,
+   "history": [
+    {
+     "status": "running",
+     "reason": null,
+     "at": "2026-11-30T08:48:33+0000"
+    },
+    {
+     "status": "completed",
+     "reason": null,
+     "at": "2026-11-30T08:48:36+0000"
+    }
+   ]
+  },
+  {
+   "run_id": "a23810270827e495",
+   "experiment_id": "m8f_radar_objective_independent",
+   "benchmark_id": "radar_objective_n4",
+   "dimension": 4,
+   "algorithm_id": "random_search",
+   "architecture": "random_search",
+   "seed": 2,
+   "config_fingerprint": "d631f9457c0591a7753071dbf878e4bc5a89733f2cecd8db03e8a1ec5067838e",
+   "hyperparameters": {
+    "evaluation_budget": 40,
+    "num_initial_observations": 8,
+    "num_acquisition_candidates": 500,
+    "evaluations_per_block_visit": 1,
+    "cycle_patience": null,
+    "max_bo_iterations": null,
+    "patience": null,
+    "runtime_budget_s": null,
+    "improvement_tolerance": null,
+    "gp": {
+     "surrogate": "single_task_gp",
+     "kernel": "matern_5_2",
+     "matern_nu": 2.5,
+     "ard_num_dims": true,
+     "input_normalization": true,
+     "outcome_standardization": true,
+     "precision": "float64",
+     "device": "cpu",
+     "refit_per_observation": true,
+     "noise_inferred": true
+    },
+    "acquisition": {
+     "acquisition": "log_expected_improvement",
+     "num_acquisition_candidates": 500
+    },
+    "initial_design": {
+     "size": 8,
+     "sampler": "seeded_uniform_feasible",
+     "mode": "seeded_sampler",
+     "sharing_policy": "same_seed_with_stored_record_verification"
+    }
+   },
+   "status": "completed",
+   "reason": null,
+   "history": [
+    {
+     "status": "running",
+     "reason": null,
+     "at": "2026-11-30T08:48:36+0000"
+    },
+    {
+     "status": "completed",
+     "reason": null,
+     "at": "2026-11-30T08:48:39+0000"
+    }
+   ]
+  },
+  {
+   "run_id": "9f816eedb83764c2",
+   "experiment_id": "m8f_radar_objective_independent",
+   "benchmark_id": "radar_objective_n6",
+   "dimension": 6,
+   "algorithm_id": "random_search",
+   "architecture": "random_search",
+   "seed": 0,
+   "config_fingerprint": "d631f9457c0591a7753071dbf878e4bc5a89733f2cecd8db03e8a1ec5067838e",
+   "hyperparameters": {
+    "evaluation_budget": 40,
+    "num_initial_observations": 8,
+    "num_acquisition_candidates": 500,
+    "evaluations_per_block_visit": 1,
+    "cycle_patience": null,
+    "max_bo_iterations": null,
+    "patience": null,
+    "runtime_budget_s": null,
+    "improvement_tolerance": null,
+    "gp": {
+     "surrogate": "single_task_gp",
+     "kernel": "matern_5_2",
+     "matern_nu": 2.5,
+     "ard_num_dims": true,
+     "input_normalization": true,
+     "outcome_standardization": true,
+     "precision": "float64",
+     "device": "cpu",
+     "refit_per_observation": true,
+     "noise_inferred": true
+    },
+    "acquisition": {
+     "acquisition": "log_expected_improvement",
+     "num_acquisition_candidates": 500
+    },
+    "initial_design": {
+     "size": 8,
+     "sampler": "seeded_uniform_feasible",
+     "mode": "seeded_sampler",
+     "sharing_policy": "same_seed_with_stored_record_verification"
+    }
+   },
+   "status": "completed",
+   "reason": null,
+   "history": [
+    {
+     "status": "running",
+     "reason": null,
+     "at": "2026-11-30T08:48:39+0000"
+    },
+    {
+     "status": "completed",
+     "reason": null,
+     "at": "2026-11-30T08:48:44+0000"
+    }
+   ]
+  },
+  {
+   "run_id": "2a1d22ff75aa57f7",
+   "experiment_id": "m8f_radar_objective_independent",
+   "benchmark_id": "radar_objective_n6",
+   "dimension": 6,
+   "algorithm_id": "random_search",
+   "architecture": "random_search",
+   "seed": 1,
+   "config_fingerprint": "d631f9457c0591a7753071dbf878e4bc5a89733f2cecd8db03e8a1ec5067838e",
+   "hyperparameters": {
+    "evaluation_budget": 40,
+    "num_initial_observations": 8,
+    "num_acquisition_candidates": 500,
+    "evaluations_per_block_visit": 1,
+    "cycle_patience": null,
+    "max_bo_iterations": null,
+    "patience": null,
+    "runtime_budget_s": null,
+    "improvement_tolerance": null,
+    "gp": {
+     "surrogate": "single_task_gp",
+     "kernel": "matern_5_2",
+     "matern_nu": 2.5,
+     "ard_num_dims": true,
+     "input_normalization": true,
+     "outcome_standardization": true,
+     "precision": "float64",
+     "device": "cpu",
+     "refit_per_observation": true,
+     "noise_inferred": true
+    },
+    "acquisition": {
+     "acquisition": "log_expected_improvement",
+     "num_acquisition_candidates": 500
+    },
+    "initial_design": {
+     "size": 8,
+     "sampler": "seeded_uniform_feasible",
+     "mode": "seeded_sampler",
+     "sharing_policy": "same_seed_with_stored_record_verification"
+    }
+   },
+   "status": "completed",
+   "reason": null,
+   "history": [
+    {
+     "status": "running",
+     "reason": null,
+     "at": "2026-11-30T08:48:44+0000"
+    },
+    {
+     "status": "completed",
+     "reason": null,
+     "at": "2026-11-30T08:48:48+0000"
+    }
+   ]
+  },
+  {
+   "run_id": "1325ca90d00b28f5",
+   "experiment_id": "m8f_radar_objective_independent",
+   "benchmark_id": "radar_objective_n6",
+   "dimension": 6,
+   "algorithm_id": "random_search",
+   "architecture": "random_search",
+   "seed": 2,
+   "config_fingerprint": "d631f9457c0591a7753071dbf878e4bc5a89733f2cecd8db03e8a1ec5067838e",
+   "hyperparameters": {
+    "evaluation_budget": 40,
+    "num_initial_observations": 8,
+    "num_acquisition_candidates": 500,
+    "evaluations_per_block_visit": 1,
+    "cycle_patience": null,
+    "max_bo_iterations": null,
+    "patience": null,
+    "runtime_budget_s": null,
+    "improvement_tolerance": null,
+    "gp": {
+     "surrogate": "single_task_gp",
+     "kernel": "matern_5_2",
+     "matern_nu": 2.5,
+     "ard_num_dims": true,
+     "input_normalization": true,
+     "outcome_standardization": true,
+     "precision": "float64",
+     "device": "cpu",
+     "refit_per_observation": true,
+     "noise_inferred": true
+    },
+    "acquisition": {
+     "acquisition": "log_expected_improvement",
+     "num_acquisition_candidates": 500
+    },
+    "initial_design": {
+     "size": 8,
+     "sampler": "seeded_uniform_feasible",
+     "mode": "seeded_sampler",
+     "sharing_policy": "same_seed_with_stored_record_verification"
+    }
+   },
+   "status": "completed",
+   "reason": null,
+   "history": [
+    {
+     "status": "running",
+     "reason": null,
+     "at": "2026-11-30T08:48:48+0000"
+    },
+    {
+     "status": "completed",
+     "reason": null,
+     "at": "2026-11-30T08:48:53+0000"
+    }
+   ]
+  },
+  {
+   "run_id": "a9ac5eec5e39eaa6",
+   "experiment_id": "m8f_radar_objective_independent",
+   "benchmark_id": "radar_objective_n8",
+   "dimension": 8,
+   "algorithm_id": "random_search",
+   "architecture": "random_search",
+   "seed": 0,
+   "config_fingerprint": "d631f9457c0591a7753071dbf878e4bc5a89733f2cecd8db03e8a1ec5067838e",
+   "hyperparameters": {
+    "evaluation_budget": 40,
+    "num_initial_observations": 8,
+    "num_acquisition_candidates": 500,
+    "evaluations_per_block_visit": 1,
+    "cycle_patience": null,
+    "max_bo_iterations": null,
+    "patience": null,
+    "runtime_budget_s": null,
+    "improvement_tolerance": null,
+    "gp": {
+     "surrogate": "single_task_gp",
+     "kernel": "matern_5_2",
+     "matern_nu": 2.5,
+     "ard_num_dims": true,
+     "input_normalization": true,
+     "outcome_standardization": true,
+     "precision": "float64",
+     "device": "cpu",
+     "refit_per_observation": true,
+     "noise_inferred": true
+    },
+    "acquisition": {
+     "acquisition": "log_expected_improvement",
+     "num_acquisition_candidates": 500
+    },
+    "initial_design": {
+     "size": 8,
+     "sampler": "seeded_uniform_feasible",
+     "mode": "seeded_sampler",
+     "sharing_policy": "same_seed_with_stored_record_verification"
+    }
+   },
+   "status": "completed",
+   "reason": null,
+   "history": [
+    {
+     "status": "running",
+     "reason": null,
+     "at": "2026-11-30T08:48:53+0000"
+    },
+    {
+     "status": "completed",
+     "reason": null,
+     "at": "2026-11-30T08:49:00+0000"
+    }
+   ]
+  },
+  {
+   "run_id": "56e14b25533d1516",
+   "experiment_id": "m8f_radar_objective_independent",
+   "benchmark_id": "radar_objective_n8",
+   "dimension": 8,
+   "algorithm_id": "random_search",
+   "architecture": "random_search",
+   "seed": 1,
+   "config_fingerprint": "d631f9457c0591a7753071dbf878e4bc5a89733f2cecd8db03e8a1ec5067838e",
+   "hyperparameters": {
+    "evaluation_budget": 40,
+    "num_initial_observations": 8,
+    "num_acquisition_candidates": 500,
+    "evaluations_per_block_visit": 1,
+    "cycle_patience": null,
+    "max_bo_iterations": null,
+    "patience": null,
+    "runtime_budget_s": null,
+    "improvement_tolerance": null,
+    "gp": {
+     "surrogate": "single_task_gp",
+     "kernel": "matern_5_2",
+     "matern_nu": 2.5,
+     "ard_num_dims": true,
+     "input_normalization": true,
+     "outcome_standardization": true,
+     "precision": "float64",
+     "device": "cpu",
+     "refit_per_observation": true,
+     "noise_inferred": true
+    },
+    "acquisition": {
+     "acquisition": "log_expected_improvement",
+     "num_acquisition_candidates": 500
+    },
+    "initial_design": {
+     "size": 8,
+     "sampler": "seeded_uniform_feasible",
+     "mode": "seeded_sampler",
+     "sharing_policy": "same_seed_with_stored_record_verification"
+    }
+   },
+   "status": "completed",
+   "reason": null,
+   "history": [
+    {
+     "status": "running",
+     "reason": null,
+     "at": "2026-11-30T08:49:00+0000"
+    },
+    {
+     "status": "completed",
+     "reason": null,
+     "at": "2026-11-30T08:49:06+0000"
+    }
+   ]
+  },
+  {
+   "run_id": "3209b20b0d9f388d",
+   "experiment_id": "m8f_radar_objective_independent",
+   "benchmark_id": "radar_objective_n8",
+   "dimension": 8,
+   "algorithm_id": "random_search",
+   "architecture": "random_search",
+   "seed": 2,
+   "config_fingerprint": "d631f9457c0591a7753071dbf878e4bc5a89733f2cecd8db03e8a1ec5067838e",
+   "hyperparameters": {
+    "evaluation_budget": 40,
+    "num_initial_observations": 8,
+    "num_acquisition_candidates": 500,
+    "evaluations_per_block_visit": 1,
+    "cycle_patience": null,
+    "max_bo_iterations": null,
+    "patience": null,
+    "runtime_budget_s": null,
+    "improvement_tolerance": null,
+    "gp": {
+     "surrogate": "single_task_gp",
+     "kernel": "matern_5_2",
+     "matern_nu": 2.5,
+     "ard_num_dims": true,
+     "input_normalization": true,
+     "outcome_standardization": true,
+     "precision": "float64",
+     "device": "cpu",
+     "refit_per_observation": true,
+     "noise_inferred": true
+    },
+    "acquisition": {
+     "acquisition": "log_expected_improvement",
+     "num_acquisition_candidates": 500
+    },
+    "initial_design": {
+     "size": 8,
+     "sampler": "seeded_uniform_feasible",
+     "mode": "seeded_sampler",
+     "sharing_policy": "same_seed_with_stored_record_verification"
+    }
+   },
+   "status": "completed",
+   "reason": null,
+   "history": [
+    {
+     "status": "running",
+     "reason": null,
+     "at": "2026-11-30T08:49:06+0000"
+    },
+    {
+     "status": "completed",
+     "reason": null,
+     "at": "2026-11-30T08:49:12+0000"
+    }
+   ]
+  }
+ ],
+ "compatibility": {
+  "config_fingerprint": "d631f9457c0591a7753071dbf878e4bc5a89733f2cecd8db03e8a1ec5067838e",
+  "benchmark_versions": {
+   "radar_objective_n4": "radar_bo.applications.corridor.radar_objective.CorridorRadarObjective (M8F-M9 intended radar objective, Lu et al. Eq. (23), integrated with the corridor simulation; conditional numerical demonstration - NOT validated physical performance)",
+   "radar_objective_n6": "radar_bo.applications.corridor.radar_objective.CorridorRadarObjective (M8F-M9 intended radar objective, Lu et al. Eq. (23), integrated with the corridor simulation; conditional numerical demonstration - NOT validated physical performance)",
+   "radar_objective_n8": "radar_bo.applications.corridor.radar_objective.CorridorRadarObjective (M8F-M9 intended radar objective, Lu et al. Eq. (23), integrated with the corridor simulation; conditional numerical demonstration - NOT validated physical performance)"
+  },
+  "algorithm_versions": {
+   "random_search": "random_search/m6-engine-companion/1.0"
+  },
+  "dependency_versions": {
+   "numpy": "2.4.6",
+   "torch": "2.15.0+cu132",
+   "gpytorch": "1.15.2",
+   "botorch": "0.18.1",
+   "scipy": "1.17.1",
+   "pydantic": "2.14.4"
+  },
+  "source_commit": "7f802772404bc97444930ee5a4cdc021d31635a0",
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "python": "3.11.2"
+ }
+}

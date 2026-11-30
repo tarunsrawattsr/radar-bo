@@ -1,0 +1,2129 @@
+{
+ "run_id": "2a6ba7b80294d59b",
+ "experiment_id": "m8f_radar_objective_shared",
+ "experiment_config_fingerprint": "ef8da71e656bd9309d14dde93ad6c40de3e2779c616c5be796c3a33a48179d2d",
+ "benchmark_id": "radar_objective_n8",
+ "dimension": 8,
+ "algorithm_id": "joint_bo",
+ "architecture": "joint",
+ "seed": 1,
+ "algorithm_version": "bo_single_candidate_log_ei_matern52 (block-cyclic engine, M6 refactor; joint preserved bit-for-bit vs M5)",
+ "source_commit": "7f802772404bc97444930ee5a4cdc021d31635a0",
+ "dependency_versions": {
+  "numpy": "2.4.6",
+  "torch": "2.15.0+cu132",
+  "gpytorch": "1.15.2",
+  "botorch": "0.18.1",
+  "scipy": "1.17.1",
+  "pydantic": "2.14.4"
+ },
+ "hyperparameters": {
+  "evaluation_budget": 40,
+  "num_initial_observations": 8,
+  "num_acquisition_candidates": 500,
+  "evaluations_per_block_visit": 1,
+  "cycle_patience": null,
+  "max_bo_iterations": null,
+  "patience": null,
+  "runtime_budget_s": null,
+  "improvement_tolerance": null,
+  "gp": {
+   "surrogate": "single_task_gp",
+   "kernel": "matern_5_2",
+   "matern_nu": 2.5,
+   "ard_num_dims": true,
+   "input_normalization": true,
+   "outcome_standardization": true,
+   "precision": "float64",
+   "device": "cpu",
+   "refit_per_observation": true,
+   "noise_inferred": true
+  },
+  "acquisition": {
+   "acquisition": "log_expected_improvement",
+   "num_acquisition_candidates": 500
+  },
+  "initial_design": {
+   "size": 8,
+   "sampler": "seeded_uniform_feasible",
+   "mode": "explicit_shared",
+   "sharing_policy": "same_seed_with_stored_record_verification"
+  }
+ },
+ "initial_design": [
+  {
+   "config": [
+    0.2,
+    0.1,
+    0.4,
+    0.1,
+    0.2,
+    0.3,
+    0.4,
+    0.5
+   ],
+   "objective": -1603307.3926732533,
+   "evaluation_id": "radar_objective_n8_eval_00001_074eb145"
+  },
+  {
+   "config": [
+    0.3,
+    0.4,
+    0.5,
+    0.1,
+    0.1,
+    0.7,
+    0.1,
+    0.1
+   ],
+   "objective": -1873362.5562764322,
+   "evaluation_id": "radar_objective_n8_eval_00002_1b23a2c8"
+  },
+  {
+   "config": [
+    0.3,
+    0.1,
+    0.6,
+    0.1,
+    0.1,
+    0.1,
+    0.2,
+    0.9
+   ],
+   "objective": -1645242.0096496053,
+   "evaluation_id": "radar_objective_n8_eval_00003_789635d0"
+  },
+  {
+   "config": [
+    0.6,
+    0.1,
+    0.1,
+    0.2,
+    0.2,
+    0.6,
+    0.2,
+    0.3
+   ],
+   "objective": -1490240.862285343,
+   "evaluation_id": "radar_objective_n8_eval_00004_3fb5a53f"
+  },
+  {
+   "config": [
+    0.2,
+    0.2,
+    0.2,
+    0.2,
+    0.2,
+    0.4,
+    0.6,
+    0.4
+   ],
+   "objective": -1631387.4172210994,
+   "evaluation_id": "radar_objective_n8_eval_00005_7a85f75a"
+  },
+  {
+   "config": [
+    0.1,
+    0.2,
+    0.6,
+    0.1,
+    0.2,
+    0.7,
+    0.4,
+    0.1
+   ],
+   "objective": -2222314.9453541096,
+   "evaluation_id": "radar_objective_n8_eval_00006_735424f0"
+  },
+  {
+   "config": [
+    0.3,
+    0.3,
+    0.3,
+    0.1,
+    0.5,
+    0.2,
+    0.3,
+    0.2
+   ],
+   "objective": -1457270.42000272,
+   "evaluation_id": "radar_objective_n8_eval_00007_cc8d7a67"
+  },
+  {
+   "config": [
+    0.4,
+    0.4,
+    0.2,
+    0.2,
+    0.4,
+    0.2,
+    0.1,
+    0.2
+   ],
+   "objective": -1287458.5484305045,
+   "evaluation_id": "radar_objective_n8_eval_00008_30dcb9ab"
+  }
+ ],
+ "observations": [
+  {
+   "evaluation_id": "radar_objective_n8_eval_00001_074eb145",
+   "problem_id": "radar_objective_n8",
+   "config": [
+    0.2,
+    0.1,
+    0.4,
+    0.1,
+    0.2,
+    0.3,
+    0.4,
+    0.5
+   ],
+   "objective": -1603307.3926732533,
+   "seed_info": "1",
+   "observation_noise_std": null,
+   "metadata": {
+    "stage": "initial_design"
+   }
+  },
+  {
+   "evaluation_id": "radar_objective_n8_eval_00002_1b23a2c8",
+   "problem_id": "radar_objective_n8",
+   "config": [
+    0.3,
+    0.4,
+    0.5,
+    0.1,
+    0.1,
+    0.7,
+    0.1,
+    0.1
+   ],
+   "objective": -1873362.5562764322,
+   "seed_info": "1",
+   "observation_noise_std": null,
+   "metadata": {
+    "stage": "initial_design"
+   }
+  },
+  {
+   "evaluation_id": "radar_objective_n8_eval_00003_789635d0",
+   "problem_id": "radar_objective_n8",
+   "config": [
+    0.3,
+    0.1,
+    0.6,
+    0.1,
+    0.1,
+    0.1,
+    0.2,
+    0.9
+   ],
+   "objective": -1645242.0096496053,
+   "seed_info": "1",
+   "observation_noise_std": null,
+   "metadata": {
+    "stage": "initial_design"
+   }
+  },
+  {
+   "evaluation_id": "radar_objective_n8_eval_00004_3fb5a53f",
+   "problem_id": "radar_objective_n8",
+   "config": [
+    0.6,
+    0.1,
+    0.1,
+    0.2,
+    0.2,
+    0.6,
+    0.2,
+    0.3
+   ],
+   "objective": -1490240.862285343,
+   "seed_info": "1",
+   "observation_noise_std": null,
+   "metadata": {
+    "stage": "initial_design"
+   }
+  },
+  {
+   "evaluation_id": "radar_objective_n8_eval_00005_7a85f75a",
+   "problem_id": "radar_objective_n8",
+   "config": [
+    0.2,
+    0.2,
+    0.2,
+    0.2,
+    0.2,
+    0.4,
+    0.6,
+    0.4
+   ],
+   "objective": -1631387.4172210994,
+   "seed_info": "1",
+   "observation_noise_std": null,
+   "metadata": {
+    "stage": "initial_design"
+   }
+  },
+  {
+   "evaluation_id": "radar_objective_n8_eval_00006_735424f0",
+   "problem_id": "radar_objective_n8",
+   "config": [
+    0.1,
+    0.2,
+    0.6,
+    0.1,
+    0.2,
+    0.7,
+    0.4,
+    0.1
+   ],
+   "objective": -2222314.9453541096,
+   "seed_info": "1",
+   "observation_noise_std": null,
+   "metadata": {
+    "stage": "initial_design"
+   }
+  },
+  {
+   "evaluation_id": "radar_objective_n8_eval_00007_cc8d7a67",
+   "problem_id": "radar_objective_n8",
+   "config": [
+    0.3,
+    0.3,
+    0.3,
+    0.1,
+    0.5,
+    0.2,
+    0.3,
+    0.2
+   ],
+   "objective": -1457270.42000272,
+   "seed_info": "1",
+   "observation_noise_std": null,
+   "metadata": {
+    "stage": "initial_design"
+   }
+  },
+  {
+   "evaluation_id": "radar_objective_n8_eval_00008_30dcb9ab",
+   "problem_id": "radar_objective_n8",
+   "config": [
+    0.4,
+    0.4,
+    0.2,
+    0.2,
+    0.4,
+    0.2,
+    0.1,
+    0.2
+   ],
+   "objective": -1287458.5484305045,
+   "seed_info": "1",
+   "observation_noise_std": null,
+   "metadata": {
+    "stage": "initial_design"
+   }
+  },
+  {
+   "evaluation_id": "radar_objective_n8_eval_00009_ff4a6e36",
+   "problem_id": "radar_objective_n8",
+   "config": [
+    0.5,
+    0.7,
+    0.1,
+    0.1,
+    0.1,
+    0.3,
+    0.1,
+    0.2
+   ],
+   "objective": -1600668.0978874806,
+   "seed_info": "1",
+   "observation_noise_std": null,
+   "metadata": {
+    "stage": "bo_iteration",
+    "iteration": "0",
+    "block_id": "joint_all",
+    "cycle_number": "1",
+    "within_cycle_index": "0"
+   }
+  },
+  {
+   "evaluation_id": "radar_objective_n8_eval_00010_2d8ef0d2",
+   "problem_id": "radar_objective_n8",
+   "config": [
+    0.5,
+    0.3,
+    0.1,
+    0.4,
+    0.1,
+    0.3,
+    0.4,
+    0.3
+   ],
+   "objective": -1561054.4157203634,
+   "seed_info": "1",
+   "observation_noise_std": null,
+   "metadata": {
+    "stage": "bo_iteration",
+    "iteration": "1",
+    "block_id": "joint_all",
+    "cycle_number": "2",
+    "within_cycle_index": "0"
+   }
+  },
+  {
+   "evaluation_id": "radar_objective_n8_eval_00011_224b9325",
+   "problem_id": "radar_objective_n8",
+   "config": [
+    0.4,
+    0.1,
+    0.1,
+    0.7,
+    0.4,
+    0.1,
+    0.4,
+    0.2
+   ],
+   "objective": -1565541.0455619614,
+   "seed_info": "1",
+   "observation_noise_std": null,
+   "metadata": {
+    "stage": "bo_iteration",
+    "iteration": "2",
+    "block_id": "joint_all",
+    "cycle_number": "3",
+    "within_cycle_index": "0"
+   }
+  },
+  {
+   "evaluation_id": "radar_objective_n8_eval_00012_1862da2a",
+   "problem_id": "radar_objective_n8",
+   "config": [
+    0.5,
+    0.3,
+    0.3,
+    0.3,
+    0.4,
+    0.2,
+    0.1,
+    0.3
+   ],
+   "objective": -1245568.1030154508,
+   "seed_info": "1",
+   "observation_noise_std": null,
+   "metadata": {
+    "stage": "bo_iteration",
+    "iteration": "3",
+    "block_id": "joint_all",
+    "cycle_number": "4",
+    "within_cycle_index": "0"
+   }
+  },
+  {
+   "evaluation_id": "radar_objective_n8_eval_00013_b3a68da2",
+   "problem_id": "radar_objective_n8",
+   "config": [
+    0.3,
+    0.3,
+    0.3,
+    0.2,
+    0.4,
+    0.1,
+    0.1,
+    0.6
+   ],
+   "objective": -1272724.63340867,
+   "seed_info": "1",
+   "observation_noise_std": null,
+   "metadata": {
+    "stage": "bo_iteration",
+    "iteration": "4",
+    "block_id": "joint_all",
+    "cycle_number": "5",
+    "within_cycle_index": "0"
+   }
+  },
+  {
+   "evaluation_id": "radar_objective_n8_eval_00014_69378d43",
+   "problem_id": "radar_objective_n8",
+   "config": [
+    0.4,
+    0.1,
+    0.2,
+    0.1,
+    0.1,
+    0.2,
+    0.1,
+    0.3
+   ],
+   "objective": -1339420.4728850862,
+   "seed_info": "1",
+   "observation_noise_std": null,
+   "metadata": {
+    "stage": "bo_iteration",
+    "iteration": "5",
+    "block_id": "joint_all",
+    "cycle_number": "6",
+    "within_cycle_index": "0"
+   }
+  },
+  {
+   "evaluation_id": "radar_objective_n8_eval_00015_04f7fc46",
+   "problem_id": "radar_objective_n8",
+   "config": [
+    0.4,
+    0.2,
+    0.3,
+    0.8,
+    0.1,
+    0.3,
+    0.1,
+    0.2
+   ],
+   "objective": -1570530.951433283,
+   "seed_info": "1",
+   "observation_noise_std": null,
+   "metadata": {
+    "stage": "bo_iteration",
+    "iteration": "6",
+    "block_id": "joint_all",
+    "cycle_number": "7",
+    "within_cycle_index": "0"
+   }
+  },
+  {
+   "evaluation_id": "radar_objective_n8_eval_00016_d9c4738c",
+   "problem_id": "radar_objective_n8",
+   "config": [
+    0.1,
+    0.1,
+    0.3,
+    0.2,
+    0.8,
+    0.3,
+    0.1,
+    0.6
+   ],
+   "objective": -1767720.8029113906,
+   "seed_info": "1",
+   "observation_noise_std": null,
+   "metadata": {
+    "stage": "bo_iteration",
+    "iteration": "7",
+    "block_id": "joint_all",
+    "cycle_number": "8",
+    "within_cycle_index": "0"
+   }
+  },
+  {
+   "evaluation_id": "radar_objective_n8_eval_00017_d8af8814",
+   "problem_id": "radar_objective_n8",
+   "config": [
+    0.6,
+    0.2,
+    0.2,
+    0.2,
+    0.3,
+    0.2,
+    0.1,
+    0.4
+   ],
+   "objective": -1201485.7847587487,
+   "seed_info": "1",
+   "observation_noise_std": null,
+   "metadata": {
+    "stage": "bo_iteration",
+    "iteration": "8",
+    "block_id": "joint_all",
+    "cycle_number": "9",
+    "within_cycle_index": "0"
+   }
+  },
+  {
+   "evaluation_id": "radar_objective_n8_eval_00018_e6aa26bb",
+   "problem_id": "radar_objective_n8",
+   "config": [
+    0.8,
+    0.1,
+    0.3,
+    0.2,
+    0.3,
+    0.1,
+    0.2,
+    0.2
+   ],
+   "objective": -1332269.872762705,
+   "seed_info": "1",
+   "observation_noise_std": null,
+   "metadata": {
+    "stage": "bo_iteration",
+    "iteration": "9",
+    "block_id": "joint_all",
+    "cycle_number": "10",
+    "within_cycle_index": "0"
+   }
+  },
+  {
+   "evaluation_id": "radar_objective_n8_eval_00019_654429ca",
+   "problem_id": "radar_objective_n8",
+   "config": [
+    0.7,
+    0.5,
+    0.2,
+    0.1,
+    0.5,
+    0.1,
+    0.1,
+    0.3
+   ],
+   "objective": -1361964.2953930616,
+   "seed_info": "1",
+   "observation_noise_std": null,
+   "metadata": {
+    "stage": "bo_iteration",
+    "iteration": "10",
+    "block_id": "joint_all",
+    "cycle_number": "11",
+    "within_cycle_index": "0"
+   }
+  },
+  {
+   "evaluation_id": "radar_objective_n8_eval_00020_510e231f",
+   "problem_id": "radar_objective_n8",
+   "config": [
+    0.2,
+    0.1,
+    0.2,
+    0.1,
+    0.3,
+    0.3,
+    0.1,
+    1.0
+   ],
+   "objective": -1577932.2453755355,
+   "seed_info": "1",
+   "observation_noise_std": null,
+   "metadata": {
+    "stage": "bo_iteration",
+    "iteration": "11",
+    "block_id": "joint_all",
+    "cycle_number": "12",
+    "within_cycle_index": "0"
+   }
+  },
+  {
+   "evaluation_id": "radar_objective_n8_eval_00021_819dac21",
+   "problem_id": "radar_objective_n8",
+   "config": [
+    0.1,
+    0.1,
+    0.3,
+    0.3,
+    0.3,
+    0.1,
+    0.1,
+    0.5
+   ],
+   "objective": -1538297.544086829,
+   "seed_info": "1",
+   "observation_noise_std": null,
+   "metadata": {
+    "stage": "bo_iteration",
+    "iteration": "12",
+    "block_id": "joint_all",
+    "cycle_number": "13",
+    "within_cycle_index": "0"
+   }
+  },
+  {
+   "evaluation_id": "radar_objective_n8_eval_00022_53f86a10",
+   "problem_id": "radar_objective_n8",
+   "config": [
+    0.6,
+    0.2,
+    0.4,
+    0.1,
+    0.3,
+    0.1,
+    0.2,
+    0.6
+   ],
+   "objective": -1345625.1418214317,
+   "seed_info": "1",
+   "observation_noise_std": null,
+   "metadata": {
+    "stage": "bo_iteration",
+    "iteration": "13",
+    "block_id": "joint_all",
+    "cycle_number": "14",
+    "within_cycle_index": "0"
+   }
+  },
+  {
+   "evaluation_id": "radar_objective_n8_eval_00023_b6009d5e",
+   "problem_id": "radar_objective_n8",
+   "config": [
+    0.6,
+    0.1,
+    0.2,
+    0.2,
+    0.5,
+    0.1,
+    0.3,
+    0.5
+   ],
+   "objective": -1346003.636345907,
+   "seed_info": "1",
+   "observation_noise_std": null,
+   "metadata": {
+    "stage": "bo_iteration",
+    "iteration": "14",
+    "block_id": "joint_all",
+    "cycle_number": "15",
+    "within_cycle_index": "0"
+   }
+  },
+  {
+   "evaluation_id": "radar_objective_n8_eval_00024_598880d2",
+   "problem_id": "radar_objective_n8",
+   "config": [
+    0.7,
+    0.4,
+    0.2,
+    0.2,
+    0.2,
+    0.1,
+    0.1,
+    0.4
+   ],
+   "objective": -1254548.008769935,
+   "seed_info": "1",
+   "observation_noise_std": null,
+   "metadata": {
+    "stage": "bo_iteration",
+    "iteration": "15",
+    "block_id": "joint_all",
+    "cycle_number": "16",
+    "within_cycle_index": "0"
+   }
+  },
+  {
+   "evaluation_id": "radar_objective_n8_eval_00025_00a7683c",
+   "problem_id": "radar_objective_n8",
+   "config": [
+    0.5,
+    0.5,
+    0.4,
+    0.2,
+    0.1,
+    0.1,
+    0.1,
+    0.6
+   ],
+   "objective": -1422265.9417873507,
+   "seed_info": "1",
+   "observation_noise_std": null,
+   "metadata": {
+    "stage": "bo_iteration",
+    "iteration": "16",
+    "block_id": "joint_all",
+    "cycle_number": "17",
+    "within_cycle_index": "0"
+   }
+  },
+  {
+   "evaluation_id": "radar_objective_n8_eval_00026_62ea3bab",
+   "problem_id": "radar_objective_n8",
+   "config": [
+    0.5,
+    0.4,
+    0.2,
+    0.1,
+    0.2,
+    0.3,
+    0.1,
+    0.7
+   ],
+   "objective": -1409220.1265134304,
+   "seed_info": "1",
+   "observation_noise_std": null,
+   "metadata": {
+    "stage": "bo_iteration",
+    "iteration": "17",
+    "block_id": "joint_all",
+    "cycle_number": "18",
+    "within_cycle_index": "0"
+   }
+  },
+  {
+   "evaluation_id": "radar_objective_n8_eval_00027_46e9d35d",
+   "problem_id": "radar_objective_n8",
+   "config": [
+    0.5,
+    0.2,
+    0.2,
+    0.5,
+    0.1,
+    0.1,
+    0.1,
+    0.4
+   ],
+   "objective": -1327447.6523090054,
+   "seed_info": "1",
+   "observation_noise_std": null,
+   "metadata": {
+    "stage": "bo_iteration",
+    "iteration": "18",
+    "block_id": "joint_all",
+    "cycle_number": "19",
+    "within_cycle_index": "0"
+   }
+  },
+  {
+   "evaluation_id": "radar_objective_n8_eval_00028_89e02d3a",
+   "problem_id": "radar_objective_n8",
+   "config": [
+    0.5,
+    0.3,
+    0.1,
+    0.1,
+    0.7,
+    0.1,
+    0.2,
+    0.3
+   ],
+   "objective": -1406213.1370607745,
+   "seed_info": "1",
+   "observation_noise_std": null,
+   "metadata": {
+    "stage": "bo_iteration",
+    "iteration": "19",
+    "block_id": "joint_all",
+    "cycle_number": "20",
+    "within_cycle_index": "0"
+   }
+  },
+  {
+   "evaluation_id": "radar_objective_n8_eval_00029_bf1c2327",
+   "problem_id": "radar_objective_n8",
+   "config": [
+    0.7,
+    0.2,
+    0.1,
+    0.2,
+    0.2,
+    0.1,
+    0.2,
+    0.7
+   ],
+   "objective": -1359233.6845476218,
+   "seed_info": "1",
+   "observation_noise_std": null,
+   "metadata": {
+    "stage": "bo_iteration",
+    "iteration": "20",
+    "block_id": "joint_all",
+    "cycle_number": "21",
+    "within_cycle_index": "0"
+   }
+  },
+  {
+   "evaluation_id": "radar_objective_n8_eval_00030_83d29608",
+   "problem_id": "radar_objective_n8",
+   "config": [
+    0.9,
+    0.2,
+    0.2,
+    0.6,
+    0.3,
+    0.1,
+    0.1,
+    0.1
+   ],
+   "objective": -1542189.6801528563,
+   "seed_info": "1",
+   "observation_noise_std": null,
+   "metadata": {
+    "stage": "bo_iteration",
+    "iteration": "21",
+    "block_id": "joint_all",
+    "cycle_number": "22",
+    "within_cycle_index": "0"
+   }
+  },
+  {
+   "evaluation_id": "radar_objective_n8_eval_00031_031a9b69",
+   "problem_id": "radar_objective_n8",
+   "config": [
+    0.4,
+    0.1,
+    0.2,
+    0.2,
+    0.6,
+    0.1,
+    0.1,
+    0.7
+   ],
+   "objective": -1324624.2137441237,
+   "seed_info": "1",
+   "observation_noise_std": null,
+   "metadata": {
+    "stage": "bo_iteration",
+    "iteration": "22",
+    "block_id": "joint_all",
+    "cycle_number": "23",
+    "within_cycle_index": "0"
+   }
+  },
+  {
+   "evaluation_id": "radar_objective_n8_eval_00032_f8b062c5",
+   "problem_id": "radar_objective_n8",
+   "config": [
+    0.9,
+    0.1,
+    0.4,
+    0.1,
+    0.1,
+    0.3,
+    0.1,
+    0.4
+   ],
+   "objective": -1511267.2775951643,
+   "seed_info": "1",
+   "observation_noise_std": null,
+   "metadata": {
+    "stage": "bo_iteration",
+    "iteration": "23",
+    "block_id": "joint_all",
+    "cycle_number": "24",
+    "within_cycle_index": "0"
+   }
+  },
+  {
+   "evaluation_id": "radar_objective_n8_eval_00033_e26d520d",
+   "problem_id": "radar_objective_n8",
+   "config": [
+    0.6,
+    0.2,
+    0.2,
+    0.4,
+    0.1,
+    0.2,
+    0.1,
+    0.7
+   ],
+   "objective": -1409260.6061106678,
+   "seed_info": "1",
+   "observation_noise_std": null,
+   "metadata": {
+    "stage": "bo_iteration",
+    "iteration": "24",
+    "block_id": "joint_all",
+    "cycle_number": "25",
+    "within_cycle_index": "0"
+   }
+  },
+  {
+   "evaluation_id": "radar_objective_n8_eval_00034_293ccb3d",
+   "problem_id": "radar_objective_n8",
+   "config": [
+    0.6,
+    0.1,
+    0.4,
+    0.2,
+    0.3,
+    0.1,
+    0.1,
+    0.3
+   ],
+   "objective": -1228378.6977836369,
+   "seed_info": "1",
+   "observation_noise_std": null,
+   "metadata": {
+    "stage": "bo_iteration",
+    "iteration": "25",
+    "block_id": "joint_all",
+    "cycle_number": "26",
+    "within_cycle_index": "0"
+   }
+  },
+  {
+   "evaluation_id": "radar_objective_n8_eval_00035_df9d6606",
+   "problem_id": "radar_objective_n8",
+   "config": [
+    0.4,
+    0.2,
+    0.2,
+    0.2,
+    0.3,
+    0.1,
+    0.3,
+    0.6
+   ],
+   "objective": -1302649.2552693966,
+   "seed_info": "1",
+   "observation_noise_std": null,
+   "metadata": {
+    "stage": "bo_iteration",
+    "iteration": "26",
+    "block_id": "joint_all",
+    "cycle_number": "27",
+    "within_cycle_index": "0"
+   }
+  },
+  {
+   "evaluation_id": "radar_objective_n8_eval_00036_9df04c77",
+   "problem_id": "radar_objective_n8",
+   "config": [
+    0.4,
+    0.2,
+    0.4,
+    0.1,
+    0.5,
+    0.1,
+    0.1,
+    0.5
+   ],
+   "objective": -1296615.178588461,
+   "seed_info": "1",
+   "observation_noise_std": null,
+   "metadata": {
+    "stage": "bo_iteration",
+    "iteration": "27",
+    "block_id": "joint_all",
+    "cycle_number": "28",
+    "within_cycle_index": "0"
+   }
+  },
+  {
+   "evaluation_id": "radar_objective_n8_eval_00037_a2f1afad",
+   "problem_id": "radar_objective_n8",
+   "config": [
+    0.7,
+    0.4,
+    0.4,
+    0.3,
+    0.3,
+    0.1,
+    0.1,
+    0.2
+   ],
+   "objective": -1328593.7852740386,
+   "seed_info": "1",
+   "observation_noise_std": null,
+   "metadata": {
+    "stage": "bo_iteration",
+    "iteration": "28",
+    "block_id": "joint_all",
+    "cycle_number": "29",
+    "within_cycle_index": "0"
+   }
+  },
+  {
+   "evaluation_id": "radar_objective_n8_eval_00038_1f27c086",
+   "problem_id": "radar_objective_n8",
+   "config": [
+    0.3,
+    0.2,
+    0.1,
+    0.2,
+    0.3,
+    0.1,
+    0.2,
+    0.4
+   ],
+   "objective": -1264314.1714459076,
+   "seed_info": "1",
+   "observation_noise_std": null,
+   "metadata": {
+    "stage": "bo_iteration",
+    "iteration": "29",
+    "block_id": "joint_all",
+    "cycle_number": "30",
+    "within_cycle_index": "0"
+   }
+  },
+  {
+   "evaluation_id": "radar_objective_n8_eval_00039_15524674",
+   "problem_id": "radar_objective_n8",
+   "config": [
+    0.6,
+    0.3,
+    0.1,
+    0.1,
+    0.5,
+    0.3,
+    0.1,
+    0.1
+   ],
+   "objective": -1548548.1947293472,
+   "seed_info": "1",
+   "observation_noise_std": null,
+   "metadata": {
+    "stage": "bo_iteration",
+    "iteration": "30",
+    "block_id": "joint_all",
+    "cycle_number": "31",
+    "within_cycle_index": "0"
+   }
+  },
+  {
+   "evaluation_id": "radar_objective_n8_eval_00040_f007da92",
+   "problem_id": "radar_objective_n8",
+   "config": [
+    0.4,
+    0.5,
+    0.1,
+    0.1,
+    0.6,
+    0.2,
+    0.1,
+    0.5
+   ],
+   "objective": -1439908.3807317596,
+   "seed_info": "1",
+   "observation_noise_std": null,
+   "metadata": {
+    "stage": "bo_iteration",
+    "iteration": "31",
+    "block_id": "joint_all",
+    "cycle_number": "32",
+    "within_cycle_index": "0"
+   }
+  }
+ ],
+ "failures": [],
+ "incumbent_history": [
+  -1287458.5484305045,
+  -1287458.5484305045,
+  -1287458.5484305045,
+  -1287458.5484305045,
+  -1245568.1030154508,
+  -1245568.1030154508,
+  -1245568.1030154508,
+  -1245568.1030154508,
+  -1245568.1030154508,
+  -1201485.7847587487,
+  -1201485.7847587487,
+  -1201485.7847587487,
+  -1201485.7847587487,
+  -1201485.7847587487,
+  -1201485.7847587487,
+  -1201485.7847587487,
+  -1201485.7847587487,
+  -1201485.7847587487,
+  -1201485.7847587487,
+  -1201485.7847587487,
+  -1201485.7847587487,
+  -1201485.7847587487,
+  -1201485.7847587487,
+  -1201485.7847587487,
+  -1201485.7847587487,
+  -1201485.7847587487,
+  -1201485.7847587487,
+  -1201485.7847587487,
+  -1201485.7847587487,
+  -1201485.7847587487,
+  -1201485.7847587487,
+  -1201485.7847587487,
+  -1201485.7847587487
+ ],
+ "final_incumbent_config": [
+  0.6,
+  0.2,
+  0.2,
+  0.2,
+  0.3,
+  0.2,
+  0.1,
+  0.4
+ ],
+ "final_objective": -1201485.7847587487,
+ "reference_objective": -1158025.4511041779,
+ "reference_method": "enumeration_exact",
+ "reference_is_exact": true,
+ "evaluation_counts": {
+  "n_initial_evaluations": 8,
+  "n_bo_evaluations": 32,
+  "n_failed_attempts": 0,
+  "n_acquisition_scores": 16000,
+  "pool_requests": 33,
+  "pool_requested_total": 16008,
+  "pool_delivered_total": 16008,
+  "pool_rejected_infeasible_total": 1541888,
+  "pool_rejected_duplicate_within_pool_total": 0,
+  "pool_rejected_duplicate_evaluated_total": 496
+ },
+ "block_cycle_diagnostics": {
+  "search_strategy": "joint",
+  "variable_blocks": [
+   {
+    "block_id": "joint_all",
+    "active_indices": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "fixed_indices": [],
+    "block_dimension": 8,
+    "variable_names": [
+     "uav0_dwell_s",
+     "uav1_dwell_s",
+     "uav2_dwell_s",
+     "uav3_dwell_s",
+     "uav4_dwell_s",
+     "uav5_dwell_s",
+     "uav6_dwell_s",
+     "uav7_dwell_s"
+    ],
+    "variable_types": [
+     "discrete",
+     "discrete",
+     "discrete",
+     "discrete",
+     "discrete",
+     "discrete",
+     "discrete",
+     "discrete"
+    ],
+    "covers_all": true
+   }
+  ],
+  "uncovered_variable_indices": [],
+  "n_block_visits": 32,
+  "n_cycles_completed": 32,
+  "n_skipped_blocks": 0,
+  "skipped_block_records": [],
+  "n_accepted_updates": 2,
+  "n_cycles_without_improvement": 0,
+  "current_config_final": [
+   0.6,
+   0.2,
+   0.2,
+   0.2,
+   0.3,
+   0.2,
+   0.1,
+   0.4
+  ]
+ },
+ "iteration_diagnostics": [
+  {
+   "iteration": 1,
+   "n_observations": 9,
+   "incumbent_objective": -1287458.5484305045,
+   "gap_to_reference": 129433.09732632665,
+   "selected_config": [
+    0.5,
+    0.7,
+    0.1,
+    0.1,
+    0.1,
+    0.3,
+    0.1,
+    0.2
+   ],
+   "selected_evaluation_id": "radar_objective_n8_eval_00009_ff4a6e36",
+   "objective_value": -1600668.0978874806,
+   "improvement": 0.0,
+   "gp_fit_duration_s": 0.0,
+   "acquisition_duration_s": 0.0,
+   "n_candidates_scored": 500,
+   "block_id": "joint_all",
+   "cycle_number": 1,
+   "within_cycle_index": 0,
+   "accepted_current_config": false,
+   "attempted_evaluations": 9,
+   "elapsed_runtime_s": 7.50354891400093
+  },
+  {
+   "iteration": 2,
+   "n_observations": 10,
+   "incumbent_objective": -1287458.5484305045,
+   "gap_to_reference": 129433.09732632665,
+   "selected_config": [
+    0.5,
+    0.3,
+    0.1,
+    0.4,
+    0.1,
+    0.3,
+    0.4,
+    0.3
+   ],
+   "selected_evaluation_id": "radar_objective_n8_eval_00010_2d8ef0d2",
+   "objective_value": -1561054.4157203634,
+   "improvement": 0.0,
+   "gp_fit_duration_s": 0.0,
+   "acquisition_duration_s": 0.0,
+   "n_candidates_scored": 500,
+   "block_id": "joint_all",
+   "cycle_number": 2,
+   "within_cycle_index": 0,
+   "accepted_current_config": false,
+   "attempted_evaluations": 10,
+   "elapsed_runtime_s": 14.154054322001684
+  },
+  {
+   "iteration": 3,
+   "n_observations": 11,
+   "incumbent_objective": -1287458.5484305045,
+   "gap_to_reference": 129433.09732632665,
+   "selected_config": [
+    0.4,
+    0.1,
+    0.1,
+    0.7,
+    0.4,
+    0.1,
+    0.4,
+    0.2
+   ],
+   "selected_evaluation_id": "radar_objective_n8_eval_00011_224b9325",
+   "objective_value": -1565541.0455619614,
+   "improvement": 0.0,
+   "gp_fit_duration_s": 0.0,
+   "acquisition_duration_s": 0.0,
+   "n_candidates_scored": 500,
+   "block_id": "joint_all",
+   "cycle_number": 3,
+   "within_cycle_index": 0,
+   "accepted_current_config": false,
+   "attempted_evaluations": 11,
+   "elapsed_runtime_s": 20.433779252000022
+  },
+  {
+   "iteration": 4,
+   "n_observations": 12,
+   "incumbent_objective": -1245568.1030154508,
+   "gap_to_reference": 87542.6519112729,
+   "selected_config": [
+    0.5,
+    0.3,
+    0.3,
+    0.3,
+    0.4,
+    0.2,
+    0.1,
+    0.3
+   ],
+   "selected_evaluation_id": "radar_objective_n8_eval_00012_1862da2a",
+   "objective_value": -1245568.1030154508,
+   "improvement": 41890.44541505375,
+   "gp_fit_duration_s": 0.0,
+   "acquisition_duration_s": 0.0,
+   "n_candidates_scored": 500,
+   "block_id": "joint_all",
+   "cycle_number": 4,
+   "within_cycle_index": 0,
+   "accepted_current_config": true,
+   "attempted_evaluations": 12,
+   "elapsed_runtime_s": 27.090176512001563
+  },
+  {
+   "iteration": 5,
+   "n_observations": 13,
+   "incumbent_objective": -1245568.1030154508,
+   "gap_to_reference": 87542.6519112729,
+   "selected_config": [
+    0.3,
+    0.3,
+    0.3,
+    0.2,
+    0.4,
+    0.1,
+    0.1,
+    0.6
+   ],
+   "selected_evaluation_id": "radar_objective_n8_eval_00013_b3a68da2",
+   "objective_value": -1272724.63340867,
+   "improvement": 0.0,
+   "gp_fit_duration_s": 0.0,
+   "acquisition_duration_s": 0.0,
+   "n_candidates_scored": 500,
+   "block_id": "joint_all",
+   "cycle_number": 5,
+   "within_cycle_index": 0,
+   "accepted_current_config": false,
+   "attempted_evaluations": 13,
+   "elapsed_runtime_s": 33.938353621000715
+  },
+  {
+   "iteration": 6,
+   "n_observations": 14,
+   "incumbent_objective": -1245568.1030154508,
+   "gap_to_reference": 87542.6519112729,
+   "selected_config": [
+    0.4,
+    0.1,
+    0.2,
+    0.1,
+    0.1,
+    0.2,
+    0.1,
+    0.3
+   ],
+   "selected_evaluation_id": "radar_objective_n8_eval_00014_69378d43",
+   "objective_value": -1339420.4728850862,
+   "improvement": 0.0,
+   "gp_fit_duration_s": 0.0,
+   "acquisition_duration_s": 0.0,
+   "n_candidates_scored": 500,
+   "block_id": "joint_all",
+   "cycle_number": 6,
+   "within_cycle_index": 0,
+   "accepted_current_config": false,
+   "attempted_evaluations": 14,
+   "elapsed_runtime_s": 40.56967109700054
+  },
+  {
+   "iteration": 7,
+   "n_observations": 15,
+   "incumbent_objective": -1245568.1030154508,
+   "gap_to_reference": 87542.6519112729,
+   "selected_config": [
+    0.4,
+    0.2,
+    0.3,
+    0.8,
+    0.1,
+    0.3,
+    0.1,
+    0.2
+   ],
+   "selected_evaluation_id": "radar_objective_n8_eval_00015_04f7fc46",
+   "objective_value": -1570530.951433283,
+   "improvement": 0.0,
+   "gp_fit_duration_s": 0.0,
+   "acquisition_duration_s": 0.0,
+   "n_candidates_scored": 500,
+   "block_id": "joint_all",
+   "cycle_number": 7,
+   "within_cycle_index": 0,
+   "accepted_current_config": false,
+   "attempted_evaluations": 15,
+   "elapsed_runtime_s": 47.23836485500033
+  },
+  {
+   "iteration": 8,
+   "n_observations": 16,
+   "incumbent_objective": -1245568.1030154508,
+   "gap_to_reference": 87542.6519112729,
+   "selected_config": [
+    0.1,
+    0.1,
+    0.3,
+    0.2,
+    0.8,
+    0.3,
+    0.1,
+    0.6
+   ],
+   "selected_evaluation_id": "radar_objective_n8_eval_00016_d9c4738c",
+   "objective_value": -1767720.8029113906,
+   "improvement": 0.0,
+   "gp_fit_duration_s": 0.0,
+   "acquisition_duration_s": 0.0,
+   "n_candidates_scored": 500,
+   "block_id": "joint_all",
+   "cycle_number": 8,
+   "within_cycle_index": 0,
+   "accepted_current_config": false,
+   "attempted_evaluations": 16,
+   "elapsed_runtime_s": 54.00151240100058
+  },
+  {
+   "iteration": 9,
+   "n_observations": 17,
+   "incumbent_objective": -1201485.7847587487,
+   "gap_to_reference": 43460.33365457086,
+   "selected_config": [
+    0.6,
+    0.2,
+    0.2,
+    0.2,
+    0.3,
+    0.2,
+    0.1,
+    0.4
+   ],
+   "selected_evaluation_id": "radar_objective_n8_eval_00017_d8af8814",
+   "objective_value": -1201485.7847587487,
+   "improvement": 44082.31825670204,
+   "gp_fit_duration_s": 0.0,
+   "acquisition_duration_s": 0.0,
+   "n_candidates_scored": 500,
+   "block_id": "joint_all",
+   "cycle_number": 9,
+   "within_cycle_index": 0,
+   "accepted_current_config": true,
+   "attempted_evaluations": 17,
+   "elapsed_runtime_s": 61.24214853900048
+  },
+  {
+   "iteration": 10,
+   "n_observations": 18,
+   "incumbent_objective": -1201485.7847587487,
+   "gap_to_reference": 43460.33365457086,
+   "selected_config": [
+    0.8,
+    0.1,
+    0.3,
+    0.2,
+    0.3,
+    0.1,
+    0.2,
+    0.2
+   ],
+   "selected_evaluation_id": "radar_objective_n8_eval_00018_e6aa26bb",
+   "objective_value": -1332269.872762705,
+   "improvement": 0.0,
+   "gp_fit_duration_s": 0.0,
+   "acquisition_duration_s": 0.0,
+   "n_candidates_scored": 500,
+   "block_id": "joint_all",
+   "cycle_number": 10,
+   "within_cycle_index": 0,
+   "accepted_current_config": false,
+   "attempted_evaluations": 18,
+   "elapsed_runtime_s": 68.34870452300129
+  },
+  {
+   "iteration": 11,
+   "n_observations": 19,
+   "incumbent_objective": -1201485.7847587487,
+   "gap_to_reference": 43460.33365457086,
+   "selected_config": [
+    0.7,
+    0.5,
+    0.2,
+    0.1,
+    0.5,
+    0.1,
+    0.1,
+    0.3
+   ],
+   "selected_evaluation_id": "radar_objective_n8_eval_00019_654429ca",
+   "objective_value": -1361964.2953930616,
+   "improvement": 0.0,
+   "gp_fit_duration_s": 0.0,
+   "acquisition_duration_s": 0.0,
+   "n_candidates_scored": 500,
+   "block_id": "joint_all",
+   "cycle_number": 11,
+   "within_cycle_index": 0,
+   "accepted_current_config": false,
+   "attempted_evaluations": 19,
+   "elapsed_runtime_s": 75.99677526100095
+  },
+  {
+   "iteration": 12,
+   "n_observations": 20,
+   "incumbent_objective": -1201485.7847587487,
+   "gap_to_reference": 43460.33365457086,
+   "selected_config": [
+    0.2,
+    0.1,
+    0.2,
+    0.1,
+    0.3,
+    0.3,
+    0.1,
+    1.0
+   ],
+   "selected_evaluation_id": "radar_objective_n8_eval_00020_510e231f",
+   "objective_value": -1577932.2453755355,
+   "improvement": 0.0,
+   "gp_fit_duration_s": 0.0,
+   "acquisition_duration_s": 0.0,
+   "n_candidates_scored": 500,
+   "block_id": "joint_all",
+   "cycle_number": 12,
+   "within_cycle_index": 0,
+   "accepted_current_config": false,
+   "attempted_evaluations": 20,
+   "elapsed_runtime_s": 83.21637774200099
+  },
+  {
+   "iteration": 13,
+   "n_observations": 21,
+   "incumbent_objective": -1201485.7847587487,
+   "gap_to_reference": 43460.33365457086,
+   "selected_config": [
+    0.1,
+    0.1,
+    0.3,
+    0.3,
+    0.3,
+    0.1,
+    0.1,
+    0.5
+   ],
+   "selected_evaluation_id": "radar_objective_n8_eval_00021_819dac21",
+   "objective_value": -1538297.544086829,
+   "improvement": 0.0,
+   "gp_fit_duration_s": 0.0,
+   "acquisition_duration_s": 0.0,
+   "n_candidates_scored": 500,
+   "block_id": "joint_all",
+   "cycle_number": 13,
+   "within_cycle_index": 0,
+   "accepted_current_config": false,
+   "attempted_evaluations": 21,
+   "elapsed_runtime_s": 90.77126442500048
+  },
+  {
+   "iteration": 14,
+   "n_observations": 22,
+   "incumbent_objective": -1201485.7847587487,
+   "gap_to_reference": 43460.33365457086,
+   "selected_config": [
+    0.6,
+    0.2,
+    0.4,
+    0.1,
+    0.3,
+    0.1,
+    0.2,
+    0.6
+   ],
+   "selected_evaluation_id": "radar_objective_n8_eval_00022_53f86a10",
+   "objective_value": -1345625.1418214317,
+   "improvement": 0.0,
+   "gp_fit_duration_s": 0.0,
+   "acquisition_duration_s": 0.0,
+   "n_candidates_scored": 500,
+   "block_id": "joint_all",
+   "cycle_number": 14,
+   "within_cycle_index": 0,
+   "accepted_current_config": false,
+   "attempted_evaluations": 22,
+   "elapsed_runtime_s": 97.43346248700072
+  },
+  {
+   "iteration": 15,
+   "n_observations": 23,
+   "incumbent_objective": -1201485.7847587487,
+   "gap_to_reference": 43460.33365457086,
+   "selected_config": [
+    0.6,
+    0.1,
+    0.2,
+    0.2,
+    0.5,
+    0.1,
+    0.3,
+    0.5
+   ],
+   "selected_evaluation_id": "radar_objective_n8_eval_00023_b6009d5e",
+   "objective_value": -1346003.636345907,
+   "improvement": 0.0,
+   "gp_fit_duration_s": 0.0,
+   "acquisition_duration_s": 0.0,
+   "n_candidates_scored": 500,
+   "block_id": "joint_all",
+   "cycle_number": 15,
+   "within_cycle_index": 0,
+   "accepted_current_config": false,
+   "attempted_evaluations": 23,
+   "elapsed_runtime_s": 104.18501242599996
+  },
+  {
+   "iteration": 16,
+   "n_observations": 24,
+   "incumbent_objective": -1201485.7847587487,
+   "gap_to_reference": 43460.33365457086,
+   "selected_config": [
+    0.7,
+    0.4,
+    0.2,
+    0.2,
+    0.2,
+    0.1,
+    0.1,
+    0.4
+   ],
+   "selected_evaluation_id": "radar_objective_n8_eval_00024_598880d2",
+   "objective_value": -1254548.008769935,
+   "improvement": 0.0,
+   "gp_fit_duration_s": 0.0,
+   "acquisition_duration_s": 0.0,
+   "n_candidates_scored": 500,
+   "block_id": "joint_all",
+   "cycle_number": 16,
+   "within_cycle_index": 0,
+   "accepted_current_config": false,
+   "attempted_evaluations": 24,
+   "elapsed_runtime_s": 111.42252977200042
+  },
+  {
+   "iteration": 17,
+   "n_observations": 25,
+   "incumbent_objective": -1201485.7847587487,
+   "gap_to_reference": 43460.33365457086,
+   "selected_config": [
+    0.5,
+    0.5,
+    0.4,
+    0.2,
+    0.1,
+    0.1,
+    0.1,
+    0.6
+   ],
+   "selected_evaluation_id": "radar_objective_n8_eval_00025_00a7683c",
+   "objective_value": -1422265.9417873507,
+   "improvement": 0.0,
+   "gp_fit_duration_s": 0.0,
+   "acquisition_duration_s": 0.0,
+   "n_candidates_scored": 500,
+   "block_id": "joint_all",
+   "cycle_number": 17,
+   "within_cycle_index": 0,
+   "accepted_current_config": false,
+   "attempted_evaluations": 25,
+   "elapsed_runtime_s": 118.06298974700076
+  },
+  {
+   "iteration": 18,
+   "n_observations": 26,
+   "incumbent_objective": -1201485.7847587487,
+   "gap_to_reference": 43460.33365457086,
+   "selected_config": [
+    0.5,
+    0.4,
+    0.2,
+    0.1,
+    0.2,
+    0.3,
+    0.1,
+    0.7
+   ],
+   "selected_evaluation_id": "radar_objective_n8_eval_00026_62ea3bab",
+   "objective_value": -1409220.1265134304,
+   "improvement": 0.0,
+   "gp_fit_duration_s": 0.0,
+   "acquisition_duration_s": 0.0,
+   "n_candidates_scored": 500,
+   "block_id": "joint_all",
+   "cycle_number": 18,
+   "within_cycle_index": 0,
+   "accepted_current_config": false,
+   "attempted_evaluations": 26,
+   "elapsed_runtime_s": 124.94055294400096
+  },
+  {
+   "iteration": 19,
+   "n_observations": 27,
+   "incumbent_objective": -1201485.7847587487,
+   "gap_to_reference": 43460.33365457086,
+   "selected_config": [
+    0.5,
+    0.2,
+    0.2,
+    0.5,
+    0.1,
+    0.1,
+    0.1,
+    0.4
+   ],
+   "selected_evaluation_id": "radar_objective_n8_eval_00027_46e9d35d",
+   "objective_value": -1327447.6523090054,
+   "improvement": 0.0,
+   "gp_fit_duration_s": 0.0,
+   "acquisition_duration_s": 0.0,
+   "n_candidates_scored": 500,
+   "block_id": "joint_all",
+   "cycle_number": 19,
+   "within_cycle_index": 0,
+   "accepted_current_config": false,
+   "attempted_evaluations": 27,
+   "elapsed_runtime_s": 132.20264708800096
+  },
+  {
+   "iteration": 20,
+   "n_observations": 28,
+   "incumbent_objective": -1201485.7847587487,
+   "gap_to_reference": 43460.33365457086,
+   "selected_config": [
+    0.5,
+    0.3,
+    0.1,
+    0.1,
+    0.7,
+    0.1,
+    0.2,
+    0.3
+   ],
+   "selected_evaluation_id": "radar_objective_n8_eval_00028_89e02d3a",
+   "objective_value": -1406213.1370607745,
+   "improvement": 0.0,
+   "gp_fit_duration_s": 0.0,
+   "acquisition_duration_s": 0.0,
+   "n_candidates_scored": 500,
+   "block_id": "joint_all",
+   "cycle_number": 20,
+   "within_cycle_index": 0,
+   "accepted_current_config": false,
+   "attempted_evaluations": 28,
+   "elapsed_runtime_s": 139.66321462900123
+  },
+  {
+   "iteration": 21,
+   "n_observations": 29,
+   "incumbent_objective": -1201485.7847587487,
+   "gap_to_reference": 43460.33365457086,
+   "selected_config": [
+    0.7,
+    0.2,
+    0.1,
+    0.2,
+    0.2,
+    0.1,
+    0.2,
+    0.7
+   ],
+   "selected_evaluation_id": "radar_objective_n8_eval_00029_bf1c2327",
+   "objective_value": -1359233.6845476218,
+   "improvement": 0.0,
+   "gp_fit_duration_s": 0.0,
+   "acquisition_duration_s": 0.0,
+   "n_candidates_scored": 500,
+   "block_id": "joint_all",
+   "cycle_number": 21,
+   "within_cycle_index": 0,
+   "accepted_current_config": false,
+   "attempted_evaluations": 29,
+   "elapsed_runtime_s": 147.04022652800086
+  },
+  {
+   "iteration": 22,
+   "n_observations": 30,
+   "incumbent_objective": -1201485.7847587487,
+   "gap_to_reference": 43460.33365457086,
+   "selected_config": [
+    0.9,
+    0.2,
+    0.2,
+    0.6,
+    0.3,
+    0.1,
+    0.1,
+    0.1
+   ],
+   "selected_evaluation_id": "radar_objective_n8_eval_00030_83d29608",
+   "objective_value": -1542189.6801528563,
+   "improvement": 0.0,
+   "gp_fit_duration_s": 0.0,
+   "acquisition_duration_s": 0.0,
+   "n_candidates_scored": 500,
+   "block_id": "joint_all",
+   "cycle_number": 22,
+   "within_cycle_index": 0,
+   "accepted_current_config": false,
+   "attempted_evaluations": 30,
+   "elapsed_runtime_s": 153.6354251790017
+  },
+  {
+   "iteration": 23,
+   "n_observations": 31,
+   "incumbent_objective": -1201485.7847587487,
+   "gap_to_reference": 43460.33365457086,
+   "selected_config": [
+    0.4,
+    0.1,
+    0.2,
+    0.2,
+    0.6,
+    0.1,
+    0.1,
+    0.7
+   ],
+   "selected_evaluation_id": "radar_objective_n8_eval_00031_031a9b69",
+   "objective_value": -1324624.2137441237,
+   "improvement": 0.0,
+   "gp_fit_duration_s": 0.0,
+   "acquisition_duration_s": 0.0,
+   "n_candidates_scored": 500,
+   "block_id": "joint_all",
+   "cycle_number": 23,
+   "within_cycle_index": 0,
+   "accepted_current_config": false,
+   "attempted_evaluations": 31,
+   "elapsed_runtime_s": 161.33596910100096
+  },
+  {
+   "iteration": 24,
+   "n_observations": 32,
+   "incumbent_objective": -1201485.7847587487,
+   "gap_to_reference": 43460.33365457086,
+   "selected_config": [
+    0.9,
+    0.1,
+    0.4,
+    0.1,
+    0.1,
+    0.3,
+    0.1,
+    0.4
+   ],
+   "selected_evaluation_id": "radar_objective_n8_eval_00032_f8b062c5",
+   "objective_value": -1511267.2775951643,
+   "improvement": 0.0,
+   "gp_fit_duration_s": 0.0,
+   "acquisition_duration_s": 0.0,
+   "n_candidates_scored": 500,
+   "block_id": "joint_all",
+   "cycle_number": 24,
+   "within_cycle_index": 0,
+   "accepted_current_config": false,
+   "attempted_evaluations": 32,
+   "elapsed_runtime_s": 169.0646814340016
+  },
+  {
+   "iteration": 25,
+   "n_observations": 33,
+   "incumbent_objective": -1201485.7847587487,
+   "gap_to_reference": 43460.33365457086,
+   "selected_config": [
+    0.6,
+    0.2,
+    0.2,
+    0.4,
+    0.1,
+    0.2,
+    0.1,
+    0.7
+   ],
+   "selected_evaluation_id": "radar_objective_n8_eval_00033_e26d520d",
+   "objective_value": -1409260.6061106678,
+   "improvement": 0.0,
+   "gp_fit_duration_s": 0.0,
+   "acquisition_duration_s": 0.0,
+   "n_candidates_scored": 500,
+   "block_id": "joint_all",
+   "cycle_number": 25,
+   "within_cycle_index": 0,
+   "accepted_current_config": false,
+   "attempted_evaluations": 33,
+   "elapsed_runtime_s": 176.94599048800046
+  },
+  {
+   "iteration": 26,
+   "n_observations": 34,
+   "incumbent_objective": -1201485.7847587487,
+   "gap_to_reference": 43460.33365457086,
+   "selected_config": [
+    0.6,
+    0.1,
+    0.4,
+    0.2,
+    0.3,
+    0.1,
+    0.1,
+    0.3
+   ],
+   "selected_evaluation_id": "radar_objective_n8_eval_00034_293ccb3d",
+   "objective_value": -1228378.6977836369,
+   "improvement": 0.0,
+   "gp_fit_duration_s": 0.0,
+   "acquisition_duration_s": 0.0,
+   "n_candidates_scored": 500,
+   "block_id": "joint_all",
+   "cycle_number": 26,
+   "within_cycle_index": 0,
+   "accepted_current_config": false,
+   "attempted_evaluations": 34,
+   "elapsed_runtime_s": 183.7360912180011
+  },
+  {
+   "iteration": 27,
+   "n_observations": 35,
+   "incumbent_objective": -1201485.7847587487,
+   "gap_to_reference": 43460.33365457086,
+   "selected_config": [
+    0.4,
+    0.2,
+    0.2,
+    0.2,
+    0.3,
+    0.1,
+    0.3,
+    0.6
+   ],
+   "selected_evaluation_id": "radar_objective_n8_eval_00035_df9d6606",
+   "objective_value": -1302649.2552693966,
+   "improvement": 0.0,
+   "gp_fit_duration_s": 0.0,
+   "acquisition_duration_s": 0.0,
+   "n_candidates_scored": 500,
+   "block_id": "joint_all",
+   "cycle_number": 27,
+   "within_cycle_index": 0,
+   "accepted_current_config": false,
+   "attempted_evaluations": 35,
+   "elapsed_runtime_s": 190.3657446420002
+  },
+  {
+   "iteration": 28,
+   "n_observations": 36,
+   "incumbent_objective": -1201485.7847587487,
+   "gap_to_reference": 43460.33365457086,
+   "selected_config": [
+    0.4,
+    0.2,
+    0.4,
+    0.1,
+    0.5,
+    0.1,
+    0.1,
+    0.5
+   ],
+   "selected_evaluation_id": "radar_objective_n8_eval_00036_9df04c77",
+   "objective_value": -1296615.178588461,
+   "improvement": 0.0,
+   "gp_fit_duration_s": 0.0,
+   "acquisition_duration_s": 0.0,
+   "n_candidates_scored": 500,
+   "block_id": "joint_all",
+   "cycle_number": 28,
+   "within_cycle_index": 0,
+   "accepted_current_config": false,
+   "attempted_evaluations": 36,
+   "elapsed_runtime_s": 197.12378670200087
+  },
+  {
+   "iteration": 29,
+   "n_observations": 37,
+   "incumbent_objective": -1201485.7847587487,
+   "gap_to_reference": 43460.33365457086,
+   "selected_config": [
+    0.7,
+    0.4,
+    0.4,
+    0.3,
+    0.3,
+    0.1,
+    0.1,
+    0.2
+   ],
+   "selected_evaluation_id": "radar_objective_n8_eval_00037_a2f1afad",
+   "objective_value": -1328593.7852740386,
+   "improvement": 0.0,
+   "gp_fit_duration_s": 0.0,
+   "acquisition_duration_s": 0.0,
+   "n_candidates_scored": 500,
+   "block_id": "joint_all",
+   "cycle_number": 29,
+   "within_cycle_index": 0,
+   "accepted_current_config": false,
+   "attempted_evaluations": 37,
+   "elapsed_runtime_s": 203.97772366200115
+  },
+  {
+   "iteration": 30,
+   "n_observations": 38,
+   "incumbent_objective": -1201485.7847587487,
+   "gap_to_reference": 43460.33365457086,
+   "selected_config": [
+    0.3,
+    0.2,
+    0.1,
+    0.2,
+    0.3,
+    0.1,
+    0.2,
+    0.4
+   ],
+   "selected_evaluation_id": "radar_objective_n8_eval_00038_1f27c086",
+   "objective_value": -1264314.1714459076,
+   "improvement": 0.0,
+   "gp_fit_duration_s": 0.0,
+   "acquisition_duration_s": 0.0,
+   "n_candidates_scored": 500,
+   "block_id": "joint_all",
+   "cycle_number": 30,
+   "within_cycle_index": 0,
+   "accepted_current_config": false,
+   "attempted_evaluations": 38,
+   "elapsed_runtime_s": 210.6939112070013
+  },
+  {
+   "iteration": 31,
+   "n_observations": 39,
+   "incumbent_objective": -1201485.7847587487,
+   "gap_to_reference": 43460.33365457086,
+   "selected_config": [
+    0.6,
+    0.3,
+    0.1,
+    0.1,
+    0.5,
+    0.3,
+    0.1,
+    0.1
+   ],
+   "selected_evaluation_id": "radar_objective_n8_eval_00039_15524674",
+   "objective_value": -1548548.1947293472,
+   "improvement": 0.0,
+   "gp_fit_duration_s": 0.0,
+   "acquisition_duration_s": 0.0,
+   "n_candidates_scored": 500,
+   "block_id": "joint_all",
+   "cycle_number": 31,
+   "within_cycle_index": 0,
+   "accepted_current_config": false,
+   "attempted_evaluations": 39,
+   "elapsed_runtime_s": 217.40710981600023
+  },
+  {
+   "iteration": 32,
+   "n_observations": 40,
+   "incumbent_objective": -1201485.7847587487,
+   "gap_to_reference": 43460.33365457086,
+   "selected_config": [
+    0.4,
+    0.5,
+    0.1,
+    0.1,
+    0.6,
+    0.2,
+    0.1,
+    0.5
+   ],
+   "selected_evaluation_id": "radar_objective_n8_eval_00040_f007da92",
+   "objective_value": -1439908.3807317596,
+   "improvement": 0.0,
+   "gp_fit_duration_s": 0.0,
+   "acquisition_duration_s": 0.0,
+   "n_candidates_scored": 500,
+   "block_id": "joint_all",
+   "cycle_number": 32,
+   "within_cycle_index": 0,
+   "accepted_current_config": false,
+   "attempted_evaluations": 40,
+   "elapsed_runtime_s": 224.3786254530005
+  }
+ ],
+ "runtime_measurements": {
+  "gp_fit_runtime_s": 22.38415311300014,
+  "acquisition_runtime_s": 0.19355857598930015,
+  "objective_runtime_s": 5.886873127996296,
+  "candidate_generation_runtime_s": 109.44823632557745,
+  "constraint_validation_runtime_s": 86.43569944442424,
+  "component_sum_s": 224.34852058698743,
+  "wall_runtime_s": 224.38566469299985,
+  "unattributed_overhead_s": 0.0371441060124198
+ },
+ "stopping_reason": "evaluation_budget_exhausted",
+ "initial_design_fingerprint": "849f43edf3228d660ca335bb3fc700c5230b6f792dde27707890abdb406a670e",
+ "initial_design_source": "persisted_shared_design",
+ "early_completion": "full"
+}

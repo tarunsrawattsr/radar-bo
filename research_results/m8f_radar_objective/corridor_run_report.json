@@ -1,0 +1,13 @@
+{
+ "scope": "M8D UAV corridor scenario simulation (planar, computer-based; no radar claims)",
+ "output_dir": "research_results/m8f_radar_objective",
+ "radar_objective": {
+  "execution_status": "completed",
+  "output_dir": "research_results/m8f_radar_objective/radar_objective",
+  "demo_summary_path": "research_results/m8f_radar_objective/radar_objective/demo_summary.json",
+  "per_config_status": {
+   "m8f_radar_objective_shared": "completed",
+   "m8f_radar_objective_independent": "completed"
+  }
+ }
+}

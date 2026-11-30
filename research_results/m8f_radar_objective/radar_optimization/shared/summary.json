@@ -1,0 +1,1404 @@
+{
+ "experiment_id": "m8f_radar_objective_shared",
+ "description": "M8F-M9 intended radar objective (Lu et al. Eq. (23)) on the corridor simulation; shared-start comparative study (BO architectures + shared-start random search + reference); conditional numerical demonstration",
+ "result_label": "M8F-M9 intended radar objective comparative study; conditional numerical demonstration; physical scanning chain INACTIVE; SNR0 synthetic-normalization-only; beta reproduction value; no radar performance claims",
+ "configuration": {
+  "experiment_id": "m8f_radar_objective_shared",
+  "description": "M8F-M9 intended radar objective (Lu et al. Eq. (23)) on the corridor simulation; shared-start comparative study (BO architectures + shared-start random search + reference); conditional numerical demonstration",
+  "result_label": "M8F-M9 intended radar objective comparative study; conditional numerical demonstration; physical scanning chain INACTIVE; SNR0 synthetic-normalization-only; beta reproduction value; no radar performance claims",
+  "benchmark_ids": [
+   "radar_objective_n4",
+   "radar_objective_n6",
+   "radar_objective_n8"
+  ],
+  "algorithm_ids": [
+   "joint_bo",
+   "alternating_bo",
+   "pairwise_bo",
+   "random_search_shared_start",
+   "reference"
+  ],
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "dimensions": [],
+  "initial_design": {
+   "size": 8,
+   "sampler": "seeded_uniform_feasible",
+   "mode": "explicit_shared",
+   "sharing_policy": "same_seed_with_stored_record_verification"
+  },
+  "stopping": {
+   "evaluation_budget": 40,
+   "max_bo_iterations": null,
+   "evaluations_per_block_visit": 1,
+   "cycle_patience": null,
+   "patience": null,
+   "runtime_budget_s": null,
+   "improvement_tolerance": null
+  },
+  "candidate_pool": {
+   "acquisition": "log_expected_improvement",
+   "num_acquisition_candidates": 500
+  },
+  "gp": {
+   "surrogate": "single_task_gp",
+   "kernel": "matern_5_2",
+   "matern_nu": 2.5,
+   "ard_num_dims": true,
+   "input_normalization": true,
+   "outcome_standardization": true,
+   "precision": "float64",
+   "device": "cpu",
+   "refit_per_observation": true,
+   "noise_inferred": true
+  },
+  "acquisition": {
+   "acquisition": "log_expected_improvement",
+   "num_acquisition_candidates": 500
+  },
+  "runtime_measurement": {
+   "stage_timers": true,
+   "per_iteration_diagnostics": true,
+   "per_iteration_elapsed_and_attempts": true,
+   "timer_boundary_documentation": "see framework.runtime_analysis.TIMER_BOUNDARIES"
+  },
+  "statistics": {
+   "threshold_closures": [
+    0.5,
+    0.9,
+    0.99
+   ],
+   "bootstrap_replications": 10000,
+   "bootstrap_seed": 2026,
+   "confidence_level": 0.95,
+   "paired_tie_tolerance": 1e-09,
+   "multiple_comparison_correction": "holm",
+   "audit_recompute_initial_objectives": true
+  },
+  "output_dir": "research_results/m8f_radar_objective/radar_optimization/shared",
+  "checkpoint": {
+   "enabled": true,
+   "atomic_write": true,
+   "per_run_files": true,
+   "resume": true,
+   "verify_compatibility_on_resume": true,
+   "reject_incompatible_records": true,
+   "retry_failed_runs": true
+  }
+ },
+ "status_counts": {
+  "completed": 39
+ },
+ "shared_initialization_verification": {
+  "verified": true,
+  "issues": [],
+  "groups": [
+   {
+    "benchmark_id": "radar_objective_n4",
+    "dimension": 4,
+    "seed": 0,
+    "methods": [
+     "alternating_bo",
+     "joint_bo",
+     "pairwise_bo",
+     "random_search_shared_start"
+    ],
+    "n_initial": 8,
+    "initial_config_sha256": "2b5870c5f0acb62cd214bdcff7fd845c934e80f9c4f0ae20e547d37668f8e941",
+    "identical": true,
+    "cross_method_comparison": true,
+    "single_method_authoritative_validation": false,
+    "issue_count": 0,
+    "authoritative_match": true,
+    "authoritative_fingerprint": "2b5870c5f0acb62cd214bdcff7fd845c934e80f9c4f0ae20e547d37668f8e941",
+    "authoritative_objectives_match": true
+   },
+   {
+    "benchmark_id": "radar_objective_n4",
+    "dimension": 4,
+    "seed": 1,
+    "methods": [
+     "alternating_bo",
+     "joint_bo",
+     "pairwise_bo",
+     "random_search_shared_start"
+    ],
+    "n_initial": 8,
+    "initial_config_sha256": "da575872ca899e4c9de2c9eef6f2982767038cbec50ff726b0a180fbf0ca8989",
+    "identical": true,
+    "cross_method_comparison": true,
+    "single_method_authoritative_validation": false,
+    "issue_count": 0,
+    "authoritative_match": true,
+    "authoritative_fingerprint": "da575872ca899e4c9de2c9eef6f2982767038cbec50ff726b0a180fbf0ca8989",
+    "authoritative_objectives_match": true
+   },
+   {
+    "benchmark_id": "radar_objective_n4",
+    "dimension": 4,
+    "seed": 2,
+    "methods": [
+     "alternating_bo",
+     "joint_bo",
+     "pairwise_bo",
+     "random_search_shared_start"
+    ],
+    "n_initial": 8,
+    "initial_config_sha256": "09f34abf9db31575f8916d15d6e9f374cacc7d17878ed72e0b6e41b55bce6d6d",
+    "identical": true,
+    "cross_method_comparison": true,
+    "single_method_authoritative_validation": false,
+    "issue_count": 0,
+    "authoritative_match": true,
+    "authoritative_fingerprint": "09f34abf9db31575f8916d15d6e9f374cacc7d17878ed72e0b6e41b55bce6d6d",
+    "authoritative_objectives_match": true
+   },
+   {
+    "benchmark_id": "radar_objective_n6",
+    "dimension": 6,
+    "seed": 0,
+    "methods": [
+     "alternating_bo",
+     "joint_bo",
+     "pairwise_bo",
+     "random_search_shared_start"
+    ],
+    "n_initial": 8,
+    "initial_config_sha256": "b28122a575ecad60710383b83b8ffc58fcb95efc72eb94023b75a2b59d89bfa5",
+    "identical": true,
+    "cross_method_comparison": true,
+    "single_method_authoritative_validation": false,
+    "issue_count": 0,
+    "authoritative_match": true,
+    "authoritative_fingerprint": "b28122a575ecad60710383b83b8ffc58fcb95efc72eb94023b75a2b59d89bfa5",
+    "authoritative_objectives_match": true
+   },
+   {
+    "benchmark_id": "radar_objective_n6",
+    "dimension": 6,
+    "seed": 1,
+    "methods": [
+     "alternating_bo",
+     "joint_bo",
+     "pairwise_bo",
+     "random_search_shared_start"
+    ],
+    "n_initial": 8,
+    "initial_config_sha256": "6a861e8e77d14a7373ec02663af1f8048fa3591a8c8e48e17094acfeea4ae30e",
+    "identical": true,
+    "cross_method_comparison": true,
+    "single_method_authoritative_validation": false,
+    "issue_count": 0,
+    "authoritative_match": true,
+    "authoritative_fingerprint": "6a861e8e77d14a7373ec02663af1f8048fa3591a8c8e48e17094acfeea4ae30e",
+    "authoritative_objectives_match": true
+   },
+   {
+    "benchmark_id": "radar_objective_n6",
+    "dimension": 6,
+    "seed": 2,
+    "methods": [
+     "alternating_bo",
+     "joint_bo",
+     "pairwise_bo",
+     "random_search_shared_start"
+    ],
+    "n_initial": 8,
+    "initial_config_sha256": "df9382d71976b6ab6bd270da3d6835f9fa967be1c113f45c89aaebda4db5a2a8",
+    "identical": true,
+    "cross_method_comparison": true,
+    "single_method_authoritative_validation": false,
+    "issue_count": 0,
+    "authoritative_match": true,
+    "authoritative_fingerprint": "df9382d71976b6ab6bd270da3d6835f9fa967be1c113f45c89aaebda4db5a2a8",
+    "authoritative_objectives_match": true
+   },
+   {
+    "benchmark_id": "radar_objective_n8",
+    "dimension": 8,
+    "seed": 0,
+    "methods": [
+     "alternating_bo",
+     "joint_bo",
+     "pairwise_bo",
+     "random_search_shared_start"
+    ],
+    "n_initial": 8,
+    "initial_config_sha256": "97cc32e6204ab8dad1489f589508e79a25f780a19c7366bc5ba4404fe5b41853",
+    "identical": true,
+    "cross_method_comparison": true,
+    "single_method_authoritative_validation": false,
+    "issue_count": 0,
+    "authoritative_match": true,
+    "authoritative_fingerprint": "97cc32e6204ab8dad1489f589508e79a25f780a19c7366bc5ba4404fe5b41853",
+    "authoritative_objectives_match": true
+   },
+   {
+    "benchmark_id": "radar_objective_n8",
+    "dimension": 8,
+    "seed": 1,
+    "methods": [
+     "alternating_bo",
+     "joint_bo",
+     "pairwise_bo",
+     "random_search_shared_start"
+    ],
+    "n_initial": 8,
+    "initial_config_sha256": "849f43edf3228d660ca335bb3fc700c5230b6f792dde27707890abdb406a670e",
+    "identical": true,
+    "cross_method_comparison": true,
+    "single_method_authoritative_validation": false,
+    "issue_count": 0,
+    "authoritative_match": true,
+    "authoritative_fingerprint": "849f43edf3228d660ca335bb3fc700c5230b6f792dde27707890abdb406a670e",
+    "authoritative_objectives_match": true
+   },
+   {
+    "benchmark_id": "radar_objective_n8",
+    "dimension": 8,
+    "seed": 2,
+    "methods": [
+     "alternating_bo",
+     "joint_bo",
+     "pairwise_bo",
+     "random_search_shared_start"
+    ],
+    "n_initial": 8,
+    "initial_config_sha256": "0bda55ea9dbb0f470d3da25ef5ce549d1912bc6875a300d207d217c87c879396",
+    "identical": true,
+    "cross_method_comparison": true,
+    "single_method_authoritative_validation": false,
+    "issue_count": 0,
+    "authoritative_match": true,
+    "authoritative_fingerprint": "0bda55ea9dbb0f470d3da25ef5ce549d1912bc6875a300d207d217c87c879396",
+    "authoritative_objectives_match": true
+   }
+  ],
+  "excluded_no_initial_design_phase": [],
+  "policy_note": "plain random search has no initial-design phase by construction; shared-initial-design fairness applies to the BO methods and the shared-start random search; every method is validated directly against the persisted authoritative design (rows, fingerprint, and on deterministic problems recomputed objectives), cross-method comparison is reported separately from single-method authoritative validation, and missing required records are identified from the requested run manifest",
+  "audit_objective_evaluations": 72,
+  "optimization_objective_evaluations_note": "audit evaluations above are separate from optimization objective calls; audit values never enter the GP dataset or any run's budget"
+ },
+ "analysis": {
+  "incomplete_records_excluded": 0,
+  "radar_objective_n4": {
+   "per_method": {
+    "alternating_bo": {
+     "n_valid_runs": 3,
+     "final_objective": {
+      "n": 3,
+      "mean": -159682.17332436226,
+      "median": -159682.17332436226,
+      "stdev": 0.0,
+      "min": -159682.17332436226,
+      "max": -159682.17332436226,
+      "iqr": 0.0
+     },
+     "gap": {
+      "label": "simple_regret",
+      "mean": 0.0,
+      "median": 0.0,
+      "exceeds_reference_runs": 0
+     },
+     "normalized_gap_closure": {
+      "values": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "undefined_reasons": [],
+      "mean": 1.0
+     },
+     "threshold_analysis": [
+      {
+       "fraction": 0.5,
+       "runs_reached": "3/3",
+       "successful_evaluations_required_mean": 9.0,
+       "attempted_evaluations_required_mean": 17.0,
+       "wall_clock_s_required_mean": 59.2363816950004
+      },
+      {
+       "fraction": 0.9,
+       "runs_reached": "3/3",
+       "successful_evaluations_required_mean": 16.0,
+       "attempted_evaluations_required_mean": 24.0,
+       "wall_clock_s_required_mean": 104.17337285133333
+      },
+      {
+       "fraction": 0.99,
+       "runs_reached": "3/3",
+       "successful_evaluations_required_mean": 18.0,
+       "attempted_evaluations_required_mean": 26.0,
+       "wall_clock_s_required_mean": 117.0750439813334
+      }
+     ],
+     "evaluation_failure_frequency": 0.0,
+     "runtime_decomposition_mean_s": {
+      "gp_fit_runtime_s": 7.650088652333882,
+      "acquisition_runtime_s": 0.16986038066443143,
+      "objective_runtime_s": 3.083470366334344,
+      "candidate_generation_runtime_s": 165.54223939619382,
+      "constraint_validation_runtime_s": 32.252592686473996
+     },
+     "unattributed_overhead_mean_s": 0.026165267666328873,
+     "wall_runtime_mean_s": 208.7244167496668,
+     "stopping_reasons": [
+      "evaluation_budget_exhausted"
+     ]
+    },
+    "joint_bo": {
+     "n_valid_runs": 3,
+     "final_objective": {
+      "n": 3,
+      "mean": -184782.24341061406,
+      "median": -172344.47439168952,
+      "stdev": 21612.16788625858,
+      "min": -209737.7825605861,
+      "max": -172264.4732795665,
+      "iqr": 18736.654640509805
+     },
+     "gap": {
+      "label": "simple_regret",
+      "mean": 25100.070086251788,
+      "median": 12662.301067327266,
+      "exceeds_reference_runs": 0
+     },
+     "normalized_gap_closure": {
+      "values": [
+       0.748633566803163,
+       0.7791429715380997,
+       0.8485231052793694
+      ],
+      "undefined_reasons": [],
+      "mean": 0.7920998812068772
+     },
+     "threshold_analysis": [
+      {
+       "fraction": 0.5,
+       "runs_reached": "3/3",
+       "successful_evaluations_required_mean": 7.0,
+       "attempted_evaluations_required_mean": 15.0,
+       "wall_clock_s_required_mean": 7.344228163333355
+      },
+      {
+       "fraction": 0.9,
+       "runs_reached": "0/3",
+       "successful_evaluations_required_mean": null,
+       "attempted_evaluations_required_mean": null,
+       "wall_clock_s_required_mean": null
+      },
+      {
+       "fraction": 0.99,
+       "runs_reached": "0/3",
+       "successful_evaluations_required_mean": null,
+       "attempted_evaluations_required_mean": null,
+       "wall_clock_s_required_mean": null
+      }
+     ],
+     "evaluation_failure_frequency": 0.0,
+     "runtime_decomposition_mean_s": {
+      "gp_fit_runtime_s": 7.0292382336671535,
+      "acquisition_runtime_s": 0.1931302893335669,
+      "objective_runtime_s": 3.133509007001218,
+      "candidate_generation_runtime_s": 17.441957383636993,
+      "constraint_validation_runtime_s": 1.0215772290306024
+     },
+     "unattributed_overhead_mean_s": 0.04055557599713211,
+     "wall_runtime_mean_s": 28.859967718666667,
+     "stopping_reasons": [
+      "evaluation_budget_exhausted"
+     ]
+    },
+    "pairwise_bo": {
+     "n_valid_runs": 3,
+     "final_objective": {
+      "n": 3,
+      "mean": -159682.17332436226,
+      "median": -159682.17332436226,
+      "stdev": 0.0,
+      "min": -159682.17332436226,
+      "max": -159682.17332436226,
+      "iqr": 0.0
+     },
+     "gap": {
+      "label": "simple_regret",
+      "mean": 0.0,
+      "median": 0.0,
+      "exceeds_reference_runs": 0
+     },
+     "normalized_gap_closure": {
+      "values": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "undefined_reasons": [],
+      "mean": 1.0
+     },
+     "threshold_analysis": [
+      {
+       "fraction": 0.5,
+       "runs_reached": "3/3",
+       "successful_evaluations_required_mean": 7.666666666666667,
+       "attempted_evaluations_required_mean": 15.666666666666666,
+       "wall_clock_s_required_mean": 49.24236205866691
+      },
+      {
+       "fraction": 0.9,
+       "runs_reached": "3/3",
+       "successful_evaluations_required_mean": 10.666666666666666,
+       "attempted_evaluations_required_mean": 18.666666666666668,
+       "wall_clock_s_required_mean": 67.6521946290001
+      },
+      {
+       "fraction": 0.99,
+       "runs_reached": "3/3",
+       "successful_evaluations_required_mean": 11.666666666666666,
+       "attempted_evaluations_required_mean": 19.666666666666668,
+       "wall_clock_s_required_mean": 73.82062045800012
+      }
+     ],
+     "evaluation_failure_frequency": 0.0,
+     "runtime_decomposition_mean_s": {
+      "gp_fit_runtime_s": 6.921806306668259,
+      "acquisition_runtime_s": 0.1616696489994259,
+      "objective_runtime_s": 3.018026979333323,
+      "candidate_generation_runtime_s": 163.2539482892213,
+      "constraint_validation_runtime_s": 31.73282691478077
+     },
+     "unattributed_overhead_mean_s": 0.024465068330149126,
+     "wall_runtime_mean_s": 205.11274320733324,
+     "stopping_reasons": [
+      "evaluation_budget_exhausted"
+     ]
+    },
+    "random_search_shared_start": {
+     "n_valid_runs": 3,
+     "final_objective": {
+      "n": 3,
+      "mean": -242677.38608719246,
+      "median": -243274.46699185786,
+      "stdev": 32645.158566374696,
+      "min": -275019.9087091334,
+      "max": -209737.7825605861,
+      "iqr": 32641.06307427364
+     },
+     "gap": {
+      "label": "simple_regret",
+      "mean": 82995.2127628302,
+      "median": 83592.2936674956,
+      "exceeds_reference_runs": 0
+     },
+     "normalized_gap_closure": {
+      "values": [
+       0.8713407344699714,
+       0.8648236619848446,
+       0.32113395390089816
+      ],
+      "undefined_reasons": [],
+      "mean": 0.6857661167852381
+     },
+     "threshold_analysis": [
+      {
+       "fraction": 0.5,
+       "runs_reached": "2/3",
+       "successful_evaluations_required_mean": 2.0,
+       "attempted_evaluations_required_mean": null,
+       "wall_clock_s_required_mean": null
+      },
+      {
+       "fraction": 0.9,
+       "runs_reached": "0/3",
+       "successful_evaluations_required_mean": null,
+       "attempted_evaluations_required_mean": null,
+       "wall_clock_s_required_mean": null
+      },
+      {
+       "fraction": 0.99,
+       "runs_reached": "0/3",
+       "successful_evaluations_required_mean": null,
+       "attempted_evaluations_required_mean": null,
+       "wall_clock_s_required_mean": null
+      }
+     ],
+     "evaluation_failure_frequency": 0.0,
+     "runtime_decomposition_mean_s": {},
+     "unattributed_overhead_mean_s": 3.227736998999717,
+     "wall_runtime_mean_s": 3.227736998999717,
+     "stopping_reasons": [
+      "evaluation_budget_exhausted"
+     ]
+    }
+   },
+   "paired_comparisons": {
+    "alternating_bo_vs_joint_bo": {
+     "seeds": [
+      0,
+      1,
+      2
+     ],
+     "missing_seeds": [],
+     "n_pairs": 3,
+     "mean_difference": 25100.070086251788,
+     "median_difference": 12662.301067327266,
+     "wins": 3,
+     "losses": 0,
+     "ties": 0,
+     "tie_tolerance": 1e-09,
+     "effect_size_dz": 1.1613860404171152,
+     "bootstrap_ci": {
+      "lower": 12582.299955204246,
+      "upper": 50055.609236223856,
+      "confidence_level": 0.95,
+      "replications": 10000,
+      "bootstrap_seed": 2026,
+      "note": "uncertainty from ten runs is descriptive only; a narrow interval is NOT evidence of universal superiority (item 21 limitation)"
+     },
+     "wilcoxon": {
+      "statistic": 0.0,
+      "p_value": 0.25,
+      "n_used": 3,
+      "n_zero_differences": 0,
+      "valid": true,
+      "documentation": {
+       "null_hypothesis": "the median of the paired per-seed differences is zero",
+       "alternative_hypothesis": "the median of the paired per-seed differences is not zero (two-sided)",
+       "zero_difference_handling": "zero differences are DROPPED (scipy zero_method='wilcox') and reduce the effective sample size",
+       "tie_handling": "equal absolute differences receive averaged ranks (scipy normal-approximation fallback when ties/zeroes are present)",
+       "assumptions": "paired differences are treated as (approximately) symmetrically distributed around the median; n is small (10), so exact-vs-approximate mode follows scipy 'auto'",
+       "policy": "p-values COMPLEMENT effect sizes and bootstrap intervals; no practical significance is inferred from p-values alone (item 22)"
+      },
+      "p_value_holm_adjusted": 0.75
+     }
+    },
+    "pairwise_bo_vs_joint_bo": {
+     "seeds": [
+      0,
+      1,
+      2
+     ],
+     "missing_seeds": [],
+     "n_pairs": 3,
+     "mean_difference": 25100.070086251788,
+     "median_difference": 12662.301067327266,
+     "wins": 3,
+     "losses": 0,
+     "ties": 0,
+     "tie_tolerance": 1e-09,
+     "effect_size_dz": 1.1613860404171152,
+     "bootstrap_ci": {
+      "lower": 12582.299955204246,
+      "upper": 50055.609236223856,
+      "confidence_level": 0.95,
+      "replications": 10000,
+      "bootstrap_seed": 2026,
+      "note": "uncertainty from ten runs is descriptive only; a narrow interval is NOT evidence of universal superiority (item 21 limitation)"
+     },
+     "wilcoxon": {
+      "statistic": 0.0,
+      "p_value": 0.25,
+      "n_used": 3,
+      "n_zero_differences": 0,
+      "valid": true,
+      "documentation": {
+       "null_hypothesis": "the median of the paired per-seed differences is zero",
+       "alternative_hypothesis": "the median of the paired per-seed differences is not zero (two-sided)",
+       "zero_difference_handling": "zero differences are DROPPED (scipy zero_method='wilcox') and reduce the effective sample size",
+       "tie_handling": "equal absolute differences receive averaged ranks (scipy normal-approximation fallback when ties/zeroes are present)",
+       "assumptions": "paired differences are treated as (approximately) symmetrically distributed around the median; n is small (10), so exact-vs-approximate mode follows scipy 'auto'",
+       "policy": "p-values COMPLEMENT effect sizes and bootstrap intervals; no practical significance is inferred from p-values alone (item 22)"
+      },
+      "p_value_holm_adjusted": 0.75
+     }
+    },
+    "random_search_shared_start_vs_joint_bo": {
+     "seeds": [
+      0,
+      1,
+      2
+     ],
+     "missing_seeds": [],
+     "n_pairs": 3,
+     "mean_difference": -57895.142676578405,
+     "median_difference": -65282.12614854728,
+     "wins": 0,
+     "losses": 3,
+     "ties": 0,
+     "tie_tolerance": 1e-09,
+     "effect_size_dz": -3.2325850177942894,
+     "bootstrap_ci": {
+      "lower": -70929.99260016833,
+      "upper": -37473.30928101961,
+      "confidence_level": 0.95,
+      "replications": 10000,
+      "bootstrap_seed": 2026,
+      "note": "uncertainty from ten runs is descriptive only; a narrow interval is NOT evidence of universal superiority (item 21 limitation)"
+     },
+     "wilcoxon": {
+      "statistic": 0.0,
+      "p_value": 0.25,
+      "n_used": 3,
+      "n_zero_differences": 0,
+      "valid": true,
+      "documentation": {
+       "null_hypothesis": "the median of the paired per-seed differences is zero",
+       "alternative_hypothesis": "the median of the paired per-seed differences is not zero (two-sided)",
+       "zero_difference_handling": "zero differences are DROPPED (scipy zero_method='wilcox') and reduce the effective sample size",
+       "tie_handling": "equal absolute differences receive averaged ranks (scipy normal-approximation fallback when ties/zeroes are present)",
+       "assumptions": "paired differences are treated as (approximately) symmetrically distributed around the median; n is small (10), so exact-vs-approximate mode follows scipy 'auto'",
+       "policy": "p-values COMPLEMENT effect sizes and bootstrap intervals; no practical significance is inferred from p-values alone (item 22)"
+      },
+      "p_value_holm_adjusted": 0.75
+     }
+    }
+   }
+  },
+  "radar_objective_n6": {
+   "per_method": {
+    "alternating_bo": {
+     "n_valid_runs": 3,
+     "final_objective": {
+      "n": 3,
+      "mean": -671763.6976449854,
+      "median": -667939.7995266217,
+      "stdev": 6623.185823973147,
+      "min": -679411.4938817131,
+      "max": -667939.7995266217,
+      "iqr": 5735.847177545656
+     },
+     "gap": {
+      "label": "simple_regret",
+      "mean": 4379.200918420218,
+      "median": 555.3028000564082,
+      "exceeds_reference_runs": 0
+     },
+     "normalized_gap_closure": {
+      "values": [
+       0.9966838400488234,
+       0.9520801509132809,
+       0.9973958117645051
+      ],
+      "undefined_reasons": [],
+      "mean": 0.9820532675755365
+     },
+     "threshold_analysis": [
+      {
+       "fraction": 0.5,
+       "runs_reached": "3/3",
+       "successful_evaluations_required_mean": 9.666666666666666,
+       "attempted_evaluations_required_mean": 17.666666666666668,
+       "wall_clock_s_required_mean": 40.54247860066698
+      },
+      {
+       "fraction": 0.9,
+       "runs_reached": "3/3",
+       "successful_evaluations_required_mean": 23.666666666666668,
+       "attempted_evaluations_required_mean": 31.666666666666668,
+       "wall_clock_s_required_mean": 105.46782872900015
+      },
+      {
+       "fraction": 0.99,
+       "runs_reached": "2/3",
+       "successful_evaluations_required_mean": 27.0,
+       "attempted_evaluations_required_mean": 35.0,
+       "wall_clock_s_required_mean": 152.63565995650015
+      }
+     ],
+     "evaluation_failure_frequency": 0.0,
+     "runtime_decomposition_mean_s": {
+      "gp_fit_runtime_s": 11.002954921333489,
+      "acquisition_runtime_s": 0.19476505799927205,
+      "objective_runtime_s": 4.510148279999764,
+      "candidate_generation_runtime_s": 124.33485948148034,
+      "constraint_validation_runtime_s": 17.4671846705193
+     },
+     "unattributed_overhead_mean_s": 0.038301959001122064,
+     "wall_runtime_mean_s": 157.54821437033328,
+     "stopping_reasons": [
+      "evaluation_budget_exhausted"
+     ]
+    },
+    "joint_bo": {
+     "n_valid_runs": 3,
+     "final_objective": {
+      "n": 3,
+      "mean": -731808.8938469817,
+      "median": -739736.6363459366,
+      "stdev": 34351.819451830524,
+      "min": -761503.7610439147,
+      "max": -694186.284151094,
+      "iqr": 33658.738446410396
+     },
+     "gap": {
+      "label": "simple_regret",
+      "mean": 64424.39712041648,
+      "median": 72352.13961937127,
+      "exceeds_reference_runs": 0
+     },
+     "normalized_gap_closure": {
+      "values": [
+       0.839944956034539,
+       0.6249952599090833,
+       0.6606921650845072
+      ],
+      "undefined_reasons": [],
+      "mean": 0.7085441270093765
+     },
+     "threshold_analysis": [
+      {
+       "fraction": 0.5,
+       "runs_reached": "3/3",
+       "successful_evaluations_required_mean": 8.333333333333334,
+       "attempted_evaluations_required_mean": 16.333333333333332,
+       "wall_clock_s_required_mean": 11.93949985933341
+      },
+      {
+       "fraction": 0.9,
+       "runs_reached": "0/3",
+       "successful_evaluations_required_mean": null,
+       "attempted_evaluations_required_mean": null,
+       "wall_clock_s_required_mean": null
+      },
+      {
+       "fraction": 0.99,
+       "runs_reached": "0/3",
+       "successful_evaluations_required_mean": null,
+       "attempted_evaluations_required_mean": null,
+       "wall_clock_s_required_mean": null
+      }
+     ],
+     "evaluation_failure_frequency": 0.0,
+     "runtime_decomposition_mean_s": {
+      "gp_fit_runtime_s": 9.082283353332363,
+      "acquisition_runtime_s": 0.1820728176674796,
+      "objective_runtime_s": 4.355810944332006,
+      "candidate_generation_runtime_s": 20.79914879836876,
+      "constraint_validation_runtime_s": 5.157373742964713
+     },
+     "unattributed_overhead_mean_s": 0.03318920266792702,
+     "wall_runtime_mean_s": 39.60987885933324,
+     "stopping_reasons": [
+      "evaluation_budget_exhausted"
+     ]
+    },
+    "pairwise_bo": {
+     "n_valid_runs": 3,
+     "final_objective": {
+      "n": 3,
+      "mean": -667384.4967265653,
+      "median": -667384.4967265653,
+      "stdev": 0.0,
+      "min": -667384.4967265653,
+      "max": -667384.4967265653,
+      "iqr": 0.0
+     },
+     "gap": {
+      "label": "simple_regret",
+      "mean": 0.0,
+      "median": 0.0,
+      "exceeds_reference_runs": 0
+     },
+     "normalized_gap_closure": {
+      "values": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "undefined_reasons": [],
+      "mean": 1.0
+     },
+     "threshold_analysis": [
+      {
+       "fraction": 0.5,
+       "runs_reached": "3/3",
+       "successful_evaluations_required_mean": 10.333333333333334,
+       "attempted_evaluations_required_mean": 18.333333333333332,
+       "wall_clock_s_required_mean": 58.170365509666226
+      },
+      {
+       "fraction": 0.9,
+       "runs_reached": "3/3",
+       "successful_evaluations_required_mean": 17.333333333333332,
+       "attempted_evaluations_required_mean": 25.333333333333332,
+       "wall_clock_s_required_mean": 97.03862107299999
+      },
+      {
+       "fraction": 0.99,
+       "runs_reached": "3/3",
+       "successful_evaluations_required_mean": 24.333333333333332,
+       "attempted_evaluations_required_mean": 32.333333333333336,
+       "wall_clock_s_required_mean": 134.48415841799942
+      }
+     ],
+     "evaluation_failure_frequency": 0.0,
+     "runtime_decomposition_mean_s": {
+      "gp_fit_runtime_s": 10.876948106336082,
+      "acquisition_runtime_s": 0.17128146533195832,
+      "objective_runtime_s": 4.5124026643303905,
+      "candidate_generation_runtime_s": 122.8857487277046,
+      "constraint_validation_runtime_s": 39.152269030961484
+     },
+     "unattributed_overhead_mean_s": 0.027537139668614447,
+     "wall_runtime_mean_s": 177.62618713433312,
+     "stopping_reasons": [
+      "evaluation_budget_exhausted"
+     ]
+    },
+    "random_search_shared_start": {
+     "n_valid_runs": 3,
+     "final_objective": {
+      "n": 3,
+      "mean": -768939.0548988427,
+      "median": -768352.0468511251,
+      "stdev": 47557.91319148402,
+      "min": -816787.7549930855,
+      "max": -721677.3628523175,
+      "iqr": 47555.196070384
+     },
+     "gap": {
+      "label": "simple_regret",
+      "mean": 101554.55817227741,
+      "median": 100967.55012455978,
+      "exceeds_reference_runs": 0
+     },
+     "normalized_gap_closure": {
+      "values": [
+       0.7168349155404302,
+       0.8847157974014135,
+       0.7377192363523589
+      ],
+      "undefined_reasons": [],
+      "mean": 0.7797566497647342
+     },
+     "threshold_analysis": [
+      {
+       "fraction": 0.5,
+       "runs_reached": "3/3",
+       "successful_evaluations_required_mean": 9.0,
+       "attempted_evaluations_required_mean": null,
+       "wall_clock_s_required_mean": null
+      },
+      {
+       "fraction": 0.9,
+       "runs_reached": "0/3",
+       "successful_evaluations_required_mean": null,
+       "attempted_evaluations_required_mean": null,
+       "wall_clock_s_required_mean": null
+      },
+      {
+       "fraction": 0.99,
+       "runs_reached": "0/3",
+       "successful_evaluations_required_mean": null,
+       "attempted_evaluations_required_mean": null,
+       "wall_clock_s_required_mean": null
+      }
+     ],
+     "evaluation_failure_frequency": 0.0,
+     "runtime_decomposition_mean_s": {},
+     "unattributed_overhead_mean_s": 4.707012745666968,
+     "wall_runtime_mean_s": 4.707012745666968,
+     "stopping_reasons": [
+      "evaluation_budget_exhausted"
+     ]
+    }
+   },
+   "paired_comparisons": {
+    "alternating_bo_vs_joint_bo": {
+     "seeds": [
+      0,
+      1,
+      2
+     ],
+     "missing_seeds": [],
+     "n_pairs": 3,
+     "mean_difference": 60045.19620199626,
+     "median_difference": 71796.83681931486,
+     "wins": 3,
+     "losses": 0,
+     "ties": 0,
+     "tie_tolerance": 1e-09,
+     "effect_size_dz": 2.0203801335798133,
+     "bootstrap_ci": {
+      "lower": 26246.48462447233,
+      "upper": 82092.26716220158,
+      "confidence_level": 0.95,
+      "replications": 10000,
+      "bootstrap_seed": 2026,
+      "note": "uncertainty from ten runs is descriptive only; a narrow interval is NOT evidence of universal superiority (item 21 limitation)"
+     },
+     "wilcoxon": {
+      "statistic": 0.0,
+      "p_value": 0.25,
+      "n_used": 3,
+      "n_zero_differences": 0,
+      "valid": true,
+      "documentation": {
+       "null_hypothesis": "the median of the paired per-seed differences is zero",
+       "alternative_hypothesis": "the median of the paired per-seed differences is not zero (two-sided)",
+       "zero_difference_handling": "zero differences are DROPPED (scipy zero_method='wilcox') and reduce the effective sample size",
+       "tie_handling": "equal absolute differences receive averaged ranks (scipy normal-approximation fallback when ties/zeroes are present)",
+       "assumptions": "paired differences are treated as (approximately) symmetrically distributed around the median; n is small (10), so exact-vs-approximate mode follows scipy 'auto'",
+       "policy": "p-values COMPLEMENT effect sizes and bootstrap intervals; no practical significance is inferred from p-values alone (item 22)"
+      },
+      "p_value_holm_adjusted": 0.75
+     }
+    },
+    "pairwise_bo_vs_joint_bo": {
+     "seeds": [
+      0,
+      1,
+      2
+     ],
+     "missing_seeds": [],
+     "n_pairs": 3,
+     "mean_difference": 64424.39712041648,
+     "median_difference": 72352.13961937127,
+     "wins": 3,
+     "losses": 0,
+     "ties": 0,
+     "tie_tolerance": 1e-09,
+     "effect_size_dz": 1.8754289626712468,
+     "bootstrap_ci": {
+      "lower": 26801.78742452874,
+      "upper": 94119.26431734941,
+      "confidence_level": 0.95,
+      "replications": 10000,
+      "bootstrap_seed": 2026,
+      "note": "uncertainty from ten runs is descriptive only; a narrow interval is NOT evidence of universal superiority (item 21 limitation)"
+     },
+     "wilcoxon": {
+      "statistic": 0.0,
+      "p_value": 0.25,
+      "n_used": 3,
+      "n_zero_differences": 0,
+      "valid": true,
+      "documentation": {
+       "null_hypothesis": "the median of the paired per-seed differences is zero",
+       "alternative_hypothesis": "the median of the paired per-seed differences is not zero (two-sided)",
+       "zero_difference_handling": "zero differences are DROPPED (scipy zero_method='wilcox') and reduce the effective sample size",
+       "tie_handling": "equal absolute differences receive averaged ranks (scipy normal-approximation fallback when ties/zeroes are present)",
+       "assumptions": "paired differences are treated as (approximately) symmetrically distributed around the median; n is small (10), so exact-vs-approximate mode follows scipy 'auto'",
+       "policy": "p-values COMPLEMENT effect sizes and bootstrap intervals; no practical significance is inferred from p-values alone (item 22)"
+      },
+      "p_value_holm_adjusted": 0.75
+     }
+    },
+    "random_search_shared_start_vs_joint_bo": {
+     "seeds": [
+      0,
+      1,
+      2
+     ],
+     "missing_seeds": [],
+     "n_pairs": 3,
+     "mean_difference": -37130.16105186093,
+     "median_difference": -28615.410505188513,
+     "wins": 1,
+     "losses": 2,
+     "ties": 0,
+     "tie_tolerance": 1e-09,
+     "effect_size_dz": -0.45531654762760415,
+     "bootstrap_ci": {
+      "lower": -122601.47084199148,
+      "upper": 39826.398191597196,
+      "confidence_level": 0.95,
+      "replications": 10000,
+      "bootstrap_seed": 2026,
+      "note": "uncertainty from ten runs is descriptive only; a narrow interval is NOT evidence of universal superiority (item 21 limitation)"
+     },
+     "wilcoxon": {
+      "statistic": 2.0,
+      "p_value": 0.75,
+      "n_used": 3,
+      "n_zero_differences": 0,
+      "valid": true,
+      "documentation": {
+       "null_hypothesis": "the median of the paired per-seed differences is zero",
+       "alternative_hypothesis": "the median of the paired per-seed differences is not zero (two-sided)",
+       "zero_difference_handling": "zero differences are DROPPED (scipy zero_method='wilcox') and reduce the effective sample size",
+       "tie_handling": "equal absolute differences receive averaged ranks (scipy normal-approximation fallback when ties/zeroes are present)",
+       "assumptions": "paired differences are treated as (approximately) symmetrically distributed around the median; n is small (10), so exact-vs-approximate mode follows scipy 'auto'",
+       "policy": "p-values COMPLEMENT effect sizes and bootstrap intervals; no practical significance is inferred from p-values alone (item 22)"
+      },
+      "p_value_holm_adjusted": 0.75
+     }
+    }
+   }
+  },
+  "radar_objective_n8": {
+   "per_method": {
+    "alternating_bo": {
+     "n_valid_runs": 3,
+     "final_objective": {
+      "n": 3,
+      "mean": -1174204.266062535,
+      "median": -1171752.4151247628,
+      "stdev": 16398.132913822654,
+      "min": -1191690.2678932839,
+      "max": -1159170.1151695587,
+      "iqr": 16260.076361862477
+     },
+     "gap": {
+      "label": "simple_regret",
+      "mean": 16178.814958357252,
+      "median": 13726.964020584943,
+      "exceeds_reference_runs": 0
+     },
+     "normalized_gap_closure": {
+      "values": [
+       0.9949625975400337,
+       0.8939454876369332,
+       0.8659829151311301
+      ],
+      "undefined_reasons": [],
+      "mean": 0.918297000102699
+     },
+     "threshold_analysis": [
+      {
+       "fraction": 0.5,
+       "runs_reached": "3/3",
+       "successful_evaluations_required_mean": 13.666666666666666,
+       "attempted_evaluations_required_mean": 21.666666666666668,
+       "wall_clock_s_required_mean": 30.873514760666392
+      },
+      {
+       "fraction": 0.9,
+       "runs_reached": "1/3",
+       "successful_evaluations_required_mean": 23.0,
+       "attempted_evaluations_required_mean": 31.0,
+       "wall_clock_s_required_mean": 44.65401750700039
+      },
+      {
+       "fraction": 0.99,
+       "runs_reached": "1/3",
+       "successful_evaluations_required_mean": 23.0,
+       "attempted_evaluations_required_mean": 31.0,
+       "wall_clock_s_required_mean": 44.65401750700039
+      }
+     ],
+     "evaluation_failure_frequency": 0.0,
+     "runtime_decomposition_mean_s": {
+      "gp_fit_runtime_s": 22.982441893662934,
+      "acquisition_runtime_s": 0.19399676233115315,
+      "objective_runtime_s": 6.074883854000291,
+      "candidate_generation_runtime_s": 29.738947331325107,
+      "constraint_validation_runtime_s": 16.68599802567648
+     },
+     "unattributed_overhead_mean_s": 0.03810725733759076,
+     "wall_runtime_mean_s": 75.71437512433356,
+     "stopping_reasons": [
+      "evaluation_budget_exhausted"
+     ]
+    },
+    "joint_bo": {
+     "n_valid_runs": 3,
+     "final_objective": {
+      "n": 3,
+      "mean": -1217186.9654260015,
+      "median": -1215042.8142414934,
+      "stdev": 16875.727059110934,
+      "min": -1235032.2972777626,
+      "max": -1201485.7847587487,
+      "iqr": 16773.2562595068
+     },
+     "gap": {
+      "label": "simple_regret",
+      "mean": 59161.514321823684,
+      "median": 57017.36313731549,
+      "exceeds_reference_runs": 0
+     },
+     "normalized_gap_closure": {
+      "values": [
+       0.6611106366652604,
+       0.6642254991009086,
+       0.7730181975312124
+      ],
+      "undefined_reasons": [],
+      "mean": 0.6994514444324604
+     },
+     "threshold_analysis": [
+      {
+       "fraction": 0.5,
+       "runs_reached": "3/3",
+       "successful_evaluations_required_mean": 12.666666666666666,
+       "attempted_evaluations_required_mean": 20.666666666666668,
+       "wall_clock_s_required_mean": 93.24646675633387
+      },
+      {
+       "fraction": 0.9,
+       "runs_reached": "0/3",
+       "successful_evaluations_required_mean": null,
+       "attempted_evaluations_required_mean": null,
+       "wall_clock_s_required_mean": null
+      },
+      {
+       "fraction": 0.99,
+       "runs_reached": "0/3",
+       "successful_evaluations_required_mean": null,
+       "attempted_evaluations_required_mean": null,
+       "wall_clock_s_required_mean": null
+      }
+     ],
+     "evaluation_failure_frequency": 0.0,
+     "runtime_decomposition_mean_s": {
+      "gp_fit_runtime_s": 22.813917360336443,
+      "acquisition_runtime_s": 0.19209119032954428,
+      "objective_runtime_s": 5.916133435000423,
+      "candidate_generation_runtime_s": 113.52214330344516,
+      "constraint_validation_runtime_s": 90.13801826354756
+     },
+     "unattributed_overhead_mean_s": 0.03702716900746358,
+     "wall_runtime_mean_s": 232.6193307216666,
+     "stopping_reasons": [
+      "evaluation_budget_exhausted"
+     ]
+    },
+    "pairwise_bo": {
+     "n_valid_runs": 3,
+     "final_objective": {
+      "n": 3,
+      "mean": -1168282.410608459,
+      "median": -1170052.4482593257,
+      "stdev": 9496.475506836898,
+      "min": -1176769.332461873,
+      "max": -1158025.4511041779,
+      "iqr": 9371.940678847488
+     },
+     "gap": {
+      "label": "simple_regret",
+      "mean": 10256.959504281016,
+      "median": 12026.997155147837,
+      "exceeds_reference_runs": 0
+     },
+     "normalized_gap_closure": {
+      "values": [
+       1.0,
+       0.8551847885518945,
+       0.9521214356057125
+      ],
+      "undefined_reasons": [],
+      "mean": 0.935768741385869
+     },
+     "threshold_analysis": [
+      {
+       "fraction": 0.5,
+       "runs_reached": "3/3",
+       "successful_evaluations_required_mean": 11.666666666666666,
+       "attempted_evaluations_required_mean": 19.666666666666668,
+       "wall_clock_s_required_mean": 45.56943028800075
+      },
+      {
+       "fraction": 0.9,
+       "runs_reached": "2/3",
+       "successful_evaluations_required_mean": 27.5,
+       "attempted_evaluations_required_mean": 35.5,
+       "wall_clock_s_required_mean": 112.79226789650056
+      },
+      {
+       "fraction": 0.99,
+       "runs_reached": "1/3",
+       "successful_evaluations_required_mean": 27.0,
+       "attempted_evaluations_required_mean": 35.0,
+       "wall_clock_s_required_mean": 114.00547482300135
+      }
+     ],
+     "evaluation_failure_frequency": 0.0,
+     "runtime_decomposition_mean_s": {
+      "gp_fit_runtime_s": 26.298884550669147,
+      "acquisition_runtime_s": 0.15799567633136272,
+      "objective_runtime_s": 5.920390855668908,
+      "candidate_generation_runtime_s": 55.66300629718595,
+      "constraint_validation_runtime_s": 45.50706431848145
+     },
+     "unattributed_overhead_mean_s": 0.02758256366299368,
+     "wall_runtime_mean_s": 133.57492426199983,
+     "stopping_reasons": [
+      "evaluation_budget_exhausted"
+     ]
+    },
+    "random_search_shared_start": {
+     "n_valid_runs": 3,
+     "final_objective": {
+      "n": 3,
+      "mean": -1281804.116034055,
+      "median": -1287458.5484305045,
+      "stdev": 24914.858478504113,
+      "min": -1303405.7909017254,
+      "max": -1254548.008769935,
+      "iqr": 24428.891065895325
+     },
+     "gap": {
+      "label": "simple_regret",
+      "mean": 123778.66492987711,
+      "median": 129433.09732632665,
+      "exceeds_reference_runs": 0
+     },
+     "normalized_gap_closure": {
+      "values": [
+       0.6969908193529867,
+       0.709323273092475,
+       0.6157510114049345
+      ],
+      "undefined_reasons": [],
+      "mean": 0.6740217012834654
+     },
+     "threshold_analysis": [
+      {
+       "fraction": 0.5,
+       "runs_reached": "3/3",
+       "successful_evaluations_required_mean": 17.666666666666668,
+       "attempted_evaluations_required_mean": null,
+       "wall_clock_s_required_mean": null
+      },
+      {
+       "fraction": 0.9,
+       "runs_reached": "0/3",
+       "successful_evaluations_required_mean": null,
+       "attempted_evaluations_required_mean": null,
+       "wall_clock_s_required_mean": null
+      },
+      {
+       "fraction": 0.99,
+       "runs_reached": "0/3",
+       "successful_evaluations_required_mean": null,
+       "attempted_evaluations_required_mean": null,
+       "wall_clock_s_required_mean": null
+      }
+     ],
+     "evaluation_failure_frequency": 0.0,
+     "runtime_decomposition_mean_s": {},
+     "unattributed_overhead_mean_s": 6.327293086666032,
+     "wall_runtime_mean_s": 6.327293086666032,
+     "stopping_reasons": [
+      "evaluation_budget_exhausted"
+     ]
+    }
+   },
+   "paired_comparisons": {
+    "alternating_bo_vs_joint_bo": {
+     "seeds": [
+      0,
+      1,
+      2
+     ],
+     "missing_seeds": [],
+     "n_pairs": 3,
+     "mean_difference": 42982.69936346643,
+     "median_difference": 29733.369633985916,
+     "wins": 3,
+     "losses": 0,
+     "ties": 0,
+     "tie_tolerance": 1e-09,
+     "effect_size_dz": 1.500130290556318,
+     "bootstrap_ci": {
+      "lower": 23352.546348209493,
+      "upper": 75862.18210820388,
+      "confidence_level": 0.95,
+      "replications": 10000,
+      "bootstrap_seed": 2026,
+      "note": "uncertainty from ten runs is descriptive only; a narrow interval is NOT evidence of universal superiority (item 21 limitation)"
+     },
+     "wilcoxon": {
+      "statistic": 0.0,
+      "p_value": 0.25,
+      "n_used": 3,
+      "n_zero_differences": 0,
+      "valid": true,
+      "documentation": {
+       "null_hypothesis": "the median of the paired per-seed differences is zero",
+       "alternative_hypothesis": "the median of the paired per-seed differences is not zero (two-sided)",
+       "zero_difference_handling": "zero differences are DROPPED (scipy zero_method='wilcox') and reduce the effective sample size",
+       "tie_handling": "equal absolute differences receive averaged ranks (scipy normal-approximation fallback when ties/zeroes are present)",
+       "assumptions": "paired differences are treated as (approximately) symmetrically distributed around the median; n is small (10), so exact-vs-approximate mode follows scipy 'auto'",
+       "policy": "p-values COMPLEMENT effect sizes and bootstrap intervals; no practical significance is inferred from p-values alone (item 22)"
+      },
+      "p_value_holm_adjusted": 0.75
+     }
+    },
+    "pairwise_bo_vs_joint_bo": {
+     "seeds": [
+      0,
+      1,
+      2
+     ],
+     "missing_seeds": [],
+     "n_pairs": 3,
+     "mean_difference": 48904.55481754267,
+     "median_difference": 44990.365982167656,
+     "wins": 3,
+     "losses": 0,
+     "ties": 0,
+     "tie_tolerance": 1e-09,
+     "effect_size_dz": 1.8549727908810785,
+     "bootstrap_ci": {
+      "lower": 24716.45229687565,
+      "upper": 77006.8461735847,
+      "confidence_level": 0.95,
+      "replications": 10000,
+      "bootstrap_seed": 2026,
+      "note": "uncertainty from ten runs is descriptive only; a narrow interval is NOT evidence of universal superiority (item 21 limitation)"
+     },
+     "wilcoxon": {
+      "statistic": 0.0,
+      "p_value": 0.25,
+      "n_used": 3,
+      "n_zero_differences": 0,
+      "valid": true,
+      "documentation": {
+       "null_hypothesis": "the median of the paired per-seed differences is zero",
+       "alternative_hypothesis": "the median of the paired per-seed differences is not zero (two-sided)",
+       "zero_difference_handling": "zero differences are DROPPED (scipy zero_method='wilcox') and reduce the effective sample size",
+       "tie_handling": "equal absolute differences receive averaged ranks (scipy normal-approximation fallback when ties/zeroes are present)",
+       "assumptions": "paired differences are treated as (approximately) symmetrically distributed around the median; n is small (10), so exact-vs-approximate mode follows scipy 'auto'",
+       "policy": "p-values COMPLEMENT effect sizes and bootstrap intervals; no practical significance is inferred from p-values alone (item 22)"
+      },
+      "p_value_holm_adjusted": 0.75
+     }
+    },
+    "random_search_shared_start_vs_joint_bo": {
+     "seeds": [
+      0,
+      1,
+      2
+     ],
+     "missing_seeds": [],
+     "n_pairs": 3,
+     "mean_difference": -64617.15060805343,
+     "median_difference": -68373.49362396286,
+     "wins": 0,
+     "losses": 3,
+     "ties": 0,
+     "tie_tolerance": 1e-09,
+     "effect_size_dz": -2.7543048770461027,
+     "bootstrap_ci": {
+      "lower": -85972.76367175579,
+      "upper": -39505.19452844164,
+      "confidence_level": 0.95,
+      "replications": 10000,
+      "bootstrap_seed": 2026,
+      "note": "uncertainty from ten runs is descriptive only; a narrow interval is NOT evidence of universal superiority (item 21 limitation)"
+     },
+     "wilcoxon": {
+      "statistic": 0.0,
+      "p_value": 0.25,
+      "n_used": 3,
+      "n_zero_differences": 0,
+      "valid": true,
+      "documentation": {
+       "null_hypothesis": "the median of the paired per-seed differences is zero",
+       "alternative_hypothesis": "the median of the paired per-seed differences is not zero (two-sided)",
+       "zero_difference_handling": "zero differences are DROPPED (scipy zero_method='wilcox') and reduce the effective sample size",
+       "tie_handling": "equal absolute differences receive averaged ranks (scipy normal-approximation fallback when ties/zeroes are present)",
+       "assumptions": "paired differences are treated as (approximately) symmetrically distributed around the median; n is small (10), so exact-vs-approximate mode follows scipy 'auto'",
+       "policy": "p-values COMPLEMENT effect sizes and bootstrap intervals; no practical significance is inferred from p-values alone (item 22)"
+      },
+      "p_value_holm_adjusted": 0.75
+     }
+    }
+   }
+  }
+ }
+}

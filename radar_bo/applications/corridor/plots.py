@@ -249,7 +249,8 @@ def plot_scanning_time_vs_population(per_size_results: list[dict], out_dir: Path
     return path
 
 
-def plot_uavs_scanned_tracked_vs_time(time_s: list[float], per_method: dict, out_dir: Path) -> Path:
+def plot_uavs_scanned_tracked_vs_time(time_s: list[float], per_method: dict, out_dir: Path,
+                                       suffix: str = "") -> Path:
     """Graph 3: number of UAVs successfully scanned / tracked vs cumulative
     simulated time. Two panels: scanning (dwell-allocated UAVs per slot) and
     tracking (error <= documented threshold). Unique-UAV counts (first time
@@ -272,13 +273,14 @@ def plot_uavs_scanned_tracked_vs_time(time_s: list[float], per_method: dict, out
     axes[0].legend(fontsize=6)
     fig.suptitle("UAVs scanned / tracked vs total simulation time (mean across optimization seeds)\n" + LABEL, fontsize=9)
     fig.tight_layout()
-    path = out_dir / "uavs_scanned_tracked_vs_time.png"
+    path = out_dir / f"uavs_scanned_tracked_vs_time{suffix}.png"
     fig.savefig(path, dpi=150)
     plt.close(fig)
     return path
 
 
-def plot_utility_vs_time(time_s: list[float], per_method: dict, out_dir: Path) -> Path:
+def plot_utility_vs_time(time_s: list[float], per_method: dict, out_dir: Path,
+                         suffix: str = "") -> Path:
     """Supplementary: per-slot total utility U_t (Eq. (23)) vs simulation time
     per method (best allocation per seed, mean across seeds)."""
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -291,13 +293,14 @@ def plot_utility_vs_time(time_s: list[float], per_method: dict, out_dir: Path) -
     ax.legend(fontsize=7)
     ax.grid(alpha=0.3)
     fig.tight_layout()
-    path = out_dir / "utility_vs_time.png"
+    path = out_dir / f"utility_vs_time{suffix}.png"
     fig.savefig(path, dpi=150)
     plt.close(fig)
     return path
 
 
-def plot_utility_contributions(per_method_contributions: dict, out_dir: Path) -> Path:
+def plot_utility_contributions(per_method_contributions: dict, out_dir: Path,
+                               suffix: str = "") -> Path:
     """Supplementary: tracking-term vs scanning-term (beta*Gamma) contribution
     to the total utility per method (mean over slots and seeds)."""
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -315,7 +318,7 @@ def plot_utility_contributions(per_method_contributions: dict, out_dir: Path) ->
     ax.legend(fontsize=7)
     ax.grid(alpha=0.3, axis="y")
     fig.tight_layout()
-    path = out_dir / "utility_contributions.png"
+    path = out_dir / f"utility_contributions{suffix}.png"
     fig.savefig(path, dpi=150)
     plt.close(fig)
     return path
