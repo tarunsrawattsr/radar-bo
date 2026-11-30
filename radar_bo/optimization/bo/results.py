@@ -101,6 +101,12 @@ class OptimizationResult(StrictModel):
         default=None, description="Verified objective value of the final current configuration."
     )
     n_accepted_updates: int = Field(default=0, description="Current-configuration acceptances (improvement-only policy).")
+    gp_fit_fallback_count: int = Field(
+        default=0,
+        description=("M10: number of GP fits recovered by the defect-scoped lengthscale-floor "
+                     "fallback (documented ARD degeneracy remediation; 0 = the primary "
+                     "unconstrained fit converged everywhere, the historical path)."),
+    )
     n_block_visits: int = Field(default=0, description="Scheduler visits (a visit may perform >=1 evaluation attempt).")
     n_cycles_completed: int = Field(default=0, description="Complete cycles (every block visited or skipped once).")
     n_skipped_blocks: int = Field(default=0, description="Block visits skipped for lack of feasible candidates.")

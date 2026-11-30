@@ -276,6 +276,7 @@ class BayesianOptimizer:
         n_failed_attempts = 0
         n_acquisition_scores = 0
         gp_fit_runtime = 0.0
+        n_gp_fit_fallbacks = 0
         acquisition_runtime = 0.0
         objective_runtime = 0.0
         candidate_generation_runtime = 0.0
@@ -405,6 +406,8 @@ class BayesianOptimizer:
                     t0 = time.perf_counter()
                     surrogate.fit(dataset.training_inputs(), dataset.training_outputs())
                     gp_fit_runtime += time.perf_counter() - t0
+                    if getattr(surrogate.diagnostics, "fallback_engaged", False):
+                        n_gp_fit_fallbacks += 1
                 except GPSurrogateError as exc:
                     consecutive_gp_failures += 1
                     dataset.record_failure(
@@ -641,6 +644,7 @@ class BayesianOptimizer:
             failures=dataset.failures,
             iteration_diagnostics=diagnostics,
             gp_fit_runtime_s=gp_fit_runtime,
+            gp_fit_fallback_count=n_gp_fit_fallbacks,
             acquisition_runtime_s=acquisition_runtime,
             objective_runtime_s=objective_runtime,
             candidate_generation_runtime_s=candidate_generation_runtime,

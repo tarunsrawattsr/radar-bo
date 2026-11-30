@@ -1,0 +1,35 @@
+{
+ "run_id": "7ba712782a874e2c",
+ "experiment_id": "m10_dw_power_baseline_dwell_only",
+ "experiment_config_fingerprint": "42507db95f638473378fbdd4703cd5707f3fccee43faf96701feca97f67c5cac",
+ "benchmark_id": "radar_objective_n6",
+ "dimension": 6,
+ "algorithm_id": "reference",
+ "architecture": "reference",
+ "seed": null,
+ "algorithm_version": "independent reference solvers (analytic/enumeration/numerical; no BO)",
+ "source_commit": "9e91f13ef0d73e575b2d7957878aea9859aac651",
+ "dependency_versions": {
+  "numpy": "2.4.6",
+  "torch": "2.15.0+cu132",
+  "gpytorch": "1.15.2",
+  "botorch": "0.18.1",
+  "scipy": "1.17.1",
+  "pydantic": "2.14.4"
+ },
+ "reference_objective": -667384.4967265653,
+ "reference_method": "enumeration_exact",
+ "reference_is_exact": true,
+ "reference_config": [
+  0.5,
+  0.2,
+  0.2,
+  0.2,
+  0.3,
+  0.1
+ ],
+ "stopping_reason": "not_applicable",
+ "runtime_measurements": {
+  "wall_runtime_s": 0.0
+ }
+}

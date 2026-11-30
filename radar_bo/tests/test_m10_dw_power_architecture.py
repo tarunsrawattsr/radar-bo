@@ -19,6 +19,7 @@ and DEMONSTRATION tests - no physical radar-performance claims.
 from __future__ import annotations
 
 import json
+from pathlib import Path
 
 import numpy as np
 import pytest
@@ -360,3 +361,39 @@ class TestReproducibilityAndPersistence:
         assert second["execution_status"] == "completed"
         run_second = next(r for r in second["runs"] if r["algorithm_id"] == "joint_bo")
         assert run_second["final_objective"] == run_first["final_objective"]
+
+
+class TestGpFitDegeneracyFallback:
+    """M10 defect-scoped remediation: the unconstrained ARD fit collapses on
+    clustered discrete grids at higher dimensions (L-BFGS-B delta_grad == 0.0
+    -> ModelFittingError). The fallback (lengthscale floor Interval(0.02, 20)
+    in the normalized input space) engages ONLY when the primary fit fails;
+    the primary path of every converging fit is bit-identical to the
+    historical surrogate. The fixture is the REAL failing dataset extracted
+    from the persisted M10 study records (radar_dw_pw_n8 joint_bo seed 0)."""
+
+    def test_fallback_recovers_the_real_degenerate_dataset(self):
+        from radar_bo.optimization.bo.surrogate import GPSurrogate
+        data = np.load(Path(__file__).parent / "data" / "m10_gp_ard_degenerate_dataset.npz")
+        X, Y = data["X"], data["Y"]
+        assert X.shape == (17, 16)
+        gp = GPSurrogate(dimension=16, seed=0)
+        gp.fit(X, Y)  # raises GPSurrogateError without the fallback
+        assert gp.diagnostics.fallback_engaged is True
+        assert gp.diagnostics.fitting_status == "converged_lengthscale_floor_fallback"
+        mean, var = gp.posterior_mean_variance(X[:3])
+        assert np.all(np.isfinite(mean)) and np.all(np.asarray(var) >= 0.0)
+
+    def test_primary_path_not_engaged_for_ordinary_fits(self):
+        from radar_bo.optimization.bo.surrogate import GPSurrogate
+        rng = np.random.default_rng(2026)
+        X = rng.uniform(0.1, 1.0, size=(12, 8))
+        Y = (X.sum(axis=1, keepdims=True) ** 2)
+        gp = GPSurrogate(dimension=8, seed=0)
+        gp.fit(X, Y)
+        assert gp.diagnostics.fallback_engaged is False
+        assert gp.diagnostics.fitting_status == "converged"
+
+    def test_engine_surfaces_fallback_count_field(self):
+        from radar_bo.optimization.bo.results import OptimizationResult
+        assert "gp_fit_fallback_count" in OptimizationResult.model_fields

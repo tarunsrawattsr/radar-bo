@@ -52,6 +52,7 @@ class GPSurrogateDiagnostics(StrictModel):
     observation_noise_variance: float | None = None
     converged: bool | None = None
     notes: list[str] = Field(default_factory=list)
+    fallback_engaged: bool = False
 
 
 class GPSurrogate:
@@ -117,21 +118,72 @@ class GPSurrogate:
                 fit_gpytorch_mll(mll)
             captured_warnings = [str(w.message) for w in caught]
             status = "converged"
-        except Exception as exc:  # fitting failure: clear behavior (instruction 16)
-            self.model = None
-            self.diagnostics = GPSurrogateDiagnostics(
-                dataset_size=int(x.shape[0]),
-                dimension=self.dimension,
-                fitting_duration_s=time.perf_counter() - started,
-                fitting_status=f"failed: {type(exc).__name__}: {exc}",
-                numerical_warnings=captured_warnings,
-                kernel_identifier="matern_5_2",
-            )
-            raise GPSurrogateError(
-                f"GP fitting failed on M={x.shape[0]} observations: {type(exc).__name__}: {exc}"
-            ) from exc
+            fallback_engaged = False
+        except Exception as primary_exc:  # noqa: BLE001 (classified below)
+            # M10 defect-scoped remediation (documented): on clustered discrete
+            # grids at higher dimensions the unconstrained ARD fit can collapse
+            # one or more lengthscales toward 0 (L-BFGS-B aborts with
+            # delta_grad == 0.0; botorch reports ModelFittingError). The
+            # PRIMARY path (no constraint) is unchanged: every historical run
+            # whose primary fit converged is bit-identical. When and ONLY when
+            # the primary fit fails, retry ONCE with a lengthscale floor
+            # (Interval in the normalized [0,1]^d input space): a lengthscale
+            # below ~2% of the unit box is degenerate on a 0.1-spaced grid
+            # (the GP degenerates to white noise), so the floor keeps a
+            # smooth model and unblocks the gradient. The engagement is
+            # recorded in the diagnostics (fallback_engaged) and counted in
+            # the run record (gp_fit_fallback_count).
+            from gpytorch.constraints import Interval
+
+            try:
+                model = SingleTaskGP(
+                    tensor_x,
+                    tensor_y,
+                    covar_module=MaternKernel(
+                        nu=2.5, ard_num_dims=self.dimension,
+                        lengthscale_constraint=Interval(0.02, 20.0),
+                    ),
+                    input_transform=Normalize(self.dimension),
+                    outcome_transform=Standardize(1),
+                )
+                mll = ExactMarginalLogLikelihood(model.likelihood, model)
+                with warnings.catch_warnings(record=True) as caught:
+                    warnings.simplefilter("always")
+                    fit_gpytorch_mll(mll)
+                captured_warnings = [str(w.message) for w in caught]
+                status = "converged_lengthscale_floor_fallback"
+                fallback_engaged = True
+            except Exception as fallback_exc:  # noqa: BLE001 (both paths failed)
+                self.model = None
+                self.diagnostics = GPSurrogateDiagnostics(
+                    dataset_size=int(x.shape[0]),
+                    dimension=self.dimension,
+                    fitting_duration_s=time.perf_counter() - started,
+                    fitting_status=f"failed: {type(primary_exc).__name__}: {primary_exc}",
+                    numerical_warnings=captured_warnings,
+                    kernel_identifier="matern_5_2",
+                    fallback_engaged=True,
+                )
+                raise GPSurrogateError(
+                    f"GP fitting failed on M={x.shape[0]} observations: "
+                    f"{type(primary_exc).__name__}: {primary_exc}"
+                ) from fallback_exc
 
         self.model = model.eval()
+        notes = [
+            "Kernel explicitly Matern-5/2 (installed BoTorch default is RBF and was NOT assumed).",
+            "Observation noise is INFERRED by the marginal-likelihood fit; deterministic "
+            "benchmarks do not imply numerically zero fitted noise.",
+            "Input normalization (Normalize) and outcome standardization (Standardize) are "
+            "BoTorch transforms applied inside the model; no manual re-normalization.",
+        ]
+        if fallback_engaged:
+            notes.append(
+                "M10 defect-scoped remediation: the unconstrained ARD fit failed (documented "
+                "lengthscale-collapse degeneracy on clustered discrete grids); this fit used a "
+                "lengthscale floor Interval(0.02, 20.0) in the normalized input space. Engagement "
+                "is counted in the run record (gp_fit_fallback_count)."
+            )
         self.diagnostics = GPSurrogateDiagnostics(
             dataset_size=int(x.shape[0]),
             dimension=self.dimension,
@@ -144,13 +196,8 @@ class GPSurrogate:
             ],
             observation_noise_variance=float(model.likelihood.noise.detach()),
             converged=True,
-            notes=[
-                "Kernel explicitly Matern-5/2 (installed BoTorch default is RBF and was NOT assumed).",
-                "Observation noise is INFERRED by the marginal-likelihood fit; deterministic "
-                "benchmarks do not imply numerically zero fitted noise.",
-                "Input normalization (Normalize) and outcome standardization (Standardize) are "
-                "BoTorch transforms applied inside the model; no manual re-normalization.",
-            ],
+            notes=notes,
+            fallback_engaged=fallback_engaged,
         )
         return self
 

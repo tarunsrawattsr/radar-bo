@@ -125,6 +125,7 @@ def build_run_record(
         "initial_design": initial_design,
         "observations": [r.model_dump() for r in result.observations],
         "failures": [f.model_dump() for f in result.failures],
+        "gp_fit_fallback_count": result.gp_fit_fallback_count,
         "incumbent_history": list(result.incumbent_history),
         "final_incumbent_config": result.best_config,
         "final_objective": result.best_objective,
