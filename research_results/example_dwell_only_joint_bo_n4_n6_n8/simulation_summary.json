@@ -1,0 +1,328 @@
+{
+  "experiment_id": "example_dwell_only_joint_bo_n4_n6_n8",
+  "temporary_example": true,
+  "not_a_research_milestone": true,
+  "overall_status": "completed",
+  "parameters": {
+    "populations": [
+      4,
+      6,
+      8
+    ],
+    "duration_s": 100.0,
+    "time_step_s": 2.5,
+    "recorded_timestamps": 41,
+    "scenario_seed": 2026,
+    "evaluation_budget": 40,
+    "initial_design_size": 8,
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "algorithm": "joint_bo",
+    "decision_vector": "dwell times only (dimension N); power fixed at P~ = 1",
+    "dwell_action_set_s": [
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.9,
+      1.0
+    ],
+    "dwell_budget_per_slot_s": 2.5,
+    "tracked_criterion_m": 25.0,
+    "weights": "approved set {1,3,5}, cycle (5,3,1)",
+    "beta": 1000000.0
+  },
+  "reused_records": {
+    "N=4": {
+      "source": "research_results/m8f_radar_objective/radar_optimization/shared (read-only)",
+      "n_records": 3,
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "reference_objective": -159682.17332436226,
+      "reference_method": "enumeration_exact",
+      "per_seed_final": [
+        -172264.4732795665,
+        -209737.7825605861,
+        -172344.47439168952
+      ],
+      "per_seed_closure_final_over_reference": [
+        1.078795896205933,
+        1.313470240253719,
+        1.0792968983557503
+      ],
+      "gp_fit_fallback_counts": [
+        null,
+        null,
+        null
+      ]
+    },
+    "N=6": {
+      "source": "research_results/m8f_radar_objective/radar_optimization/shared (read-only)",
+      "n_records": 3,
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "reference_objective": -667384.4967265653,
+      "reference_method": "enumeration_exact",
+      "per_seed_final": [
+        -694186.284151094,
+        -761503.7610439147,
+        -739736.6363459366
+      ],
+      "per_seed_closure_final_over_reference": [
+        1.040159439657331,
+        1.1410270462963887,
+        1.1084114779025422
+      ],
+      "gp_fit_fallback_counts": [
+        null,
+        null,
+        null
+      ]
+    },
+    "N=8": {
+      "source": "research_results/m8f_radar_objective/radar_optimization/shared (read-only)",
+      "n_records": 3,
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "reference_objective": -1158025.4511041779,
+      "reference_method": "enumeration_exact",
+      "per_seed_final": [
+        -1235032.2972777626,
+        -1201485.7847587487,
+        -1215042.8142414934
+      ],
+      "per_seed_closure_final_over_reference": [
+        1.0664984056267146,
+        1.037529687808788,
+        1.0492367098520585
+      ],
+      "gp_fit_fallback_counts": [
+        null,
+        null,
+        null
+      ]
+    }
+  },
+  "freshly_executed_runs": [],
+  "reuse_verification": {
+    "source_store": "research_results/m8f_radar_objective/radar_optimization/shared",
+    "mode": "read-only reuse; zero optimization runs executed by this example",
+    "compatible_configuration": {
+      "evaluation_budget": 40,
+      "initial_design_size": 8,
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "duration_s": 100.0,
+      "time_step_s": 2.5,
+      "scenario_seed": 2026,
+      "algorithm": "joint_bo",
+      "decision_vector": "dwell times only (dimension N)"
+    },
+    "populations": {
+      "N=4": {
+        "seeds": [
+          0,
+          1,
+          2
+        ],
+        "records": [
+          {
+            "seed": 0,
+            "run_id": "4031a1629cc10c46",
+            "budget_40_8plus32": true,
+            "single_joint_block_dim_n": true,
+            "dwell_action_set_and_budget_ok": true,
+            "reference_matches_registered_scenario": true,
+            "final_objective_reevaluated": -172264.4732795665,
+            "gp_fit_fallback_count": null
+          },
+          {
+            "seed": 1,
+            "run_id": "e981a70c731586eb",
+            "budget_40_8plus32": true,
+            "single_joint_block_dim_n": true,
+            "dwell_action_set_and_budget_ok": true,
+            "reference_matches_registered_scenario": true,
+            "final_objective_reevaluated": -209737.7825605861,
+            "gp_fit_fallback_count": null
+          },
+          {
+            "seed": 2,
+            "run_id": "d17249da81e27599",
+            "budget_40_8plus32": true,
+            "single_joint_block_dim_n": true,
+            "dwell_action_set_and_budget_ok": true,
+            "reference_matches_registered_scenario": true,
+            "final_objective_reevaluated": -172344.47439168952,
+            "gp_fit_fallback_count": null
+          }
+        ]
+      },
+      "N=6": {
+        "seeds": [
+          0,
+          1,
+          2
+        ],
+        "records": [
+          {
+            "seed": 0,
+            "run_id": "ead92d5b4776f3d7",
+            "budget_40_8plus32": true,
+            "single_joint_block_dim_n": true,
+            "dwell_action_set_and_budget_ok": true,
+            "reference_matches_registered_scenario": true,
+            "final_objective_reevaluated": -694186.284151094,
+            "gp_fit_fallback_count": null
+          },
+          {
+            "seed": 1,
+            "run_id": "042cf095fcf3fa7f",
+            "budget_40_8plus32": true,
+            "single_joint_block_dim_n": true,
+            "dwell_action_set_and_budget_ok": true,
+            "reference_matches_registered_scenario": true,
+            "final_objective_reevaluated": -761503.7610439147,
+            "gp_fit_fallback_count": null
+          },
+          {
+            "seed": 2,
+            "run_id": "ee340e490720c0d0",
+            "budget_40_8plus32": true,
+            "single_joint_block_dim_n": true,
+            "dwell_action_set_and_budget_ok": true,
+            "reference_matches_registered_scenario": true,
+            "final_objective_reevaluated": -739736.6363459366,
+            "gp_fit_fallback_count": null
+          }
+        ]
+      },
+      "N=8": {
+        "seeds": [
+          0,
+          1,
+          2
+        ],
+        "records": [
+          {
+            "seed": 0,
+            "run_id": "13b5c0fef1fc18bf",
+            "budget_40_8plus32": true,
+            "single_joint_block_dim_n": true,
+            "dwell_action_set_and_budget_ok": true,
+            "reference_matches_registered_scenario": true,
+            "final_objective_reevaluated": -1235032.2972777626,
+            "gp_fit_fallback_count": null
+          },
+          {
+            "seed": 1,
+            "run_id": "2a6ba7b80294d59b",
+            "budget_40_8plus32": true,
+            "single_joint_block_dim_n": true,
+            "dwell_action_set_and_budget_ok": true,
+            "reference_matches_registered_scenario": true,
+            "final_objective_reevaluated": -1201485.7847587487,
+            "gp_fit_fallback_count": null
+          },
+          {
+            "seed": 2,
+            "run_id": "c4ec4fc1e1f4f690",
+            "budget_40_8plus32": true,
+            "single_joint_block_dim_n": true,
+            "dwell_action_set_and_budget_ok": true,
+            "reference_matches_registered_scenario": true,
+            "final_objective_reevaluated": -1215042.8142414934,
+            "gp_fit_fallback_count": null
+          }
+        ]
+      }
+    },
+    "all_checks_passed": true
+  },
+  "validation": {
+    "populations_exactly_4_6_8": true,
+    "only_dwell_times_optimized": true,
+    "joint_bo_only": true,
+    "time_budget_respected_by_all_incumbents": true,
+    "graphs_from_stored_results": true,
+    "graph1_three_cdf_curves_without_percentile_lines": true,
+    "graph2_single_curve_without_shading": true,
+    "graph3_three_scanned_curves": true,
+    "graph3_covers_complete_simulation_duration": true,
+    "no_unsupported_physical_detection_claims": true,
+    "m10_architecture_unchanged": true,
+    "previous_results_intact": true
+  },
+  "figures": {
+    "tracking_error_cdf": [
+      "tracking_error_cdf.png",
+      "tracking_error_cdf.pdf"
+    ],
+    "scanning_time_vs_population": [
+      "scanning_time_vs_population.png",
+      "scanning_time_vs_population.pdf"
+    ],
+    "uavs_scanned_vs_time": [
+      "uavs_scanned_vs_time.png",
+      "uavs_scanned_vs_time.pdf"
+    ]
+  },
+  "figure_stats": {
+    "graph1": {
+      "n_plotted_lines": 3,
+      "legend_entries": [
+        "N=4",
+        "N=6",
+        "N=8"
+      ],
+      "n_axes": 1
+    },
+    "graph2": {
+      "n_plotted_lines": 1,
+      "n_shaded_collections": 0,
+      "legend_entries": [
+        "Joint BO"
+      ],
+      "n_axes": 1,
+      "means_s": {
+        "4": 1.4333333333333333,
+        "6": 0.8333333333333331,
+        "8": 0.3666666666666664
+      }
+    },
+    "graph3": {
+      "n_plotted_lines": 3,
+      "n_axes_in_figure": 1,
+      "legend_entries": [
+        "N=4 scanned (allocated observations)",
+        "N=6 scanned (allocated observations)",
+        "N=8 scanned (allocated observations)"
+      ],
+      "n_timestamps": 41,
+      "t_start_s": 0.0,
+      "t_end_s": 100.0,
+      "uniform_spacing_s": 2.5,
+      "title": "Scanned UAVs vs simulation time \u2014 dwell-only Joint BO\nscanned = UAVs allocated nonzero dwell (NOT physical detections; detection chain INACTIVE, DR-06)"
+    }
+  },
+  "labels": "conditional numerical demonstration; SNR0 synthetic-normalization-only; beta reproduction value; scanned = allocated observations, NOT physical detections (detection chain inactive, DR-06)"
+}

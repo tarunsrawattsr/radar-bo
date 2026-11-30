@@ -1,0 +1,23 @@
+=== Temporary example simulation (revised): dwell-only Joint BO, N = 4/6/8, simplified figures ===
+[config] example_dwell_only_joint_bo_n4_n6_n8.json: benchmarks=['radar_objective_n4', 'radar_objective_n6', 'radar_objective_n8'] algorithms=['joint_bo'] seeds=[0, 1, 2] budget=40 design=explicit_shared/8
+scenario: duration 100 s, T0 2.5 s (41 recorded timestamps), scenario seed 2026, dwell action set {0.1..1.0} s, budget 2.5 s/slot
+scope: Joint BO ONLY; decision vector = dwell times only (dimension N); transmission power fixed at the reference condition (M10 2N vector untouched)
+[reuse] N=4: 3 Joint BO records loaded read-only from the M8F-M9 store (seeds 0-2); compatibility checks passed (budget 40=8+32, joint block dim 4, action set + budget ok, reference + objective re-evaluation identical)
+[reuse] N=6: 3 Joint BO records loaded read-only from the M8F-M9 store (seeds 0-2); compatibility checks passed (budget 40=8+32, joint block dim 6, action set + budget ok, reference + objective re-evaluation identical)
+[reuse] N=8: 3 Joint BO records loaded read-only from the M8F-M9 store (seeds 0-2); compatibility checks passed (budget 40=8+32, joint block dim 8, action set + budget ok, reference + objective re-evaluation identical)
+[verify] zero optimization runs executed by this example (all records reused)
+[figure] tracking_error_cdf: ['tracking_error_cdf.png', 'tracking_error_cdf.pdf']
+[figure] scanning_time_vs_population: ['scanning_time_vs_population.png', 'scanning_time_vs_population.pdf']
+[figure] uavs_scanned_vs_time: ['uavs_scanned_vs_time.png', 'uavs_scanned_vs_time.pdf']
+[validate] populations_exactly_4_6_8: True
+[validate] only_dwell_times_optimized: True
+[validate] joint_bo_only: True
+[validate] time_budget_respected_by_all_incumbents: True
+[validate] graphs_from_stored_results: True
+[validate] graph1_three_cdf_curves_without_percentile_lines: True
+[validate] graph2_single_curve_without_shading: True
+[validate] graph3_three_scanned_curves: True
+[validate] graph3_covers_complete_simulation_duration: True
+[validate] no_unsupported_physical_detection_claims: True
+[validate] m10_architecture_unchanged: True
+[validate] previous_results_intact: True

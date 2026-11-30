@@ -1,0 +1,629 @@
+{
+  "scope": "TEMPORARY EXAMPLE SIMULATION - conditional numerical demonstration; physical scanning chain INACTIVE (DR-06); no physical radar claims; scanned = allocated observations (dwell > 0), not physical detections",
+  "parameters": {
+    "populations": [
+      4,
+      6,
+      8
+    ],
+    "duration_s": 100.0,
+    "time_step_s": 2.5,
+    "recorded_timestamps": 41,
+    "scenario_seed": 2026,
+    "evaluation_budget": 40,
+    "initial_design_size": 8,
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "algorithm": "joint_bo",
+    "decision_vector": "dwell times only (dimension N); power fixed at P~ = 1",
+    "dwell_action_set_s": [
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.9,
+      1.0
+    ],
+    "dwell_budget_per_slot_s": 2.5,
+    "tracked_criterion_m": 25.0,
+    "weights": "approved set {1,3,5}, cycle (5,3,1)",
+    "beta": 1000000.0
+  },
+  "tracking_error_percentiles": {
+    "N=4": {
+      "median_m": 42.3800878034608,
+      "p90_m": 399.06240459934656,
+      "p95_m": 648.1479938853255,
+      "n_samples": 480
+    },
+    "N=6": {
+      "median_m": 34.789323910636426,
+      "p90_m": 387.43621281361175,
+      "p95_m": 553.6210450306901,
+      "n_samples": 720
+    },
+    "N=8": {
+      "median_m": 26.105863576057278,
+      "p90_m": 338.0233109334263,
+      "p95_m": 553.6210450306901,
+      "n_samples": 960
+    }
+  },
+  "scanning_time": {
+    "N=4": {
+      "mean_s": 1.4333333333333333,
+      "min_s": 1.3,
+      "max_s": 1.6,
+      "per_seed_s": [
+        1.4,
+        1.6,
+        1.3
+      ]
+    },
+    "N=6": {
+      "mean_s": 0.8333333333333331,
+      "min_s": 0.6,
+      "max_s": 0.9999999999999998,
+      "per_seed_s": [
+        0.8999999999999999,
+        0.9999999999999998,
+        0.6
+      ]
+    },
+    "N=8": {
+      "mean_s": 0.3666666666666664,
+      "min_s": 0.2999999999999997,
+      "max_s": 0.3999999999999998,
+      "per_seed_s": [
+        0.3999999999999998,
+        0.2999999999999997,
+        0.3999999999999998
+      ]
+    }
+  },
+  "optimized_allocations": {
+    "N=4": [
+      {
+        "seed": 0,
+        "dwell_times_s": [
+          0.4,
+          0.2,
+          0.3,
+          0.2
+        ],
+        "final_objective": -172264.4732795665,
+        "closure_final_over_reference": 1.078795896205933,
+        "closure_reference_over_final": 0.9269594030872255
+      },
+      {
+        "seed": 1,
+        "dwell_times_s": [
+          0.5,
+          0.1,
+          0.1,
+          0.2
+        ],
+        "final_objective": -209737.7825605861,
+        "closure_final_over_reference": 1.313470240253719,
+        "closure_reference_over_final": 0.7613419545819576
+      },
+      {
+        "seed": 2,
+        "dwell_times_s": [
+          0.6,
+          0.2,
+          0.2,
+          0.2
+        ],
+        "final_objective": -172344.47439168952,
+        "closure_final_over_reference": 1.0792968983557503,
+        "closure_reference_over_final": 0.9265291149483013
+      }
+    ],
+    "N=6": [
+      {
+        "seed": 0,
+        "dwell_times_s": [
+          0.4,
+          0.2,
+          0.2,
+          0.3,
+          0.4,
+          0.1
+        ],
+        "final_objective": -694186.284151094,
+        "closure_final_over_reference": 1.040159439657331,
+        "closure_reference_over_final": 0.9613910732083909
+      },
+      {
+        "seed": 1,
+        "dwell_times_s": [
+          0.7,
+          0.1,
+          0.2,
+          0.1,
+          0.3,
+          0.1
+        ],
+        "final_objective": -761503.7610439147,
+        "closure_final_over_reference": 1.1410270462963887,
+        "closure_reference_over_final": 0.8764034150161976
+      },
+      {
+        "seed": 2,
+        "dwell_times_s": [
+          0.8,
+          0.2,
+          0.3,
+          0.2,
+          0.3,
+          0.1
+        ],
+        "final_objective": -739736.6363459366,
+        "closure_final_over_reference": 1.1084114779025422,
+        "closure_reference_over_final": 0.9021920288053221
+      }
+    ],
+    "N=8": [
+      {
+        "seed": 0,
+        "dwell_times_s": [
+          0.3,
+          0.2,
+          0.4,
+          0.3,
+          0.3,
+          0.1,
+          0.1,
+          0.4
+        ],
+        "final_objective": -1235032.2972777626,
+        "closure_final_over_reference": 1.0664984056267146,
+        "closure_reference_over_final": 0.9376479090115117
+      },
+      {
+        "seed": 1,
+        "dwell_times_s": [
+          0.6,
+          0.2,
+          0.2,
+          0.2,
+          0.3,
+          0.2,
+          0.1,
+          0.4
+        ],
+        "final_objective": -1201485.7847587487,
+        "closure_final_over_reference": 1.037529687808788,
+        "closure_reference_over_final": 0.9638278419887444
+      },
+      {
+        "seed": 2,
+        "dwell_times_s": [
+          0.5,
+          0.1,
+          0.3,
+          0.3,
+          0.4,
+          0.1,
+          0.1,
+          0.3
+        ],
+        "final_objective": -1215042.8142414934,
+        "closure_final_over_reference": 1.0492367098520585,
+        "closure_reference_over_final": 0.9530737826938968
+      }
+    ]
+  },
+  "curve_data": {
+    "N=4": {
+      "timestamps_s": [
+        0.0,
+        2.5,
+        5.0,
+        7.5,
+        10.0,
+        12.5,
+        15.0,
+        17.5,
+        20.0,
+        22.5,
+        25.0,
+        27.5,
+        30.0,
+        32.5,
+        35.0,
+        37.5,
+        40.0,
+        42.5,
+        45.0,
+        47.5,
+        50.0,
+        52.5,
+        55.0,
+        57.5,
+        60.0,
+        62.5,
+        65.0,
+        67.5,
+        70.0,
+        72.5,
+        75.0,
+        77.5,
+        80.0,
+        82.5,
+        85.0,
+        87.5,
+        90.0,
+        92.5,
+        95.0,
+        97.5,
+        100.0
+      ],
+      "scanned_mean": [
+        4.0,
+        4.0,
+        4.0,
+        4.0,
+        4.0,
+        4.0,
+        4.0,
+        4.0,
+        4.0,
+        4.0,
+        4.0,
+        4.0,
+        4.0,
+        4.0,
+        4.0,
+        4.0,
+        4.0,
+        4.0,
+        4.0,
+        4.0,
+        4.0,
+        4.0,
+        4.0,
+        4.0,
+        4.0,
+        4.0,
+        4.0,
+        4.0,
+        4.0,
+        4.0,
+        4.0,
+        4.0,
+        4.0,
+        4.0,
+        4.0,
+        4.0,
+        4.0,
+        4.0,
+        4.0,
+        4.0,
+        4.0
+      ]
+    },
+    "N=6": {
+      "timestamps_s": [
+        0.0,
+        2.5,
+        5.0,
+        7.5,
+        10.0,
+        12.5,
+        15.0,
+        17.5,
+        20.0,
+        22.5,
+        25.0,
+        27.5,
+        30.0,
+        32.5,
+        35.0,
+        37.5,
+        40.0,
+        42.5,
+        45.0,
+        47.5,
+        50.0,
+        52.5,
+        55.0,
+        57.5,
+        60.0,
+        62.5,
+        65.0,
+        67.5,
+        70.0,
+        72.5,
+        75.0,
+        77.5,
+        80.0,
+        82.5,
+        85.0,
+        87.5,
+        90.0,
+        92.5,
+        95.0,
+        97.5,
+        100.0
+      ],
+      "scanned_mean": [
+        6.0,
+        6.0,
+        6.0,
+        6.0,
+        6.0,
+        6.0,
+        6.0,
+        6.0,
+        6.0,
+        6.0,
+        6.0,
+        6.0,
+        6.0,
+        6.0,
+        6.0,
+        6.0,
+        6.0,
+        6.0,
+        6.0,
+        6.0,
+        6.0,
+        6.0,
+        6.0,
+        6.0,
+        6.0,
+        6.0,
+        6.0,
+        6.0,
+        6.0,
+        6.0,
+        6.0,
+        6.0,
+        6.0,
+        6.0,
+        6.0,
+        6.0,
+        6.0,
+        6.0,
+        6.0,
+        6.0,
+        6.0
+      ]
+    },
+    "N=8": {
+      "timestamps_s": [
+        0.0,
+        2.5,
+        5.0,
+        7.5,
+        10.0,
+        12.5,
+        15.0,
+        17.5,
+        20.0,
+        22.5,
+        25.0,
+        27.5,
+        30.0,
+        32.5,
+        35.0,
+        37.5,
+        40.0,
+        42.5,
+        45.0,
+        47.5,
+        50.0,
+        52.5,
+        55.0,
+        57.5,
+        60.0,
+        62.5,
+        65.0,
+        67.5,
+        70.0,
+        72.5,
+        75.0,
+        77.5,
+        80.0,
+        82.5,
+        85.0,
+        87.5,
+        90.0,
+        92.5,
+        95.0,
+        97.5,
+        100.0
+      ],
+      "scanned_mean": [
+        8.0,
+        8.0,
+        8.0,
+        8.0,
+        8.0,
+        8.0,
+        8.0,
+        8.0,
+        8.0,
+        8.0,
+        8.0,
+        8.0,
+        8.0,
+        8.0,
+        8.0,
+        8.0,
+        8.0,
+        8.0,
+        8.0,
+        8.0,
+        8.0,
+        8.0,
+        8.0,
+        8.0,
+        8.0,
+        8.0,
+        8.0,
+        8.0,
+        8.0,
+        8.0,
+        8.0,
+        8.0,
+        8.0,
+        8.0,
+        8.0,
+        8.0,
+        8.0,
+        8.0,
+        8.0,
+        8.0,
+        8.0
+      ]
+    }
+  },
+  "reuse_verification": {
+    "source_store": "research_results/m8f_radar_objective/radar_optimization/shared",
+    "mode": "read-only reuse; zero optimization runs executed by this example",
+    "compatible_configuration": {
+      "evaluation_budget": 40,
+      "initial_design_size": 8,
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "duration_s": 100.0,
+      "time_step_s": 2.5,
+      "scenario_seed": 2026,
+      "algorithm": "joint_bo",
+      "decision_vector": "dwell times only (dimension N)"
+    },
+    "populations": {
+      "N=4": {
+        "seeds": [
+          0,
+          1,
+          2
+        ],
+        "records": [
+          {
+            "seed": 0,
+            "run_id": "4031a1629cc10c46",
+            "budget_40_8plus32": true,
+            "single_joint_block_dim_n": true,
+            "dwell_action_set_and_budget_ok": true,
+            "reference_matches_registered_scenario": true,
+            "final_objective_reevaluated": -172264.4732795665,
+            "gp_fit_fallback_count": null
+          },
+          {
+            "seed": 1,
+            "run_id": "e981a70c731586eb",
+            "budget_40_8plus32": true,
+            "single_joint_block_dim_n": true,
+            "dwell_action_set_and_budget_ok": true,
+            "reference_matches_registered_scenario": true,
+            "final_objective_reevaluated": -209737.7825605861,
+            "gp_fit_fallback_count": null
+          },
+          {
+            "seed": 2,
+            "run_id": "d17249da81e27599",
+            "budget_40_8plus32": true,
+            "single_joint_block_dim_n": true,
+            "dwell_action_set_and_budget_ok": true,
+            "reference_matches_registered_scenario": true,
+            "final_objective_reevaluated": -172344.47439168952,
+            "gp_fit_fallback_count": null
+          }
+        ]
+      },
+      "N=6": {
+        "seeds": [
+          0,
+          1,
+          2
+        ],
+        "records": [
+          {
+            "seed": 0,
+            "run_id": "ead92d5b4776f3d7",
+            "budget_40_8plus32": true,
+            "single_joint_block_dim_n": true,
+            "dwell_action_set_and_budget_ok": true,
+            "reference_matches_registered_scenario": true,
+            "final_objective_reevaluated": -694186.284151094,
+            "gp_fit_fallback_count": null
+          },
+          {
+            "seed": 1,
+            "run_id": "042cf095fcf3fa7f",
+            "budget_40_8plus32": true,
+            "single_joint_block_dim_n": true,
+            "dwell_action_set_and_budget_ok": true,
+            "reference_matches_registered_scenario": true,
+            "final_objective_reevaluated": -761503.7610439147,
+            "gp_fit_fallback_count": null
+          },
+          {
+            "seed": 2,
+            "run_id": "ee340e490720c0d0",
+            "budget_40_8plus32": true,
+            "single_joint_block_dim_n": true,
+            "dwell_action_set_and_budget_ok": true,
+            "reference_matches_registered_scenario": true,
+            "final_objective_reevaluated": -739736.6363459366,
+            "gp_fit_fallback_count": null
+          }
+        ]
+      },
+      "N=8": {
+        "seeds": [
+          0,
+          1,
+          2
+        ],
+        "records": [
+          {
+            "seed": 0,
+            "run_id": "13b5c0fef1fc18bf",
+            "budget_40_8plus32": true,
+            "single_joint_block_dim_n": true,
+            "dwell_action_set_and_budget_ok": true,
+            "reference_matches_registered_scenario": true,
+            "final_objective_reevaluated": -1235032.2972777626,
+            "gp_fit_fallback_count": null
+          },
+          {
+            "seed": 1,
+            "run_id": "2a6ba7b80294d59b",
+            "budget_40_8plus32": true,
+            "single_joint_block_dim_n": true,
+            "dwell_action_set_and_budget_ok": true,
+            "reference_matches_registered_scenario": true,
+            "final_objective_reevaluated": -1201485.7847587487,
+            "gp_fit_fallback_count": null
+          },
+          {
+            "seed": 2,
+            "run_id": "c4ec4fc1e1f4f690",
+            "budget_40_8plus32": true,
+            "single_joint_block_dim_n": true,
+            "dwell_action_set_and_budget_ok": true,
+            "reference_matches_registered_scenario": true,
+            "final_objective_reevaluated": -1215042.8142414934,
+            "gp_fit_fallback_count": null
+          }
+        ]
+      }
+    },
+    "all_checks_passed": true
+  }
+}
