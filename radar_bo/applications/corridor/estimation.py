@@ -62,13 +62,27 @@ class EstimationDemoConfig(StrictModel):
         }
 
 
-def run_estimation_demo(scenario_result: dict, est_config: EstimationDemoConfig, tracking_config) -> dict:
+def run_estimation_demo(scenario_result: dict, est_config: EstimationDemoConfig, tracking_config,
+                        per_uav_dwell_s: list[float] | None = None) -> dict:
     """Estimation demonstration over the simulated corridor population.
 
     Uses the existing EKF, the existing planar range/azimuth model and the
     existing SNR-based measurement-noise model built from the supplied
     (M8B-profile) TrackingConfig. Returns true vs estimated trajectories,
     position/velocity error histories + statistics and covariance histories.
+
+    ``per_uav_dwell_s`` (M8F, optional): per-UAV dwell times [s] for the
+    observation synthesis (one value per UAV). ``None`` preserves the
+    historical uniform-dwell behavior exactly (every UAV observed at
+    ``est_config.observation_dwell_s`` every slot). A value of ``0.0`` marks
+    the UAV as NOT tracked in that slot (labeled conditional task-selection
+    action): the EKF propagates by prediction only (no measurement, no
+    update, no noise-stream draw) from slot 1 onward. Slot 0 ALWAYS takes one
+    measurement-driven initialization observation at the configured reference
+    dwell (``est_config.observation_dwell_s``) regardless of the candidate
+    allocation (conditional demonstration choice: the approved
+    measurement-driven initialization policy requires one initial
+    observation; the physical detection chain stays inactive).
     """
     measurement_model = PlanarRangeAzimuthModel()
     noise_model = PlanarSNRMeasurementNoiseModel.from_config(tracking_config)
@@ -76,6 +90,19 @@ def run_estimation_demo(scenario_result: dict, est_config: EstimationDemoConfig,
     motion = ConstantVelocityMotionModel.from_config(tracking_config)
     ekf = ExtendedKalmanFilter(motion, measurement_model, tracking_config.covariance_update_method)
     dwell = est_config.observation_dwell_s
+    num_uavs = len(scenario_result["uavs"])
+    if per_uav_dwell_s is not None:
+        if len(per_uav_dwell_s) != num_uavs:
+            raise ValueError(
+                f"per_uav_dwell_s must provide exactly {num_uavs} dwell values; got {len(per_uav_dwell_s)}."
+            )
+        allowed = {0.0} | set(np.round(np.arange(1, 11) / 10.0, 10).tolist())
+        for value in per_uav_dwell_s:
+            if not (np.isfinite(value) and float(np.round(value, 10)) in allowed):
+                raise ValueError(
+                    "per_uav_dwell_s values must be 0.0 (not tracked; conditional task-selection action) "
+                    f"or members of the paper dwell set {{0.1, ..., 1.0}} s; got {value!r}."
+                )
 
     tracking_prior = tracking_config.model_copy(update={
         "measurement_driven_initial_velocity": est_config.velocity_prior_mean,
@@ -94,11 +121,12 @@ def run_estimation_demo(scenario_result: dict, est_config: EstimationDemoConfig,
         uav_index = int(uav["uav_id"].split("_")[1])
         truth = np.asarray(uav["true_state_history"], dtype=np.float64)  # (T+1, 4)
         rng_measurement = np.random.default_rng([scenario_seed, uav_index, 1])
+        uav_dwell = float(per_uav_dwell_s[uav_index]) if per_uav_dwell_s is not None else dwell
 
-        def synthesize_observation(true_state_row: np.ndarray, step: int) -> Observation:
+        def synthesize_observation(true_state_row: np.ndarray, step: int, dwell_s: float) -> Observation:
             position = true_state_row[:2]
             true_range = float(np.hypot(position[0], position[1]))
-            r = noise_model.observation_covariance(dwell, true_range).matrix
+            r = noise_model.observation_covariance(dwell_s, true_range).matrix
             noise = np.array([
                 rng_measurement.normal(0.0, float(np.sqrt(r[0, 0]))),
                 rng_measurement.normal(0.0, float(np.sqrt(r[1, 1]))),
@@ -110,7 +138,9 @@ def run_estimation_demo(scenario_result: dict, est_config: EstimationDemoConfig,
             )
 
         # Step 0: measurement-driven initialization (never receives the truth).
-        first_observation = synthesize_observation(truth[0], step=0)
+        # The initialization observation always uses the configured reference
+        # dwell (conditional demonstration choice recorded in the result).
+        first_observation = synthesize_observation(truth[0], step=0, dwell_s=dwell)
         initial_estimate = initialize_estimator("measurement_driven", tracking_prior, first_observation)
         initialization_label = initial_estimate.label
         posterior = initial_estimate
@@ -120,12 +150,19 @@ def run_estimation_demo(scenario_result: dict, est_config: EstimationDemoConfig,
         position_block_traces = [float(np.trace(posterior.covariance[:2, :2]))]
         for step in range(1, len(timestamps)):
             prior = ekf.predict(posterior, dt, motion.process_noise_covariance(dt))
-            observation = synthesize_observation(truth[step], step=step)
-            posterior = ekf.update(prior, observation)
+            if uav_dwell > 0.0:
+                observation = synthesize_observation(truth[step], step=step, dwell_s=uav_dwell)
+                posterior = ekf.update(prior, observation)
+                r_history.append(np.diag(observation.covariance).tolist())
+            else:
+                # Not tracked this slot (conditional task-selection action 0.0):
+                # prediction-only propagation — no measurement, no update, and
+                # NO noise-stream draw (the stream stays aligned per candidate).
+                posterior = prior
+                r_history.append(None)
             estimated.append(posterior.mean.tolist())
             covariance_traces.append(float(np.trace(posterior.covariance)))
             position_block_traces.append(float(np.trace(posterior.covariance[:2, :2])))
-            r_history.append(np.diag(observation.covariance).tolist())
 
         estimated = np.asarray(estimated, dtype=np.float64)
         position_error = np.linalg.norm(estimated[:, :2] - truth[:, :2], axis=1)
@@ -149,7 +186,7 @@ def run_estimation_demo(scenario_result: dict, est_config: EstimationDemoConfig,
 
     position_errors_all = [v for u in uav_results for v in u["position_error_m"]]
     velocity_errors_all = [v for u in uav_results for v in u["velocity_error_mps"]]
-    return {
+    result = {
         "scope": ("M8D corridor state-estimation demonstration: existing EKF + measurement-driven "
                   "initialization over controlled synthetic range/azimuth observations; independent of "
                   "power-dependent sensing optimization; no radar claims"),
@@ -169,3 +206,17 @@ def run_estimation_demo(scenario_result: dict, est_config: EstimationDemoConfig,
             "generate measurements and score errors; the scenario result was not modified"
         ),
     }
+    if per_uav_dwell_s is not None:
+        result["allocation_mode"] = "per_uav_dwell"
+        result["per_uav_dwell_s"] = [float(v) for v in per_uav_dwell_s]
+        result["per_uav_dwell_provenance"] = {
+            "paper_dwell_set_s": "0.1..1.0 (DR-14, paper-verified action set)",
+            "zero_action": ("0.0 = not tracked this slot; CONDITIONAL task-selection action "
+                            "(labeled demonstration choice combining the paper dwell set with the "
+                            "task-selection decision); prediction-only propagation; initialization "
+                            "always at the configured reference dwell"),
+            "snr_coupling": "Eq. (5): SNR depends on dwell and range; Eq. (6): measurement variance inverse-SNR",
+        }
+    else:
+        result["allocation_mode"] = "uniform_dwell"
+    return result

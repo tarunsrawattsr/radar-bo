@@ -36,6 +36,7 @@ from radar_bo.applications.corridor.registry import build_algorithm_registry, bu
 from radar_bo.applications.corridor.scenario import CorridorScenario, CorridorScenarioConfig
 from radar_bo.config.m8b_parameter_profile import M8BParameterProfile
 from radar_bo.experiments.framework.checkpointing import CheckpointError, atomic_write_json
+from radar_bo.applications.corridor.radar_objective import radar_benchmark_id
 from radar_bo.experiments.framework.experiment_config import (
     ExperimentConfig,
     InitialDesignSettings,
@@ -229,6 +230,136 @@ def run_optimization_stage(population_sizes: list[int], optimization_config_path
     }
 
 
+def run_radar_objective_stage(population_sizes: list[int], radar_config_paths: list[str] | None,
+                              output_dir: Path, evaluation_budget: int, seeds: list[int],
+                              select_algorithms: list[str] | None, select_benchmarks: list[str] | None,
+                              regenerate_only: bool, skip_plots: bool, duration_s: float,
+                              time_step_s: float, scenario_seed: int) -> dict:
+    """M8F-M9 stage: intended radar objective (Lu et al. Eq. (23)) integrated
+    with the corridor simulation, compared across the existing architectures.
+
+    All methods evaluate the SAME frozen per-population scenario (identical
+    conditions); objective evaluations are pure (the estimation pass is
+    re-run per candidate; the scenario is never modified). The reference for
+    each population is a computed numerical_approximate value (seeded random
+    sampling + greedy coordinate refinement) — never a proven optimum.
+    """
+    from radar_bo.applications.corridor.radar_objective import (
+        build_radar_objective_registry, radar_populations_reporting)
+    out = Path(output_dir) / "radar_objective"
+    out.mkdir(parents=True, exist_ok=True)
+    overrides = {"duration_s": float(duration_s), "time_step_s": float(time_step_s),
+                 "scenario_seed": int(scenario_seed)}
+    benchmark_registry = build_radar_objective_registry(population_sizes, overrides)
+    algorithm_registry = build_algorithm_registry()
+
+    if radar_config_paths:
+        config_paths = list(radar_config_paths)
+        for path in config_paths:
+            raw = json.loads(Path(path).read_text(encoding="utf-8"))
+            for bid in raw.get("benchmark_ids", []):
+                if bid.startswith("radar_objective_"):
+                    try:
+                        benchmark_registry.get(bid)
+                    except Exception as exc:
+                        raise ValueError(
+                            f"radar-objective config {path} requests benchmark '{bid}' which is not "
+                            f"registered for population sizes {sorted(set(population_sizes))}; "
+                            "pass --population-sizes covering it."
+                        ) from exc
+    else:
+        shared = _default_radar_config(
+            population_sizes, seeds, evaluation_budget, "m8f_radar_objective_shared",
+            ["joint_bo", "alternating_bo", "pairwise_bo", "random_search_shared_start", "reference"],
+            "explicit_shared", str(out / "shared"))
+        independent = _default_radar_config(
+            population_sizes, seeds, evaluation_budget, "m8f_radar_objective_independent",
+            ["random_search"], "seeded_sampler", str(out / "independent"))
+        config_paths = []
+        for cfg in (shared, independent):
+            path = out / f"{cfg.experiment_id}.config.json"
+            path.write_text(cfg.model_dump_json(), encoding="utf-8")
+            config_paths.append(str(path))
+
+    experiments = []
+    statuses = []
+    for config_path in config_paths:
+        experiments.append(run_config_file(
+            config_path, None, benchmark_registry, algorithm_registry,
+            select_benchmarks=select_benchmarks, select_algorithms=select_algorithms,
+            execute=not regenerate_only))
+        statuses.append(experiments[-1]["execution_status"])
+
+    figures_dir = None if skip_plots else out / "figures"
+    if figures_dir is not None:
+        records_all = [r for exp in experiments for r in exp["records"]]
+        generate_all_figures(records_all, figures_dir)
+        fig_evaluation_counts(records_all, figures_dir)
+        fig_final_objective_distributions(records_all, figures_dir)
+        fig_runtime_distributions(records_all, figures_dir)
+        feasibility_by_benchmark: dict[str, list[list[bool]]] = {}
+        for rec in records_all:
+            bid = rec.get("benchmark_id")
+            if bid is None or rec.get("algorithm_id") == "reference":
+                continue
+            problem = benchmark_registry.get(bid).problem(rec.get("dimension"))
+            flags = [bool(problem.is_feasible(np.asarray(o["config"], dtype=np.float64)))
+                     for o in (rec.get("observations") or [])]
+            if flags:
+                feasibility_by_benchmark.setdefault(bid, []).append(flags)
+        from radar_bo.experiments.framework.figures import fig_constraint_satisfaction
+        fig_constraint_satisfaction(records_all, figures_dir, feasibility_by_benchmark)
+        radar_populations_reporting(experiments, benchmark_registry, population_sizes,
+                                    seeds, figures_dir, out)
+
+    demo_summary = build_demo_summary(experiments, figures_dir, benchmark_registry)
+    demo_summary["scope"] = (
+        "M8F-M9 intended radar objective (Lu et al. Eq. (23)) integrated with the corridor "
+        "simulation; CONDITIONAL NUMERICAL DEMONSTRATION - physical scanning chain (Eqs. (16)-(20)) "
+        "INACTIVE, SNR0 synthetic-normalization-only, beta reproduction value; NOT validated "
+        "physical radar performance")
+    demo_summary["population_sizes"] = sorted(set(population_sizes))
+    demo_summary["scenario_settings"] = {"duration_s": float(duration_s), "time_step_s": float(time_step_s),
+                                         "scenario_seed": int(scenario_seed)}
+    atomic_write_json(out / "demo_summary.json", demo_summary)
+
+    worst = "completed"
+    for st in statuses:
+        if st == "invalid_store":
+            worst = "invalid_store"
+        elif st == "incomplete" and worst != "invalid_store":
+            worst = "incomplete"
+        elif st == "verification_failed" and worst == "completed":
+            worst = "verification_failed"
+    return {
+        "execution_status": worst,
+        "output_dir": str(out),
+        "demo_summary_path": str(out / "demo_summary.json"),
+        "per_config_status": dict(zip((e["experiment_id"] for e in experiments), statuses)),
+    }
+
+
+def _default_radar_config(population_sizes: list[int], seeds: list[int], evaluation_budget: int,
+                          experiment_id: str, algorithm_ids: list[str], design_mode: str,
+                          output_dir: str):
+    from radar_bo.experiments.framework.experiment_config import (
+        ExperimentConfig, InitialDesignSettings, StoppingSettings)
+    return ExperimentConfig(
+        experiment_id=experiment_id,
+        description=("M8F-M9 intended radar objective (Eq. (23)) on the corridor simulation; "
+                     "conditional numerical demonstration"),
+        result_label=("M8F-M9 intended radar objective comparative study; conditional numerical "
+                      "demonstration; physical scanning chain INACTIVE; no radar performance claims"),
+        benchmark_ids=[radar_benchmark_id(int(n)) for n in sorted(set(population_sizes))],
+        algorithm_ids=list(algorithm_ids),
+        seeds=list(seeds),
+        dimensions=[],
+        initial_design=InitialDesignSettings(size=8, mode=design_mode),
+        stopping=StoppingSettings(evaluation_budget=int(evaluation_budget)),
+        output_dir=output_dir,
+    )
+
+
 def _merge(existing_path: Path, new_summary: dict) -> dict:
     if not existing_path.exists():
         return new_summary
@@ -272,6 +403,15 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--skip-scenario", action="store_true")
     parser.add_argument("--skip-estimation", action="store_true")
     parser.add_argument("--skip-optimization", action="store_true")
+    parser.add_argument("--radar-objective-config", nargs="*", default=None,
+                        help="M8F-M9: external radar-objective experiment configs (shared + independent); "
+                             "runs the intended-objective stage when provided.")
+    parser.add_argument("--radar-duration-s", type=float, default=100.0,
+                        help="M8F-M9: corridor simulation duration in seconds (default 100).")
+    parser.add_argument("--radar-time-step-s", type=float, default=2.5,
+                        help="M8F-M9: slot duration T0 in seconds (default 2.5 = the paper revisit interval).")
+    parser.add_argument("--radar-scenario-seed", type=int, default=None,
+                        help="M8F-M9: scenario seed for the frozen radar-objective scenarios (default: --seed or 2026).")
     parser.add_argument("--skip-plots", action="store_true")
     parser.add_argument("--regenerate-only", action="store_true",
                         help="Optimization stage: rebuild summaries/figures from stored results without executing.")
@@ -316,6 +456,16 @@ def main(argv: list[str] | None = None) -> int:
                 args.evaluation_budget, seeds, select_algorithms, select_benchmarks,
                 args.regenerate_only, args.skip_plots)
             report["optimization"] = opt
+        if args.radar_objective_config is not None:
+            radar_seed = (args.radar_scenario_seed if args.radar_scenario_seed is not None
+                          else (args.seed if args.seed is not None else 2026))
+            radar = run_radar_objective_stage(
+                population_sizes, args.radar_objective_config, output_dir,
+                args.evaluation_budget, seeds, select_algorithms, select_benchmarks,
+                args.regenerate_only, args.skip_plots,
+                duration_s=args.radar_duration_s, time_step_s=args.radar_time_step_s,
+                scenario_seed=radar_seed)
+            report["radar_objective"] = radar
     except CheckpointError as exc:
         print(f"ERROR [invalid experiment store]: {exc}", file=sys.stderr)
         return 3
@@ -332,7 +482,13 @@ def main(argv: list[str] | None = None) -> int:
         print(f"  estimation: mean position error {stats.get('mean'):.2f} m -> {report['estimation']['result_file']}")
     if "optimization" in report:
         print(f"  optimization: [{report['optimization']['execution_status'].upper()}] -> {report['optimization']['demo_summary_path']}")
-    opt_status = report.get("optimization", {}).get("execution_status", "completed")
+    if "radar_objective" in report:
+        print(f"  radar objective: [{report['radar_objective']['execution_status'].upper()}] -> {report['radar_objective']['demo_summary_path']}")
+    stage_statuses = [report.get(k, {}).get("execution_status", "completed")
+                      for k in ("optimization", "radar_objective")]
+    opt_status = "invalid_store" if "invalid_store" in stage_statuses else (
+        "incomplete" if "incomplete" in stage_statuses else (
+            "verification_failed" if "verification_failed" in stage_statuses else "completed"))
     if opt_status == "invalid_store":
         print("EXIT 3: invalid experiment store", file=sys.stderr)
         return 3

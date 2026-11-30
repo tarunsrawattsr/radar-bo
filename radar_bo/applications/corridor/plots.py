@@ -14,6 +14,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
+from radar_bo.experiments.framework.checkpointing import atomic_write_json
 
 LABEL = "M8D corridor demonstration: planar synthetic simulation / abstract allocation (no radar claims)"
 
@@ -163,6 +164,158 @@ def plot_performance_vs_population(per_size_results: list[dict], out_dir: Path) 
     ax.set_xticks(sorted({e["num_tasks"] for e in per_size_results}))
     fig.tight_layout()
     path = out_dir / "performance_vs_population.png"
+    fig.savefig(path, dpi=150)
+    plt.close(fig)
+    return path
+
+
+# ---- M8F-M9: intended radar objective reporting figures ---------------------
+
+def plot_tracking_error_cdf(per_method_errors: dict, out_dir: Path) -> Path:
+    """Graph 1: empirical CDF of position tracking error per optimization method.
+
+    ``per_method_errors`` maps method id -> pooled position-error samples (m).
+    Missing-observation handling is documented in the figure note: skipped
+    (dwell = 0) slots carry prediction-only estimates and are INCLUDED with
+    their (larger) errors; the slot-0 initialization transient is EXCLUDED.
+    """
+    out_dir.mkdir(parents=True, exist_ok=True)
+    fig, ax = plt.subplots(figsize=(7, 4.8))
+    percentiles = {}
+    for mi, (method, samples) in enumerate(sorted(per_method_errors.items())):
+        values = np.sort(np.asarray(samples, dtype=np.float64))
+        cdf = np.arange(1, values.size + 1) / values.size
+        color = colors_for(mi)
+        ax.plot(values, cdf, label=method, color=color)
+        percentiles[method] = {
+            "median_m": float(np.percentile(values, 50)),
+            "p90_m": float(np.percentile(values, 90)),
+            "p95_m": float(np.percentile(values, 95)),
+            "n_samples": int(values.size),
+        }
+        ax.axvline(percentiles[method]["median_m"], color=color, linestyle=":", linewidth=0.8)
+    ax.set_xscale("log")
+    ax.set_xlabel("position tracking error (m, log scale)")
+    ax.set_ylabel("empirical cumulative probability")
+    ax.set_title("Tracking error CDF per optimization method (best allocation per seed, pooled)\n"
+                 + LABEL, fontsize=9)
+    ax.legend(fontsize=7)
+    ax.grid(alpha=0.3)
+    fig.tight_layout()
+    path = out_dir / "tracking_error_cdf.png"
+    fig.savefig(path, dpi=150)
+    plt.close(fig)
+    atomic_write_json(out_dir / "tracking_error_percentiles.json", percentiles)
+    return path
+
+
+def colors_for(index: int) -> str:
+    cycle = plt.rcParams["axes.prop_cycle"].by_key().get("color", ["#1f77b4"])
+    return cycle[index % len(cycle)]
+
+
+def plot_scanning_time_vs_population(per_size_results: list[dict], out_dir: Path) -> Path:
+    """Graph 2: mean remaining scanning time per slot (Eq. (24), s) vs number of
+    UAVs, per method, with cross-seed min-max bands; the mean total dwell
+    (tracking time per slot) is overlaid dashed. Optimization COMPUTE time is
+    never on this axis (it is reported in the runtime figures separately)."""
+    out_dir.mkdir(parents=True, exist_ok=True)
+    fig, ax = plt.subplots(figsize=(7, 4.8))
+    methods = sorted({m for e in per_size_results for m in e["per_method_scanning_s"]})
+    for mi, method in enumerate(methods):
+        xs, means, lows, highs, track = [], [], [], [], []
+        for e in sorted(per_size_results, key=lambda v: v["num_uavs"]):
+            stats = e["per_method_scanning_s"].get(method)
+            if stats:
+                xs.append(e["num_uavs"])
+                means.append(stats["mean"]); lows.append(stats["min"]); highs.append(stats["max"])
+                track.append(e["per_method_tracking_s"].get(method, {}).get("mean"))
+        color = colors_for(mi)
+        ax.plot(xs, means, marker="o", color=color, label=f"{method} (scanning)")
+        ax.fill_between(xs, lows, highs, color=color, alpha=0.15)
+        if any(t is not None for t in track):
+            ax.plot(xs, track, linestyle="--", color=color, alpha=0.7,
+                    label=f"{method} (tracking dwell)")
+    ax.set_xlabel("number of UAVs")
+    ax.set_ylabel("time per slot (s)")
+    ax.set_title("Scanning time vs number of UAVs (mean per slot, Eq. (24); band = seed min-max;\n"
+                 "dashed = tracking dwell time; optimization compute time reported separately)\n" + LABEL, fontsize=9)
+    ax.legend(fontsize=6)
+    ax.set_xticks(sorted({e["num_uavs"] for e in per_size_results}))
+    fig.tight_layout()
+    path = out_dir / "scanning_time_vs_population.png"
+    fig.savefig(path, dpi=150)
+    plt.close(fig)
+    return path
+
+
+def plot_uavs_scanned_tracked_vs_time(time_s: list[float], per_method: dict, out_dir: Path) -> Path:
+    """Graph 3: number of UAVs successfully scanned / tracked vs cumulative
+    simulated time. Two panels: scanning (dwell-allocated UAVs per slot) and
+    tracking (error <= documented threshold). Unique-UAV counts (first time
+    each UAV meets the criterion; saturating) are plotted against cumulative
+    observation events (repeated observations counted as events, clearly
+    labeled) so repeated observations are never read as new detections."""
+    out_dir.mkdir(parents=True, exist_ok=True)
+    fig, axes = plt.subplots(1, 2, figsize=(11, 4.4), sharey=True)
+    for mi, (method, series) in enumerate(sorted(per_method.items())):
+        color = colors_for(mi)
+        axes[0].plot(time_s, series["scanned_mean"], color=color, marker=".", label=method)
+        axes[1].plot(time_s, series["tracked_unique_mean"], color=color, marker=".", label=f"{method} (unique)")
+        axes[1].plot(time_s, series["tracked_instant_mean"], color=color, linestyle=":", alpha=0.7)
+    axes[0].set_title("Successfully scanned UAVs per slot\n(dwell > 0; conditional: detection chain inactive)", fontsize=8)
+    axes[1].set_title("Successfully tracked UAVs\n(solid = unique cumulative; dotted = instant count)", fontsize=8)
+    for ax in axes:
+        ax.set_xlabel("cumulative simulated time (s)")
+        ax.grid(alpha=0.3)
+    axes[0].set_ylabel("number of UAVs")
+    axes[0].legend(fontsize=6)
+    fig.suptitle("UAVs scanned / tracked vs total simulation time (mean across optimization seeds)\n" + LABEL, fontsize=9)
+    fig.tight_layout()
+    path = out_dir / "uavs_scanned_tracked_vs_time.png"
+    fig.savefig(path, dpi=150)
+    plt.close(fig)
+    return path
+
+
+def plot_utility_vs_time(time_s: list[float], per_method: dict, out_dir: Path) -> Path:
+    """Supplementary: per-slot total utility U_t (Eq. (23)) vs simulation time
+    per method (best allocation per seed, mean across seeds)."""
+    out_dir.mkdir(parents=True, exist_ok=True)
+    fig, ax = plt.subplots(figsize=(7, 4.8))
+    for mi, (method, series) in enumerate(sorted(per_method.items())):
+        ax.plot(time_s, series["utility_mean"], color=colors_for(mi), marker=".", label=method)
+    ax.set_xlabel("cumulative simulated time (s)")
+    ax.set_ylabel("per-slot utility U_t (Eq. (23))")
+    ax.set_title("Objective utility vs simulation time (best allocation per seed, mean)\n" + LABEL, fontsize=9)
+    ax.legend(fontsize=7)
+    ax.grid(alpha=0.3)
+    fig.tight_layout()
+    path = out_dir / "utility_vs_time.png"
+    fig.savefig(path, dpi=150)
+    plt.close(fig)
+    return path
+
+
+def plot_utility_contributions(per_method_contributions: dict, out_dir: Path) -> Path:
+    """Supplementary: tracking-term vs scanning-term (beta*Gamma) contribution
+    to the total utility per method (mean over slots and seeds)."""
+    out_dir.mkdir(parents=True, exist_ok=True)
+    methods = sorted(per_method_contributions)
+    tracking = [per_method_contributions[m]["tracking_term_mean"] for m in methods]
+    scanning = [per_method_contributions[m]["scanning_term_mean"] for m in methods]
+    xs = np.arange(len(methods))
+    fig, ax = plt.subplots(figsize=(7, 4.8))
+    ax.bar(xs - 0.2, tracking, width=0.4, label="tracking term (-sum w_n c^n)")
+    ax.bar(xs + 0.2, scanning, width=0.4, label="scanning term (beta * Gamma)")
+    ax.set_xticks(xs)
+    ax.set_xticklabels(methods, fontsize=7)
+    ax.set_ylabel("mean contribution per slot (utility units)")
+    ax.set_title("Tracking vs scanning contributions to total utility (Eq. (23) terms)\n" + LABEL, fontsize=9)
+    ax.legend(fontsize=7)
+    ax.grid(alpha=0.3, axis="y")
+    fig.tight_layout()
+    path = out_dir / "utility_contributions.png"
     fig.savefig(path, dpi=150)
     plt.close(fig)
     return path
