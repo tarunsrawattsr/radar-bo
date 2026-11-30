@@ -8,6 +8,7 @@
  },
  "per_size": [
   {
+   "family": "dwell_only",
    "num_uavs": 4,
    "per_method_scanning_s": {
     "alternating_bo": {
@@ -65,6 +66,7 @@
    }
   },
   {
+   "family": "dwell_only",
    "num_uavs": 6,
    "per_method_scanning_s": {
     "alternating_bo": {
@@ -122,6 +124,7 @@
    }
   },
   {
+   "family": "dwell_only",
    "num_uavs": 8,
    "per_method_scanning_s": {
     "alternating_bo": {
@@ -280,15 +283,12 @@
   "scanning_time_vs_population.png",
   "threshold_success_rates.png",
   "tracking_error_cdf.png",
-  "uavs_scanned_tracked_vs_time.png",
   "uavs_scanned_tracked_vs_time_n4.png",
   "uavs_scanned_tracked_vs_time_n6.png",
   "uavs_scanned_tracked_vs_time_n8.png",
-  "utility_contributions.png",
   "utility_contributions_n4.png",
   "utility_contributions_n6.png",
   "utility_contributions_n8.png",
-  "utility_vs_time.png",
   "utility_vs_time_n4.png",
   "utility_vs_time_n6.png",
   "utility_vs_time_n8.png"

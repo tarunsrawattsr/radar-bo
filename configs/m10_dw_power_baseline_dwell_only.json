@@ -1,0 +1,84 @@
+{
+  "experiment_id": "m10_dw_power_baseline_dwell_only",
+  "description": "M10 SEPARATELY IDENTIFIED dwell-only baseline (P~ = 1 slice of the same objective; N-dimensional subspace; not part of the equal-dimension comparison group); conditional numerical demonstration",
+  "result_label": "M10 dwell-only architectural baseline (existing M8F optimization as a separately identified arm); no radar claims",
+  "benchmark_ids": [
+    "radar_objective_n4",
+    "radar_objective_n6",
+    "radar_objective_n8"
+  ],
+  "algorithm_ids": [
+    "joint_bo",
+    "reference"
+  ],
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "dimensions": [],
+  "initial_design": {
+    "size": 8,
+    "sampler": "seeded_uniform_feasible",
+    "mode": "explicit_shared",
+    "sharing_policy": "same_seed_with_stored_record_verification"
+  },
+  "stopping": {
+    "evaluation_budget": 40,
+    "max_bo_iterations": null,
+    "evaluations_per_block_visit": 1,
+    "cycle_patience": null,
+    "patience": null,
+    "runtime_budget_s": null,
+    "improvement_tolerance": null
+  },
+  "candidate_pool": {
+    "acquisition": "log_expected_improvement",
+    "num_acquisition_candidates": 500
+  },
+  "gp": {
+    "surrogate": "single_task_gp",
+    "kernel": "matern_5_2",
+    "matern_nu": 2.5,
+    "ard_num_dims": true,
+    "input_normalization": true,
+    "outcome_standardization": true,
+    "precision": "float64",
+    "device": "cpu",
+    "refit_per_observation": true,
+    "noise_inferred": true
+  },
+  "acquisition": {
+    "acquisition": "log_expected_improvement",
+    "num_acquisition_candidates": 500
+  },
+  "runtime_measurement": {
+    "stage_timers": true,
+    "per_iteration_diagnostics": true,
+    "per_iteration_elapsed_and_attempts": true,
+    "timer_boundary_documentation": "see framework.runtime_analysis.TIMER_BOUNDARIES"
+  },
+  "statistics": {
+    "threshold_closures": [
+      0.5,
+      0.9,
+      0.99
+    ],
+    "bootstrap_replications": 10000,
+    "bootstrap_seed": 2026,
+    "confidence_level": 0.95,
+    "paired_tie_tolerance": 1e-09,
+    "multiple_comparison_correction": "holm",
+    "audit_recompute_initial_objectives": true
+  },
+  "output_dir": "research_results/m10_dw_power/radar_dw_power/baseline_dwell_only",
+  "checkpoint": {
+    "enabled": true,
+    "atomic_write": true,
+    "per_run_files": true,
+    "resume": true,
+    "verify_compatibility_on_resume": true,
+    "reject_incompatible_records": true,
+    "retry_failed_runs": true
+  }
+}

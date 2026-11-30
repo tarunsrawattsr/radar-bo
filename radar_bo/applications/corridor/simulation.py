@@ -36,7 +36,8 @@ from radar_bo.applications.corridor.registry import build_algorithm_registry, bu
 from radar_bo.applications.corridor.scenario import CorridorScenario, CorridorScenarioConfig
 from radar_bo.config.m8b_parameter_profile import M8BParameterProfile
 from radar_bo.experiments.framework.checkpointing import CheckpointError, atomic_write_json
-from radar_bo.applications.corridor.radar_objective import radar_benchmark_id
+from radar_bo.applications.corridor.radar_objective import (radar_benchmark_id,
+                                                            dw_power_benchmark_id)
 from radar_bo.experiments.framework.experiment_config import (
     ExperimentConfig,
     InitialDesignSettings,
@@ -234,23 +235,43 @@ def run_radar_objective_stage(population_sizes: list[int], radar_config_paths: l
                               output_dir: Path, evaluation_budget: int, seeds: list[int],
                               select_algorithms: list[str] | None, select_benchmarks: list[str] | None,
                               regenerate_only: bool, skip_plots: bool, duration_s: float,
-                              time_step_s: float, scenario_seed: int) -> dict:
-    """M8F-M9 stage: intended radar objective (Lu et al. Eq. (23)) integrated
-    with the corridor simulation, compared across the existing architectures.
+                              time_step_s: float, scenario_seed: int,
+                              architecture: str = "dwell_only") -> dict:
+    """M8F-M9/M10 stage: intended radar objective (Lu et al. Eq. (23))
+    integrated with the corridor simulation.
+
+    architecture="dwell_only" (default): the M8F-M9 dwell-only decision vector
+    (historical behavior, bit-identical stage semantics).
+    architecture="dwell_power": the M10 COMPLETE dwell+power decision vector
+    x = [tau_1..tau_N, P_1..P_N] (dimension 2N) with the resource-type block
+    architectures (joint / alternating / pairwise) plus the separately
+    identified dwell-only baseline family (both registered; the baseline is
+    the P~ = 1 slice of the SAME objective).
 
     All methods evaluate the SAME frozen per-population scenario (identical
     conditions); objective evaluations are pure (the estimation pass is
     re-run per candidate; the scenario is never modified). The reference for
-    each population is a computed numerical_approximate value (seeded random
-    sampling + greedy coordinate refinement) — never a proven optimum.
+    each population is the PROVEN exact discrete optimum (separable dynamic
+    programming; enumeration_exact).
     """
     from radar_bo.applications.corridor.radar_objective import (
         build_radar_objective_registry, radar_populations_reporting)
-    out = Path(output_dir) / "radar_objective"
-    out.mkdir(parents=True, exist_ok=True)
     overrides = {"duration_s": float(duration_s), "time_step_s": float(time_step_s),
                  "scenario_seed": int(scenario_seed)}
-    benchmark_registry = build_radar_objective_registry(population_sizes, overrides)
+    if architecture == "dwell_power":
+        # M10: complete dwell+power (2N) decision vector + the separately
+        # identified dwell-only baseline family (both registered).
+        from radar_bo.applications.corridor.radar_objective import build_dw_power_registry
+        out = Path(output_dir) / "radar_dw_power"
+        out.mkdir(parents=True, exist_ok=True)
+        benchmark_registry = build_dw_power_registry(population_sizes, overrides)
+    elif architecture == "dwell_only":
+        out = Path(output_dir) / "radar_objective"
+        out.mkdir(parents=True, exist_ok=True)
+        benchmark_registry = build_radar_objective_registry(population_sizes, overrides)
+    else:
+        raise ValueError(f"unknown radar architecture {architecture!r} "
+                         "(supported: dwell_only, dwell_power)")
     algorithm_registry = build_algorithm_registry()
 
     if radar_config_paths:
@@ -258,7 +279,7 @@ def run_radar_objective_stage(population_sizes: list[int], radar_config_paths: l
         for path in config_paths:
             raw = json.loads(Path(path).read_text(encoding="utf-8"))
             for bid in raw.get("benchmark_ids", []):
-                if bid.startswith("radar_objective_"):
+                if bid.startswith(("radar_objective_", "radar_dw_pw_")):
                     try:
                         benchmark_registry.get(bid)
                     except Exception as exc:
@@ -268,15 +289,41 @@ def run_radar_objective_stage(population_sizes: list[int], radar_config_paths: l
                             "pass --population-sizes covering it."
                         ) from exc
     else:
-        shared = _default_radar_config(
-            population_sizes, seeds, evaluation_budget, "m8f_radar_objective_shared",
-            ["joint_bo", "alternating_bo", "pairwise_bo", "random_search_shared_start", "reference"],
-            "explicit_shared", str(out / "shared"))
-        independent = _default_radar_config(
-            population_sizes, seeds, evaluation_budget, "m8f_radar_objective_independent",
-            ["random_search"], "seeded_sampler", str(out / "independent"))
+        if architecture == "dwell_power":
+            shared = _default_radar_config(
+                population_sizes, seeds, evaluation_budget, "m10_dw_power_shared",
+                ["joint_bo", "alternating_bo", "pairwise_bo", "random_search_shared_start", "reference"],
+                "explicit_shared", str(out / "shared"))
+            shared = shared.model_copy(update={
+                "benchmark_ids": sorted(dw_power_benchmark_id(n) for n in population_sizes),
+                "description": "M10 complete dwell+power (2N) comparative study on the corridor "
+                               "simulation; conditional numerical demonstration",
+                "result_label": "M10 dwell+power 2N comparative study; power carries the Lu et al. Eq. (17) "
+                                "linearity under the labeled synthetic reference-SNR normalization; "
+                                "physical Eqs. (16)-(20) inactive; no radar claims"})
+            independent = _default_radar_config(
+                population_sizes, seeds, evaluation_budget, "m10_dw_power_independent",
+                ["random_search"], "seeded_sampler", str(out / "independent"))
+            independent = independent.model_copy(update={"benchmark_ids": sorted(dw_power_benchmark_id(n) for n in population_sizes)})
+            baseline = _default_radar_config(
+                population_sizes, seeds, evaluation_budget, "m10_dw_power_baseline_dwell_only",
+                ["joint_bo", "reference"], "explicit_shared", str(out / "baseline_dwell_only"))
+            baseline = baseline.model_copy(update={
+                "benchmark_ids": sorted(radar_benchmark_id(n) for n in population_sizes),
+                "description": "M10 SEPARATELY IDENTIFIED dwell-only baseline (P~ = 1 slice of the same "
+                               "objective; N-dimensional subspace; not part of the equal-dimension group)"})
+            generated = (shared, independent, baseline)
+        else:
+            shared = _default_radar_config(
+                population_sizes, seeds, evaluation_budget, "m8f_radar_objective_shared",
+                ["joint_bo", "alternating_bo", "pairwise_bo", "random_search_shared_start", "reference"],
+                "explicit_shared", str(out / "shared"))
+            independent = _default_radar_config(
+                population_sizes, seeds, evaluation_budget, "m8f_radar_objective_independent",
+                ["random_search"], "seeded_sampler", str(out / "independent"))
+            generated = (shared, independent)
         config_paths = []
-        for cfg in (shared, independent):
+        for cfg in generated:
             path = out / f"{cfg.experiment_id}.config.json"
             path.write_text(cfg.model_dump_json(), encoding="utf-8")
             config_paths.append(str(path))
@@ -410,6 +457,11 @@ def main(argv: list[str] | None = None) -> int:
                         help="M8F-M9: corridor simulation duration in seconds (default 100).")
     parser.add_argument("--radar-time-step-s", type=float, default=2.5,
                         help="M8F-M9: slot duration T0 in seconds (default 2.5 = the paper revisit interval).")
+    parser.add_argument("--radar-architecture", choices=["dwell_only", "dwell_power"], default="dwell_only",
+                        help="M10: dwell_only = the M8F dwell-only vector (historical, default); "
+                             "dwell_power = the complete 2N decision vector [tau_1..tau_N, P_1..P_N] with "
+                             "joint/alternating/pairwise resource-type architectures + the separately "
+                             "identified dwell-only baseline family.")
     parser.add_argument("--radar-scenario-seed", type=int, default=None,
                         help="M8F-M9: scenario seed for the frozen radar-objective scenarios (default: --seed or 2026).")
     parser.add_argument("--skip-plots", action="store_true")
@@ -464,7 +516,7 @@ def main(argv: list[str] | None = None) -> int:
                 args.evaluation_budget, seeds, select_algorithms, select_benchmarks,
                 args.regenerate_only, args.skip_plots,
                 duration_s=args.radar_duration_s, time_step_s=args.radar_time_step_s,
-                scenario_seed=radar_seed)
+                scenario_seed=radar_seed, architecture=args.radar_architecture)
             report["radar_objective"] = radar
     except CheckpointError as exc:
         print(f"ERROR [invalid experiment store]: {exc}", file=sys.stderr)

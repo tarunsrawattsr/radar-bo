@@ -214,7 +214,8 @@ def colors_for(index: int) -> str:
     return cycle[index % len(cycle)]
 
 
-def plot_scanning_time_vs_population(per_size_results: list[dict], out_dir: Path) -> Path:
+def plot_scanning_time_vs_population(per_size_results: list[dict], out_dir: Path,
+                                       suffix: str = "") -> Path:
     """Graph 2: mean remaining scanning time per slot (Eq. (24), s) vs number of
     UAVs, per method, with cross-seed min-max bands; the mean total dwell
     (tracking time per slot) is overlaid dashed. Optimization COMPUTE time is
@@ -243,7 +244,7 @@ def plot_scanning_time_vs_population(per_size_results: list[dict], out_dir: Path
     ax.legend(fontsize=6)
     ax.set_xticks(sorted({e["num_uavs"] for e in per_size_results}))
     fig.tight_layout()
-    path = out_dir / "scanning_time_vs_population.png"
+    path = out_dir / f"scanning_time_vs_population{suffix}.png"
     fig.savefig(path, dpi=150)
     plt.close(fig)
     return path
@@ -320,5 +321,43 @@ def plot_utility_contributions(per_method_contributions: dict, out_dir: Path,
     fig.tight_layout()
     path = out_dir / f"utility_contributions{suffix}.png"
     fig.savefig(path, dpi=150)
+    plt.close(fig)
+    return path
+
+
+def plot_allocation_distributions(allocation_samples: dict[str, dict], out_dir: Path,
+                                  suffix: str = "") -> Path:
+    """M10 supplementary graph: allocation-variable distributions at the final
+    incumbents. One figure per population/family: one panel per resource type
+    (dwell times in seconds; transmission powers in dimensionless P~ units),
+    one box per method across seeds and UAVs. Shows HOW each architecture
+    distributes each resource, complementing the objective-based graphs."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    from radar_bo.applications.corridor.plots import colors_for
+    methods = sorted(allocation_samples.keys())
+    colors = {m: colors_for(i) for i, m in enumerate(methods)}
+    resources = [("dwell", "Dwell time per UAV [s]"),
+                 ("power", "Transmission power per UAV [dimensionless P~ = Pt/P_ref]")]
+    available = [(key, label) for key, label in resources
+                 if any(allocation_samples[m].get(key) for m in methods)]
+    fig, axes = plt.subplots(1, len(available), figsize=(5.2 * len(available), 3.8), squeeze=False)
+    for ax, (key, label) in zip(axes[0], available):
+        data = [allocation_samples[m].get(key) or [0.0] for m in methods]
+        boxes = ax.boxplot(data, tick_labels=methods, patch_artist=True, showmeans=True)
+        for patch, m in zip(boxes["boxes"], methods):
+            patch.set_facecolor(colors[m])
+            patch.set_alpha(0.6)
+        ax.set_ylabel(label, fontsize=8)
+        ax.tick_params(axis="x", labelsize=7, rotation=20)
+        ax.tick_params(axis="y", labelsize=7)
+        ax.grid(axis="y", alpha=0.3)
+    fig.suptitle("Allocation-variable distributions at final incumbents "
+                 "(all seeds and UAVs pooled)", fontsize=9)
+    fig.tight_layout(rect=(0, 0, 1, 0.93))
+    path = out_dir / f"allocation_distributions{suffix}.png"
+    fig.savefig(path, dpi=160)
     plt.close(fig)
     return path

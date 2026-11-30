@@ -63,7 +63,8 @@ class EstimationDemoConfig(StrictModel):
 
 
 def run_estimation_demo(scenario_result: dict, est_config: EstimationDemoConfig, tracking_config,
-                        per_uav_dwell_s: list[float] | None = None) -> dict:
+                        per_uav_dwell_s: list[float] | None = None,
+                        per_uav_snr_multipliers: list[float] | None = None) -> dict:
     """Estimation demonstration over the simulated corridor population.
 
     Uses the existing EKF, the existing planar range/azimuth model and the
@@ -83,6 +84,21 @@ def run_estimation_demo(scenario_result: dict, est_config: EstimationDemoConfig,
     allocation (conditional demonstration choice: the approved
     measurement-driven initialization policy requires one initial
     observation; the physical detection chain stays inactive).
+
+    ``per_uav_snr_multipliers`` (M10, optional): per-UAV DIMENSIONLESS
+    transmission-power multipliers P~_i = Pt_i / P_ref applied to the Eq. (5)
+    SNR of UAV i: SNR_i = SNR0 * P~_i * (tau_i / tau_0) * (r_i / r_0)^-4.
+    Justification: Lu et al. Eq. (17) establishes that the received echo
+    power is LINEAR in the peak transmit power (Pr proportional to Pt); all
+    remaining Eq. (17)-(18) constants (gains, wavelength, RCS, noise) are
+    absorbed into the labeled SYNTHETIC reference SNR normalization (SNR0
+    stays synthetic at P~ = 1 — never physically calibrated). At P~ = 1
+    (or ``None``) the behavior is BIT-IDENTICAL to the historical model
+    (x * 1.0 is exact in IEEE-754). The slot-0 initialization observation
+    ALWAYS uses P~ = 1 (reference power), mirroring the reference-dwell rule.
+    This is a conditional numerical demonstration of the Eq. (17) linearity —
+    NOT a physically calibrated power-dependent sensing model; the physical
+    scanning chain Eqs. (16)-(20) remains inactive (DR-06).
     """
     measurement_model = PlanarRangeAzimuthModel()
     noise_model = PlanarSNRMeasurementNoiseModel.from_config(tracking_config)
@@ -104,6 +120,19 @@ def run_estimation_demo(scenario_result: dict, est_config: EstimationDemoConfig,
                     f"or members of the paper dwell set {{0.1, ..., 1.0}} s; got {value!r}."
                 )
 
+    if per_uav_snr_multipliers is not None:
+        if len(per_uav_snr_multipliers) != num_uavs:
+            raise ValueError(
+                f"per_uav_snr_multipliers must provide exactly {num_uavs} values; "
+                f"got {len(per_uav_snr_multipliers)}."
+            )
+        for value in per_uav_snr_multipliers:
+            if not (np.isfinite(value) and float(value) > 0.0):
+                raise ValueError(
+                    f"per_uav_snr_multipliers values must be finite and > 0 (dimensionless "
+                    f"Pt/P_ref ratios); got {value!r}."
+                )
+
     tracking_prior = tracking_config.model_copy(update={
         "measurement_driven_initial_velocity": est_config.velocity_prior_mean,
     })
@@ -122,11 +151,18 @@ def run_estimation_demo(scenario_result: dict, est_config: EstimationDemoConfig,
         truth = np.asarray(uav["true_state_history"], dtype=np.float64)  # (T+1, 4)
         rng_measurement = np.random.default_rng([scenario_seed, uav_index, 1])
         uav_dwell = float(per_uav_dwell_s[uav_index]) if per_uav_dwell_s is not None else dwell
+        uav_snr_multiplier = (float(per_uav_snr_multipliers[uav_index])
+                              if per_uav_snr_multipliers is not None else 1.0)
 
-        def synthesize_observation(true_state_row: np.ndarray, step: int, dwell_s: float) -> Observation:
+        def synthesize_observation(true_state_row: np.ndarray, step: int, dwell_s: float,
+                                   snr_multiplier: float = 1.0) -> Observation:
+            # Eq. (5) SNR, scaled by the M10 dimensionless power multiplier
+            # (Eq. (17) linearity absorbed into the per-target reference SNR;
+            # multiplier 1.0 is bit-identical to the historical model).
             position = true_state_row[:2]
             true_range = float(np.hypot(position[0], position[1]))
-            r = noise_model.observation_covariance(dwell_s, true_range).matrix
+            snr_value = noise_model.snr(dwell_s, true_range) * snr_multiplier
+            r = noise_model.measurement_covariance_from_snr(snr_value).matrix
             noise = np.array([
                 rng_measurement.normal(0.0, float(np.sqrt(r[0, 0]))),
                 rng_measurement.normal(0.0, float(np.sqrt(r[1, 1]))),
@@ -140,7 +176,8 @@ def run_estimation_demo(scenario_result: dict, est_config: EstimationDemoConfig,
         # Step 0: measurement-driven initialization (never receives the truth).
         # The initialization observation always uses the configured reference
         # dwell (conditional demonstration choice recorded in the result).
-        first_observation = synthesize_observation(truth[0], step=0, dwell_s=dwell)
+        first_observation = synthesize_observation(truth[0], step=0, dwell_s=dwell,
+                                                    snr_multiplier=1.0)  # reference power at initialization
         initial_estimate = initialize_estimator("measurement_driven", tracking_prior, first_observation)
         initialization_label = initial_estimate.label
         posterior = initial_estimate
@@ -151,7 +188,8 @@ def run_estimation_demo(scenario_result: dict, est_config: EstimationDemoConfig,
         for step in range(1, len(timestamps)):
             prior = ekf.predict(posterior, dt, motion.process_noise_covariance(dt))
             if uav_dwell > 0.0:
-                observation = synthesize_observation(truth[step], step=step, dwell_s=uav_dwell)
+                observation = synthesize_observation(truth[step], step=step, dwell_s=uav_dwell,
+                                                     snr_multiplier=uav_snr_multiplier)
                 posterior = ekf.update(prior, observation)
                 r_history.append(np.diag(observation.covariance).tolist())
             else:
@@ -206,8 +244,23 @@ def run_estimation_demo(scenario_result: dict, est_config: EstimationDemoConfig,
             "generate measurements and score errors; the scenario result was not modified"
         ),
     }
+    if per_uav_snr_multipliers is not None:
+        result["per_uav_snr_multipliers"] = [float(v) for v in per_uav_snr_multipliers]
+        result["per_uav_power_provenance"] = {
+            "interpretation": "dimensionless transmission-power multipliers P~_i = Pt_i / P_ref scaling the Eq. (5) SNR",
+            "form_source": "Lu et al. Eq. (17): received echo power linear in peak transmit power (Pr proportional to Pt)",
+            "normalization": ("all remaining Eq. (17)-(18) constants absorbed into the labeled SYNTHETIC reference "
+                              "SNR (SNR0 at P~ = 1); synthetic reference SNR, NEVER physically calibrated"),
+            "initialization": "slot-0 initialization observation always at P~ = 1 (reference power)",
+            "category": "paper_form_with_labeled_synthetic_normalization",
+            "non_claim": ("conditional numerical demonstration of the Eq. (17) linearity; NOT a physically "
+                          "calibrated power model; physical scanning chain Eqs. (16)-(20) inactive (DR-06)"),
+        }
+        if per_uav_dwell_s is not None:
+            result["allocation_mode"] = "per_uav_dwell_and_power"
     if per_uav_dwell_s is not None:
-        result["allocation_mode"] = "per_uav_dwell"
+        if "allocation_mode" not in result:
+            result["allocation_mode"] = "per_uav_dwell"
         result["per_uav_dwell_s"] = [float(v) for v in per_uav_dwell_s]
         result["per_uav_dwell_provenance"] = {
             "paper_dwell_set_s": "0.1..1.0 (DR-14, paper-verified action set)",

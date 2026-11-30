@@ -120,6 +120,91 @@ def radar_benchmark_id(num_uavs: int) -> str:
     return f"radar_objective_n{num_uavs}"
 
 
+def dw_power_benchmark_id(num_uavs: int) -> str:
+    """M10 benchmark id for the complete dwell+power (2N) decision vector."""
+    return f"radar_dw_pw_n{num_uavs}"
+
+
+# M10: dimensionless transmission-power action set P~ = Pt / P_ref. The grid
+# mirrors the paper dwell grid granularity so both resource types share the
+# same block-comparable structure; the SET is a labeled conditional
+# demonstration choice (no physically calibrated power grid exists in the
+# accepted sources).
+POWER_ACTION_SET: Final = tuple(round(k / 10.0, 10) for k in range(1, 11))
+DW_POWER_DECISION_VALUES: Final = PAPER_DWELL_ACTION_SET + POWER_ACTION_SET
+
+M10_POWER_PROVENANCE: Final = {
+    "power_decision_interpretation": {
+        "category": "paper_form_with_labeled_synthetic_normalization",
+        "interpretation": ("dimensionless per-target transmission-power multipliers P~_i = Pt_i / P_ref "
+                           "scaling the Eq. (5) SNR: SNR_i = SNR0 * P~_i * (tau_i/tau_0) * (r_i/r_0)^-4"),
+        "form_source": ("Lu et al. Eq. (17): received echo power is LINEAR in peak transmit power "
+                        "(Pr proportional to Pt); the paper's tracking measurement chain Eq. (5) has "
+                        "NO power term, so power enters ONLY through the per-target reference SNR "
+                        "normalization, never through a new physical sensing model"),
+        "normalization": ("all remaining Eq. (17)-(18) constants (gains, wavelength, RCS, noise) absorbed "
+                          "into the labeled SYNTHETIC reference SNR (SNR0 at P~ = 1); synthetic reference "
+                          "SNR, NEVER physically calibrated; no missing physical parameter is populated"),
+        "initialization": "slot-0 initialization observation always at P~ = 1 (reference power)",
+        "non_claim": ("conditional numerical demonstration of the Eq. (17) linearity; NOT a physically "
+                      "calibrated power-dependent sensing model; physical scanning chain Eqs. (16)-(20) "
+                      "remains inactive (DR-06 blockers: Pt value, gains, wavelength, RCS, noise "
+                      "parameters unsupplied)"),
+    },
+    "power_action_set": {
+        "category": "conditional_demonstration_choice",
+        "source": ("dimensionless grid {0.1, ..., 1.0} x P_ref mirroring the paper dwell grid granularity; "
+                   "no physically calibrated power grid exists in the accepted sources"),
+    },
+    "total_power_budget": {
+        "category": "conditional_demonstration_choice",
+        "source": ("hard per-slot budget sum_i P~_i <= Theta_P with Theta_P = N/2 * P_ref (average P~ = 0.5): "
+                   "no total-power value is reported by the accepted sources, so ANY value is a labeled "
+                   "conditional normalization; N/2 is chosen so the power budget BINDS at the optimum - "
+                   "with a slack budget the Eq. (17) linearity lets power substitute dwell one-for-one in "
+                   "the SNR and the optimum collapses to the corner (all-min dwell, all-max power), making "
+                   "the power dimension trivially inactive; the binding budget exercises the two-sided "
+                   "resource trade-off (scarce power allocated across targets by weight; dwell raised "
+                   "above the floor while the marginal tracking gain exceeds the marginal scanning loss)"),
+        "paper_status": ("the paper Eq. (22) alternative budget semantics are implemented in the framework "
+                         "and deliberately unused, as for dwell"),
+    },
+    "power_scanning_decoupling": {
+        "category": "conditional_demonstration_choice",
+        "source": ("in this demonstration Gamma depends on the dwell budget only (Eq. (24) remaining "
+                   "scanning time); the physical power-to-scanning chain Eqs. (17)-(21) is NOT activated "
+                   "(DR-06); the power resource trades only across targets through the tracking channel"),
+    },
+}
+
+
+def generate_blocks(num_uavs: int, architecture: str) -> list[list[int]]:
+    """M10 canonical block generation over the complete 2N decision vector
+    x = [tau_1..tau_N, P_1..P_N] (zero-based indices; dwells first, powers
+    second - the ONE canonical ordering used by the config, optimization
+    framework, dataset, objective evaluator and result recorder).
+
+    * joint:       one block containing all 2N variables;
+    * alternating: exactly two resource-specific blocks - dwell times
+                   [0..N-1], then transmission powers [N..2N-1];
+    * pairwise:    exactly N same-UAV blocks [i, N + i] (the two allocation
+                   variables of UAV i together; supports odd and even N).
+
+    Every variable appears exactly once across the blocks of each
+    architecture (asserted by focused tests).
+    """
+    n = int(num_uavs)
+    if n < 1:
+        raise ValueError(f"Population must be positive; got {n}.")
+    if architecture == "joint":
+        return [list(range(2 * n))]
+    if architecture == "alternating":
+        return [list(range(n)), list(range(n, 2 * n))]
+    if architecture == "pairwise":
+        return [[i, n + i] for i in range(n)]
+    raise ValueError(f"Unknown architecture: {architecture!r}")
+
+
 class RadarObjectiveConfig(StrictModel):
     """Externally configurable intended-objective demonstration settings."""
 
@@ -468,6 +553,390 @@ def build_algorithm_registry() -> AlgorithmRegistry:
     return AlgorithmRegistry()
 
 
+class DwellPowerObjectiveConfig(RadarObjectiveConfig):
+    """M10 externally configurable settings for the complete dwell+power
+    decision vector (everything from :class:`RadarObjectiveConfig` plus the
+    power-resource fields; all labeled via ``provenance_labels``)."""
+
+    total_power_budget_pu: float | None = None  # None -> N/2 (average P~ = 0.5; budget BINDS at the optimum)
+
+    def provenance_labels(self) -> dict:
+        labels = super().provenance_labels()
+        labels.update(M10_POWER_PROVENANCE)
+        labels["power_budget_value"] = {
+            "value": self.total_power_budget_pu,
+            "category": "conditional_demonstration_choice",
+            "note": "None encodes the default Theta_P = N * P_ref rule",
+        }
+        return labels
+
+
+class CorridorDwellPowerObjective(CorridorRadarObjective):
+    """M10: the intended radar objective (Eq. (23)) over the COMPLETE decision
+    vector x = [tau_1..tau_N, P_1..P_N] (dimension 2N; one canonical ordering:
+    dwell times first, transmission powers second).
+
+    The tracking channel: Eq. (14) cost of the existing corridor EKF posterior
+    under SNR_i = SNR0 * P~_i * (tau_i/tau_0) * (r_i/r_0)^-4 - the Eq. (17)
+    received-power linearity absorbed into the labeled synthetic reference-SNR
+    normalization (NO new physical sensing model; at P~ = 1 the evaluation is
+    bit-identical to the M8F dwell-only problem).
+
+    The scanning channel: unchanged (Eq. (21) via the labeled synthetic
+    provider on Eq. (24) remaining scanning time; power does NOT couple to
+    scanning in this demonstration - labeled M10_POWER_PROVENANCE).
+
+    Constraints: hard per-slot dwell budget sum tau <= Theta_max * T0 AND hard
+    per-slot power budget sum P~ <= Theta_P (both labeled proposed semantics;
+    the paper Eq. (22) discounted-cumulative alternative remains unused).
+    Maximization.
+    """
+
+    _REFERENCE_CACHE: dict[tuple, ReferenceSolution] = {}
+
+    def __init__(self, config: DwellPowerObjectiveConfig) -> None:
+        super().__init__(config)  # corridor-side construction (frozen scenario, weights, scanning)
+        n = self.num_uavs
+        self.theta_power = (float(config.total_power_budget_pu) if config.total_power_budget_pu is not None
+                            else 0.5 * float(n))
+        if not (np.isfinite(self.theta_power) and self.theta_power >= n * POWER_ACTION_SET[0]):
+            raise ValueError(
+                f"total_power_budget_pu must be finite and >= {n * POWER_ACTION_SET[0]} "
+                f"(minimum fully-attended power sum); got {self.theta_power!r}.")
+        # re-base the problem definition onto the complete 2N decision vector
+        # (OptimizationProblem.__init__ is pure validation + attribute setting;
+        # the corridor-side state built above is preserved untouched).
+        names = tuple([f"uav{i}_dwell_s" for i in range(n)] + [f"uav{i}_power_pu" for i in range(n)])
+        OptimizationProblem.__init__(
+            self,
+            problem_id=dw_power_benchmark_id(n),
+            variable_names=names,
+            variable_types=tuple(["discrete"] * (2 * n)),
+            lower_bounds=tuple([PAPER_DWELL_ACTION_SET[0]] * n + [POWER_ACTION_SET[0]] * n),
+            upper_bounds=tuple([PAPER_DWELL_ACTION_SET[-1]] * n + [POWER_ACTION_SET[-1]] * n),
+            discrete_values={i: np.asarray(PAPER_DWELL_ACTION_SET if i < n else POWER_ACTION_SET,
+                                           dtype=np.float64) for i in range(2 * n)},
+            maximize=True,
+            observation_noise_std=None,
+        )
+        self._scenario_fingerprint = self._scenario_fingerprint + (
+            "dw_power", float(self.theta_power), float(config.total_power_budget_pu or 0.0),
+        )
+        self._memo = {}  # fresh memo for the 2N representation
+
+    # ---- canonical split helpers ---------------------------------------------
+    def split(self, x: np.ndarray) -> tuple[list[float], list[float]]:
+        """Canonical split of the complete 2N vector into (dwells, powers)."""
+        arr = np.asarray(x, dtype=np.float64)
+        if arr.shape != (2 * self.num_uavs,):
+            raise ValueError(
+                f"decision vector must have the complete dimension 2N = {2 * self.num_uavs}; got shape {arr.shape}.")
+        dwells = self._snap_dwell(arr[: self.num_uavs])
+        powers = self._snap_power(arr[self.num_uavs:])
+        return dwells, powers
+
+    def _snap_dwell(self, arr: np.ndarray) -> list[float]:
+        values = []
+        for v in arr:
+            distances = np.abs(np.asarray(PAPER_DWELL_ACTION_SET) - float(v))
+            idx = int(np.argmin(distances))
+            if distances[idx] > 1e-9:
+                raise ValueError(f"dwell value {v!r} is not a member of the paper set {PAPER_DWELL_ACTION_SET}.")
+            values.append(float(PAPER_DWELL_ACTION_SET[idx]))
+        return values
+
+    def _snap_power(self, arr: np.ndarray) -> list[float]:
+        values = []
+        for v in arr:
+            distances = np.abs(np.asarray(POWER_ACTION_SET) - float(v))
+            idx = int(np.argmin(distances))
+            if distances[idx] > 1e-9:
+                raise ValueError(f"power value {v!r} is not a member of the power set {POWER_ACTION_SET}.")
+            values.append(float(POWER_ACTION_SET[idx]))
+        return values
+
+    # ---- Eq. (23) objective over the complete vector --------------------------
+    def objective(self, x: np.ndarray) -> float:
+        dwells, powers = self.split(x)
+        key = tuple(dwells) + tuple(powers)
+        if key in self._memo:
+            return self._memo[key]
+        estimation = run_estimation_demo(
+            self._scenario, self.config.estimation, self._get_tracking_config(),
+            per_uav_dwell_s=dwells, per_uav_snr_multipliers=powers)
+        costs = []
+        for uav in estimation["uavs"]:
+            traces = uav["posterior_position_covariance_trace"]
+            costs.append(float(np.mean(traces[1:])))
+        tracking_term = -float(np.sum(np.asarray(self.weights) * np.asarray(costs)))
+        gamma = self.scanning_gamma(self.remaining_scanning_time_s(dwells))
+        value = float(tracking_term + self.config.beta * gamma)
+        self._memo[key] = value
+        return value
+
+    def tracking_cost_breakdown(self, x: np.ndarray) -> dict:
+        """Per-slot Eq. (23) components for one complete allocation (reporting)."""
+        dwells, powers = self.split(x)
+        estimation = run_estimation_demo(
+            self._scenario, self.config.estimation, self._get_tracking_config(),
+            per_uav_dwell_s=dwells, per_uav_snr_multipliers=powers)
+        timestamps = estimation["timestamps_s"]
+        weights = np.asarray(self.weights)
+        cost_matrix = np.asarray([uav["posterior_position_covariance_trace"] for uav in estimation["uavs"]])
+        per_slot_tracking_term = -np.sum(weights[:, None] * cost_matrix, axis=0)
+        gamma = self.scanning_gamma(self.remaining_scanning_time_s(dwells))
+        scanning_term = self.config.beta * gamma
+        errors = np.asarray([uav["position_error_m"] for uav in estimation["uavs"]])
+        return {
+            "dwells_s": [float(v) for v in dwells],
+            "powers_pu": [float(v) for v in powers],
+            "timestamps_s": timestamps,
+            "per_slot_tracking_term": per_slot_tracking_term.tolist(),
+            "per_slot_total_utility": (per_slot_tracking_term + scanning_term).tolist(),
+            "scanning_term_beta_gamma": float(scanning_term),
+            "gamma": float(gamma),
+            "remaining_scanning_time_s": self.remaining_scanning_time_s(dwells),
+            "total_dwell_time_s": float(np.sum(dwells)),
+            "total_power_pu": float(np.sum(powers)),
+            "mean_utility_slots_ge1": float(np.mean((per_slot_tracking_term + scanning_term)[1:])),
+            "position_errors_m": errors.tolist(),
+            "tracked_counts_per_slot": [
+                int(np.sum(errors[:, t] <= self.config.tracked_error_threshold_m))
+                for t in range(errors.shape[1])
+            ],
+            "scanned_counts_per_slot": [int(np.sum(np.asarray(dwells) > 0.0))] * errors.shape[1],
+            "per_uav_mean_cost_slots_ge1": [float(np.mean(cost_matrix[i, 1:])) for i in range(cost_matrix.shape[0])],
+        }
+
+    def constraint_violation(self, x: np.ndarray) -> float:
+        """Hard per-slot budgets (both; >= 0; 0 = feasible): dwell
+        sum(tau)/T0 - Theta_max and power sum(P~)/Theta_P - 1 (labeled
+        proposed semantics; Eq. (22) alternative unused)."""
+        arr = np.asarray(x, dtype=np.float64)
+        dwells, powers = self.split(arr)
+        dwell_excess = max(0.0, float(np.sum(dwells)) / self.t0 - self.theta_max)
+        power_excess = max(0.0, float(np.sum(powers)) / self.theta_power - 1.0)
+        return float(max(dwell_excess, power_excess))
+
+    @property
+    def recommended_blocks(self) -> dict[str, list[list[int]]]:
+        """M10 block architectures over the complete 2N vector (via the
+        canonical ``generate_blocks``; every variable exactly once)."""
+        n = self.num_uavs
+        return {
+            "alternating": generate_blocks(n, "alternating"),
+            "pairwise": generate_blocks(n, "pairwise"),
+        }
+
+    # ---- Reference: exact separable structure, two-budget DP ------------------
+    def per_uav_cost_table(self) -> dict[tuple[float, float], list[float]]:
+        """Eq. (14) mean posterior tracking cost per UAV per (dwell, power) pair.
+
+        The estimation pass is run ONCE per (dwell, power) pair with ALL UAVs
+        at that pair: the per-UAV EKF chains are mutually independent, so
+        c^n(tau, P) obtained this way is exactly the cost of UAV n under any
+        complete allocation in which UAV n receives (tau, P). Exact
+        separability is asserted by focused tests.
+        """
+        table: dict[tuple[float, float], list[float]] = {}
+        for dwell in PAPER_DWELL_ACTION_SET:
+            for power in POWER_ACTION_SET:
+                estimation = run_estimation_demo(
+                    self._scenario, self.config.estimation, self._get_tracking_config(),
+                    per_uav_dwell_s=[float(dwell)] * self.num_uavs,
+                    per_uav_snr_multipliers=[float(power)] * self.num_uavs)
+                table[(float(dwell), float(power))] = [
+                    float(np.mean(uav["posterior_position_covariance_trace"][1:]))
+                    for uav in estimation["uavs"]]
+        return table
+
+    def _separable_reference(self) -> tuple[list[float], float]:
+        """Complete search over the finite discrete feasible set (two budgets).
+
+        U(tau, P) = -sum_n w_n c^n(tau_n, P_n) + beta * Gamma(T0 - sum_n tau_n)
+        is EXACTLY separable given the per-UAV pairs and the dwell sum (each
+        c^n depends only on UAV n's own (tau_n, P_n); Gamma only on the dwell
+        sum), so dynamic programming over the TWO budget sums (units of 0.1)
+        implicitly evaluates EVERY feasible complete allocation exactly once
+        -> the PROVEN global optimum of the discrete problem
+        (enumeration_exact).
+        """
+        table = self.per_uav_cost_table()
+        unit = 0.1
+        cap_tau = int(round(self.t0 * self.theta_max / unit))
+        cap_p = int(round(self.theta_power / unit))
+        n = self.num_uavs
+        neg_inf = -np.inf
+        # f[k][b_tau][b_p] = best -sum w c over the first k UAVs (sums <= caps)
+        f = [[[neg_inf] * (cap_p + 1) for _ in range(cap_tau + 1)] for _ in range(n + 1)]
+        choice: list[list[list[list[tuple[int, int]]] | None]] = [
+            [[None] * (cap_p + 1) for _ in range(cap_tau + 1)] for _ in range(n + 1)]
+        f[0][0][0] = 0.0
+        choice[0][0][0] = []
+        for k in range(1, n + 1):
+            w = self.weights[k - 1]
+            f_prev = f[k - 1]
+            f_cur = f[k]
+            ch_prev = choice[k - 1]
+            ch_cur = choice[k]
+            for b_tau in range(0, cap_tau + 1):
+                for b_p in range(0, cap_p + 1):
+                    best_val, best_pair = neg_inf, None
+                    for tau_i, dwell in enumerate(PAPER_DWELL_ACTION_SET):
+                        u_tau = int(round(dwell / unit))
+                        if u_tau > b_tau:
+                            continue
+                        for p_i, power in enumerate(POWER_ACTION_SET):
+                            u_p = int(round(power / unit))
+                            if u_p > b_p:
+                                continue
+                            prev = f_prev[b_tau - u_tau][b_p - u_p]
+                            if prev == neg_inf or ch_prev[b_tau - u_tau][b_p - u_p] is None:
+                                continue
+                            val = prev - w * table[(float(dwell), float(power))][k - 1]
+                            if val > best_val:
+                                best_val = val
+                                best_pair = (tau_i, p_i)
+                    f_cur[b_tau][b_p] = best_val
+                    if best_pair is not None:
+                        tau_i, p_i = best_pair
+                        prev_choices = ch_prev[b_tau - int(round(PAPER_DWELL_ACTION_SET[tau_i] / unit))][
+                            b_p - int(round(POWER_ACTION_SET[p_i] / unit))]
+                        ch_cur[b_tau][b_p] = list(prev_choices) + [best_pair]  # COPY: never alias the shared list
+        best_total, best_b, best_config = neg_inf, None, None
+        for b_tau in range(n, cap_tau + 1):  # every UAV attends with >= min dwell
+            tau_s = self.t0 - unit * b_tau
+            gamma = self.scanning_gamma(tau_s)
+            for b_p in range(n, cap_p + 1):
+                val = f[n][b_tau][b_p]
+                if val == neg_inf or choice[n][b_tau][b_p] is None:
+                    continue
+                total = val + self.config.beta * gamma
+                if total > best_total:
+                    best_total = total
+                    best_b = (b_tau, b_p)
+                    best_config = [(tau_i, p_i) for (tau_i, p_i) in choice[n][b_tau][b_p]]
+        if best_config is None:
+            raise RuntimeError("no feasible complete allocation exists for the separable reference search")
+        b_tau, b_p = best_b
+        assert abs(unit * b_tau + (self.t0 - unit * b_tau) - self.t0) < 1e-12
+        config_star = ([float(PAPER_DWELL_ACTION_SET[tau_i]) for (tau_i, _) in best_config]
+                       + [float(POWER_ACTION_SET[p_i]) for (_, p_i) in best_config])
+        # the gamma used at the optimum must be the one at its dwell sum
+        dp_value = best_total
+        return config_star, float(dp_value)
+
+    def reference_solution(self) -> ReferenceSolution:
+        key = self._scenario_fingerprint
+        cached = CorridorDwellPowerObjective._REFERENCE_CACHE.get(key)
+        if cached is not None:
+            return cached
+        config_star, dp_value = self._separable_reference()
+        value = self.objective(np.asarray(config_star, dtype=np.float64))
+        if abs(value - dp_value) > 1e-6 * max(1.0, abs(dp_value)):
+            raise RuntimeError(
+                f"separable reference consistency failure: DP {dp_value!r} vs objective {value!r}")
+        reference = ReferenceSolution(
+            problem_id=self.problem_id,
+            config=[float(v) for v in config_star],
+            objective_value=float(value),
+            feasible=self.constraint_violation(np.asarray(config_star, dtype=np.float64)) == 0.0,
+            verification_method="enumeration_exact",
+            solver="separable_cost_table+dp_complete_search_two_budgets",
+            notes=(
+                "PROVEN global optimum of the discrete feasible set of the COMPLETE dwell+power "
+                "decision vector: the intended objective is EXACTLY separable (per-UAV Eq. (14) costs "
+                "depend only on that UAV's own (dwell, power) pair - mutual EKF independence, asserted "
+                "by tests; Gamma depends only on the dwell sum, Eq. (24)), so dynamic programming over "
+                "the two budget sums implicitly evaluates EVERY feasible complete allocation exactly "
+                "once (complete search). Conditional numerical demonstration - no physical "
+                "interpretation; the power channel carries the Eq. (17) linearity under the labeled "
+                "synthetic reference-SNR normalization."
+            ),
+        )
+        CorridorDwellPowerObjective._REFERENCE_CACHE[key] = reference
+        return reference
+
+
+M10_IMPL_REFERENCE = {
+    "problem": "radar_bo/applications/corridor/radar_objective.py::CorridorDwellPowerObjective (M10)",
+    "objective": "Lu et al. (2024) Eq. (23) over the complete dwell+power decision vector",
+}
+
+
+def build_dw_power_registry(population_sizes: list[int],
+                            config_overrides: dict | None = None,
+                            include_dwell_only_baseline: bool = True) -> BenchmarkRegistry:
+    """M10 runtime registry extension: complete dwell+power (2N) benchmarks for
+    the requested populations, optionally plus the M8F dwell-only problems as
+    the SEPARATELY IDENTIFIED baseline family (the baseline optimizes the
+    P~ = 1 slice of the SAME objective; never part of the equal-dimension
+    comparison group)."""
+    registry = BenchmarkRegistry()
+    overrides = dict(config_overrides or {})
+    for n in sorted(set(int(v) for v in population_sizes)):
+        config = DwellPowerObjectiveConfig(num_uavs=n, **overrides)
+        problem = CorridorDwellPowerObjective(config)
+        registry.register(_entry_from_problem(
+            benchmark_id=dw_power_benchmark_id(n),
+            problem=problem,
+            factory=lambda d, n=n, ov=overrides: CorridorDwellPowerObjective(DwellPowerObjectiveConfig(num_uavs=n, **ov)),
+            reference_factory=lambda d, n=n, ov=overrides: CorridorDwellPowerObjective(
+                DwellPowerObjectiveConfig(num_uavs=n, **ov)).reference_solution(),
+            implementation_reference=M10_IMPL_REFERENCE,
+            mathematical_definition=(
+                "INTENDED RADAR OBJECTIVE (Lu et al. Eq. (23)) over the COMPLETE dwell+power decision "
+                "vector x = [tau_1..tau_N, P_1..P_N] (dimension 2N; canonical ordering: dwells first, "
+                "powers second): maximize mean over slots of U_t = -sum_n w_n c^n_t + beta * Gamma(tau_s) "
+                "where c^n_t is the Eq. (14) tracking cost of the corridor EKF posterior under "
+                "SNR_i = SNR0 * P~_i * (tau_i/tau_0) * (r_i/r_0)^-4 (Eq. (17) received-power linearity "
+                "absorbed into the labeled SYNTHETIC reference-SNR normalization; NO new physical "
+                "sensing model), tau_s is the Eq. (24) remaining scanning time under the hard-per-slot "
+                "dwell budget, and Gamma is the Eq. (21) area ratio fed by the LABELED SYNTHETIC "
+                "scanning provider (power does NOT couple to scanning in this demonstration; physical "
+                "Eqs. (16)-(20) inactive, DR-06). Constraints: hard per-slot dwell budget "
+                "sum tau <= Theta_max * T0 AND hard per-slot power budget sum P~ <= Theta_P (both "
+                "labeled proposed semantics; Eq. (22) alternative unused). CONDITIONAL NUMERICAL "
+                "DEMONSTRATION - NOT validated physical radar performance."
+            ),
+            constraints=(
+                "hard per-slot dwell budget sum_i tau_i <= Theta_max * T0 AND hard per-slot power budget "
+                "sum_i P~_i <= Theta_P (both proposed semantics, labeled) plus discrete action-set "
+                "membership on both resource grids"
+            ),
+            supported_dimensions=(2 * n,),
+        ))
+        if include_dwell_only_baseline:
+            # the SEPARATELY IDENTIFIED dwell-only baseline family: the M8F
+            # problem (P~ = 1 slice of the same objective, its own exact
+            # P~-slice reference); never part of the equal-dimension group.
+            baseline = CorridorRadarObjective(RadarObjectiveConfig(num_uavs=n, **overrides))
+            registry.register(_entry_from_problem(
+                benchmark_id=radar_benchmark_id(n),
+                problem=baseline,
+                factory=lambda d, n=n, ov=overrides: CorridorRadarObjective(RadarObjectiveConfig(num_uavs=n, **ov)),
+                reference_factory=lambda d, n=n, ov=overrides: CorridorRadarObjective(
+                    RadarObjectiveConfig(num_uavs=n, **ov)).reference_solution(),
+                implementation_reference=RADAR_IMPL_REFERENCE,
+                mathematical_definition=(
+                    "M10 DWELL-ONLY BASELINE (separately identified): the M8F intended radar objective "
+                    "(Lu et al. Eq. (23)) restricted to the P~ = 1 slice of the power resource - the "
+                    "complete decision vector is the N dwell times; transmission powers are FIXED at "
+                    "the reference, so this arm optimizes an N-dimensional subspace of the SAME "
+                    "objective evaluated in the M10 comparison. Its dimension differs from the 2N "
+                    "architectures BY DESIGN (architectural baseline); it is never compared "
+                    "equal-dimension. Reference: proven exact optimum of the P~ = 1 slice "
+                    "(separable DP). CONDITIONAL NUMERICAL DEMONSTRATION."
+                ),
+                constraints=(
+                    "hard per-slot dwell budget sum_i tau_i <= Theta_max * T0 (proposed semantics, "
+                    "labeled) plus discrete action-set membership; powers fixed at P~ = 1"
+                ),
+                supported_dimensions=(n,),
+            ))
+    return registry
+
+
 def radar_populations_reporting(experiments: list[dict], benchmark_registry, population_sizes: list[int],
                                 seeds: list[int], figures_dir, out_dir) -> dict:
     """M8F-M9 reporting: best allocations per method/seed -> tracking/scanning
@@ -478,7 +947,7 @@ def radar_populations_reporting(experiments: list[dict], benchmark_registry, pop
     from radar_bo.applications.corridor.plots import (
         plot_performance_vs_population, plot_runtime_vs_population, plot_scanning_time_vs_population,
         plot_tracking_error_cdf, plot_uavs_scanned_tracked_vs_time, plot_utility_contributions,
-        plot_utility_vs_time)
+        plot_utility_vs_time, plot_allocation_distributions)
 
     out_dir = Path(out_dir) if not isinstance(out_dir, Path) else out_dir
     figures_dir = Path(figures_dir)
@@ -500,10 +969,40 @@ def radar_populations_reporting(experiments: list[dict], benchmark_registry, pop
     per_size: list[dict] = []
     contributions_all: dict[str, dict] = {}
     cdf_all: dict[str, list] = {}  # combined tracking-error CDF data (population-labeled)
-    for n in sorted(set(int(v) for v in population_sizes)):
-        bid = radar_benchmark_id(n)
+    # M10 family handling: radar_objective_nN (dwell-only; the M8F problem or
+    # the separately identified M10 baseline family) vs radar_dw_pw_nN (the
+    # complete dwell+power 2N family). Registered benchmark ids present in the
+    # experiments determine what is processed; M8F single-family runs keep the
+    # historical file naming exactly.
+    def _bid_family(bid: str) -> tuple[str, int] | None:
+        if bid.startswith("radar_dw_pw_n"):
+            try:
+                return "dw_pw", int(bid.rsplit("n", 1)[1])
+            except ValueError:
+                return None
+        if bid.startswith("radar_objective_n"):
+            try:
+                return "dwell_only", int(bid.rsplit("n", 1)[1])
+            except ValueError:
+                return None
+        return None
+
+    def _family_tag(family: str) -> str:
+        return "" if family == "dwell_only" else "_dwpw"
+
+    def _family_label(family: str, method: str, n: int) -> str:
+        return f"{method} (N={n})" if family == "dwell_only" else f"{method} dwell+power (N={n})"
+
+    bids_present = sorted({r.get("benchmark_id") for exp in experiments
+                           for r in exp.get("runs", exp.get("records", []))
+                           if _bid_family(r.get("benchmark_id") or "")})
+    for bid in bids_present:
+        family, n = _bid_family(bid)
         entry = benchmark_registry.get(bid)
-        problem = entry.problem(n)
+        # the dw_pw family's registry dimension is 2N (complete decision vector)
+        problem = entry.problem(n if family == "dwell_only" else 2 * n)
+        suffix = f"_n{n}{_family_tag(family)}"
+        allocation_samples: dict[str, dict] = {}
         # summary run entries (not raw records: raw records carry no execution status;
         # the summary entries merge the manifest status with the incumbent config)
         runs = [r for exp in experiments for r in exp.get("runs", exp.get("records", []))
@@ -514,16 +1013,23 @@ def radar_populations_reporting(experiments: list[dict], benchmark_registry, pop
         per_method_tracking: dict[str, list] = {}
         series: dict[str, dict] = {}
         contributions: dict[str, dict] = {}
+        expected_len = n if family == "dwell_only" else 2 * n
         for rec in sorted(runs, key=lambda r: (r["algorithm_id"], r.get("seed", 0))):
             method = rec["algorithm_id"]
-            dwells = [float(v) for v in rec["final_incumbent_config"]]
-            if len(dwells) != n:
+            config_values = [float(v) for v in rec["final_incumbent_config"]]
+            if len(config_values) != expected_len:
                 continue
-            breakdown = problem.tracking_cost_breakdown(np.asarray(dwells, dtype=np.float64))
+            dwells = config_values[:n]
+            powers = config_values[n:] if family == "dw_pw" else None
+            breakdown = problem.tracking_cost_breakdown(np.asarray(config_values, dtype=np.float64))
             errors = np.asarray(breakdown["position_errors_m"])[:, 1:]  # exclude slot 0
             per_method_errors.setdefault(method, []).extend(errors.ravel().tolist())
             per_method_scanning.setdefault(method, []).append(breakdown["remaining_scanning_time_s"])
             per_method_tracking.setdefault(method, []).append(breakdown["total_dwell_time_s"])
+            alloc = allocation_samples.setdefault(method, {"dwell": [], "power": []})
+            alloc["dwell"].extend(dwells)
+            if powers is not None:
+                alloc["power"].extend(powers)
             tracked_instant = np.asarray(breakdown["tracked_counts_per_slot"])[1:]
             scanned = np.asarray(breakdown["scanned_counts_per_slot"])[1:]
             errors_full = np.asarray(breakdown["position_errors_m"])
@@ -548,10 +1054,10 @@ def radar_populations_reporting(experiments: list[dict], benchmark_registry, pop
             contributions[method]["tracking"].append(float(np.mean(breakdown["per_slot_tracking_term"][1:])))
             contributions[method]["scanning"].append(breakdown["scanning_term_beta_gamma"])
         # figures for this population (per-population files; the tracking-error
-        # CDF is combined across populations with population-labeled methods)
-        suffix = f"_n{n}"
+        # CDF is combined across populations with population-labeled methods;
+        # M10 family tags disambiguate the dwell-only baseline from the 2N family)
         for m, v in per_method_errors.items():
-            cdf_all[f"{m} (N={n})"] = v
+            cdf_all[_family_label(family, m, n)] = v
         plot_uavs_scanned_tracked_vs_time(problem._scenario["timestamps_s"][1:],
                                           {m: {"scanned_mean": np.mean(v["scanned"], axis=0).tolist(),
                                                "tracked_instant_mean": np.mean(v["tracked_instant"], axis=0).tolist(),
@@ -565,10 +1071,14 @@ def radar_populations_reporting(experiments: list[dict], benchmark_registry, pop
                            "scanning_term_mean": float(np.mean(v["scanning"])),
                            "num_seeds": len(v["tracking"])}
             for m, v in contributions.items()})
-        plot_utility_contributions({m: {"tracking_term_mean": float(np.mean(v["tracking"])),
+        plot_utility_contributions({_family_label(family, m, n): {
+                                        "tracking_term_mean": float(np.mean(v["tracking"])),
                                         "scanning_term_mean": float(np.mean(v["scanning"]))}
                                     for m, v in contributions.items()}, figures_dir, suffix=suffix)
+        if any(v["power"] for v in allocation_samples.values()):
+            plot_allocation_distributions(allocation_samples, figures_dir, suffix=suffix)
         per_size.append({
+            "family": family,
             "num_uavs": n,
             "per_method_scanning_s": {m: {"mean": float(np.mean(v)), "min": float(np.min(v)),
                                           "max": float(np.max(v)), "n_seeds": len(v)}
@@ -577,13 +1087,16 @@ def radar_populations_reporting(experiments: list[dict], benchmark_registry, pop
                                       for m, v in per_method_tracking.items()},
         })
     plot_tracking_error_cdf(cdf_all, figures_dir)  # combined, population-labeled
-    plot_scanning_time_vs_population(per_size, figures_dir)
+    for family in sorted({ps["family"] for ps in per_size}):
+        plot_scanning_time_vs_population(
+            [ps for ps in per_size if ps["family"] == family], figures_dir,
+            suffix=_family_tag(family))
     # cross-population closure + runtime figures from the persisted summaries
     per_size_perf = []
     for exp in experiments:
         for bid_block in (exp.get("analysis") or {}).items():
             bid, block = bid_block
-            if not bid.startswith("radar_objective_"):
+            if not (bid.startswith("radar_objective_") or bid.startswith("radar_dw_pw_")):
                 continue
             n = int(bid.rsplit("n", 1)[1])
             e = next((x for x in per_size_perf if x["num_tasks"] == n), None)
