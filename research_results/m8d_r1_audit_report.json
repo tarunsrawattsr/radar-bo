@@ -73,7 +73,7 @@
     },
     "limitations": [
       "original user/supervisor instruction texts are conversation records; the repository records their CONTENT as provenance strings and decision-register entries, but independent re-verification of the approval ACT is not possible from the repository alone \u2014 recorded as a limitation, not claimed as independently verified",
-      "PDF SHA-256 pins (Lu, Benzaghta, ICC-2023, ICC-2025, Rawat) recorded in docs; the PDFs themselves are not committed to the repository",
+      "PDF SHA-256 pins (Lu, Benzaghta, ICC-2023, ICC-2025, Rawat) recorded in docs; the PDFs themselves are not committed to the repository [CORRECTED in M8D-R1-F: all five PDFs ARE tracked and match their registered digests \u2014 see research_results/m8d_r1_final_acceptance_audit.json phase_a]",
       "two regression reports (M8A-R1-P acceptance, M8B parameter resolution) reference tested commits not present in current history (see phase_c)"
     ]
   },
@@ -393,7 +393,7 @@
       "m8c1_records": "4,200 recorded observations all finite (recomputed from stored run records in this audit)",
       "m8d_m8e_records": "all per-run verifications passed incl. finiteness and recomputation checks (stores valid)"
     },
-    "interpretation_limitation": "variance-based quantities (acquisition confidence, posterior uncertainty) inherit the numerical clamp; final objective values are DIRECT problem evaluations and are unaffected; no warning suppressed and no algorithm setting or hyperparameter modified during this audit",
+    "interpretation_limitation": "QUALIFIED (M8D-R1-F): the clamp affects variance-based quantities; objective-evaluation correctness at a selected input is verified, surrogate predictive variance is not reliable where the clamp fires, influence on subsequent candidate selection is possible, and trajectory/incumbent equivalence was NOT demonstrated - the effect on the recorded comparative results remains undetermined",
     "policy": "expected_library = informational deprecations/user warnings originating in the third-party stack (torch/gpytorch/scipy/botorch/pydantic); actionable = anything originating in radar_bo itself or any numerical warning class (RuntimeWarning/DeprecationWarning) regardless of origin. Nothing is suppressed; each group keeps an example message and its source files for audit.",
     "actionable_count": 0
   },
@@ -454,7 +454,27 @@
           }
         ]
       },
-      "stream_identity_documentation": "docs/M8C1_RESULTS_REPORT.md issue 4.4 (verified from the M8B-R2 records: persisted design rows equal the first draws of the plain-RS stream; full sequences identical)"
+      "stream_identity_documentation": "docs/M8C1_RESULTS_REPORT.md issue 4.4 (verified from the M8B-R2 records: persisted design rows equal the first draws of the plain-RS stream; full sequences identical)",
+      "corrected_accounting_m8d_r1_f": {
+        "completed_search_runs": {
+          "shared": 12,
+          "independent": 4,
+          "total": 16
+        },
+        "reference_records": {
+          "shared": 2,
+          "independent": 0,
+          "total": 2
+        },
+        "skipped": {
+          "shared": 2,
+          "independent": 0,
+          "total": 2
+        },
+        "failed": 0,
+        "total_persisted_manifest_records": 20,
+        "note": "the earlier '14 shared' completed count included 2 reference records; generated demo summaries untouched"
+      }
     },
     "reruns_performed": "none \u2014 historical comparative experiments NOT rerun; matrix NOT extended"
   },
@@ -548,5 +568,6 @@
     "two historical regression reports reference tested commits not present in current history",
     "approvals are conversation-derived; repository records content, not independent verification of the approval act",
     "statistical limitations: n=5 descriptive-only in M8C-1 (Wilcoxon min p=0.0625); n=3 in M8D/M8E scalability cells"
-  ]
+  ],
+  "m8d_r1_f_pointer": "final acceptance corrections: research_results/m8d_r1_final_acceptance_audit.json + docs/M8D_R1_FINAL_ACCEPTANCE_REPORT.md"
 }

@@ -32,7 +32,7 @@ assumption; unresolved parameters remain `None` in the provenance register.
 |---|---|
 | 13 | Approvals are conversation-derived: the repository records their content (provenance strings, register entries) but cannot independently verify the approval act |
 | 14 | Two historical regression reports (M8A-R1-P acceptance, M8B parameter resolution) reference tested commits absent from current history — era history corrections; counts match previously reported values; recorded, not repaired |
-| 15 | Source PDFs are pinned by SHA-256 but not committed to the repository |
+| 15 | ~~Source PDFs are pinned by SHA-256 but not committed to the repository~~ CORRECTED (M8D-R1-F): all five reference PDFs ARE tracked and their digests match the registered ones — availability and checksum identity verified; scientific verification remains a separate property (Schöpe 2021 not among the committed PDFs; Lu extended-arXiv version not committed) |
 | 16 | The pre-metadata M8A-R1 report (713 tests) records no commit field (superseded by the 736-test report at `30d2827`) |
 
 ## Statistical and numerical limitations
@@ -40,7 +40,7 @@ assumption; unresolved parameters remain `None` in the provenance register.
 | # | Issue |
 |---|---|
 | 17 | n = 5 per M8C-1 cell → descriptive statistics only (Wilcoxon floor p = 0.0625); n = 3 in M8D/M8E scalability cells |
-| 18 | GPyTorch negative-variance NumericalWarning: posterior variances clamped to 1e-10; affects variance-based interpretations only (objective values are direct evaluations and unaffected) |
+| 18 | GPyTorch negative-variance NumericalWarning: posterior variances clamped to 1e-10. QUALIFIED (M8D-R1-F): objective-evaluation correctness at a selected input is verified, but surrogate variance reliability is limited where the clamp fires, influence on subsequent candidate selection is possible, and trajectory/incumbent equivalence was NOT demonstrated — the effect on comparative results REMAINS UNDETERMINED (see `docs/M8D_R1_FINAL_ACCEPTANCE_REPORT.md` Phase C) |
 | 19 | KKT/numerical references are `numerical_approximate` — computed values, never proven global optima |
 | 20 | Feasible fraction of the abstract allocation family shrinks √N-like with dimension at fixed budget — larger populations would need reparameterization (a research decision, not applied) |
 | 21 | Estimation-error magnitudes are normalization-dependent under SNR₀=1 synthetic normalization |

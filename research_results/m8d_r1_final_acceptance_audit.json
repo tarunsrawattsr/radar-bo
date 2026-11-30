@@ -1,0 +1,111 @@
+{
+  "milestone": "M8D-R1-F — final acceptance corrections and repository freeze",
+  "generated": "2026-11-26",
+  "source": {
+    "independently_reviewed_head": "55212505d9ce92efaa7b76ed875eb9f715704413",
+    "latest_regression_tested_commit": "c09ba2add3c57c8721af5a2c626e9837b4753cd8",
+    "tested_vs_published_delta": "exactly one file: research_results/m8d_r1_regression_report.json (appended evidence; verified via git diff c09ba2a..5521250 --stat)",
+    "scope": "documentation, provenance and evidence reconciliation only; no executable source, configuration or test files changed; no algorithms, models, application functionality, parameter assumptions, experiments or optimization changes"
+  },
+  "phase_a_pdf_availability": {
+    "corrected_claim": "M8D-R1 stated the pinned source PDFs were not committed; this was factually wrong",
+    "pdfs": [
+      {"path": "Analysis_of_UAV_Corridors_in_Cellular_Networks.pdf", "blob": "fa43925694bbd54971427e170407c5ded25b19ba", "source_identity": "Karimi-Bidhendi et al., ICC 2023", "sha256_tracked": "ad8fe8b1df94b2702cc9d1a8236df99fb0a4076c0d98b64020ca88691eabdfc2", "sha256_registered": "ad8fe8b1df94b2702cc9d1a8236df99fb0a4076c0d98b64020ca88691eabdfc2", "match": true, "registered_in": "docs/M8A_R1_PARAMETER_UPDATE.md (Source 1), docs/M8B_VERIFICATION_AUDIT.md"},
+      {"path": "Capacity_and_Coverage_Optimization_of_Cellular_Network_Deployments_for_UAV_Corridors.pdf", "blob": "d60c19a6bd41fb0207a18f7598306d31c1d1f966", "source_identity": "Karimi-Bidhendi et al., ICC 2025", "sha256_tracked": "93feb159308b4f3532e7caba512a36bdeb0fa5916debba1ec2390ebf3e7d0edd", "sha256_registered": "93feb159308b4f3532e7caba512a36bdeb0fa5916debba1ec2390ebf3e7d0edd", "match": true, "registered_in": "docs/M8A_R1_PARAMETER_UPDATE.md (Source 3), docs/M8B_VERIFICATION_AUDIT.md"},
+      {"path": "Designing_Cellular_Networks_for_UAV_Corridors_via_Bayesian_Optimization.pdf", "blob": "af323f3e26efcf7ad347d7637d2d0747c48248c9", "source_identity": "Benzaghta et al., GLOBECOM 2023", "sha256_tracked": "12d157f3828f2d4a85394a3ae3a8da219e76fa2f0787e4cabcacb7c306283843", "sha256_registered": "12d157f3828f2d4a85394a3ae3a8da219e76fa2f0787e4cabcacb7c306283843", "match": true, "registered_in": "docs/M8A_R1_PARAMETER_UPDATE.md (Source 2), docs/M8B_VERIFICATION_AUDIT.md"},
+      {"path": "Learning-Based_Cognitive_Radar_Resource_Management_for_Scanning_and_Multi-Target_Tracking.pdf", "blob": "c50d83bf8e9ce6aeea489f4868632fe617bef441", "source_identity": "Lu et al., ICC 2024 (radar-model authority)", "sha256_tracked": "53115bd8ba64791bfacd29cc85c7db3935548278b3bc115c7d3b8f369df4cfcd", "sha256_registered": "53115bd8ba64791bfacd29cc85c7db3935548278b3bc115c7d3b8f369df4cfcd", "match": true, "registered_in": "docs/M8A_R1_PARAMETER_UPDATE.md (Source 4), docs/M8B_VERIFICATION_AUDIT.md"},
+      {"path": "final_updated_paper.pdf", "blob": "be0bb477615579512250e0181ae56d2f12bd6feb", "source_identity": "Rawat & Bishoyi, ANTS 2026", "sha256_tracked": "2999d6c9546ad2c234cc69776cb7329bedbfd7183fd67cb5410cb5a48dbcb1f9", "sha256_registered": "2999d6c9546ad2c234cc69776cb7329bedbfd7183fd67cb5410cb5a48dbcb1f9", "match": true, "registered_in": "docs/M8A_R1P_ACCEPTANCE_ERRATA.md, docs/M8B_VERIFICATION_AUDIT.md"}
+    ],
+    "digest_discrepancies": "none - all five tracked files match their previously registered digests; no registered digest was changed",
+    "property_separation": "repository availability (verified) and checksum identity (verified) are distinct from scientific verification (levels recorded in docs/M8B_VERIFICATION_AUDIT.md); Schope 2021 has NO committed PDF (direct verification pending); the Lu extended-arXiv version 2606.05526 is not committed - the tracked Lu PDF is the published ICC 2024 version and the recorded ICC-vs-arXiv differences stand",
+    "final_status": "Corrected"
+  },
+  "phase_b_m8b_r2_accounting": {
+    "corrected_claim": "M8D-R1 reported '16 completed search runs (14 shared + 4 independent), 2 skipped'; the shared 'completed' count included 2 reference records",
+    "accounting": {
+      "completed_search_runs": {"shared_mode": 12, "independent_mode": 4, "total": 16},
+      "reference_records": {"shared_mode": 2, "independent_mode": 0, "total": 2, "note": "analytic/exact benchmark_a references; NOT search runs"},
+      "legitimately_skipped_combinations": {"shared_mode": 2, "independent_mode": 0, "total": 2, "detail": "alternating_bo and pairwise_bo x benchmark_a (incompatible_combination: no recommended grouping)"},
+      "failed_runs": {"shared_mode": 0, "independent_mode": 0, "total": 0},
+      "total_persisted_manifest_records": {"shared_mode": 16, "independent_mode": 4, "total": 20},
+      "persisted_completed_run_record_files": {"shared_mode": 14, "independent_mode": 4, "total": 18}
+    },
+    "reconciliation": "12 + 2 + 2 = 16 shared manifest entries; 4 = 4 independent manifest entries; 16 + 4 = 20 total; completed search runs 12 + 4 = 16 (consistent with the demo summary's n_completed_search_runs = 16)",
+    "shared_search_runs_detail": [
+      "joint_bo x benchmark_a seeds 0,1", "joint_bo x constrained_mixed_8d seeds 0,1",
+      "alternating_bo x constrained_mixed_8d seeds 0,1", "pairwise_bo x constrained_mixed_8d seeds 0,1",
+      "random_search_shared_start x constrained_mixed_8d seeds 0,1"
+    ],
+    "independent_search_runs_detail": ["random_search x benchmark_a seeds 0,1", "random_search x constrained_mixed_8d seeds 0,1"],
+    "records_preserved": true,
+    "reruns_performed": "none",
+    "final_status": "Corrected"
+  },
+  "phase_c_numerical_warning_interpretation": {
+    "corrected_claim": "M8D-R1 stated final objective values are 'unaffected' because they are directly evaluated and finite; this overclaimed",
+    "qualified_interpretation": {
+      "objective_evaluation_correctness_at_selected_input": "VERIFIED - objectives computed by deterministic benchmark functions at recorded inputs; stored observations recompute exactly and are finite",
+      "surrogate_predictive_variance_reliability": "LIMITED where the warning fires - gpytorch clamps negative posterior variances to 1e-10 (multivariate_normal.py:375); magnitudes at affected points are not numerically reliable",
+      "influence_on_candidate_selection": "POSSIBLE - acquisition scores use posterior variance; clamping can perturb acquisition values and later candidate selections in affected iterations; finiteness of objectives does not rule this out",
+      "trajectory_incumbent_equivalence": "NOT DEMONSTRATED - no instrumentation established whether clamped iterations changed selected candidates or incumbent trajectories; the effect on the recorded comparative results REMAINS UNDETERMINED"
+    },
+    "visibility": "the warning remains visible: nothing suppressed, per-file occurrence counts and signature classification retained in every generated report (e.g. 126 reported warnings in research_results/m8d_r1_regression_report.json)",
+    "prohibited_actions_confirmed_absent": ["warning suppression", "acquisition-function modification", "hyperparameter adjustment", "numerical workarounds", "alteration of generated regression reports"],
+    "final_status": "Corrected"
+  },
+  "phase_d_m8e_authorization": {
+    "instruction_title": "M8E - Application Integration Readiness and End-to-End Simulation Verification",
+    "date": "2026-11-26 (conversation record; issued after the M8D completion report)",
+    "authorized_scope": ["corridor-environment verification (correct only confirmed implementation defects)", "end-to-end component integration verification", "remaining physical-model dependency review", "population-dependent numerical evaluation (externally configurable sizes, equivalent budgets)", "numerical results and plots", "focused integration tests + full regression after production-code changes", "completion report, commit and push"],
+    "explicitly_prohibited": ["repeating completed synthetic experiments", "rewriting BO algorithms", "another general repository audit", "inventing parameters", "activating unvalidated physical sensing", "physical scanning/tracking improvement claims"],
+    "relationship_to_preceding_milestone": "followed completed M8D, whose instruction directed stopping after M8D",
+    "proceeding_authorization": "the M8E instruction itself is the explicit, separate user authorization for work beyond the M8D stopping point (including the confirmed-defect production fix at 56a904c)",
+    "classification": "authorized implementation + verification (NOT documentation-only): snapshot_provider.py, candidates.py default change, 12 tests, 2 configs, N=16 results",
+    "authorization_act_independently_verifiable": false,
+    "authorization_act_note": "conversation-derived record; the repository does not contain the authorization document itself",
+    "m8e_files_preserved": true,
+    "final_status": "Not independently verifiable (authorization act); Verified (scope and preservation)"
+  },
+  "phase_e_terminology_reconciliation": {
+    "documents_reviewed": ["docs/SCIENTIFIC_READINESS_SUMMARY.md", "docs/CURRENT_MILESTONE_STATUS.md", "docs/REMAINING_ISSUES_REGISTER.md", "docs/M8B_DECISION_REGISTER.md", "docs/M8B_DECISION_SUMMARY.md"],
+    "seven_level_distinctions_applied": ["configuration available", "implementation present", "synthetic execution reported", "generic numerical validation established", "methodology proposed/adopted", "scientific validation established/unresolved", "authorization status"],
+    "corrections": [
+      "configs/m8b_r2_demo.json -> configs/synthetic_demo_shared.json + configs/synthetic_demo_independent.json (tracked filenames verified against the tree)",
+      "CURRENT_MILESTONE_STATUS M8B-R2 row split corrected (16 = 12 shared + 4 independent search runs; 2 reference records; 2 skips)",
+      "CURRENT_MILESTONE_STATUS M8E row now states authorized implementation + verification with authorization status (not documentation-only)",
+      "SCIENTIFIC_READINESS_SUMMARY M8E/provider wording aligned with the implementation-vs-validation distinction"
+    ],
+    "all_parameters_resolved_claims": "none found; required quantities remain explicitly unspecified (scanning.beam_angular_spacing, scanning.beam_duration_s, tracking.measurement_driven_initial_velocity, resource.task_utility_weights composition, optimization.evaluation_budget value; physical SNR0 per DR-01)",
+    "m8b_decision_summary_check": "the M8B RESOLUTION UPDATE paragraph is current (113 entries / 5 value-None; beam spacing and tau_beam unsupplied); the document header counts are dated historical records",
+    "final_status": "Corrected / Verified"
+  },
+  "phase_f_regression_traceability": {
+    "execution_date": "2026-11-26",
+    "tested_commit": "c09ba2add3c57c8721af5a2c626e9837b4753cd8",
+    "published_evidence_commit": "55212505d9ce92efaa7b76ed875eb9f715704413",
+    "reviewer_verified_relationship": "tested commit differs from published HEAD only by the appended regression report; the 951-test report is acceptable evidence for the executable content of the published HEAD",
+    "result": {"passed": 951, "failed": 0, "errors": 0, "skipped": 0, "exit_code": 0, "wall_runtime_s": 1466.4, "reported_warnings": 126, "distinct_warning_signatures": 4, "actionable_warnings": 0, "working_tree_clean_at_execution": true},
+    "warning_harmlessness_claim": "NONE - the gpytorch NumericalWarning carries the Phase C qualification; no all-warnings-harmless claim is made anywhere",
+    "new_regression_execution_performed": false,
+    "historical_counts_labeled": "historical",
+    "final_status": "Verified"
+  },
+  "phase_g_evidence_preservation": {
+    "archive_checksums_reverified": {"all_ok": true, "files_ok": 8, "files": ["research_results/m5_synthetic_bo_validation.json", "research_results/m6_block_architecture_full_evidence.json", "research_results/m6_block_architecture_pilot_evidence.json", "research_results/m7_m6_review_corrections.json", "research_results/m7_m6_review_profiling.json", "research_results/m7_paired_comparative_summary.json", "research_results/m7_sensitivity_pilot.json", "research_results/m8a_r1_test_report.json"]},
+    "experiment_records_unchanged": true,
+    "historical_regression_reports_unchanged": true,
+    "approval_limitations_visible": true,
+    "tested_commit_retrievable": true,
+    "new_scientific_assumptions": "none",
+    "additional_experiments_executed": "none",
+    "history_rewritten": false,
+    "retained_limitations": ["two historical regression reports reference tested commits (1972d086..., 1c29557d...) absent from current history - retained, not repaired", "conversation-derived approval records", "pre-metadata M8A-R1 report records no commit field"],
+    "final_status": "Verified"
+  },
+  "findings_summary": {
+    "F-01": "Corrected", "F-02": "Corrected", "F-03": "Corrected", "F-04": "Not independently verifiable (authorization act); Verified (scope/preservation)",
+    "F-05": "Corrected", "F-06": "Verified", "F-07": "Verified", "F-08": "Unresolved (retained)", "F-09": "Corrected / Verified",
+    "F-10": "Verified", "F-11": "Verified"
+  },
+  "freeze": "STOP after M8D-R1-F: no further implementation work, experiments or milestones until explicit approval and independent review"
+}

@@ -25,9 +25,13 @@ to recorded synthetic numerical evidence.
 - Statistics/figures: per-method descriptions, paired comparisons
   (bootstrap/Wilcoxon/Holm), runtime decomposition, n-labeled figures — all
   reproducible from persisted records.
-- Executable workflows: M8B-R2 demo, M8C-1 comparative study (105-run
-  evidence re-verified in M8D-R1), M8D corridor integration (45 runs),
-  M8E snapshot-linked provider + N=16 scalability (15 runs).
+- Executable workflows: M8B-R2 demo (16 completed search runs = 12 shared +
+  4 independent, plus 2 reference records and 2 skips — corrected split per
+  M8D-R1-F), M8C-1 comparative study (105-run evidence re-verified in
+  M8D-R1), M8D corridor integration (45 runs), M8E snapshot-linked provider +
+  N=16 scalability (15 runs; M8E executed under a separate explicit
+  instruction whose authorization act is conversation-derived — not
+  independently verifiable from the repository).
 
 ## 2. Implemented components with unverified integration
 
@@ -44,7 +48,7 @@ to recorded synthetic numerical evidence.
 
 ## 3. Available configurations (no validation claim implied)
 
-- `configs/m8b_r2_demo.json`, `configs/m8c1_comparative_{shared,independent}.json`,
+- `configs/synthetic_demo_shared.json`, `configs/synthetic_demo_independent.json` (M8B-R2 demo; the M8C-1 backward-compatibility test executes the shared one), `configs/m8c1_comparative_{shared,independent}.json`,
   `configs/m8d_corridor_allocation_{shared,independent}.json`,
   `configs/m8e_scalability_n16_{shared,independent}.json` — each executed at
   a recorded tested commit; configurations are available evidence, not

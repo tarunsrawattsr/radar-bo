@@ -65,9 +65,12 @@ M8A-R1-P + M8B resolutions).
 - Recorded limitations (not independently verifiable from the repository):
   the user/supervisor instruction texts are conversation records — the
   repository records their content as provenance strings and register
-  entries, not the approval act itself; the pinned source PDFs are not
-  committed (SHA-256 identity recorded in `docs/`). No missing approval was
-  retrofitted; nothing was invented or adopted.
+  entries, not the approval act itself. No missing approval was retrofitted;
+  nothing was invented or adopted.
+  *(CORRECTION, M8D-R1-F: the earlier statement that the pinned source PDFs
+  are "not committed" was factually wrong — all five PDFs ARE tracked and
+  their digests match the registered ones; see
+  `docs/M8D_R1_FINAL_ACCEPTANCE_REPORT.md` Phase A.)*
 
 ## Phase C — Regression evidence verification
 
@@ -113,11 +116,15 @@ The library clamps negative variances to 1e-10, so acquisitions remain
 well-defined. Recorded outputs remain finite and valid: all 4,200 recorded
 M8C-1 objective observations are finite (recomputed from stored records in
 this audit); M8D/M8E stores passed all per-run verifications including
-finiteness and recomputation checks. **Interpretation limitation:** the
-clamp affects variance-based quantities (acquisition confidence, posterior
-uncertainty) — final objective values are direct problem evaluations and are
-unaffected. Nothing was suppressed; no algorithm setting or hyperparameter
-was modified.
+finiteness and recomputation checks. **Interpretation limitation (QUALIFIED, M8D-R1-F):** the
+clamp affects variance-based quantities. Objective-evaluation correctness at
+a selected input is verified (deterministic functions, finite recomputed
+values); however the surrogate's predictive variance is NOT numerically
+reliable where the clamp fires, the influence on subsequent candidate
+selection is POSSIBLE (acquisition scores use the variance), and
+trajectory/incumbent equivalence was NOT demonstrated — the effect on the
+recorded comparative results **remains undetermined**. Nothing was
+suppressed; no algorithm setting or hyperparameter was modified.
 
 ## Phase E — Generic experimental evidence audit
 
@@ -141,9 +148,13 @@ alternating/pairwise partitions are documented as a structural property to
 prevent misreading identical columns as duplication; every
 `numerical_approximate` reference carries the computed-not-proven-optimum
 note; per-run budget compliance is recorded `True` for every comparison
-group. M8B-R2 evidence re-verified: 16 completed search runs (14 shared +
-4 independent), 2 skipped, stores valid, equal budgets, stream-identity
-verification documented from the M8B-R2 records.
+group. M8B-R2 evidence re-verified: 16 completed search runs, stores valid,
+equal budgets, stream-identity verification documented from the M8B-R2
+records. *(CORRECTION, M8D-R1-F: the correct split is **12 shared + 4
+independent** search runs — the earlier "14 shared" included 2 reference
+records; full accounting: 12+2 reference+2 skipped = 16 shared manifest
+records, 4 independent, 0 failed. See `docs/M8D_R1_FINAL_ACCEPTANCE_REPORT.md`
+Phase B.)*
 
 ## Phase F — Scientific readiness and scope reconciliation
 

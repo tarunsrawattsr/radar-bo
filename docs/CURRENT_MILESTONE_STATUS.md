@@ -9,13 +9,18 @@ in the README milestone list and the per-milestone reports under
 - **Branch:** `arena/7ed2bf69-radar-bo`. **Published tip at audit start:**
   `e1a93e1` (M8E scalability results). The M8D-R1 audit deliverables and the
   fresh regression evidence are the final commits on top.
-- **Latest full-suite regression evidence at audit start:**
-  951 passed / 0 failed / 0 skipped / 0 errors, exit 0, 987.0 s, zero
-  actionable warnings, clean tested commit `56a904c`
-  (`research_results/m8e_headroom_fix_test_report.json`). A fresh
-  verification at the consolidation commit is appended as
-  `research_results/m8d_r1_regression_report.json` (separate evidence commit;
-  the tested commit is preserved unamended).
+- **Current full-suite regression evidence:**
+  `research_results/m8d_r1_regression_report.json` — executed **2026-11-26**
+  at tested commit **`c09ba2a`** (clean tree); published in evidence commit
+  **`5521250`**. Result: **951 passed / 0 failed / 0 errors / 0 skipped**,
+  exit 0, runtime 1466.4 s, **126 reported warnings** (4 distinct
+  third-party signatures; 0 actionable; NOT claimed harmless — the gpytorch
+  NumericalWarning carries the qualified interpretation in
+  `docs/M8D_R1_FINAL_ACCEPTANCE_REPORT.md` Phase C). Independently verified
+  relationship: `c09ba2a` differs from `5521250` only by the appended
+  regression report, so this report is acceptable evidence for the
+  executable content of the published HEAD. Prior evidence (951/951 on
+  clean `56a904c`, 987.0 s) remains historical.
 - **Historical per-milestone counts** (confirmed against stored reports in the
   M8D-R1 audit): M8A-R1 736 · M8A-R1-P 846 · M8B 892 · M8B-R1 898 · M8B-R2
   903 · M8C-1 917 · M8D 939 · M8E 951. These are HISTORICAL — the current
@@ -31,10 +36,10 @@ in the README milestone list and the per-milestone reports under
 | M8A / M8A-R1 / M8A-R1-P | scientific model review, corrective implementation, parameter resolution (config layer) | Done; evidence limitations recorded |
 | M8B (+ verification audit) | parameter resolution & configuration (USER/SUPERVISOR-approved values; synthetic candidates labeled) | Done (configuration layer only) |
 | M8B-R1 | scientific readiness & integration preflight | Done (generic synthetic scope) |
-| M8B-R2 | executable synthetic demonstration | Done (16-run demo evidence) |
+| M8B-R2 | executable synthetic demonstration | Done (16 completed search runs = 12 shared + 4 independent; 2 reference records; 2 skips; 0 failed — corrected split per M8D-R1-F) |
 | M8C-1 | numerical experiment execution & comparative evaluation | Done (105-run evidence; re-verified in M8D-R1) |
 | M8D | UAV corridor scenario, estimation integration, abstract allocation optimization | Done (physical sensing chain INACTIVE) |
-| M8E-labeled (post-M8D instruction) | integration verification, snapshot-linked provider, N=16 scalability | Done (verification scope) |
+| M8E-labeled (post-M8D instruction) | integration verification, snapshot-linked provider, N=16 scalability | Done (authorized implementation + verification, NOT documentation-only; instruction record conversation-derived — authorization act not independently verifiable from the repository; see `docs/M8D_R1_FINAL_ACCEPTANCE_REPORT.md` Phase D) |
 | M8D-R1 (this audit) | consolidation, regression evidence, scientific readiness audit | Done |
 | Roadmap-M8B (physical application optimization) | application-specific optimization with the physical model | NOT STARTED — gated by DR-15 (requires DR-06 activation + explicit approval) |
 
