@@ -1,0 +1,732 @@
+{
+ "run_id": "7adb68415f8ad3f9",
+ "experiment_id": "m10_dw_power_independent",
+ "experiment_config_fingerprint": "b471c12a3597b129f99da535143f3cf7235e4612717dc50812ed67607e003141",
+ "benchmark_id": "radar_dw_pw_n4",
+ "dimension": 8,
+ "algorithm_id": "random_search",
+ "architecture": "random_search",
+ "seed": 1,
+ "algorithm_version": "random_search/m6-engine-companion/1.0",
+ "source_commit": "4b015919a9618b6b6f8c303c44fb17ed06c9e91e",
+ "dependency_versions": {
+  "numpy": "2.4.6",
+  "torch": "2.15.0+cu132",
+  "gpytorch": "1.15.2",
+  "botorch": "0.18.1",
+  "scipy": "1.17.1",
+  "pydantic": "2.14.4"
+ },
+ "hyperparameters": {
+  "evaluation_budget": 40,
+  "num_initial_observations": 8,
+  "num_acquisition_candidates": 500,
+  "evaluations_per_block_visit": 1,
+  "cycle_patience": null,
+  "max_bo_iterations": null,
+  "patience": null,
+  "runtime_budget_s": null,
+  "improvement_tolerance": null,
+  "gp": {
+   "surrogate": "single_task_gp",
+   "kernel": "matern_5_2",
+   "matern_nu": 2.5,
+   "ard_num_dims": true,
+   "input_normalization": true,
+   "outcome_standardization": true,
+   "precision": "float64",
+   "device": "cpu",
+   "refit_per_observation": true,
+   "noise_inferred": true
+  },
+  "acquisition": {
+   "acquisition": "log_expected_improvement",
+   "num_acquisition_candidates": 500
+  },
+  "initial_design": {
+   "size": 8,
+   "sampler": "seeded_uniform_feasible",
+   "mode": "seeded_sampler",
+   "sharing_policy": "same_seed_with_stored_record_verification"
+  }
+ },
+ "initial_design": [],
+ "initial_design_fingerprint": null,
+ "initial_design_source": null,
+ "observations": [
+  {
+   "config": [
+    0.3,
+    0.4,
+    0.9,
+    0.5,
+    0.3,
+    0.9,
+    0.3,
+    0.5
+   ],
+   "objective": -1134489.524624656,
+   "evaluation_id": "radar_dw_pw_n4_eval_00001_cdeb5a99"
+  },
+  {
+   "config": [
+    0.8,
+    0.2,
+    0.4,
+    1.0,
+    0.5,
+    0.6,
+    0.3,
+    0.2
+   ],
+   "objective": -966407.1201682508,
+   "evaluation_id": "radar_dw_pw_n4_eval_00002_f4aa51d1"
+  },
+  {
+   "config": [
+    0.5,
+    0.1,
+    0.8,
+    0.6,
+    0.9,
+    0.5,
+    0.4,
+    0.1
+   ],
+   "objective": -942395.6686440085,
+   "evaluation_id": "radar_dw_pw_n4_eval_00003_d62807d6"
+  },
+  {
+   "config": [
+    0.2,
+    0.4,
+    0.8,
+    0.4,
+    0.1,
+    0.7,
+    0.8,
+    0.2
+   ],
+   "objective": -2059680.0298871351,
+   "evaluation_id": "radar_dw_pw_n4_eval_00004_79201858"
+  },
+  {
+   "config": [
+    0.8,
+    1.0,
+    0.1,
+    0.3,
+    0.2,
+    0.3,
+    0.4,
+    0.1
+   ],
+   "objective": -1606513.3522731962,
+   "evaluation_id": "radar_dw_pw_n4_eval_00005_65864308"
+  },
+  {
+   "config": [
+    0.3,
+    0.5,
+    0.6,
+    0.4,
+    0.2,
+    0.2,
+    0.1,
+    0.3
+   ],
+   "objective": -1575069.4772946998,
+   "evaluation_id": "radar_dw_pw_n4_eval_00006_9220b277"
+  },
+  {
+   "config": [
+    0.6,
+    0.1,
+    0.1,
+    0.5,
+    0.6,
+    0.3,
+    0.3,
+    0.2
+   ],
+   "objective": -959168.0753583246,
+   "evaluation_id": "radar_dw_pw_n4_eval_00007_505b3aaa"
+  },
+  {
+   "config": [
+    0.5,
+    0.4,
+    1.0,
+    0.5,
+    0.8,
+    0.2,
+    0.4,
+    0.3
+   ],
+   "objective": -928599.0583330834,
+   "evaluation_id": "radar_dw_pw_n4_eval_00008_c336b0c6"
+  },
+  {
+   "config": [
+    0.3,
+    0.9,
+    0.2,
+    0.8,
+    0.1,
+    0.7,
+    0.3,
+    0.3
+   ],
+   "objective": -1998685.7726953018,
+   "evaluation_id": "radar_dw_pw_n4_eval_00009_d40dd4ce"
+  },
+  {
+   "config": [
+    0.1,
+    0.2,
+    0.7,
+    0.4,
+    0.2,
+    0.1,
+    1.0,
+    0.6
+   ],
+   "objective": -2071476.580871258,
+   "evaluation_id": "radar_dw_pw_n4_eval_00010_8661eff0"
+  },
+  {
+   "config": [
+    0.1,
+    0.3,
+    0.7,
+    0.3,
+    0.8,
+    0.3,
+    0.7,
+    0.1
+   ],
+   "objective": -1317926.6084384946,
+   "evaluation_id": "radar_dw_pw_n4_eval_00011_097ed7b5"
+  },
+  {
+   "config": [
+    0.1,
+    0.5,
+    0.8,
+    0.7,
+    0.2,
+    0.2,
+    0.3,
+    0.4
+   ],
+   "objective": -2216270.977014411,
+   "evaluation_id": "radar_dw_pw_n4_eval_00012_2df9ac61"
+  },
+  {
+   "config": [
+    0.2,
+    0.1,
+    0.4,
+    0.1,
+    0.2,
+    0.3,
+    0.4,
+    0.5
+   ],
+   "objective": -1543348.7772484291,
+   "evaluation_id": "radar_dw_pw_n4_eval_00013_33ae01f1"
+  },
+  {
+   "config": [
+    0.1,
+    0.5,
+    1.0,
+    0.9,
+    0.2,
+    0.4,
+    0.7,
+    0.1
+   ],
+   "objective": -2408888.4762545726,
+   "evaluation_id": "radar_dw_pw_n4_eval_00014_0706077a"
+  },
+  {
+   "config": [
+    0.6,
+    0.9,
+    0.8,
+    0.1,
+    0.3,
+    0.1,
+    0.6,
+    1.0
+   ],
+   "objective": -1191896.0452332061,
+   "evaluation_id": "radar_dw_pw_n4_eval_00015_6107e3d6"
+  },
+  {
+   "config": [
+    0.5,
+    0.4,
+    0.5,
+    0.9,
+    0.5,
+    0.5,
+    0.7,
+    0.1
+   ],
+   "objective": -995232.5065874852,
+   "evaluation_id": "radar_dw_pw_n4_eval_00016_5502363e"
+  },
+  {
+   "config": [
+    0.1,
+    0.7,
+    0.6,
+    0.7,
+    0.9,
+    0.2,
+    0.8,
+    0.1
+   ],
+   "objective": -1342125.198947113,
+   "evaluation_id": "radar_dw_pw_n4_eval_00017_a0dd03e4"
+  },
+  {
+   "config": [
+    0.1,
+    0.4,
+    1.0,
+    0.8,
+    0.5,
+    0.1,
+    0.7,
+    0.2
+   ],
+   "objective": -1771407.8407517425,
+   "evaluation_id": "radar_dw_pw_n4_eval_00018_39b641db"
+  },
+  {
+   "config": [
+    0.5,
+    0.7,
+    0.2,
+    0.6,
+    0.2,
+    0.1,
+    0.3,
+    0.1
+   ],
+   "objective": -1587145.4804653039,
+   "evaluation_id": "radar_dw_pw_n4_eval_00019_e94f8d02"
+  },
+  {
+   "config": [
+    0.9,
+    0.3,
+    1.0,
+    0.2,
+    0.7,
+    1.0,
+    0.2,
+    0.1
+   ],
+   "objective": -1258186.3250320791,
+   "evaluation_id": "radar_dw_pw_n4_eval_00020_5b402ab7"
+  },
+  {
+   "config": [
+    0.3,
+    0.4,
+    0.5,
+    0.1,
+    0.1,
+    0.7,
+    0.1,
+    0.1
+   ],
+   "objective": -2503112.762908397,
+   "evaluation_id": "radar_dw_pw_n4_eval_00021_482a0ba8"
+  },
+  {
+   "config": [
+    0.4,
+    0.9,
+    0.2,
+    0.3,
+    0.2,
+    0.3,
+    0.5,
+    0.9
+   ],
+   "objective": -1164032.8758232922,
+   "evaluation_id": "radar_dw_pw_n4_eval_00022_ff7a0594"
+  },
+  {
+   "config": [
+    0.9,
+    0.2,
+    0.2,
+    0.7,
+    0.5,
+    0.2,
+    1.0,
+    0.3
+   ],
+   "objective": -828588.5942806364,
+   "evaluation_id": "radar_dw_pw_n4_eval_00023_e6085bb2"
+  },
+  {
+   "config": [
+    0.2,
+    0.5,
+    0.4,
+    0.6,
+    0.4,
+    0.5,
+    0.5,
+    0.6
+   ],
+   "objective": -1015630.8091833448,
+   "evaluation_id": "radar_dw_pw_n4_eval_00024_da477940"
+  },
+  {
+   "config": [
+    0.3,
+    0.6,
+    0.8,
+    0.4,
+    0.3,
+    0.2,
+    0.5,
+    0.5
+   ],
+   "objective": -1214461.1070460333,
+   "evaluation_id": "radar_dw_pw_n4_eval_00025_a91cff36"
+  },
+  {
+   "config": [
+    0.8,
+    0.4,
+    0.5,
+    0.7,
+    0.8,
+    0.5,
+    0.2,
+    0.1
+   ],
+   "objective": -997897.018994244,
+   "evaluation_id": "radar_dw_pw_n4_eval_00026_5f36e55e"
+  },
+  {
+   "config": [
+    0.2,
+    1.0,
+    0.2,
+    0.7,
+    0.5,
+    0.2,
+    0.4,
+    0.5
+   ],
+   "objective": -1241096.9052705776,
+   "evaluation_id": "radar_dw_pw_n4_eval_00027_636f073c"
+  },
+  {
+   "config": [
+    1.0,
+    0.3,
+    0.7,
+    0.2,
+    0.2,
+    0.5,
+    0.1,
+    0.7
+   ],
+   "objective": -1156894.6523204492,
+   "evaluation_id": "radar_dw_pw_n4_eval_00028_a1e57554"
+  },
+  {
+   "config": [
+    0.1,
+    0.9,
+    0.5,
+    0.5,
+    0.5,
+    0.3,
+    0.8,
+    0.3
+   ],
+   "objective": -1442276.183018746,
+   "evaluation_id": "radar_dw_pw_n4_eval_00029_96671100"
+  },
+  {
+   "config": [
+    0.7,
+    0.7,
+    0.4,
+    0.1,
+    0.6,
+    0.1,
+    0.9,
+    0.3
+   ],
+   "objective": -1037306.1489918337,
+   "evaluation_id": "radar_dw_pw_n4_eval_00030_b13b7db2"
+  },
+  {
+   "config": [
+    0.3,
+    0.4,
+    0.5,
+    0.6,
+    0.5,
+    0.3,
+    0.8,
+    0.4
+   ],
+   "objective": -828669.4290542824,
+   "evaluation_id": "radar_dw_pw_n4_eval_00031_e9cda485"
+  },
+  {
+   "config": [
+    0.7,
+    0.6,
+    0.8,
+    0.2,
+    0.2,
+    0.3,
+    1.0,
+    0.5
+   ],
+   "objective": -1131625.0450582772,
+   "evaluation_id": "radar_dw_pw_n4_eval_00032_b49f2987"
+  },
+  {
+   "config": [
+    0.1,
+    0.5,
+    0.3,
+    0.9,
+    0.1,
+    0.7,
+    0.1,
+    0.6
+   ],
+   "objective": -2846449.1321532857,
+   "evaluation_id": "radar_dw_pw_n4_eval_00033_dc11e078"
+  },
+  {
+   "config": [
+    0.8,
+    0.9,
+    0.2,
+    0.2,
+    0.2,
+    0.2,
+    0.1,
+    0.4
+   ],
+   "objective": -1484359.0899525457,
+   "evaluation_id": "radar_dw_pw_n4_eval_00034_9b3df517"
+  },
+  {
+   "config": [
+    0.5,
+    0.2,
+    0.3,
+    0.8,
+    0.4,
+    0.4,
+    0.6,
+    0.4
+   ],
+   "objective": -821571.8333862764,
+   "evaluation_id": "radar_dw_pw_n4_eval_00035_d6492e5c"
+  },
+  {
+   "config": [
+    0.5,
+    0.6,
+    0.4,
+    1.0,
+    0.7,
+    0.1,
+    0.9,
+    0.2
+   ],
+   "objective": -1026098.3634050274,
+   "evaluation_id": "radar_dw_pw_n4_eval_00036_3cf154b3"
+  },
+  {
+   "config": [
+    0.6,
+    0.3,
+    0.7,
+    0.8,
+    0.3,
+    0.1,
+    0.6,
+    0.2
+   ],
+   "objective": -1307593.8089722467,
+   "evaluation_id": "radar_dw_pw_n4_eval_00037_91bbf06d"
+  },
+  {
+   "config": [
+    0.9,
+    0.5,
+    0.9,
+    0.1,
+    0.1,
+    0.2,
+    0.3,
+    0.8
+   ],
+   "objective": -1547840.8854644853,
+   "evaluation_id": "radar_dw_pw_n4_eval_00038_b34e0775"
+  },
+  {
+   "config": [
+    0.5,
+    0.5,
+    0.2,
+    0.9,
+    0.2,
+    0.2,
+    0.4,
+    0.5
+   ],
+   "objective": -1292986.3538016172,
+   "evaluation_id": "radar_dw_pw_n4_eval_00039_e82972de"
+  },
+  {
+   "config": [
+    0.2,
+    0.6,
+    0.3,
+    0.5,
+    0.2,
+    0.6,
+    0.7,
+    0.5
+   ],
+   "objective": -1364757.374508176,
+   "evaluation_id": "radar_dw_pw_n4_eval_00040_37ffa7ca"
+  }
+ ],
+ "failures": [],
+ "evaluation_sequence": [
+  -1134489.524624656,
+  -966407.1201682508,
+  -942395.6686440085,
+  -2059680.0298871351,
+  -1606513.3522731962,
+  -1575069.4772946998,
+  -959168.0753583246,
+  -928599.0583330834,
+  -1998685.7726953018,
+  -2071476.580871258,
+  -1317926.6084384946,
+  -2216270.977014411,
+  -1543348.7772484291,
+  -2408888.4762545726,
+  -1191896.0452332061,
+  -995232.5065874852,
+  -1342125.198947113,
+  -1771407.8407517425,
+  -1587145.4804653039,
+  -1258186.3250320791,
+  -2503112.762908397,
+  -1164032.8758232922,
+  -828588.5942806364,
+  -1015630.8091833448,
+  -1214461.1070460333,
+  -997897.018994244,
+  -1241096.9052705776,
+  -1156894.6523204492,
+  -1442276.183018746,
+  -1037306.1489918337,
+  -828669.4290542824,
+  -1131625.0450582772,
+  -2846449.1321532857,
+  -1484359.0899525457,
+  -821571.8333862764,
+  -1026098.3634050274,
+  -1307593.8089722467,
+  -1547840.8854644853,
+  -1292986.3538016172,
+  -1364757.374508176
+ ],
+ "incumbent_history": [
+  -1134489.524624656,
+  -966407.1201682508,
+  -942395.6686440085,
+  -942395.6686440085,
+  -942395.6686440085,
+  -942395.6686440085,
+  -942395.6686440085,
+  -928599.0583330834,
+  -928599.0583330834,
+  -928599.0583330834,
+  -928599.0583330834,
+  -928599.0583330834,
+  -928599.0583330834,
+  -928599.0583330834,
+  -928599.0583330834,
+  -928599.0583330834,
+  -928599.0583330834,
+  -928599.0583330834,
+  -928599.0583330834,
+  -928599.0583330834,
+  -928599.0583330834,
+  -928599.0583330834,
+  -828588.5942806364,
+  -828588.5942806364,
+  -828588.5942806364,
+  -828588.5942806364,
+  -828588.5942806364,
+  -828588.5942806364,
+  -828588.5942806364,
+  -828588.5942806364,
+  -828588.5942806364,
+  -828588.5942806364,
+  -828588.5942806364,
+  -828588.5942806364,
+  -821571.8333862764,
+  -821571.8333862764,
+  -821571.8333862764,
+  -821571.8333862764,
+  -821571.8333862764,
+  -821571.8333862764
+ ],
+ "final_incumbent_config": [
+  0.5,
+  0.2,
+  0.3,
+  0.8,
+  0.4,
+  0.4,
+  0.6,
+  0.4
+ ],
+ "final_objective": -821571.8333862764,
+ "reference_objective": -527781.0000650282,
+ "reference_method": "enumeration_exact",
+ "reference_is_exact": true,
+ "evaluation_counts": {
+  "n_objective_evaluations": 40,
+  "n_failed_attempts": 0,
+  "n_rejected_infeasible": 92,
+  "n_skipped_duplicates": 0
+ },
+ "block_cycle_diagnostics": {
+  "search_strategy": "random_search"
+ },
+ "iteration_diagnostics": [],
+ "runtime_measurements": {
+  "wall_runtime_s": 3.091985617997125
+ },
+ "stopping_reason": "evaluation_budget_exhausted",
+ "early_completion": "full"
+}

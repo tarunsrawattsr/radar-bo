@@ -2,11 +2,11 @@
  "scope": "M8D UAV corridor scenario simulation (planar, computer-based; no radar claims)",
  "output_dir": "research_results/m10_dw_power",
  "radar_objective": {
-  "execution_status": "incomplete",
+  "execution_status": "completed",
   "output_dir": "research_results/m10_dw_power/radar_dw_power",
   "demo_summary_path": "research_results/m10_dw_power/radar_dw_power/demo_summary.json",
   "per_config_status": {
-   "m10_dw_power_shared": "incomplete",
+   "m10_dw_power_shared": "completed",
    "m10_dw_power_independent": "completed",
    "m10_dw_power_baseline_dwell_only": "completed"
   }

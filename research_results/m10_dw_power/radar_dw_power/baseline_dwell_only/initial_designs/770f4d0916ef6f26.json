@@ -1,0 +1,66 @@
+{
+ "group_key": [
+  "radar_objective_n4",
+  4,
+  0
+ ],
+ "rows": [
+  [
+   0.9,
+   0.7,
+   0.6,
+   0.3
+  ],
+  [
+   0.4,
+   0.1,
+   0.1,
+   0.1
+  ],
+  [
+   0.3,
+   0.9,
+   0.7,
+   0.1
+  ],
+  [
+   0.4,
+   0.9,
+   0.6,
+   0.1
+  ],
+  [
+   0.1,
+   0.9,
+   0.1,
+   0.6
+  ],
+  [
+   0.1,
+   0.3,
+   0.5,
+   0.5
+  ],
+  [
+   0.5,
+   0.1,
+   0.1,
+   0.2
+  ],
+  [
+   0.1,
+   0.7,
+   0.6,
+   0.7
+  ]
+ ],
+ "design_sha256": "2b5870c5f0acb62cd214bdcff7fd845c934e80f9c4f0ae20e547d37668f8e941",
+ "metadata": {
+  "mode": "explicit_shared",
+  "sampler": "seeded_uniform_feasible",
+  "sharing_policy": "same_seed_with_stored_record_verification",
+  "size": 8,
+  "seed": 0,
+  "problem_id": "radar_objective_n4"
+ }
+}

@@ -1,0 +1,462 @@
+{
+ "experiment_id": "m10_dw_power_baseline_dwell_only",
+ "description": "M10 SEPARATELY IDENTIFIED dwell-only baseline (P~ = 1 slice of the same objective; N-dimensional subspace; not part of the equal-dimension comparison group); conditional numerical demonstration",
+ "result_label": "M10 dwell-only architectural baseline (existing M8F optimization as a separately identified arm); no radar claims",
+ "configuration": {
+  "experiment_id": "m10_dw_power_baseline_dwell_only",
+  "description": "M10 SEPARATELY IDENTIFIED dwell-only baseline (P~ = 1 slice of the same objective; N-dimensional subspace; not part of the equal-dimension comparison group); conditional numerical demonstration",
+  "result_label": "M10 dwell-only architectural baseline (existing M8F optimization as a separately identified arm); no radar claims",
+  "benchmark_ids": [
+   "radar_objective_n4",
+   "radar_objective_n6",
+   "radar_objective_n8"
+  ],
+  "algorithm_ids": [
+   "joint_bo",
+   "reference"
+  ],
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "dimensions": [],
+  "initial_design": {
+   "size": 8,
+   "sampler": "seeded_uniform_feasible",
+   "mode": "explicit_shared",
+   "sharing_policy": "same_seed_with_stored_record_verification"
+  },
+  "stopping": {
+   "evaluation_budget": 40,
+   "max_bo_iterations": null,
+   "evaluations_per_block_visit": 1,
+   "cycle_patience": null,
+   "patience": null,
+   "runtime_budget_s": null,
+   "improvement_tolerance": null
+  },
+  "candidate_pool": {
+   "acquisition": "log_expected_improvement",
+   "num_acquisition_candidates": 500
+  },
+  "gp": {
+   "surrogate": "single_task_gp",
+   "kernel": "matern_5_2",
+   "matern_nu": 2.5,
+   "ard_num_dims": true,
+   "input_normalization": true,
+   "outcome_standardization": true,
+   "precision": "float64",
+   "device": "cpu",
+   "refit_per_observation": true,
+   "noise_inferred": true
+  },
+  "acquisition": {
+   "acquisition": "log_expected_improvement",
+   "num_acquisition_candidates": 500
+  },
+  "runtime_measurement": {
+   "stage_timers": true,
+   "per_iteration_diagnostics": true,
+   "per_iteration_elapsed_and_attempts": true,
+   "timer_boundary_documentation": "see framework.runtime_analysis.TIMER_BOUNDARIES"
+  },
+  "statistics": {
+   "threshold_closures": [
+    0.5,
+    0.9,
+    0.99
+   ],
+   "bootstrap_replications": 10000,
+   "bootstrap_seed": 2026,
+   "confidence_level": 0.95,
+   "paired_tie_tolerance": 1e-09,
+   "multiple_comparison_correction": "holm",
+   "audit_recompute_initial_objectives": true
+  },
+  "output_dir": "research_results/m10_dw_power/radar_dw_power/baseline_dwell_only",
+  "checkpoint": {
+   "enabled": true,
+   "atomic_write": true,
+   "per_run_files": true,
+   "resume": true,
+   "verify_compatibility_on_resume": true,
+   "reject_incompatible_records": true,
+   "retry_failed_runs": true
+  }
+ },
+ "status_counts": {
+  "completed": 12
+ },
+ "shared_initialization_verification": {
+  "verified": true,
+  "issues": [],
+  "groups": [
+   {
+    "benchmark_id": "radar_objective_n4",
+    "dimension": 4,
+    "seed": 0,
+    "methods": [
+     "joint_bo"
+    ],
+    "n_initial": 8,
+    "initial_config_sha256": "2b5870c5f0acb62cd214bdcff7fd845c934e80f9c4f0ae20e547d37668f8e941",
+    "identical": true,
+    "cross_method_comparison": false,
+    "single_method_authoritative_validation": true,
+    "issue_count": 0,
+    "authoritative_match": true,
+    "authoritative_fingerprint": "2b5870c5f0acb62cd214bdcff7fd845c934e80f9c4f0ae20e547d37668f8e941",
+    "authoritative_objectives_match": true
+   },
+   {
+    "benchmark_id": "radar_objective_n4",
+    "dimension": 4,
+    "seed": 1,
+    "methods": [
+     "joint_bo"
+    ],
+    "n_initial": 8,
+    "initial_config_sha256": "da575872ca899e4c9de2c9eef6f2982767038cbec50ff726b0a180fbf0ca8989",
+    "identical": true,
+    "cross_method_comparison": false,
+    "single_method_authoritative_validation": true,
+    "issue_count": 0,
+    "authoritative_match": true,
+    "authoritative_fingerprint": "da575872ca899e4c9de2c9eef6f2982767038cbec50ff726b0a180fbf0ca8989",
+    "authoritative_objectives_match": true
+   },
+   {
+    "benchmark_id": "radar_objective_n4",
+    "dimension": 4,
+    "seed": 2,
+    "methods": [
+     "joint_bo"
+    ],
+    "n_initial": 8,
+    "initial_config_sha256": "09f34abf9db31575f8916d15d6e9f374cacc7d17878ed72e0b6e41b55bce6d6d",
+    "identical": true,
+    "cross_method_comparison": false,
+    "single_method_authoritative_validation": true,
+    "issue_count": 0,
+    "authoritative_match": true,
+    "authoritative_fingerprint": "09f34abf9db31575f8916d15d6e9f374cacc7d17878ed72e0b6e41b55bce6d6d",
+    "authoritative_objectives_match": true
+   },
+   {
+    "benchmark_id": "radar_objective_n6",
+    "dimension": 6,
+    "seed": 0,
+    "methods": [
+     "joint_bo"
+    ],
+    "n_initial": 8,
+    "initial_config_sha256": "b28122a575ecad60710383b83b8ffc58fcb95efc72eb94023b75a2b59d89bfa5",
+    "identical": true,
+    "cross_method_comparison": false,
+    "single_method_authoritative_validation": true,
+    "issue_count": 0,
+    "authoritative_match": true,
+    "authoritative_fingerprint": "b28122a575ecad60710383b83b8ffc58fcb95efc72eb94023b75a2b59d89bfa5",
+    "authoritative_objectives_match": true
+   },
+   {
+    "benchmark_id": "radar_objective_n6",
+    "dimension": 6,
+    "seed": 1,
+    "methods": [
+     "joint_bo"
+    ],
+    "n_initial": 8,
+    "initial_config_sha256": "6a861e8e77d14a7373ec02663af1f8048fa3591a8c8e48e17094acfeea4ae30e",
+    "identical": true,
+    "cross_method_comparison": false,
+    "single_method_authoritative_validation": true,
+    "issue_count": 0,
+    "authoritative_match": true,
+    "authoritative_fingerprint": "6a861e8e77d14a7373ec02663af1f8048fa3591a8c8e48e17094acfeea4ae30e",
+    "authoritative_objectives_match": true
+   },
+   {
+    "benchmark_id": "radar_objective_n6",
+    "dimension": 6,
+    "seed": 2,
+    "methods": [
+     "joint_bo"
+    ],
+    "n_initial": 8,
+    "initial_config_sha256": "df9382d71976b6ab6bd270da3d6835f9fa967be1c113f45c89aaebda4db5a2a8",
+    "identical": true,
+    "cross_method_comparison": false,
+    "single_method_authoritative_validation": true,
+    "issue_count": 0,
+    "authoritative_match": true,
+    "authoritative_fingerprint": "df9382d71976b6ab6bd270da3d6835f9fa967be1c113f45c89aaebda4db5a2a8",
+    "authoritative_objectives_match": true
+   },
+   {
+    "benchmark_id": "radar_objective_n8",
+    "dimension": 8,
+    "seed": 0,
+    "methods": [
+     "joint_bo"
+    ],
+    "n_initial": 8,
+    "initial_config_sha256": "97cc32e6204ab8dad1489f589508e79a25f780a19c7366bc5ba4404fe5b41853",
+    "identical": true,
+    "cross_method_comparison": false,
+    "single_method_authoritative_validation": true,
+    "issue_count": 0,
+    "authoritative_match": true,
+    "authoritative_fingerprint": "97cc32e6204ab8dad1489f589508e79a25f780a19c7366bc5ba4404fe5b41853",
+    "authoritative_objectives_match": true
+   },
+   {
+    "benchmark_id": "radar_objective_n8",
+    "dimension": 8,
+    "seed": 1,
+    "methods": [
+     "joint_bo"
+    ],
+    "n_initial": 8,
+    "initial_config_sha256": "849f43edf3228d660ca335bb3fc700c5230b6f792dde27707890abdb406a670e",
+    "identical": true,
+    "cross_method_comparison": false,
+    "single_method_authoritative_validation": true,
+    "issue_count": 0,
+    "authoritative_match": true,
+    "authoritative_fingerprint": "849f43edf3228d660ca335bb3fc700c5230b6f792dde27707890abdb406a670e",
+    "authoritative_objectives_match": true
+   },
+   {
+    "benchmark_id": "radar_objective_n8",
+    "dimension": 8,
+    "seed": 2,
+    "methods": [
+     "joint_bo"
+    ],
+    "n_initial": 8,
+    "initial_config_sha256": "0bda55ea9dbb0f470d3da25ef5ce549d1912bc6875a300d207d217c87c879396",
+    "identical": true,
+    "cross_method_comparison": false,
+    "single_method_authoritative_validation": true,
+    "issue_count": 0,
+    "authoritative_match": true,
+    "authoritative_fingerprint": "0bda55ea9dbb0f470d3da25ef5ce549d1912bc6875a300d207d217c87c879396",
+    "authoritative_objectives_match": true
+   }
+  ],
+  "excluded_no_initial_design_phase": [],
+  "policy_note": "plain random search has no initial-design phase by construction; shared-initial-design fairness applies to the BO methods and the shared-start random search; every method is validated directly against the persisted authoritative design (rows, fingerprint, and on deterministic problems recomputed objectives), cross-method comparison is reported separately from single-method authoritative validation, and missing required records are identified from the requested run manifest",
+  "audit_objective_evaluations": 72,
+  "optimization_objective_evaluations_note": "audit evaluations above are separate from optimization objective calls; audit values never enter the GP dataset or any run's budget"
+ },
+ "analysis": {
+  "incomplete_records_excluded": 0,
+  "radar_objective_n4": {
+   "per_method": {
+    "joint_bo": {
+     "n_valid_runs": 3,
+     "final_objective": {
+      "n": 3,
+      "mean": -184782.24341061406,
+      "median": -172344.47439168952,
+      "stdev": 21612.16788625858,
+      "min": -209737.7825605861,
+      "max": -172264.4732795665,
+      "iqr": 18736.654640509805
+     },
+     "gap": {
+      "label": "simple_regret",
+      "mean": 25100.070086251788,
+      "median": 12662.301067327266,
+      "exceeds_reference_runs": 0
+     },
+     "normalized_gap_closure": {
+      "values": [
+       0.748633566803163,
+       0.7791429715380997,
+       0.8485231052793694
+      ],
+      "undefined_reasons": [],
+      "mean": 0.7920998812068772
+     },
+     "threshold_analysis": [
+      {
+       "fraction": 0.5,
+       "runs_reached": "3/3",
+       "successful_evaluations_required_mean": 7.0,
+       "attempted_evaluations_required_mean": 15.0,
+       "wall_clock_s_required_mean": 7.5483887476633145
+      },
+      {
+       "fraction": 0.9,
+       "runs_reached": "0/3",
+       "successful_evaluations_required_mean": null,
+       "attempted_evaluations_required_mean": null,
+       "wall_clock_s_required_mean": null
+      },
+      {
+       "fraction": 0.99,
+       "runs_reached": "0/3",
+       "successful_evaluations_required_mean": null,
+       "attempted_evaluations_required_mean": null,
+       "wall_clock_s_required_mean": null
+      }
+     ],
+     "evaluation_failure_frequency": 0.0,
+     "runtime_decomposition_mean_s": {
+      "gp_fit_runtime_s": 7.423186204321003,
+      "acquisition_runtime_s": 0.19780415932715792,
+      "objective_runtime_s": 3.230236906662564,
+      "candidate_generation_runtime_s": 18.570012551208492,
+      "constraint_validation_runtime_s": 1.1027363354490565
+     },
+     "unattributed_overhead_mean_s": 0.034947441366966814,
+     "wall_runtime_mean_s": 30.55892359833524,
+     "stopping_reasons": [
+      "evaluation_budget_exhausted"
+     ]
+    }
+   },
+   "paired_comparisons": {}
+  },
+  "radar_objective_n6": {
+   "per_method": {
+    "joint_bo": {
+     "n_valid_runs": 3,
+     "final_objective": {
+      "n": 3,
+      "mean": -731808.8938469817,
+      "median": -739736.6363459366,
+      "stdev": 34351.819451830524,
+      "min": -761503.7610439147,
+      "max": -694186.284151094,
+      "iqr": 33658.738446410396
+     },
+     "gap": {
+      "label": "simple_regret",
+      "mean": 64424.39712041648,
+      "median": 72352.13961937127,
+      "exceeds_reference_runs": 0
+     },
+     "normalized_gap_closure": {
+      "values": [
+       0.839944956034539,
+       0.6249952599090833,
+       0.6606921650845072
+      ],
+      "undefined_reasons": [],
+      "mean": 0.7085441270093765
+     },
+     "threshold_analysis": [
+      {
+       "fraction": 0.5,
+       "runs_reached": "3/3",
+       "successful_evaluations_required_mean": 8.333333333333334,
+       "attempted_evaluations_required_mean": 16.333333333333332,
+       "wall_clock_s_required_mean": 12.40332114299963
+      },
+      {
+       "fraction": 0.9,
+       "runs_reached": "0/3",
+       "successful_evaluations_required_mean": null,
+       "attempted_evaluations_required_mean": null,
+       "wall_clock_s_required_mean": null
+      },
+      {
+       "fraction": 0.99,
+       "runs_reached": "0/3",
+       "successful_evaluations_required_mean": null,
+       "attempted_evaluations_required_mean": null,
+       "wall_clock_s_required_mean": null
+      }
+     ],
+     "evaluation_failure_frequency": 0.0,
+     "runtime_decomposition_mean_s": {
+      "gp_fit_runtime_s": 9.411752139652284,
+      "acquisition_runtime_s": 0.20332750466332072,
+      "objective_runtime_s": 4.5892094656592235,
+      "candidate_generation_runtime_s": 21.590880133854323,
+      "constraint_validation_runtime_s": 5.3352779794828775
+     },
+     "unattributed_overhead_mean_s": 0.03637868835357949,
+     "wall_runtime_mean_s": 41.166825911665605,
+     "stopping_reasons": [
+      "evaluation_budget_exhausted"
+     ]
+    }
+   },
+   "paired_comparisons": {}
+  },
+  "radar_objective_n8": {
+   "per_method": {
+    "joint_bo": {
+     "n_valid_runs": 3,
+     "final_objective": {
+      "n": 3,
+      "mean": -1217186.9654260015,
+      "median": -1215042.8142414934,
+      "stdev": 16875.727059110934,
+      "min": -1235032.2972777626,
+      "max": -1201485.7847587487,
+      "iqr": 16773.2562595068
+     },
+     "gap": {
+      "label": "simple_regret",
+      "mean": 59161.514321823684,
+      "median": 57017.36313731549,
+      "exceeds_reference_runs": 0
+     },
+     "normalized_gap_closure": {
+      "values": [
+       0.6611106366652604,
+       0.6642254991009086,
+       0.7730181975312124
+      ],
+      "undefined_reasons": [],
+      "mean": 0.6994514444324604
+     },
+     "threshold_analysis": [
+      {
+       "fraction": 0.5,
+       "runs_reached": "3/3",
+       "successful_evaluations_required_mean": 12.666666666666666,
+       "attempted_evaluations_required_mean": 20.666666666666668,
+       "wall_clock_s_required_mean": 95.07627259866665
+      },
+      {
+       "fraction": 0.9,
+       "runs_reached": "0/3",
+       "successful_evaluations_required_mean": null,
+       "attempted_evaluations_required_mean": null,
+       "wall_clock_s_required_mean": null
+      },
+      {
+       "fraction": 0.99,
+       "runs_reached": "0/3",
+       "successful_evaluations_required_mean": null,
+       "attempted_evaluations_required_mean": null,
+       "wall_clock_s_required_mean": null
+      }
+     ],
+     "evaluation_failure_frequency": 0.0,
+     "runtime_decomposition_mean_s": {
+      "gp_fit_runtime_s": 23.78199135833711,
+      "acquisition_runtime_s": 0.538466902001043,
+      "objective_runtime_s": 6.221038379332943,
+      "candidate_generation_runtime_s": 118.83927705916237,
+      "constraint_validation_runtime_s": 94.49285206451168
+     },
+     "unattributed_overhead_mean_s": 0.1342599586569122,
+     "wall_runtime_mean_s": 244.00788572200204,
+     "stopping_reasons": [
+      "evaluation_budget_exhausted"
+     ]
+    }
+   },
+   "paired_comparisons": {}
+  }
+ }
+}
