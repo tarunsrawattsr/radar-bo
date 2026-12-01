@@ -88,9 +88,25 @@ Validate positive physical quantities, proper probability bounds, valid angular 
 - Validate bounds, grid consistency, resource-budget definitions and unit conventions.
 - Document that the proposed hard per-slot budget is stronger than the source's discounted cumulative constraint.
 
-### 4.4 EnvironmentConfig and ExperimentConfig
+### 4.4 Environments — authoritative specification vs historical record
 
-Record scenario ID, simulation dimension, number of synthetic targets, initial conditions, simulation duration, revisit interval, random seeds, motion model, arrival/departure metadata, evaluation budget, repetitions, output directory and experiment mode. Start with fixed-population synthetic planar scenarios. Treat civilian corridor geometry and variable population as later research features, not necessary to validate the optimizer.
+**Three distinct environments exist; never mix their assumptions:**
+
+| Environment | Status | Where defined |
+| --- | --- | --- |
+| **E3 — FINAL user simulation environment** (4 corridors 800 m × 40 m, heights {120, 150} m, radar at (0, 0), UAV counts {4, 6, 10}, initial velocity components {0, 1, 2, 3} m/s, orientation rules) | **AUTHORITATIVE specification — documented, INACTIVE** (blocking issues ISS-001…ISS-011 pending user approval; see `docs/FINAL_SIMULATION_ENVIRONMENT.md`) | `docs/FINAL_SIMULATION_ENVIRONMENT.md` (prose) + `radar_bo/config/final_environment_config.py` (single code source) |
+| E2 — M8D–M10 corridor scenario (750 m × 500 m literature-mapped geometry, offset 250 m, seed 2026) | **HISTORICAL** — retained verbatim solely for reproducibility of M8D–M10 results and record reconstructions; no longer the current research environment | `radar_bo/applications/corridor/scenario.py` |
+| E1 — synthetic planar fixed-population (`EnvironmentConfig`: 60 s, 1 target, seed 0) | **HISTORICAL** — retained verbatim for M1–M5 reproducibility | `radar_bo/config/environment_config.py` |
+
+E1's `EnvironmentConfig` and `ExperimentConfig` still record scenario ID,
+simulation dimension, number of synthetic targets, initial conditions,
+simulation duration, revisit interval, random seeds, motion model,
+arrival/departure metadata, evaluation budget, repetitions, output directory
+and experiment mode **for historical experiments only**. The E3 configuration
+architecture splits responsibilities across `spatial_config` /
+`population_config` / `initialization_config` / experiment / model /
+optimization modules; unresolved specification fields stay explicitly `None`
+and raise `UnresolvedParameterError` — the framework never invents defaults.
 
 ### 4.5 BOConfig
 

@@ -1,5 +1,38 @@
 # Assumptions and Limitations (M8A items 9, 10–13, 15)
 
+## Environment-migration status note (configuration migration, 2026-11-26)
+
+The simulation-environment source of authority has changed. Distinguish four
+categories everywhere in this document:
+
+1. **Approved user requirements** — the user's FINAL simulation environment
+   specification (4 corridors 800 m × 40 m, heights {120, 150} m, radar (0, 0),
+   UAV counts {4, 6, 10}, initial velocity components {0, 1, 2, 3} m/s,
+   orientation rules): recorded verbatim in `docs/FINAL_SIMULATION_ENVIRONMENT.md`,
+   provenance source `user_final_environment_spec`. **Documented only — NOT
+   implemented, NOT simulated, NOT validated.**
+2. **Proposed interpretations** — the corridor-coordinate interpretation
+   candidates (ISS-001/ISS-002) and all other issue-register items: PROPOSALS
+   only, `PENDING` approval, never active, never defaults.
+3. **Implemented generic functionality** — the configuration layer added by the
+   migration: generic rectangular-region validation, population/initialization
+   configuration with explicit unresolved fields, activation gate,
+   environment fingerprinting, provenance extension. This is generic software,
+   not a validated environment.
+4. **Unresolved application-specific decisions** — issue register ISS-001…
+   ISS-011 (blocking: all but ISS-005) plus all pre-existing DR decisions
+   (DR-01…DR-15) that this migration did NOT touch.
+
+Historical environments (M1–M5 synthetic planar; M8D–M10 literature-mapped
+corridor scenario) are HISTORICAL records retained for reproducibility; their
+results remain attributable to the configurations under which they were
+generated. No historical result, figure or configuration was modified.
+**No assumption in this document was adopted, resolved or reopened by the
+migration** except the environment-authority question recorded as DR-16; the
+corridor-geometry assumptions used by M8D–M10 are re-labelled HISTORICAL
+context (they describe the environment of past results, not the forward
+research environment).
+
 _Every assumption this repository makes, separated into (A) facts taken from the
 primary papers, (B) accepted ambiguity resolutions that are PRESERVED and must not be
 reopened without new evidence, (C) proposed research assumptions (ours, never

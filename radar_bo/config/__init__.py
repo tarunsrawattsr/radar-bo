@@ -15,6 +15,21 @@ Typical use::
 
 from radar_bo.config.base import StrictModel, UnresolvedParameterError, ensure_resolved
 from radar_bo.config.environment_config import EnvironmentConfig
+from radar_bo.config.final_environment_config import (
+    EnvironmentActivationBlocked,
+    FinalSimulationEnvironmentConfig,
+    SPEC_ISSUES,
+    SpecIssue,
+    assert_environment_activation_allowed,
+    blocking_issues,
+)
+from radar_bo.config.initialization_config import InitializationConfig, OrientationRule
+from radar_bo.config.population_config import PopulationConfig
+from radar_bo.config.spatial_config import (
+    RawRegionDefinition,
+    RectangularRegion,
+    SpatialEnvironmentConfig,
+)
 from radar_bo.config.experiment_config import ExperimentConfig
 from radar_bo.config.optimization_config import OptimizationConfig
 from radar_bo.config.provenance import (
@@ -57,6 +72,18 @@ __all__ = [
     "OptimizationConfig",
     "ExperimentConfig",
     "SimulationConfig",
+    "SpatialEnvironmentConfig",
+    "RectangularRegion",
+    "RawRegionDefinition",
+    "PopulationConfig",
+    "InitializationConfig",
+    "OrientationRule",
+    "FinalSimulationEnvironmentConfig",
+    "SpecIssue",
+    "SPEC_ISSUES",
+    "EnvironmentActivationBlocked",
+    "assert_environment_activation_allowed",
+    "blocking_issues",
     "ProvenanceEntry",
     "ProvenanceRegister",
     "ProvenanceSource",

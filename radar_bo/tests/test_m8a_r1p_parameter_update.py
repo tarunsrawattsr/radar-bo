@@ -211,13 +211,32 @@ class TestProvenanceRegister:
         # candidates; 5 entries remain value-None (2 genuinely unsupplied
         # scanning quantities, 2 resolved-by-policy/methodology by-design Nones,
         # 1 pending the pre-registered budget protocol).
-        assert len(register.entries) == 113
+        # Environment configuration migration (2026-11-26): ADDITIVELY extended
+        # by 22 `environment.final.*` entries (user final environment spec;
+        # 9 of them value-None unresolved) -> 135 entries, 14 unresolved.
+        # The five M8B-era unresolved entries below are UNCHANGED (historical).
+        assert len(register.entries) == 135
         unresolved = register.unresolved_names()
-        assert len(unresolved) == 5
-        assert set(unresolved) == {
+        assert len(unresolved) == 14
+        assert {
             "scanning.beam_angular_spacing", "scanning.beam_duration_s",
             "tracking.measurement_driven_initial_velocity",
             "resource.task_utility_weights", "optimization.evaluation_budget",
+        } <= set(unresolved)
+        assert set(unresolved) - {
+            "scanning.beam_angular_spacing", "scanning.beam_duration_s",
+            "tracking.measurement_driven_initial_velocity",
+            "resource.task_utility_weights", "optimization.evaluation_budget",
+        } == {
+            "environment.final.corridor_height_assignments_m",
+            "environment.final.population_uniform_within_experiment",
+            "environment.final.uav_initial_position_distribution",
+            "environment.final.uav_initial_velocity_distribution",
+            "environment.final.travel_direction",
+            "environment.final.boundary_behaviour",
+            "environment.final.stationary_uav_semantics",
+            "environment.final.simulation_duration_s",
+            "environment.final.scenario_seed",
         }
         # M8A-R1-P history: the RCS entry was partially resolved then; M8B
         # resolved the operational scalar (bounds preserved alongside).

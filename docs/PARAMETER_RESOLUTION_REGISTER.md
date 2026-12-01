@@ -1,6 +1,60 @@
 # Parameter Resolution Register (M8A)
 
-_Generated from `provenance_register.json` at commit `f9ae67851037` (113 entries; 5 unresolved). This register is the single source of truth for parameter provenance; the JSON register is authoritative and this document is its review companion. No missing value has been replaced by an arbitrary constant; illustrative synthetic values in code are always labeled synthetic._
+_Generated from `provenance_register.json` at commit `f9ae67851037` (113 entries; 5 unresolved). **Extended additively 2026-11-26 (environment configuration migration): the JSON register now holds 135 entries (14 unresolved) — 22 new `environment.final.*` entries from the user's final simulation environment specification; ALL historical rows below are unchanged and remain accurate for their generation commit. This register is the single source of truth for parameter provenance; the JSON register is authoritative and this document is its review companion. No missing value has been replaced by an arbitrary constant; illustrative synthetic values in code are always labeled synthetic._
+
+## Environment-migration status note (configuration migration, 2026-11-26)
+
+The simulation-environment source of authority has changed. Distinguish four
+categories everywhere in this document:
+
+1. **Approved user requirements** — the user's FINAL simulation environment
+   specification (4 corridors 800 m × 40 m, heights {120, 150} m, radar (0, 0),
+   UAV counts {4, 6, 10}, initial velocity components {0, 1, 2, 3} m/s,
+   orientation rules): recorded verbatim in `docs/FINAL_SIMULATION_ENVIRONMENT.md`,
+   provenance source `user_final_environment_spec`. **Documented only — NOT
+   implemented, NOT simulated, NOT validated.**
+2. **Proposed interpretations** — the corridor-coordinate interpretation
+   candidates (ISS-001/ISS-002) and all other issue-register items: PROPOSALS
+   only, `PENDING` approval, never active, never defaults.
+3. **Implemented generic functionality** — the configuration layer added by the
+   migration: generic rectangular-region validation, population/initialization
+   configuration with explicit unresolved fields, activation gate,
+   environment fingerprinting, provenance extension. This is generic software,
+   not a validated environment.
+4. **Unresolved application-specific decisions** — issue register ISS-001…
+   ISS-011 (blocking: all but ISS-005) plus all pre-existing DR decisions
+   (DR-01…DR-15) that this migration did NOT touch.
+
+Historical environments (M1–M5 synthetic planar; M8D–M10 literature-mapped
+corridor scenario) are HISTORICAL records retained for reproducibility; their
+results remain attributable to the configurations under which they were
+generated. No historical result, figure or configuration was modified.
+### New provenance sources and entries (2026-11-26, additive)
+
+* `user_final_environment_spec` — the user's final environment specification
+  (NOT paper-attributed): `environment.final.corridor_count` = 4,
+  `corridor_width_m` = 40, `corridor_length_m` = 800,
+  `corridor_permitted_heights_m` = [120, 150],
+  `corridor_definitions_verbatim` (raw endpoint pairs, order preserved),
+  `radar_horizontal_position_m` = [0, 0],
+  `uav_permitted_counts_per_corridor` = [4, 6, 10],
+  `uav_permitted_velocity_components_mps` = [0, 1, 2, 3],
+  `uav_initial_position_rule`, `uav_height_rule`,
+  `orientation_rule_horizontal` (`vy0 = 0`), `orientation_rule_vertical`
+  (`vx0 = 0`), plus `activation_state` conventions.
+* **Unresolved (value = null, never defaulted):** `corridor_height_assignments_m`
+  (ISS-003), `population_uniform_within_experiment` (ISS-004),
+  `uav_initial_position_distribution` (ISS-006),
+  `uav_initial_velocity_distribution` (ISS-007),
+  `boundary_behaviour` (ISS-008), `simulation_duration_s` (ISS-009),
+  `travel_direction` (ISS-010), `scenario_seed` (ISS-011),
+  `stationary_uav_semantics` (ISS-005, non-blocking).
+* `implementation_convention` — `environment.final.activation_state` =
+  `inactive` (activation gate convention).
+* The five historical unresolved entries (`scanning.beam_angular_spacing`,
+  `scanning.beam_duration_s`, `tracking.measurement_driven_initial_velocity`,
+  `resource.task_utility_weights`, `optimization.evaluation_budget`) are
+  **unchanged and still unresolved**.
 
 ## 1. Classification and STATUS taxonomy (M8A item 5; terminology per the M8B verification audit, 2026-11-26)
 

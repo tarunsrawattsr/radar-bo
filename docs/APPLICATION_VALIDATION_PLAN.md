@@ -1,5 +1,40 @@
 # Application Validation Plan (M8A item 16)
 
+## Environment-migration status note (configuration migration, 2026-11-26)
+
+The simulation-environment source of authority has changed. Distinguish four
+categories everywhere in this document:
+
+1. **Approved user requirements** — the user's FINAL simulation environment
+   specification (4 corridors 800 m × 40 m, heights {120, 150} m, radar (0, 0),
+   UAV counts {4, 6, 10}, initial velocity components {0, 1, 2, 3} m/s,
+   orientation rules): recorded verbatim in `docs/FINAL_SIMULATION_ENVIRONMENT.md`,
+   provenance source `user_final_environment_spec`. **Documented only — NOT
+   implemented, NOT simulated, NOT validated.**
+2. **Proposed interpretations** — the corridor-coordinate interpretation
+   candidates (ISS-001/ISS-002) and all other issue-register items: PROPOSALS
+   only, `PENDING` approval, never active, never defaults.
+3. **Implemented generic functionality** — the configuration layer added by the
+   migration: generic rectangular-region validation, population/initialization
+   configuration with explicit unresolved fields, activation gate,
+   environment fingerprinting, provenance extension. This is generic software,
+   not a validated environment.
+4. **Unresolved application-specific decisions** — issue register ISS-001…
+   ISS-011 (blocking: all but ISS-005) plus all pre-existing DR decisions
+   (DR-01…DR-15) that this migration did NOT touch.
+
+Historical environments (M1–M5 synthetic planar; M8D–M10 literature-mapped
+corridor scenario) are HISTORICAL records retained for reproducibility; their
+results remain attributable to the configurations under which they were
+generated. No historical result, figure or configuration was modified.
+**Validation status of the final environment:** NONE of the application
+validation stages below has been executed for the final environment — it is
+documented and gated, not implemented. Only the GENERIC configuration
+validation work (schema, rectangular-region validators, unresolved-field
+handling, fingerprints, checkpoint rejection) was executed by the migration.
+The activation gate (`assert_environment_activation_allowed`) prevents any
+application experiment from starting while blocking issues remain.
+
 _A staged plan for scientifically validating the models and assumptions BEFORE any
 application-specific use. This is a SPECIFICATION — nothing in it is implemented or
 executed in M8A. It separates software validation (does the code compute what the

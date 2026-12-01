@@ -1550,6 +1550,285 @@
         "References verified IN the workspace (direct PDF inspection): Lu ICC 2024, Karimi ICC 2023 (14 dBi Section IV-A), Karimi ICC 2025 (14 dBi), Benzaghta GLOBECOM 2023 (46 dBm Table I). Identity-verified via the web (PDFs NOT in the workspace — recorded limitation): extended Lu arXiv:2606.05526, Schöpe 2021, Shnidman 2002, Hansen COCO arXiv:1603.08776.",
         "The M8A-R1-P proposed-research profile and the paper-reference configurations are preserved unchanged; the M8BParameterProfile (new module) applies the M8B resolutions."
       ]
+    },
+    {
+      "name": "environment.final.corridor_count",
+      "value": 4,
+      "unit": "count",
+      "source": "user_final_environment_spec",
+      "reference": "docs/FINAL_SIMULATION_ENVIRONMENT.md — the user's final simulation environment specification (2026-11-26); NOT a paper-reported value",
+      "rationale": "User-specified environment requirement (corridors, §4.1).",
+      "sensitivity_range": null,
+      "notes": [
+        "spec final_user_environment_v1; single authoritative code source: radar_bo/config/final_environment_config.py"
+      ]
+    },
+    {
+      "name": "environment.final.corridor_width_m",
+      "value": 40.0,
+      "unit": "m",
+      "source": "user_final_environment_spec",
+      "reference": "docs/FINAL_SIMULATION_ENVIRONMENT.md — the user's final simulation environment specification (2026-11-26); NOT a paper-reported value",
+      "rationale": "User-specified environment requirement (§4.1).",
+      "sensitivity_range": null,
+      "notes": [
+        "spec final_user_environment_v1; single authoritative code source: radar_bo/config/final_environment_config.py"
+      ]
+    },
+    {
+      "name": "environment.final.corridor_length_m",
+      "value": 800.0,
+      "unit": "m",
+      "source": "user_final_environment_spec",
+      "reference": "docs/FINAL_SIMULATION_ENVIRONMENT.md — the user's final simulation environment specification (2026-11-26); NOT a paper-reported value",
+      "rationale": "User-specified environment requirement (§4.1).",
+      "sensitivity_range": null,
+      "notes": [
+        "spec final_user_environment_v1; single authoritative code source: radar_bo/config/final_environment_config.py"
+      ]
+    },
+    {
+      "name": "environment.final.corridor_permitted_heights_m",
+      "value": [
+        120.0,
+        150.0
+      ],
+      "unit": "m",
+      "source": "user_final_environment_spec",
+      "reference": "docs/FINAL_SIMULATION_ENVIRONMENT.md — the user's final simulation environment specification (2026-11-26); NOT a paper-reported value",
+      "rationale": "Permitted height SET (§4.1); per-corridor ASSIGNMENT is unresolved (ISS-003).",
+      "sensitivity_range": null,
+      "notes": [
+        "spec final_user_environment_v1; single authoritative code source: radar_bo/config/final_environment_config.py"
+      ]
+    },
+    {
+      "name": "environment.final.corridor_height_assignments_m",
+      "value": null,
+      "unit": "m",
+      "source": "user_final_environment_spec",
+      "reference": "docs/FINAL_SIMULATION_ENVIRONMENT.md — the user's final simulation environment specification (2026-11-26); NOT a paper-reported value",
+      "rationale": "UNRESOLVED (ISS-003): the specification gives the permitted set but no per-corridor assignment; never defaulted.",
+      "sensitivity_range": null,
+      "notes": [
+        "spec final_user_environment_v1; single authoritative code source: radar_bo/config/final_environment_config.py"
+      ]
+    },
+    {
+      "name": "environment.final.corridor_definitions_verbatim",
+      "value": "[{'id': 'corridor_1', 'x_interval': [-400.0, 400.0], 'y_interval': [400.0, 440.0]}, {'id': 'corridor_2', 'x_interval': [-400.0, -440.0], 'y_interval': [400.0, -400.0]}, {'id': 'corridor_3', 'x_interval': [400.0, 440.0], 'y_interval': [400.0, -400.0]}, {'id': 'corridor_4', 'x_interval': [400.0, -400.0], 'y_interval': [-400.0, -440.0]}]",
+      "unit": null,
+      "source": "user_final_environment_spec",
+      "reference": "docs/FINAL_SIMULATION_ENVIRONMENT.md — the user's final simulation environment specification (2026-11-26); NOT a paper-reported value",
+      "rationale": "VERBATIM corridor definitions exactly as supplied (endpoint order preserved). Some pairs are reversed as written (ISS-001) and the interval semantics are ambiguous (ISS-002); the validator rejects them without reordering.",
+      "sensitivity_range": null,
+      "notes": [
+        "spec final_user_environment_v1; single authoritative code source: radar_bo/config/final_environment_config.py"
+      ]
+    },
+    {
+      "name": "environment.final.radar_horizontal_position_m",
+      "value": [
+        0.0,
+        0.0
+      ],
+      "unit": "m",
+      "source": "user_final_environment_spec",
+      "reference": "docs/FINAL_SIMULATION_ENVIRONMENT.md — the user's final simulation environment specification (2026-11-26); NOT a paper-reported value",
+      "rationale": "User-specified radar horizontal coordinate (§4.2); recorded as research requirement REQ-ENV-01 only — no allocation behaviour change.",
+      "sensitivity_range": null,
+      "notes": [
+        "spec final_user_environment_v1; single authoritative code source: radar_bo/config/final_environment_config.py"
+      ]
+    },
+    {
+      "name": "environment.final.uav_permitted_counts_per_corridor",
+      "value": [
+        4.0,
+        6.0,
+        10.0
+      ],
+      "unit": "count",
+      "source": "user_final_environment_spec",
+      "reference": "docs/FINAL_SIMULATION_ENVIRONMENT.md — the user's final simulation environment specification (2026-11-26); NOT a paper-reported value",
+      "rationale": "User-specified permitted UAV counts per corridor (§4.1).",
+      "sensitivity_range": null,
+      "notes": [
+        "spec final_user_environment_v1; single authoritative code source: radar_bo/config/final_environment_config.py"
+      ]
+    },
+    {
+      "name": "environment.final.population_uniform_within_experiment",
+      "value": null,
+      "unit": null,
+      "source": "user_final_environment_spec",
+      "reference": "docs/FINAL_SIMULATION_ENVIRONMENT.md — the user's final simulation environment specification (2026-11-26); NOT a paper-reported value",
+      "rationale": "UNRESOLVED (ISS-004): uniform vs per-corridor counts within an experiment is not stated; never defaulted.",
+      "sensitivity_range": null,
+      "notes": [
+        "spec final_user_environment_v1; single authoritative code source: radar_bo/config/final_environment_config.py"
+      ]
+    },
+    {
+      "name": "environment.final.uav_permitted_velocity_components_mps",
+      "value": [
+        0.0,
+        1.0,
+        2.0,
+        3.0
+      ],
+      "unit": "m/s",
+      "source": "user_final_environment_spec",
+      "reference": "docs/FINAL_SIMULATION_ENVIRONMENT.md — the user's final simulation environment specification (2026-11-26); NOT a paper-reported value",
+      "rationale": "User-specified permitted initial velocity components, zero explicitly included (§4.3).",
+      "sensitivity_range": null,
+      "notes": [
+        "spec final_user_environment_v1; single authoritative code source: radar_bo/config/final_environment_config.py"
+      ]
+    },
+    {
+      "name": "environment.final.uav_initial_position_rule",
+      "value": "Anywhere inside the associated corridor.",
+      "unit": null,
+      "source": "user_final_environment_spec",
+      "reference": "docs/FINAL_SIMULATION_ENVIRONMENT.md — the user's final simulation environment specification (2026-11-26); NOT a paper-reported value",
+      "rationale": "User-specified feasible region for initial positions (§4.3).",
+      "sensitivity_range": null,
+      "notes": [
+        "spec final_user_environment_v1; single authoritative code source: radar_bo/config/final_environment_config.py"
+      ]
+    },
+    {
+      "name": "environment.final.uav_initial_position_distribution",
+      "value": null,
+      "unit": null,
+      "source": "user_final_environment_spec",
+      "reference": "docs/FINAL_SIMULATION_ENVIRONMENT.md — the user's final simulation environment specification (2026-11-26); NOT a paper-reported value",
+      "rationale": "UNRESOLVED (ISS-006): sampling distribution over the corridor interior is not specified; never defaulted.",
+      "sensitivity_range": null,
+      "notes": [
+        "spec final_user_environment_v1; single authoritative code source: radar_bo/config/final_environment_config.py"
+      ]
+    },
+    {
+      "name": "environment.final.uav_initial_velocity_distribution",
+      "value": null,
+      "unit": null,
+      "source": "user_final_environment_spec",
+      "reference": "docs/FINAL_SIMULATION_ENVIRONMENT.md — the user's final simulation environment specification (2026-11-26); NOT a paper-reported value",
+      "rationale": "UNRESOLVED (ISS-007): sampling distribution over the permitted velocity values is not specified; never defaulted.",
+      "sensitivity_range": null,
+      "notes": [
+        "spec final_user_environment_v1; single authoritative code source: radar_bo/config/final_environment_config.py"
+      ]
+    },
+    {
+      "name": "environment.final.uav_height_rule",
+      "value": "Same as the associated corridor.",
+      "unit": null,
+      "source": "user_final_environment_spec",
+      "reference": "docs/FINAL_SIMULATION_ENVIRONMENT.md — the user's final simulation environment specification (2026-11-26); NOT a paper-reported value",
+      "rationale": "User-specified UAV height rule (§4.3).",
+      "sensitivity_range": null,
+      "notes": [
+        "spec final_user_environment_v1; single authoritative code source: radar_bo/config/final_environment_config.py"
+      ]
+    },
+    {
+      "name": "environment.final.orientation_rule_horizontal",
+      "value": "vy0 = 0",
+      "unit": "m/s",
+      "source": "user_final_environment_spec",
+      "reference": "docs/FINAL_SIMULATION_ENVIRONMENT.md — the user's final simulation environment specification (2026-11-26); NOT a paper-reported value",
+      "rationale": "User-specified orientation condition for horizontal corridors (§4.3).",
+      "sensitivity_range": null,
+      "notes": [
+        "spec final_user_environment_v1; single authoritative code source: radar_bo/config/final_environment_config.py"
+      ]
+    },
+    {
+      "name": "environment.final.orientation_rule_vertical",
+      "value": "vx0 = 0",
+      "unit": "m/s",
+      "source": "user_final_environment_spec",
+      "reference": "docs/FINAL_SIMULATION_ENVIRONMENT.md — the user's final simulation environment specification (2026-11-26); NOT a paper-reported value",
+      "rationale": "User-specified orientation condition for vertical corridors (§4.3).",
+      "sensitivity_range": null,
+      "notes": [
+        "spec final_user_environment_v1; single authoritative code source: radar_bo/config/final_environment_config.py"
+      ]
+    },
+    {
+      "name": "environment.final.travel_direction",
+      "value": null,
+      "unit": null,
+      "source": "user_final_environment_spec",
+      "reference": "docs/FINAL_SIMULATION_ENVIRONMENT.md — the user's final simulation environment specification (2026-11-26); NOT a paper-reported value",
+      "rationale": "UNRESOLVED (ISS-010): along-track travel direction is not specified; never defaulted.",
+      "sensitivity_range": null,
+      "notes": [
+        "spec final_user_environment_v1; single authoritative code source: radar_bo/config/final_environment_config.py"
+      ]
+    },
+    {
+      "name": "environment.final.boundary_behaviour",
+      "value": null,
+      "unit": null,
+      "source": "user_final_environment_spec",
+      "reference": "docs/FINAL_SIMULATION_ENVIRONMENT.md — the user's final simulation environment specification (2026-11-26); NOT a paper-reported value",
+      "rationale": "UNRESOLVED (ISS-008): boundary behaviour is not specified; never defaulted.",
+      "sensitivity_range": null,
+      "notes": [
+        "spec final_user_environment_v1; single authoritative code source: radar_bo/config/final_environment_config.py"
+      ]
+    },
+    {
+      "name": "environment.final.stationary_uav_semantics",
+      "value": null,
+      "unit": null,
+      "source": "user_final_environment_spec",
+      "reference": "docs/FINAL_SIMULATION_ENVIRONMENT.md — the user's final simulation environment specification (2026-11-26); NOT a paper-reported value",
+      "rationale": "UNRESOLVED (ISS-005): zero initial velocity is permitted, but whole-mission stationary semantics are unspecified (non-blocking).",
+      "sensitivity_range": null,
+      "notes": [
+        "spec final_user_environment_v1; single authoritative code source: radar_bo/config/final_environment_config.py"
+      ]
+    },
+    {
+      "name": "environment.final.simulation_duration_s",
+      "value": null,
+      "unit": "s",
+      "source": "user_final_environment_spec",
+      "reference": "docs/FINAL_SIMULATION_ENVIRONMENT.md — the user's final simulation environment specification (2026-11-26); NOT a paper-reported value",
+      "rationale": "UNRESOLVED (ISS-009): simulation duration is not specified; never defaulted.",
+      "sensitivity_range": null,
+      "notes": [
+        "spec final_user_environment_v1; single authoritative code source: radar_bo/config/final_environment_config.py"
+      ]
+    },
+    {
+      "name": "environment.final.scenario_seed",
+      "value": null,
+      "unit": null,
+      "source": "user_final_environment_spec",
+      "reference": "docs/FINAL_SIMULATION_ENVIRONMENT.md — the user's final simulation environment specification (2026-11-26); NOT a paper-reported value",
+      "rationale": "UNRESOLVED (ISS-011): scenario seed is not specified; historical-environment seeds are never inherited silently.",
+      "sensitivity_range": null,
+      "notes": [
+        "spec final_user_environment_v1; single authoritative code source: radar_bo/config/final_environment_config.py"
+      ]
+    },
+    {
+      "name": "environment.final.activation_state",
+      "value": "inactive",
+      "unit": null,
+      "source": "implementation_convention",
+      "reference": "migration task: environment replacement and configuration migration",
+      "rationale": "The final environment configuration is INACTIVE: the activation gate (assert_environment_activation_allowed) refuses 'active' while any blocking specification issue remains pending or any required field is unresolved.",
+      "sensitivity_range": null,
+      "notes": [
+        "spec final_user_environment_v1; single authoritative code source: radar_bo/config/final_environment_config.py"
+      ]
     }
   ]
 }

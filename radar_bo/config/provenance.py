@@ -40,6 +40,12 @@ strictly separated:
 * ``derived_quantity``   — values computed exactly from resolved quantities
   (e.g. wavelength from the approved carrier frequency and the SI-exact speed
   of light); not independently editable inputs.
+* ``user_final_environment_spec`` — requirements from the user's FINAL simulation
+  environment specification (docs/FINAL_SIMULATION_ENVIRONMENT.md, 2026-11-26);
+  attributed ONLY to that specification, never to the reference papers.
+* ``implementation_convention`` — configuration-layer conventions (gates,
+  identifiers, fingerprinting) that are neither paper values nor user-approved
+  scientific assumptions.
 
 Unresolved parameters keep ``value=None`` and are preserved, never invented;
 experiments call :meth:`ProvenanceRegister.require_resolved` and fail clearly
@@ -59,6 +65,19 @@ from typing import Literal
 from pydantic import Field
 
 from radar_bo.config.base import StrictModel, UnresolvedParameterError
+from radar_bo.config.final_environment_config import (
+    CORRIDOR_COUNT,
+    CORRIDOR_LENGTH_M,
+    CORRIDOR_WIDTH_M,
+    PERMITTED_CORRIDOR_HEIGHTS_M,
+    PERMITTED_UAV_COUNTS_PER_CORRIDOR,
+    PERMITTED_VELOCITY_COMPONENTS_MPS,
+    RADAR_HORIZONTAL_POSITION_M,
+    RAW_CORRIDOR_DEFINITIONS,
+    SPEC_DATE,
+    SPEC_ID,
+    SPEC_SOURCE,
+)
 from radar_bo.config.m8b_parameter_profile import M8BParameterProfile
 from radar_bo.config.scanning_config import SPEED_OF_LIGHT_M_S
 from radar_bo.config.simulation_config import SimulationConfig
@@ -79,6 +98,8 @@ ProvenanceSource = Literal[
     "user_approved",
     "supervisor_approved",
     "derived_quantity",
+    "user_final_environment_spec",
+    "implementation_convention",
 ]
 
 ProvenanceValue = float | int | str | list[float] | dict[str, float] | None
@@ -1728,8 +1749,147 @@ def build_default_provenance(config: SimulationConfig | None = None) -> Provenan
             "are preserved unchanged; the M8BParameterProfile (new module) applies the M8B "
             "resolutions.",
         ]))
-    return reg
 
+    # ---- FINAL user simulation environment specification (2026-11-26) -------
+    # Source of record: the user's final simulation environment specification
+    # (docs/FINAL_SIMULATION_ENVIRONMENT.md). NOT attributed to any reference
+    # paper. Unresolved fields keep value=None and cite their ISS id; the
+    # environment stays INACTIVE until every blocking issue is approved.
+    _REF_FINAL = (
+        "docs/FINAL_SIMULATION_ENVIRONMENT.md — the user's final simulation "
+        f"environment specification ({SPEC_DATE}); NOT a paper-reported value"
+    )
+    _final_spec_note = [
+        f"spec {SPEC_ID}; single authoritative code source: "
+        "radar_bo/config/final_environment_config.py",
+    ]
+    reg.register(_entry(
+        "environment.final.corridor_count", CORRIDOR_COUNT, "count", "user_final_environment_spec",
+        reference=_REF_FINAL, rationale="User-specified environment requirement (corridors, §4.1).",
+        notes=list(_final_spec_note)))
+    reg.register(_entry(
+        "environment.final.corridor_width_m", CORRIDOR_WIDTH_M, "m", "user_final_environment_spec",
+        reference=_REF_FINAL, rationale="User-specified environment requirement (§4.1).",
+        notes=list(_final_spec_note)))
+    reg.register(_entry(
+        "environment.final.corridor_length_m", CORRIDOR_LENGTH_M, "m", "user_final_environment_spec",
+        reference=_REF_FINAL, rationale="User-specified environment requirement (§4.1).",
+        notes=list(_final_spec_note)))
+    reg.register(_entry(
+        "environment.final.corridor_permitted_heights_m",
+        [float(v) for v in PERMITTED_CORRIDOR_HEIGHTS_M], "m", "user_final_environment_spec",
+        reference=_REF_FINAL,
+        rationale="Permitted height SET (§4.1); per-corridor ASSIGNMENT is unresolved (ISS-003).",
+        notes=list(_final_spec_note)))
+    reg.register(_entry(
+        "environment.final.corridor_height_assignments_m", None, "m", "user_final_environment_spec",
+        reference=_REF_FINAL,
+        rationale="UNRESOLVED (ISS-003): the specification gives the permitted set but no per-corridor assignment; never defaulted.",
+        notes=list(_final_spec_note)))
+    reg.register(_entry(
+        "environment.final.corridor_definitions_verbatim",
+        str([{"id": rid, "x_interval": list(x), "y_interval": list(y)}
+             for rid, x, y in RAW_CORRIDOR_DEFINITIONS]),
+        None, "user_final_environment_spec",
+        reference=_REF_FINAL,
+        rationale=(
+            "VERBATIM corridor definitions exactly as supplied (endpoint order preserved). "
+            "Some pairs are reversed as written (ISS-001) and the interval semantics are "
+            "ambiguous (ISS-002); the validator rejects them without reordering."
+        ),
+        notes=list(_final_spec_note)))
+    reg.register(_entry(
+        "environment.final.radar_horizontal_position_m",
+        [float(v) for v in RADAR_HORIZONTAL_POSITION_M], "m", "user_final_environment_spec",
+        reference=_REF_FINAL,
+        rationale="User-specified radar horizontal coordinate (§4.2); recorded as research requirement REQ-ENV-01 only — no allocation behaviour change.",
+        notes=list(_final_spec_note)))
+    reg.register(_entry(
+        "environment.final.uav_permitted_counts_per_corridor",
+        [int(v) for v in PERMITTED_UAV_COUNTS_PER_CORRIDOR], "count", "user_final_environment_spec",
+        reference=_REF_FINAL, rationale="User-specified permitted UAV counts per corridor (§4.1).",
+        notes=list(_final_spec_note)))
+    reg.register(_entry(
+        "environment.final.population_uniform_within_experiment", None, None,
+        "user_final_environment_spec",
+        reference=_REF_FINAL,
+        rationale="UNRESOLVED (ISS-004): uniform vs per-corridor counts within an experiment is not stated; never defaulted.",
+        notes=list(_final_spec_note)))
+    reg.register(_entry(
+        "environment.final.uav_permitted_velocity_components_mps",
+        [float(v) for v in PERMITTED_VELOCITY_COMPONENTS_MPS], "m/s", "user_final_environment_spec",
+        reference=_REF_FINAL,
+        rationale="User-specified permitted initial velocity components, zero explicitly included (§4.3).",
+        notes=list(_final_spec_note)))
+    reg.register(_entry(
+        "environment.final.uav_initial_position_rule", "Anywhere inside the associated corridor.",
+        None, "user_final_environment_spec",
+        reference=_REF_FINAL, rationale="User-specified feasible region for initial positions (§4.3).",
+        notes=list(_final_spec_note)))
+    reg.register(_entry(
+        "environment.final.uav_initial_position_distribution", None, None,
+        "user_final_environment_spec",
+        reference=_REF_FINAL,
+        rationale="UNRESOLVED (ISS-006): sampling distribution over the corridor interior is not specified; never defaulted.",
+        notes=list(_final_spec_note)))
+    reg.register(_entry(
+        "environment.final.uav_initial_velocity_distribution", None, None,
+        "user_final_environment_spec",
+        reference=_REF_FINAL,
+        rationale="UNRESOLVED (ISS-007): sampling distribution over the permitted velocity values is not specified; never defaulted.",
+        notes=list(_final_spec_note)))
+    reg.register(_entry(
+        "environment.final.uav_height_rule", "Same as the associated corridor.", None,
+        "user_final_environment_spec",
+        reference=_REF_FINAL, rationale="User-specified UAV height rule (§4.3).",
+        notes=list(_final_spec_note)))
+    reg.register(_entry(
+        "environment.final.orientation_rule_horizontal", "vy0 = 0", "m/s",
+        "user_final_environment_spec",
+        reference=_REF_FINAL,
+        rationale="User-specified orientation condition for horizontal corridors (§4.3).",
+        notes=list(_final_spec_note)))
+    reg.register(_entry(
+        "environment.final.orientation_rule_vertical", "vx0 = 0", "m/s",
+        "user_final_environment_spec",
+        reference=_REF_FINAL,
+        rationale="User-specified orientation condition for vertical corridors (§4.3).",
+        notes=list(_final_spec_note)))
+    reg.register(_entry(
+        "environment.final.travel_direction", None, None, "user_final_environment_spec",
+        reference=_REF_FINAL,
+        rationale="UNRESOLVED (ISS-010): along-track travel direction is not specified; never defaulted.",
+        notes=list(_final_spec_note)))
+    reg.register(_entry(
+        "environment.final.boundary_behaviour", None, None, "user_final_environment_spec",
+        reference=_REF_FINAL,
+        rationale="UNRESOLVED (ISS-008): boundary behaviour is not specified; never defaulted.",
+        notes=list(_final_spec_note)))
+    reg.register(_entry(
+        "environment.final.stationary_uav_semantics", None, None, "user_final_environment_spec",
+        reference=_REF_FINAL,
+        rationale="UNRESOLVED (ISS-005): zero initial velocity is permitted, but whole-mission stationary semantics are unspecified (non-blocking).",
+        notes=list(_final_spec_note)))
+    reg.register(_entry(
+        "environment.final.simulation_duration_s", None, "s", "user_final_environment_spec",
+        reference=_REF_FINAL,
+        rationale="UNRESOLVED (ISS-009): simulation duration is not specified; never defaulted.",
+        notes=list(_final_spec_note)))
+    reg.register(_entry(
+        "environment.final.scenario_seed", None, None, "user_final_environment_spec",
+        reference=_REF_FINAL,
+        rationale="UNRESOLVED (ISS-011): scenario seed is not specified; historical-environment seeds are never inherited silently.",
+        notes=list(_final_spec_note)))
+    reg.register(_entry(
+        "environment.final.activation_state", "inactive", None, "implementation_convention",
+        reference="migration task: environment replacement and configuration migration",
+        rationale=(
+            "The final environment configuration is INACTIVE: the activation gate "
+            "(assert_environment_activation_allowed) refuses 'active' while any blocking "
+            "specification issue remains pending or any required field is unresolved."
+        ),
+        notes=list(_final_spec_note)))
+    return reg
 
 def _main(argv: list[str]) -> int:
     out = Path(argv[1]) if len(argv) > 1 else Path("provenance_register.json")

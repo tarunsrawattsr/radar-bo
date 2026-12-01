@@ -469,3 +469,50 @@ parameter resolution does NOT establish physical-model validity._
   (`docs/APPLICATION_VALIDATION_PLAN.md`) plus scenario-specific falsifiable checks;
   none executable until the dependencies are resolved.
 - **Approval required:** YES (explicit user approval; M9 checklist item in README).
+
+- **ENVIRONMENT SUPERSESSION NOTE (configuration migration, 2026-11-26):** the
+  ENVIRONMENT definition that this scope would apply to is no longer the
+  literature-mapped M8D–M10 corridor geometry: the user's FINAL simulation
+  environment specification (4 corridors 800 m × 40 m, heights {120, 150} m,
+  radar (0, 0), counts {4, 6, 10}) is now the authoritative forward-looking
+  environment source (see DR-16 and `docs/FINAL_SIMULATION_ENVIRONMENT.md`).
+  Historical M8D–M10 results remain attributable to the configuration under
+  which they were generated (unchanged). DR-15's SCOPE decision itself is
+  UNCHANGED and still requires explicit approval.
+
+## DR-16 — Source of authority for the simulation environment definition
+
+- **Parameter/assumption:** which document/definition governs the simulation
+  environment (geometry, populations, initialization rules) for FUTURE work.
+- **Status:** RESOLVED-PRESERVED (2026-11-26): the user's final simulation
+  environment specification received in the environment-replacement task is the
+  AUTHORITATIVE source, recorded verbatim in
+  `docs/FINAL_SIMULATION_ENVIRONMENT.md` with provenance source
+  `user_final_environment_spec`. This resolves ONLY the question of authority.
+  The specification's interpretation ambiguities (issue register ISS-001…ISS-011
+  in that document) remain UNRESOLVED and BLOCK activation — they are separate
+  outstanding items awaiting explicit user approval, and nothing about them is
+  adopted here.
+- **Source-paper evidence:** none — these values are user-specified and are NOT
+  attributed to any reference paper (the papers do not state them). The
+  literature-mapped corridor figures (Benzaghta/Karimi/Rawat: 750 m extent,
+  500 m ISD, heights, counts 5/10/50) remain recorded as HISTORICAL context for
+  the M8D–M10 environment only.
+- **Superseded prior decisions/assumptions:** any prior forward-looking reading
+  of the M8D–M10 literature-mapped corridor geometry (E2) or the synthetic
+  planar environment (E1) as "the current research environment" is SUPERSEDED.
+  Historical environments remain preserved in place for reproducibility; no
+  historical result, record, or configuration was modified.
+- **Alternatives:** (a) adopt the user specification as authoritative with an
+  explicit issue register and closed activation gate (APPROVED approach —
+  implemented); (b) merge old and new environment assumptions (REJECTED by the
+  migration task: "Do not combine old and new environment assumptions").
+- **Dependencies:** ISS-001…ISS-011 (activation gate), DR-15 (application
+  scope), DR-06 (physical chain — unchanged), model/optimization decisions
+  (unchanged).
+- **Required validation:** generic configuration tests
+  (`test_spatial_region_validation.py`, `test_final_environment_config.py`) —
+  executed in the migration regression; application-level validation of E3 is
+  NOT started (out of scope until the gate opens).
+- **Approval required:** interpretation approvals for each blocking ISS item
+  before activation; the authority question itself is already user-directed.

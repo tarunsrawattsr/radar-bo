@@ -355,8 +355,11 @@ class TestRCSAndApprovals:
 # --------------------------------------------------------------------------
 class TestRegisterAndPreservation:
     def test_counts(self, register):
-        assert len(register.entries) == 113
-        assert len(register.unresolved_names()) == 5
+        # 113 at M8B resolution; +22 additive environment.final.* entries from
+        # the environment configuration migration (2026-11-26) -> 135 total,
+        # 5 -> 14 unresolved (the 5 historical unresolved entries unchanged).
+        assert len(register.entries) == 135
+        assert len(register.unresolved_names()) == 14
 
     def test_snapshot_matches_code(self, register):
         snap = json.loads(Path("provenance_register.json").read_text(encoding="utf-8"))["entries"]
@@ -397,4 +400,9 @@ class TestRegisterAndPreservation:
 
     def test_m8b_integration_record_counts_consistent(self, register):
         rec = register.get("experiment.m8b_parameter_resolution")
-        assert rec.value["register_entries_total"] == float(len(register.entries))
+        # The M8B integration record is HISTORICAL evidence: it captured the
+        # register size at M8B resolution time and must never be rewritten.
+        assert rec.value["register_entries_total"] == 113.0
+        # The live register equals that historical count plus exactly the 22
+        # additive environment-migration entries.
+        assert len(register.entries) == int(rec.value["register_entries_total"]) + 22
