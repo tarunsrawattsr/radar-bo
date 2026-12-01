@@ -176,9 +176,10 @@ obsolete README claim — all green in the final run.
 ## 10. Git branch and final commit id
 
 - Branch: `arena/7ed2bf69-radar-bo`
-- Migration commit id: see `git log` on this branch — the completion report is
-  contained in the migration commit chain pushed for review (exact SHA given
-  in the review submission).
+- Content commit (all migration files): **`80df9ef`**
+  ("Environment replacement: final user spec + configuration migration
+  (inactive)"), pushed to `origin/arena/7ed2bf69-radar-bo`. This line's own
+  commit records the id of that content commit.
 
 ## 11. Application experiments: NOT performed
 
